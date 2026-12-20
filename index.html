@@ -488,7 +488,7 @@ document.getElementById('laterBtn').onclick=()=>addToList('later',selected);
 grid.addEventListener('click',e=>{const card=e.target.closest('.anime');if(!card)return;const item=titles.find(x=>x.id===card.dataset.id);if(item)addToList('history',item);});
 renderMyList();
 const accountPanel=document.getElementById('account');
-document.getElementById('accountBtn').onclick=()=>showPage(supabaseClient?'profile':'account');
+document.getElementById('accountBtn').onclick=()=>showPage(document.body.classList.contains('app-authenticated')?'profile':'account');
 document.getElementById('closeAccount').onclick=()=>showPage('catalog');
 document.getElementById('welcomeGoogle').onclick=signInWithGoogle;
 document.getElementById('accountGoogle').onclick=signInWithGoogle;
@@ -530,7 +530,7 @@ function updateAuthUI(session){
  document.getElementById('accountGoogle').style.display=signed?'none':'inline-flex';
  document.getElementById('userStatus').textContent=signed?'Вход выполнен: '+session.user.email:'Гостевой режим';
  if(signed){document.body.classList.add('app-authenticated');document.body.classList.remove('auth-mode');loadProfile(session.user);showPage('catalog');}
- else{document.body.classList.remove('app-authenticated');if(document.body.classList.contains('auth-mode')){}else document.getElementById('welcomeScreen').hidden=false;}
+ else{loadProfile(null);document.body.classList.remove('app-authenticated');if(document.body.classList.contains('auth-mode')){}else document.getElementById('welcomeScreen').hidden=false;}
 }
 function initSupabase(){
  if(!window.supabase?.createClient){setAuthMessage('Не загрузилась библиотека Supabase. Проверь интернет или открой сайт через хостинг, затем обнови страницу.','error');return;}
