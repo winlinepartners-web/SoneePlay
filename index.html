@@ -321,7 +321,7 @@ body::after{
 <section id="profile" class="profile-panel">
  <div class="section-head"><div><h2>Мой профиль</h2><span class="muted">Твоя персональная страница SoneePlay</span></div><span class="profile-pill">SONEE ID</span></div>
  <div class="profile-layout">
-  <div class="profile-preview" id="profilePreviewCard"><div class="profile-avatar" id="profileAvatarPreview"></div><h3 class="profile-nickname" id="profileNamePreview">Аниме-фанат</h3><span class="profile-nickname-label">ТВОЙ НИКНЕЙМ</span><p id="profileEmailPreview">Настрой свой профиль</p><p class="profile-public-id" id="profilePublicId">SONEE ID · создаётся…</p></div>
+  <div class="profile-preview" id="profilePreviewCard"><div class="profile-avatar" id="profileAvatarPreview"></div><h3 class="profile-nickname" id="profileNamePreview">Аниме-фанат</h3><p id="profileEmailPreview">Настрой свой профиль</p><p class="profile-public-id" id="profilePublicId">SONEE ID · создаётся…</p></div>
   <div class="profile-editor">
    <label class="profile-label" for="profileNickname">Никнейм</label><input id="profileNickname" class="profile-input" maxlength="24" placeholder="Например, Neko">
    <label class="profile-label" for="profileBgColor">Цвет фона профиля</label><div class="profile-color-row"><input id="profileBgColor" type="color" value="#253d51" aria-label="Выбрать цвет фона"><span>Выбери цвет карточки с аватаркой</span></div>
@@ -729,9 +729,10 @@ function setProfileAvatar(value){
  if(preview)preview.innerHTML=markup;
  const account=document.getElementById('accountBtn');
  if(account){
-  account.innerHTML=markup;
+  const nickname=(document.getElementById('profileNickname')?.value||document.getElementById('profileNamePreview')?.textContent||'').trim();
+  account.innerHTML=markup+'<span class="header-nickname">'+(nickname||'Аниме-фанат')+'</span>';
   account.classList.toggle('has-avatar',!!(value&&value!==''));
-  account.setAttribute('aria-label','Открыть профиль');
+  account.setAttribute('aria-label',nickname?'Профиль: '+nickname:'Открыть профиль');
  }
 }
 function loadProfile(user){
@@ -758,7 +759,7 @@ function loadProfile(user){
 }
 loadAnimeAvatarImages();
 function profileNotice(message,type=''){const el=document.getElementById('profileMessage');el.textContent=message;el.className='profile-help'+(type?' '+type:'');}
-document.getElementById('profileNickname').addEventListener('input',e=>{document.getElementById('profileNamePreview').textContent=e.target.value.trim()||'Аниме-фанат';});
+document.getElementById('profileNickname').addEventListener('input',e=>{document.getElementById('profileNamePreview').textContent=e.target.value.trim()||'Аниме-фанат';const label=document.querySelector('#accountBtn .header-nickname');if(label)label.textContent=e.target.value.trim()||'Аниме-фанат';});
 document.getElementById('avatarSearch').addEventListener('input',renderAvatarChoices);
 document.getElementById('avatarPresets').addEventListener('click',e=>{const b=e.target.closest('[data-avatar]');if(!b)return;profileState.avatar=b.dataset.avatar;profileState.customImage='';setProfileAvatar(profileState.avatar);document.querySelectorAll('.avatar-choice').forEach(x=>x.classList.toggle('active',x===b));});
 document.getElementById('profileBgColor').addEventListener('input',e=>{profileState.bgColor=e.target.value;document.getElementById('profilePreviewCard').style.background='radial-gradient(circle at 50% 20%,'+profileState.bgColor+',#101827 78%)';});
@@ -776,7 +777,7 @@ document.getElementById('saveProfileBtn').onclick=async()=>{
  const profile={nickname,avatar:profileState.avatar,customImage:profileState.customImage,publicId:profileState.publicId,bgColor:profileState.bgColor};
  try{localStorage.setItem(profileKey(),JSON.stringify(profile));}catch(err){profileNotice('Не удалось сохранить аватар: изображение слишком большое для памяти браузера. Попробуй другое.','error');return;}
  if(profileState.user&&supabaseClient){const {error}=await supabaseClient.auth.updateUser({data:{profile_nickname:nickname,profile_avatar:profileState.customImage?'anime-1':profileState.avatar,profile_public_id:profileState.publicId,profile_bg_color:profileState.bgColor}});if(error){profileNotice('Профиль сохранён на этом устройстве, но синхронизация аккаунта не удалась: '+error.message,'error');return;}}
- document.getElementById('profileNamePreview').textContent=nickname;profileNotice('Профиль сохранён! ✨','success');
+ document.getElementById('profileNamePreview').textContent=nickname;setProfileAvatar(profileState.customImage||profileState.avatar);profileNotice('Профиль сохранён! ✨','success');
 };
 async function signInWithGoogle(){
  if(!supabaseClient){setAuthMessage('Подключение к Supabase не готово. Обнови страницу и попробуй снова.','error');return;}
@@ -805,6 +806,13 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
 .profile-preview .profile-nickname{display:block!important;margin:14px 0 2px!important;padding:0 8px!important;color:#f7fbff!important;font:800 22px/1.3 'Manrope',system-ui,sans-serif!important;letter-spacing:.2px!important;text-shadow:0 0 14px #35e7ff55!important;overflow-wrap:anywhere}
 .profile-nickname-label{display:block;margin:0 0 9px;color:#b7ff35;font:800 9px/1.4 ui-monospace,monospace;letter-spacing:2px}
 .profile-avatar{flex:0 0 132px}
+
+/* Header avatar with nickname directly underneath */
+.profile-entry{width:68px!important;height:76px!important;min-width:68px!important;flex:0 0 68px!important;padding:5px 2px 3px!important;border-radius:14px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;overflow:visible!important;background:transparent!important}
+.profile-entry img,.profile-entry>img{width:38px!important;height:38px!important;flex:0 0 38px!important;object-fit:cover!important;border-radius:50%!important;border:2px solid #35e7ff!important;display:block!important}
+.profile-entry .header-nickname{display:block!important;max-width:66px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:#f5f8ff!important;font:800 9px/1.15 'Manrope',system-ui,sans-serif!important;text-align:center!important;text-shadow:0 0 8px #35e7ff66!important}
+.profile-entry>svg{width:28px;height:28px;flex:0 0 28px}
+@media(max-width:520px){.profile-entry{width:62px!important;min-width:62px!important;flex-basis:62px!important;height:68px!important}.profile-entry .header-nickname{max-width:60px!important;font-size:8px!important}}
 </body></html>
 
 <!-- Catalog refresh workflow enabled -->
