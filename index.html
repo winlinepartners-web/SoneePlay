@@ -321,7 +321,7 @@ body::after{
 <section id="profile" class="profile-panel">
  <div class="section-head"><div><h2>Мой профиль</h2><span class="muted">Твоя персональная страница SoneePlay</span></div><span class="profile-pill">SONEE ID</span></div>
  <div class="profile-layout">
-  <div class="profile-preview" id="profilePreviewCard"><div class="profile-avatar" id="profileAvatarPreview"></div><h3 id="profileNamePreview">Аниме-фанат</h3><p id="profileEmailPreview">Настрой свой профиль</p><p class="profile-public-id" id="profilePublicId">SONEE ID · создаётся…</p></div>
+  <div class="profile-preview" id="profilePreviewCard"><div class="profile-avatar" id="profileAvatarPreview"></div><h3 class="profile-nickname" id="profileNamePreview">Аниме-фанат</h3><span class="profile-nickname-label">ТВОЙ НИКНЕЙМ</span><p id="profileEmailPreview">Настрой свой профиль</p><p class="profile-public-id" id="profilePublicId">SONEE ID · создаётся…</p></div>
   <div class="profile-editor">
    <label class="profile-label" for="profileNickname">Никнейм</label><input id="profileNickname" class="profile-input" maxlength="24" placeholder="Например, Neko">
    <label class="profile-label" for="profileBgColor">Цвет фона профиля</label><div class="profile-color-row"><input id="profileBgColor" type="color" value="#253d51" aria-label="Выбрать цвет фона"><span>Выбери цвет карточки с аватаркой</span></div>
@@ -685,32 +685,10 @@ function renderAvatarChoices(){
 }
 async function loadAnimeAvatarImages(){
  renderAvatarChoices();
- const loadKitsu=async c=>{
-  const url='https://kitsu.io/api/edge/characters?filter%5Bname%5D='+encodeURIComponent(c.search)+'&page%5Blimit%5D=5';
-  const response=await fetch(url,{headers:{'Accept':'application/vnd.api+json'}});
-  if(!response.ok)throw new Error('Kitsu '+response.status);
-  const json=await response.json();
-  const rows=json.data||[];
-  const exact=rows.find(row=>{
-   const a=row.attributes||{};
-   const names=[a.name,a.canonicalName,a.names?.en,a.names?.ja_jp,...(a.otherNames||[])].filter(Boolean);
-   return names.some(n=>String(n).toLowerCase()===c.search.toLowerCase());
-  });
-  const image=(exact||rows[0])?.attributes?.image;
-  return image?.original||image?.large||image?.small||null;
- };
- // Kitsu GET requests run in small groups; image URLs are then rendered directly by the browser.
- for(let offset=0;offset<avatarCatalog.length;offset+=6){
-  const batch=avatarCatalog.slice(offset,offset+6);
-  const results=await Promise.allSettled(batch.map(loadKitsu));
-  results.forEach((r,i)=>{if(r.status==='fulfilled'&&r.value)avatarImages[batch[i].id]=r.value;});
-  renderAvatarChoices();
-  if(!profileState.customImage)setProfileAvatar(profileState.avatar);
- }
- // Any portraits Kitsu did not return are filled from AniList in small GraphQL batches.
+ // AniList отдаёт отдельный портрет персонажа; используем его первым,
+ // чтобы не подставлять случайного героя из похожих результатов Kitsu.
  for(let offset=0;offset<avatarCatalog.length;offset+=10){
-  const batch=avatarCatalog.slice(offset,offset+10).filter(c=>!avatarImages[c.id]);
-  if(!batch.length)continue;
+  const batch=avatarCatalog.slice(offset,offset+10);
   const fields=batch.map((c,i)=>'a'+i+': Character(search: "'+c.search.replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'") { image { large } }').join(' ');
   try{
    const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:'query { '+fields+' }'})});
@@ -719,9 +697,31 @@ async function loadAnimeAvatarImages(){
    batch.forEach((c,i)=>{const url=json.data?.['a'+i]?.image?.large;if(url)avatarImages[c.id]=url;});
    renderAvatarChoices();
    if(!profileState.customImage)setProfileAvatar(profileState.avatar);
-  }catch(error){console.warn('AniList fallback failed:',error);}
+  }catch(error){console.warn('AniList portraits failed:',error);}
  }
- console.info('Real anime portraits loaded:',Object.keys(avatarImages).length,'of',avatarCatalog.length);
+ // Kitsu is only a fallback for characters not returned by AniList.
+ const missing=avatarCatalog.filter(c=>!avatarImages[c.id]);
+ for(let offset=0;offset<missing.length;offset+=6){
+  const batch=missing.slice(offset,offset+6);
+  const results=await Promise.allSettled(batch.map(async c=>{
+   const url='https://kitsu.io/api/edge/characters?filter%5Bname%5D='+encodeURIComponent(c.search)+'&page%5Blimit%5D=10';
+   const response=await fetch(url,{headers:{'Accept':'application/vnd.api+json'}});
+   if(!response.ok)throw new Error('Kitsu '+response.status);
+   const json=await response.json();
+   const wanted=c.search.toLowerCase().replace(/[^a-z0-9]/g,'');
+   const exact=(json.data||[]).find(row=>{
+    const a=row.attributes||{};
+    return [a.name,a.canonicalName,a.names?.en,a.names?.ja_jp,...(a.otherNames||[])].filter(Boolean)
+     .some(n=>String(n).toLowerCase().replace(/[^a-z0-9]/g,'')===wanted);
+   });
+   const image=exact?.attributes?.image;
+   return image?.original||image?.large||image?.small||null;
+  }));
+  results.forEach((r,i)=>{if(r.status==='fulfilled'&&r.value)avatarImages[batch[i].id]=r.value;});
+  renderAvatarChoices();
+  if(!profileState.customImage)setProfileAvatar(profileState.avatar);
+ }
+ console.info('Verified exact-match anime portraits loaded:',Object.keys(avatarImages).length,'of',avatarCatalog.length);
 }
 function setProfileAvatar(value){
  const markup=avatarMarkup(value);
@@ -800,6 +800,11 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
  </div>
 </div>
 
+
+/* Make the nickname unmistakable directly below the profile avatar */
+.profile-preview .profile-nickname{display:block!important;margin:14px 0 2px!important;padding:0 8px!important;color:#f7fbff!important;font:800 22px/1.3 'Manrope',system-ui,sans-serif!important;letter-spacing:.2px!important;text-shadow:0 0 14px #35e7ff55!important;overflow-wrap:anywhere}
+.profile-nickname-label{display:block;margin:0 0 9px;color:#b7ff35;font:800 9px/1.4 ui-monospace,monospace;letter-spacing:2px}
+.profile-avatar{flex:0 0 132px}
 </body></html>
 
 <!-- Catalog refresh workflow enabled -->
