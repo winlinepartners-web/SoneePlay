@@ -170,7 +170,7 @@ function render(){
    return `<article class="anime" data-id="${x.id}"><div class="poster" style="background:#171c2b url('${escapeHtml(poster)}') center/cover no-repeat"><small>${escapeHtml(a.status||'Аниме')}</small>${poster?'': '🎬'}</div><div class="anime-info"><b>${escapeHtml(name)}</b><span>${escapeHtml(year)} · ${escapeHtml(genres||'Аниме')}</span></div></article>`;
  }).join('');
  document.getElementById('empty').style.display=arr.length?'none':'block';
- document.getElementById('count').textContent=`${arr.length} тайтлов · каталог Kitsu`;
+ document.getElementById('count').textContent=`${arr.length} тайтлов · каталог Shikimori`;
 }
 async function loadCatalog(){
  grid.innerHTML='<div class="muted">Загружаем каталог аниме…</div>';
@@ -199,7 +199,45 @@ async function loadCatalog(){
    document.getElementById('count').textContent='Ошибка загрузки';
  }
 }
-render();loadCatalog();search.addEventListener('input',render);
+render();loadCatalog();
+let searchTimer=null, searchRequest=0;
+search.addEventListener('input',()=>{
+ clearTimeout(searchTimer);
+ const q=search.value.trim();
+ if(!q){searchRequest++;loadCatalog();return;}
+ if(q.length<2){render();return;}
+ searchTimer=setTimeout(async()=>{
+   const requestId=++searchRequest;
+   grid.innerHTML='<div class="muted">Ищем аниме…</div>';
+   try{
+     const url='https://shikimori.io/api/animes?limit=20&order=popularity&search='+encodeURIComponent(q);
+     const res=await fetch(url,{headers:{Accept:'application/json'}});
+     if(!res.ok)throw new Error('Поиск временно недоступен ('+res.status+')');
+     const data=await res.json();
+     if(requestId!==searchRequest)return;
+     titles=(data||[]).map(x=>({
+       id:String(x.id),
+       attributes:{
+         titles:{en:x.name||''},
+         canonicalTitle:x.russian||x.name||'Без названия',
+         posterImage:{large:x.image?.original?('https://shikimori.one'+x.image.original):'',medium:x.image?.preview?('https://shikimori.one'+x.image.preview):''},
+         startDate:x.aired_on||'',
+         status:x.status||'Аниме',
+         synopsis:x.description||''
+       },
+       genres:(x.genres||[]).map(g=>g.russian||g.name).filter(Boolean)
+     }));
+     render();
+     document.getElementById('count').textContent=`${titles.length} результатов поиска · Shikimori`;
+   }catch(err){
+     if(requestId!==searchRequest)return;
+     grid.innerHTML='';
+     document.getElementById('empty').style.display='block';
+     document.getElementById('empty').textContent='Не удалось выполнить поиск. '+err.message;
+     document.getElementById('count').textContent='Ошибка поиска';
+   }
+ },450);
+});
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelector('.chip.active').classList.remove('active');b.classList.add('active');filter=b.dataset.filter;render()});
 grid.addEventListener('click',e=>{
  let card=e.target.closest('.anime');if(!card)return;
