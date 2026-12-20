@@ -178,6 +178,13 @@ body,button,input,select{font-family:var(--font-ui)}
 #myspace .chip{border-radius:11px}
 @media(max-width:760px){.catalog-page{margin-top:24px;padding:17px 13px;border-radius:20px}.catalog-intro{align-items:flex-start}.catalog-stamp{width:54px;height:54px;flex-basis:54px;border-radius:16px;font-size:17px}.catalog-intro p{font-size:12px}.catalog-toolbar{padding:12px;margin-bottom:24px}.catalog-toolbar .search{height:50px;font-size:13px}.catalog-filter-hint{display:none}.catalog-page .grid{gap:11px}.catalog-page .poster{height:clamp(145px,48vw,205px)}.catalog-page .anime-info{padding:10px}.catalog-page .anime-info b{font-size:12px}.catalog-chips .chip{padding:8px 12px}}
 
+
+/* Dynamic genre filters */
+.catalog-chips{display:flex;flex-wrap:wrap;align-items:center;max-height:190px;overflow-y:auto;padding:2px 3px 8px;scrollbar-width:thin;scrollbar-color:#466277 transparent}
+.catalog-chips .chip{white-space:nowrap}
+.catalog-chips .genre-count{display:inline-block;margin-left:5px;padding:2px 6px;border-radius:20px;background:#ffffff12;color:inherit;font-size:10px;font-weight:800}
+.catalog-chips .chip.active .genre-count{background:#09151024}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
 <body>
@@ -192,7 +199,7 @@ body,button,input,select{font-family:var(--font-ui)}
  <div class="catalog-intro"><div><span class="catalog-eyebrow">SONEEPLAY / ANIME DATABASE</span><h2>Твоя следующая история начинается здесь</h2><p>Ищи любимые тайтлы, открывай новые миры и собирай личную коллекцию.</p></div><div class="catalog-stamp" aria-hidden="true">SP<span>✦</span></div></div>
  <div class="catalog-toolbar"><div class="catalog-search-label">ПОИСК ПО КАТАЛОГУ</div><div class="search-wrap"><input class="search" id="search" placeholder="Название аниме, жанр или ключевое слово…" autocomplete="off" aria-label="Поиск аниме"><button class="search-btn" id="searchBtn" type="button" aria-label="Найти аниме"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><div class="search-results" id="searchResults" hidden></div></div></div>
  <div class="catalog-filter-head"><div><b>Исследуй каталог</b><span class="muted" id="count">Загружаем аниме…</span></div><span class="catalog-filter-hint">ФИЛЬТРЫ ПО ЖАНРУ</span></div>
- <div class="chips catalog-chips"><button class="chip active" data-filter="Все">Все тайтлы</button><button class="chip" data-filter="Экшен">Экшен</button><button class="chip" data-filter="Фэнтези">Фэнтези</button><button class="chip" data-filter="Драма">Драма</button><button class="chip" data-filter="Комедия">Комедия</button></div>
+ <div class="chips catalog-chips" id="genreFilters"><button class="chip active" type="button" data-filter="Все">Все тайтлы</button></div>
  <div class="grid" id="grid"></div><div class="empty" id="empty">Ничего не найдено. Попробуй другое название или жанр.</div>
 </section>
 
@@ -225,12 +232,20 @@ let currentItems=[];
 function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 async function renderWelcomeWall(){const wall=document.getElementById("welcomeWall");if(!wall)return;const seen=new Set();const posters=[];const addRows=rows=>{(rows||[]).forEach(x=>{const p=x.image?.original?("https://shikimori.one"+x.image.original):(x.image?.preview?("https://shikimori.one"+x.image.preview):"");if(p&&!seen.has(p)){seen.add(p);posters.push(p);}});};addRows(titles.map(x=>({image:{original:x.attributes?.posterImage?.large?.replace("https://shikimori.one",""),preview:x.attributes?.posterImage?.medium?.replace("https://shikimori.one","")}})));wall.innerHTML=posters.map((src,i)=>`<img src="${escapeHtml(src)}" alt="" loading="lazy">`).join("");for(let page=2;page<=20&&posters.length<1000;page++){try{await new Promise(resolve=>setTimeout(resolve,350));const res=await fetch(`https://shikimori.io/api/animes?limit=50&page=${page}&order=popularity`,{headers:{Accept:"application/json"}});if(!res.ok)break;const rows=await res.json();if(!rows.length)break;const before=posters.length;addRows(rows);if(posters.length>before){wall.insertAdjacentHTML("beforeend",posters.slice(before).map(src=>`<img src="${escapeHtml(src)}" alt="" loading="lazy">`).join(""));}}catch(e){break;}}wall.dataset.posterCount=String(posters.length);}
+function normalizeGenre(value=''){return String(value).normalize('NFKC').toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[\\s-]+/g,' ').trim();}
+function renderGenreFilters(){
+ const holder=document.getElementById('genreFilters');if(!holder)return;
+ const counts=new Map();
+ titles.forEach(item=>(item.genres||[]).forEach(name=>{const label=String(name||'').trim();if(label)counts.set(label,(counts.get(label)||0)+1);}));
+ const genres=[...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0],'ru'));
+ holder.innerHTML='<button class="chip '+(filter==='Все'?'active':'')+'" type="button" data-filter="Все">Все тайтлы</button>'+genres.map(([name,count])=>'<button class="chip '+(normalizeGenre(filter)===normalizeGenre(name)?'active':'')+'" type="button" data-filter="'+escapeHtml(name)+'">'+escapeHtml(name)+' <span class="genre-count">'+count+'</span></button>').join('');
+}
 function render(){
  const q=search.value.trim().toLowerCase();
  const arr=titles.filter(x=>{
    const name=(x.attributes.canonicalTitle||x.attributes.titles?.en||'').toLowerCase();
    const genres=(x.genres||[]).join(' ').toLowerCase();
-   return (!q||name.includes(q)||genres.includes(q)) && (filter==='Все'||(x.genres||[]).some(g=>g.toLowerCase()===filter.toLowerCase()));
+   return (!q||name.includes(q)||genres.includes(q)) && (filter==='Все'||(x.genres||[]).some(g=>normalizeGenre(g)===normalizeGenre(filter)));
  });
  currentItems=arr;
  grid.innerHTML=arr.map((x,i)=>{
@@ -262,6 +277,7 @@ async function loadCatalog(){
      },
      genres:(x.genres||[]).map(g=>g.russian||g.name).filter(Boolean)
    }));
+   renderGenreFilters();
    render();
    renderWelcomeWall();
  }catch(err){
@@ -330,7 +346,7 @@ searchResults.addEventListener('click',e=>{
  hideSearchResults();
  search.value=item.attributes.canonicalTitle||'';
  filter='Все';
- document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b.dataset.filter==='Все'));
+ document.querySelectorAll('#genreFilters .chip').forEach(b=>b.classList.toggle('active',b.dataset.filter==='Все'));
  render();
  const catalog=document.getElementById('catalog');
  catalog.scrollIntoView({behavior:'smooth',block:'start'});
@@ -340,7 +356,7 @@ searchResults.addEventListener('click',e=>{
  },250);
 });
 document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))hideSearchResults();});
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelector('.chip.active').classList.remove('active');b.classList.add('active');filter=b.dataset.filter;render()});
+document.getElementById('genreFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('#genreFilters .chip').forEach(chip=>chip.classList.toggle('active',chip===b));render();});
 const animeModal=document.createElement('div');
 animeModal.id='animeModal';animeModal.className='anime-modal';animeModal.hidden=true;
 animeModal.setAttribute('role','dialog');animeModal.setAttribute('aria-modal','true');animeModal.setAttribute('aria-labelledby','detailTitle');
