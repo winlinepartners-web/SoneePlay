@@ -693,43 +693,36 @@ function renderAvatarChoices(){
 }
 async function loadAnimeAvatarImages(){
  renderAvatarChoices();
- // AniList отдаёт отдельный портрет персонажа; используем его первым,
- // чтобы не подставлять случайного героя из похожих результатов Kitsu.
- for(let offset=0;offset<avatarCatalog.length;offset+=10){
-  const batch=avatarCatalog.slice(offset,offset+10);
-  const fields=batch.map((c,i)=>'a'+i+': Character(search: "'+c.search.replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'") { image { large } }').join(' ');
+ // AniList is the primary source; smaller batches avoid oversized GraphQL requests.
+ for(let offset=0;offset<avatarCatalog.length;offset+=6){
+  const batch=avatarCatalog.slice(offset,offset+6);
+  const fields=batch.map((c,i)=>'a'+i+': Character(search: '+JSON.stringify(c.search)+') { image { large } }').join(' ');
   try{
    const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:'query { '+fields+' }'})});
    if(!response.ok)throw new Error('AniList HTTP '+response.status);
    const json=await response.json();
    batch.forEach((c,i)=>{const url=json.data?.['a'+i]?.image?.large;if(url)avatarImages[c.id]=url;});
-   renderAvatarChoices();
-   if(!profileState.customImage)setProfileAvatar(profileState.avatar);
   }catch(error){console.warn('AniList portraits failed:',error);}
+  renderAvatarChoices();if(!profileState.customImage)setProfileAvatar(profileState.avatar);
  }
- // Kitsu is only a fallback for characters not returned by AniList.
+ // Jikan fallback: only use an exact character-name match.
  const missing=avatarCatalog.filter(c=>!avatarImages[c.id]);
- for(let offset=0;offset<missing.length;offset+=6){
-  const batch=missing.slice(offset,offset+6);
+ for(let offset=0;offset<missing.length;offset+=3){
+  const batch=missing.slice(offset,offset+3);
   const results=await Promise.allSettled(batch.map(async c=>{
-   const url='https://kitsu.io/api/edge/characters?filter%5Bname%5D='+encodeURIComponent(c.search)+'&page%5Blimit%5D=10';
-   const response=await fetch(url,{headers:{'Accept':'application/vnd.api+json'}});
-   if(!response.ok)throw new Error('Kitsu '+response.status);
+   const response=await fetch('https://api.jikan.moe/v4/characters?q='+encodeURIComponent(c.search)+'&limit=5');
+   if(!response.ok)throw new Error('Jikan HTTP '+response.status);
    const json=await response.json();
-   const wanted=c.search.toLowerCase().replace(/[^a-z0-9]/g,'');
-   const exact=(json.data||[]).find(row=>{
-    const a=row.attributes||{};
-    return [a.name,a.canonicalName,a.names?.en,a.names?.ja_jp,...(a.otherNames||[])].filter(Boolean)
-     .some(n=>String(n).toLowerCase().replace(/[^a-z0-9]/g,'')===wanted);
-   });
-   const image=exact?.attributes?.image;
-   return image?.original||image?.large||image?.small||null;
+   const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+   const wanted=norm(c.search);
+   const exact=(json.data||[]).find(row=>norm(row.name)===wanted||norm(row.name_kanji)===wanted);
+   return exact?.images?.webp?.image_url||exact?.images?.jpg?.image_url||null;
   }));
   results.forEach((r,i)=>{if(r.status==='fulfilled'&&r.value)avatarImages[batch[i].id]=r.value;});
-  renderAvatarChoices();
-  if(!profileState.customImage)setProfileAvatar(profileState.avatar);
+  renderAvatarChoices();if(!profileState.customImage)setProfileAvatar(profileState.avatar);
+  if(offset+3<missing.length)await new Promise(resolve=>setTimeout(resolve,1100));
  }
- console.info('Verified exact-match anime portraits loaded:',Object.keys(avatarImages).length,'of',avatarCatalog.length);
+ console.info('Anime portraits loaded:',Object.keys(avatarImages).length,'of',avatarCatalog.length);
 }
 function setProfileAvatar(value){
  const markup=avatarMarkup(value);
