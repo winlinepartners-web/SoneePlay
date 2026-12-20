@@ -738,13 +738,14 @@ function loadProfile(user){
  profileState.user=user||null;
  let saved={};try{saved=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch{}
  const meta=user?.user_metadata||{};
- const nickname=saved.nickname||meta.profile_nickname||meta.full_name||'Аниме-фанат';
+ const autoNicknames=['NeonKitsune','SakuraByte','MoonRider','YoruNeko','CyberRonin','HikariWave','AkumaStar','MochiGhost','KagePlayer','RamenWolf'];
+ const nickname=saved.nickname||meta.profile_nickname||meta.full_name|| (autoNicknames[Math.floor(Math.random()*autoNicknames.length)]+String(100+Math.floor(Math.random()*900)));
  const savedAvatar=saved.avatar||meta.profile_avatar||'gojo';profileState.avatar=(avatarCatalog.some(x=>x.id===savedAvatar)||/^anime-[1-8]$/.test(savedAvatar))?savedAvatar:'gojo';
  profileState.customImage=saved.customImage||'';
  profileState.publicId=meta.profile_public_id||saved.publicId||makePublicId();
  profileState.bgColor=saved.bgColor||meta.profile_bg_color||'#253d51';
  saved.publicId=profileState.publicId;
- try{localStorage.setItem(profileKey(),JSON.stringify({...saved,avatar:profileState.avatar,customImage:profileState.customImage,bgColor:profileState.bgColor}));}catch{}
+ try{localStorage.setItem(profileKey(),JSON.stringify({...saved,nickname,avatar:profileState.avatar,customImage:profileState.customImage,bgColor:profileState.bgColor}));}catch{}
  document.getElementById('profileNickname').value=nickname;
  document.getElementById('profileNamePreview').textContent=nickname;
  document.getElementById('profileEmailPreview').textContent=user?.email||'Локальный профиль';
