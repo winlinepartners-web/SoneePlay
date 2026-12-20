@@ -193,7 +193,42 @@ body,button,input,select{font-family:var(--font-ui)}
 
 .profile-entry{margin-left:8px;flex:0 0 44px;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#172638,#241638);border:1px solid #35e7ff88;color:#b9f7ff;box-shadow:0 0 18px #35e7ff18;transition:.2s}.profile-entry svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.profile-entry:hover{border-color:#ff55d7;color:#fff;box-shadow:0 0 20px #ff28c844;transform:translateY(-1px)}@media(max-width:520px){.top #accountBtn{margin-left:auto;width:40px;height:40px;flex-basis:40px}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style id="soneeplay-desktop-cyberpunk">
+/* Desktop cyberpunk layout + catalog ratings */
+:root{--accent:#ff4bd8;--accent2:#39e8ff;--line:#493052}
+@media(min-width:1100px){
+ body{background:
+ radial-gradient(ellipse at 82% 8%,rgba(255,35,193,.25),transparent 28%),
+ radial-gradient(ellipse at 14% 44%,rgba(93,35,255,.18),transparent 30%),
+ radial-gradient(ellipse at 58% 78%,rgba(0,210,255,.10),transparent 35%),
+ linear-gradient(145deg,#080311 0%,#10051e 48%,#050914 100%)!important}
+ body:before{opacity:.43!important;filter:saturate(1.35) contrast(1.12)!important;background-position:center 35%!important;background-size:cover!important}
+ body:after{opacity:.48!important}
+ .top{height:82px;padding-left:max(4vw,34px);padding-right:max(4vw,34px);background:rgba(8,3,18,.78)!important;border-bottom-color:#8d267f!important}
+ .wrap{max-width:1500px;padding:38px clamp(28px,4vw,64px) 90px}
+ .hero{min-height:350px;padding:clamp(38px,5vw,68px);border-radius:28px;grid-template-columns:1.25fr .75fr;background:linear-gradient(105deg,rgba(13,5,27,.92),rgba(28,7,42,.75) 55%,rgba(4,24,39,.88))!important}
+ .hero h1{font-size:clamp(48px,5vw,76px)}
+ .hero-art{height:290px;border-radius:22px}
+ .catalog-page{margin-top:48px;padding:clamp(28px,3vw,46px);background:linear-gradient(145deg,rgba(15,7,27,.94),rgba(5,13,25,.95));border-color:#793d83;box-shadow:0 25px 80px #0008,0 0 42px #ff35ca10}
+ .catalog-page .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+ .catalog-page .poster{height:clamp(210px,19vw,285px)}
+ .catalog-page .anime{border-radius:17px;background:linear-gradient(155deg,rgba(35,12,43,.95),rgba(7,15,29,.96));border-color:#472b55}
+ .catalog-page .anime:hover{border-color:#ff4bd8;box-shadow:0 14px 36px #ff32c522,0 0 18px #35e7ff15}
+ .catalog-page .anime-info{min-height:96px;padding:14px 15px}
+ .catalog-page .anime-info b{font-size:14px;white-space:normal;min-height:2.5em}
+ .catalog-page .anime-info>span:not(.anime-rating){min-height:30px}
+ .catalog-toolbar{max-width:900px;background:linear-gradient(120deg,rgba(38,12,47,.92),rgba(8,22,37,.94));border-color:#69346f}
+ .catalog-toolbar .search-btn{background:linear-gradient(120deg,#ff4bd8,#9d5cff);color:#fff}
+ .catalog-chips .chip.active{background:linear-gradient(120deg,#ff4bd8,#a45cff);border-color:#ff8ce7;color:#fff;box-shadow:0 5px 22px #ff35ca2c}
+ .section-head{margin-top:42px}
+}
+.anime-rating{display:inline-flex!important;align-items:center;gap:5px;margin-top:9px!important;color:#ffe28a!important;font-size:12px!important;font-weight:800;letter-spacing:.02em}
+.anime-rating i{font-style:normal;color:#ffc83d;font-size:15px;text-shadow:0 0 10px #ffb52b66}
+.anime-rating.unrated{color:#8794a8!important;font-weight:600}
+@media(max-width:760px){.anime-rating{margin-top:7px!important}}
+</style>
+</head>
 <body>
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
 <header class="top"><div class="logo"><i aria-hidden="true"></i>Sonee<span>Play</span></div><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a></nav><div class="search-wrap"><input class="search" id="search" placeholder="Поиск аниме…" autocomplete="off" aria-label="Поиск аниме"><button class="search-btn" id="searchBtn" type="button" aria-label="Найти аниме"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><div class="search-results" id="searchResults" hidden></div></div><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть и создать профиль" title="Мой профиль"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.8 20c.5-3.6 3.3-5.7 7.2-5.7s6.7 2.1 7.2 5.7"></path></svg></button></header>
@@ -311,7 +346,9 @@ function render(){
    const poster=a.posterImage?.large||a.posterImage?.medium||'';
    const year=a.startDate?.slice(0,4)||'Год неизвестен';
    const genres=(x.genres||[]).slice(0,2).join(' · ');
-   return `<article class="anime" data-id="${x.id}"><div class="poster" style="background:#171c2b url('${escapeHtml(poster)}') center/cover no-repeat"><small>${escapeHtml(a.status||'Аниме')}</small>${poster?'': '🎬'}</div><div class="anime-info"><b>${escapeHtml(name)}</b><span>${escapeHtml(year)} · ${escapeHtml(genres||'Аниме')}</span></div></article>`;
+   const score=Number(a.score||0);
+   const rating=score>0?`<span class="anime-rating" title="Оценка Shikimori"><i>★</i> ${score.toFixed(2)}</span>`:'<span class="anime-rating unrated">Нет оценки</span>';
+   return `<article class="anime" data-id="${x.id}"><div class="poster" style="background:#171c2b url('${escapeHtml(poster)}') center/cover no-repeat"><small>${escapeHtml(a.status||'Аниме')}</small>${poster?'': '🎬'}</div><div class="anime-info"><b>${escapeHtml(name)}</b><span>${escapeHtml(year)} · ${escapeHtml(genres||'Аниме')}</span>${rating}</div></article>`;
  }).join('');
  document.getElementById('empty').style.display=arr.length?'none':'block';
  document.getElementById('count').textContent=`${arr.length} тайтлов · каталог Shikimori`;
@@ -325,6 +362,7 @@ function mapAnimeRows(data){
    posterImage:{large:x.image?.original?('https://shikimori.io'+x.image.original):'',medium:x.image?.preview?('https://shikimori.io'+x.image.preview):''},
    startDate:x.aired_on||'',
    status:x.status||'Аниме',
+   score:x.score||'',
    synopsis:x.description||''
   },
   genres:(x.genres||[]).map(g=>g.russian||g.name).filter(Boolean)
