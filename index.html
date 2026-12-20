@@ -229,9 +229,29 @@ let titles=[], filter='Все', selected=null, genreCatalog=[], genreResults=nul
 const grid=document.getElementById('grid'), search=document.getElementById('search');
 let currentItems=[];
 
+const SHIKIMORI_API='https://shikimori.one/api';
+async function apiFetch(url,options={}){
+ let lastError;
+ for(let attempt=0;attempt<3;attempt++){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),18000);
+  try{
+   const response=await fetch(url,{...options,signal:controller.signal,headers:{Accept:'application/json',...(options.headers||{})}});
+   if((response.status===429||response.status>=500)&&attempt<2){
+    await new Promise(resolve=>setTimeout(resolve,700*(attempt+1)));
+    continue;
+   }
+   return response;
+  }catch(error){
+   lastError=error;
+   if(attempt<2)await new Promise(resolve=>setTimeout(resolve,500*(attempt+1)));
+  }finally{clearTimeout(timeout);}
+ }
+ throw lastError||new Error('Сервер не ответил');
+}
 function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-async function renderWelcomeWall(){const wall=document.getElementById("welcomeWall");if(!wall)return;const seen=new Set();const posters=[];const addRows=rows=>{(rows||[]).forEach(x=>{const p=x.image?.original?("https://shikimori.one"+x.image.original):(x.image?.preview?("https://shikimori.one"+x.image.preview):"");if(p&&!seen.has(p)){seen.add(p);posters.push(p);}});};addRows(titles.map(x=>({image:{original:x.attributes?.posterImage?.large?.replace("https://shikimori.one",""),preview:x.attributes?.posterImage?.medium?.replace("https://shikimori.one","")}})));wall.innerHTML=posters.map((src,i)=>`<img src="${escapeHtml(src)}" alt="" loading="lazy">`).join("");for(let page=2;page<=20&&posters.length<1000;page++){try{await new Promise(resolve=>setTimeout(resolve,350));const res=await fetch(`https://shikimori.io/api/animes?limit=50&page=${page}&order=popularity`,{headers:{Accept:"application/json"}});if(!res.ok)break;const rows=await res.json();if(!rows.length)break;const before=posters.length;addRows(rows);if(posters.length>before){wall.insertAdjacentHTML("beforeend",posters.slice(before).map(src=>`<img src="${escapeHtml(src)}" alt="" loading="lazy">`).join(""));}}catch(e){break;}}wall.dataset.posterCount=String(posters.length);}
+async function renderWelcomeWall(){const wall=document.getElementById("welcomeWall");if(!wall)return;const seen=new Set();const posters=[];const addRows=rows=>{(rows||[]).forEach(x=>{const p=x.image?.original?("https://shikimori.one"+x.image.original):(x.image?.preview?("https://shikimori.one"+x.image.preview):"");if(p&&!seen.has(p)){seen.add(p);posters.push(p);}});};addRows(titles.map(x=>({image:{original:x.attributes?.posterImage?.large?.replace("https://shikimori.one",""),preview:x.attributes?.posterImage?.medium?.replace("https://shikimori.one","")}})));wall.innerHTML=posters.map((src,i)=>`<img src="${escapeHtml(src)}" alt="" loading="lazy">`).join("");for(let page=2;page<=20&&posters.length<1000;page++){try{await new Promise(resolve=>setTimeout(resolve,350));const res=await apiFetch(`https://shikimori.one/api/animes?limit=50&page=${page}&order=popularity`,{headers:{Accept:"application/json"}});if(!res.ok)break;const rows=await res.json();if(!rows.length)break;const before=posters.length;addRows(rows);if(posters.length>before){wall.insertAdjacentHTML("beforeend",posters.slice(before).map(src=>`<img src="${escapeHtml(src)}" alt="" loading="lazy">`).join(""));}}catch(e){break;}}wall.dataset.posterCount=String(posters.length);}
 function normalizeGenre(value=''){return String(value).normalize('NFKC').toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[\\s-]+/g,' ').trim();}
 function renderGenreFilters(){
  const holder=document.getElementById('genreFilters');if(!holder)return;
@@ -243,7 +263,7 @@ function renderGenreFilters(){
 }
 async function loadGenreCatalog(){
  try{
-  const res=await fetch('https://shikimori.io/api/genres',{headers:{Accept:'application/json'}});
+  const res=await apiFetch('https://shikimori.one/api/genres',{headers:{Accept:'application/json'}});
   if(!res.ok)throw new Error('genres '+res.status);
   const data=await res.json();
   genreCatalog=(data||[]).filter(g=>g&&g.id!=null&&g.russian&&(!g.kind||String(g.kind).toLowerCase()==='anime'||String(g.kind).toLowerCase()==='genre'||String(g.kind).toLowerCase()==='demographic'||String(g.kind).toLowerCase()==='theme'))
@@ -287,26 +307,52 @@ function mapAnimeRows(data){
  }));
 }
 async function loadCatalog(){
- grid.innerHTML='<div class="muted">Загружаем каталог аниме…</div>';
+ grid.innerHTML='<div class="muted">Подключаемся к каталогу аниме…</div>';
+ document.getElementById('empty').style.display='none';
+ document.getElementById('count').textContent='Загружаем данные…';
+ const unique=new Map();
+ let loadWarning='';
  try{
-  const [genreResponse,...pages]=await Promise.all([
-   fetch('https://shikimori.io/api/genres',{headers:{Accept:'application/json'}}),
-   ...[1,2,3,4,5].map(page=>fetch('https://shikimori.io/api/animes?limit=50&page='+page+'&order=popularity',{headers:{Accept:'application/json'}}))
-  ]);
-  if(!genreResponse.ok)throw new Error('Не удалось загрузить список жанров ('+genreResponse.status+')');
-  const genreData=await genreResponse.json();
-  genreCatalog=(genreData||[]).filter(g=>g&&g.id!=null&&g.russian&&(!g.kind||String(g.kind).toLowerCase()==='anime'||String(g.kind).toLowerCase()==='genre'||String(g.kind).toLowerCase()==='demographic'||String(g.kind).toLowerCase()==='theme'))
-   .map(g=>({id:String(g.id),name:String(g.russian||g.name||'').trim()})).filter(g=>g.name)
-   .filter((g,i,a)=>a.findIndex(x=>normalizeGenre(x.name)===normalizeGenre(g.name))===i)
-   .sort((a,b)=>a.name.localeCompare(b.name,'ru'));
-  const responses=await Promise.all(pages.map(async res=>{if(!res.ok)throw new Error('Каталог временно недоступен ('+res.status+')');return res.json();}));
-  const unique=new Map();responses.flat().forEach(x=>{if(x?.id!=null)unique.set(String(x.id),x);});
+  try{
+   const gr=await apiFetch(SHIKIMORI_API+'/genres');
+   if(gr.ok){
+    const gd=await gr.json();
+    genreCatalog=(gd||[]).filter(g=>g&&g.id!=null&&(g.russian||g.name))
+     .map(g=>({id:String(g.id),name:String(g.russian||g.name||'').trim()}))
+     .filter(g=>g.name)
+     .filter((g,i,a)=>a.findIndex(x=>normalizeGenre(x.name)===normalizeGenre(g.name))===i)
+     .sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+   }else loadWarning='Не удалось обновить список жанров.';
+  }catch(e){loadWarning='Список жанров временно недоступен.';}
+  for(let page=1;page<=5;page++){
+   const url=SHIKIMORI_API+'/animes?limit=50&page='+page+'&order=popularity';
+   const res=await apiFetch(url);
+   if(!res.ok){
+    if(unique.size) {loadWarning='Часть каталога не загрузилась. Показаны доступные тайтлы.';break;}
+    throw new Error('Сервер вернул ошибку '+res.status);
+   }
+   const rows=await res.json();
+   if(!Array.isArray(rows))throw new Error('Сервер вернул неожиданный формат данных');
+   rows.forEach(x=>{if(x&&x.id!=null)unique.set(String(x.id),x);});
+   if(rows.length<50)break;
+   if(page<5)await new Promise(resolve=>setTimeout(resolve,250));
+  }
+  if(!unique.size)throw new Error('Сервер не вернул ни одного тайтла');
   titles=mapAnimeRows([...unique.values()]);
-  genreResults=null;renderGenreFilters();render();renderWelcomeWall();
+  genreResults=null;
+  renderGenreFilters();render();
+  document.getElementById('count').textContent=`${titles.length} тайтлов · каталог Shikimori`+(loadWarning?' · '+loadWarning:'');
+  renderWelcomeWall();
  }catch(err){
-  grid.innerHTML='';document.getElementById('empty').style.display='block';
-  document.getElementById('empty').textContent='Не удалось загрузить внешний каталог. Проверь подключение к интернету и обнови страницу. '+err.message;
-  document.getElementById('count').textContent='Ошибка загрузки';
+  if(unique.size){
+   titles=mapAnimeRows([...unique.values()]);genreResults=null;renderGenreFilters();render();
+   document.getElementById('count').textContent=`${titles.length} тайтлов · загружено частично`;
+  }else{
+   grid.innerHTML='';
+   document.getElementById('empty').style.display='block';
+   document.getElementById('empty').textContent='Не удалось загрузить каталог. Проверь подключение и попробуй обновить страницу. '+(err.name==='AbortError'?'Превышено время ожидания.':err.message);
+   document.getElementById('count').textContent='Ошибка загрузки';
+  }
  }
 }
 async function loadGenre(id,name){
@@ -315,25 +361,33 @@ async function loadGenre(id,name){
  grid.innerHTML='<div class="muted">Загружаем аниме жанра «'+escapeHtml(name)+'»…</div>';
  document.getElementById('empty').style.display='none';
  document.getElementById('count').textContent='Загружаем жанр…';
+ const unique=new Map();
  try{
-  const pages=await Promise.all([1,2].map(async page=>{
-   const res=await fetch('https://shikimori.io/api/animes?limit=50&page='+page+'&order=popularity&genre='+encodeURIComponent(id),{headers:{Accept:'application/json'}});
-   if(!res.ok)throw new Error('Ошибка загрузки жанра ('+res.status+')');
-   return res.json();
-  }));
-  const unique=new Map();pages.flat().forEach(x=>{if(x?.id!=null)unique.set(String(x.id),x);});
+  for(let page=1;page<=3;page++){
+   const url=SHIKIMORI_API+'/animes?limit=50&page='+page+'&order=popularity&genre='+encodeURIComponent(id);
+   const res=await apiFetch(url);
+   if(!res.ok)throw new Error('Сервер вернул ошибку '+res.status);
+   const rows=await res.json();
+   if(!Array.isArray(rows))throw new Error('Неожиданный формат данных');
+   rows.forEach(x=>{if(x&&x.id!=null)unique.set(String(x.id),x);});
+   if(rows.length<50)break;
+   if(page<3)await new Promise(resolve=>setTimeout(resolve,250));
+  }
   genreResults=mapAnimeRows([...unique.values()]);
   renderGenreFilters();render();
  }catch(err){
-  grid.innerHTML='';document.getElementById('empty').style.display='block';
-  document.getElementById('empty').textContent='Не удалось загрузить жанр. '+err.message;
-  document.getElementById('count').textContent='Ошибка загрузки жанра';
+  if(unique.size){genreResults=mapAnimeRows([...unique.values()]);render();}
+  else{
+   grid.innerHTML='';document.getElementById('empty').style.display='block';
+   document.getElementById('empty').textContent='Не удалось загрузить жанр «'+escapeHtml(name)+'». '+err.message;
+   document.getElementById('count').textContent='Ошибка загрузки жанра';
+  }
  }
 }
 render();loadCatalog();
 const searchResults=document.getElementById('searchResults');
 const searchBtn=document.getElementById('searchBtn');
-let searchTimer=null, searchRequest=0;
+let searchTimer=null, searchRequest=0, latestSearchResults=[];
 searchBtn.addEventListener('click',()=>search.focus());
 function hideSearchResults(){searchResults.hidden=true;searchResults.innerHTML='';}
 function showSearchResults(items,message){
@@ -350,31 +404,21 @@ function showSearchResults(items,message){
 search.addEventListener('input',()=>{
  clearTimeout(searchTimer);
  const q=search.value.trim();
- if(!q){searchRequest++;hideSearchResults();loadCatalog();return;}
+ if(!q){searchRequest++;latestSearchResults=[];hideSearchResults();filter='Все';genreResults=null;render();return;}
  if(q.length<2){showSearchResults([],'Введи ещё хотя бы одну букву…');return;}
  searchTimer=setTimeout(async()=>{
    const requestId=++searchRequest;
    showSearchResults([],'Ищем аниме…');
    try{
-     const url='https://shikimori.io/api/animes?limit=20&order=popularity&search='+encodeURIComponent(q);
-     const res=await fetch(url,{headers:{Accept:'application/json'}});
+     const url=SHIKIMORI_API+'/animes?limit=20&order=popularity&search='+encodeURIComponent(q);
+     const res=await apiFetch(url);
      if(!res.ok)throw new Error('Поиск временно недоступен ('+res.status+')');
      const data=await res.json();
      if(requestId!==searchRequest)return;
-     titles=(data||[]).map(x=>({
-       id:String(x.id),
-       attributes:{
-         titles:{en:x.name||''},
-         canonicalTitle:x.russian||x.name||'Без названия',
-         posterImage:{large:x.image?.original?('https://shikimori.one'+x.image.original):'',medium:x.image?.preview?('https://shikimori.one'+x.image.preview):''},
-         startDate:x.aired_on||'',
-         status:x.status||'Аниме',
-         synopsis:x.description||''
-       },
-       genres:(x.genres||[]).map(g=>g.russian||g.name).filter(Boolean)
-     }));
-     showSearchResults(titles);
-     document.getElementById('count').textContent=`${titles.length} результатов поиска · Shikimori`;
+     const results=mapAnimeRows(data);
+     latestSearchResults=results;
+     showSearchResults(results);
+     document.getElementById('count').textContent=`${results.length} результатов поиска · Shikimori`;
    }catch(err){
      if(requestId!==searchRequest)return;
      showSearchResults([],'Не удалось выполнить поиск. '+err.message);
@@ -384,7 +428,7 @@ search.addEventListener('input',()=>{
 searchResults.addEventListener('click',e=>{
  const button=e.target.closest('[data-search-id]');
  if(!button)return;
- const item=titles.find(x=>x.id===button.dataset.searchId);
+ const item=latestSearchResults.find(x=>x.id===button.dataset.searchId);
  if(!item)return;
  hideSearchResults();
  search.value=item.attributes.canonicalTitle||'';
@@ -421,8 +465,8 @@ async function openAnimeDetails(item){
  animeModal.innerHTML='<div class="anime-detail"><button class="detail-close" type="button" aria-label="Закрыть">✕</button><div class="detail-loading">Загружаем страницу аниме…</div></div>';
  try{
   const [detailRes,episodesRes]=await Promise.all([
-   fetch('https://shikimori.io/api/animes/'+encodeURIComponent(item.id),{headers:{Accept:'application/json'}}),
-   fetch('https://shikimori.io/api/animes/'+encodeURIComponent(item.id)+'/episodes',{headers:{Accept:'application/json'}})
+   apiFetch('https://shikimori.one/api/animes/'+encodeURIComponent(item.id),{headers:{Accept:'application/json'}}),
+   apiFetch('https://shikimori.one/api/animes/'+encodeURIComponent(item.id)+'/episodes',{headers:{Accept:'application/json'}})
   ]);
   if(!detailRes.ok)throw new Error('Не удалось загрузить описание ('+detailRes.status+')');
   const detail=await detailRes.json();
