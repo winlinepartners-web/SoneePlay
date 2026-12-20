@@ -229,7 +229,7 @@ let titles=[], filter='Все', selected=null, genreCatalog=[], genreResults=nul
 const grid=document.getElementById('grid'), search=document.getElementById('search');
 let currentItems=[];
 
-const SHIKIMORI_API='https://shikimori.one/api';
+const SHIKIMORI_API='https://shikimori.io/api';
 async function apiFetch(url,options={}){
  let lastError;
  for(let attempt=0;attempt<3;attempt++){
@@ -247,11 +247,11 @@ async function apiFetch(url,options={}){
    if(attempt<2)await new Promise(resolve=>setTimeout(resolve,500*(attempt+1)));
   }finally{clearTimeout(timeout);}
  }
- throw lastError||new Error('Сервер не ответил');
+ throw new Error(lastError?.name==='AbortError'?'Превышено время ожидания ответа Shikimori.':('Не удалось связаться с Shikimori: '+(lastError?.message||'проверь доступ к API и CORS')));
 }
 function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-async function renderWelcomeWall(){const wall=document.getElementById("welcomeWall");if(!wall)return;const seen=new Set();const posters=[];const addRows=rows=>{(rows||[]).forEach(x=>{const p=x.image?.original?("https://shikimori.one"+x.image.original):(x.image?.preview?("https://shikimori.one"+x.image.preview):"");if(p&&!seen.has(p)){seen.add(p);posters.push(p);}});};addRows(titles.map(x=>({image:{original:x.attributes?.posterImage?.large?.replace("https://shikimori.one",""),preview:x.attributes?.posterImage?.medium?.replace("https://shikimori.one","")}})));wall.innerHTML=posters.map((src,i)=>`<img src="${escapeHtml(src)}" alt="" loading="lazy">`).join("");for(let page=2;page<=20&&posters.length<1000;page++){try{await new Promise(resolve=>setTimeout(resolve,350));const res=await apiFetch(`https://shikimori.one/api/animes?limit=50&page=${page}&order=popularity`,{headers:{Accept:"application/json"}});if(!res.ok)break;const rows=await res.json();if(!rows.length)break;const before=posters.length;addRows(rows);if(posters.length>before){wall.insertAdjacentHTML("beforeend",posters.slice(before).map(src=>`<img src="${escapeHtml(src)}" alt="" loading="lazy">`).join(""));}}catch(e){break;}}wall.dataset.posterCount=String(posters.length);}
+async function renderWelcomeWall(){const wall=document.getElementById("welcomeWall");if(!wall)return;const seen=new Set();const posters=[];const addRows=rows=>{(rows||[]).forEach(x=>{const p=x.image?.original?("https://shikimori.io"+x.image.original):(x.image?.preview?("https://shikimori.io"+x.image.preview):"");if(p&&!seen.has(p)){seen.add(p);posters.push(p);}});};addRows(titles.map(x=>({image:{original:x.attributes?.posterImage?.large?.replace("https://shikimori.io",""),preview:x.attributes?.posterImage?.medium?.replace("https://shikimori.io","")}})));wall.innerHTML=posters.map((src,i)=>`<img src="${escapeHtml(src)}" alt="" loading="lazy">`).join("");for(let page=2;page<=20&&posters.length<1000;page++){try{await new Promise(resolve=>setTimeout(resolve,350));const res=await apiFetch(`https://shikimori.io/api/animes?limit=50&page=${page}&order=popularity`,{headers:{Accept:"application/json"}});if(!res.ok)break;const rows=await res.json();if(!rows.length)break;const before=posters.length;addRows(rows);if(posters.length>before){wall.insertAdjacentHTML("beforeend",posters.slice(before).map(src=>`<img src="${escapeHtml(src)}" alt="" loading="lazy">`).join(""));}}catch(e){break;}}wall.dataset.posterCount=String(posters.length);}
 function normalizeGenre(value=''){return String(value).normalize('NFKC').toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[\s-]+/g,' ').trim();}
 function renderGenreFilters(){
  const holder=document.getElementById('genreFilters');if(!holder)return;
@@ -263,7 +263,7 @@ function renderGenreFilters(){
 }
 async function loadGenreCatalog(){
  try{
-  const res=await apiFetch('https://shikimori.one/api/genres',{headers:{Accept:'application/json'}});
+  const res=await apiFetch('https://shikimori.io/api/genres',{headers:{Accept:'application/json'}});
   if(!res.ok)throw new Error('genres '+res.status);
   const data=await res.json();
   genreCatalog=(data||[]).filter(g=>g&&g.id!=null&&g.russian&&(!g.kind||String(g.kind).toLowerCase()==='anime'||String(g.kind).toLowerCase()==='genre'||String(g.kind).toLowerCase()==='demographic'||String(g.kind).toLowerCase()==='theme'))
@@ -298,7 +298,7 @@ function mapAnimeRows(data){
   attributes:{
    titles:{en:x.name||''},
    canonicalTitle:x.russian||x.name||'Без названия',
-   posterImage:{large:x.image?.original?('https://shikimori.one'+x.image.original):'',medium:x.image?.preview?('https://shikimori.one'+x.image.preview):''},
+   posterImage:{large:x.image?.original?('https://shikimori.io'+x.image.original):'',medium:x.image?.preview?('https://shikimori.io'+x.image.preview):''},
    startDate:x.aired_on||'',
    status:x.status||'Аниме',
    synopsis:x.description||''
@@ -350,7 +350,7 @@ async function loadCatalog(){
   }else{
    grid.innerHTML='';
    document.getElementById('empty').style.display='block';
-   document.getElementById('empty').textContent='Не удалось загрузить каталог. Проверь подключение и попробуй обновить страницу. '+(err.name==='AbortError'?'Превышено время ожидания.':err.message);
+   document.getElementById('empty').textContent='Не удалось загрузить каталог. Проверь доступность Shikimori API и попробуй обновить страницу. '+err.message;
    document.getElementById('count').textContent='Ошибка загрузки';
   }
  }
@@ -465,8 +465,8 @@ async function openAnimeDetails(item){
  animeModal.innerHTML='<div class="anime-detail"><button class="detail-close" type="button" aria-label="Закрыть">✕</button><div class="detail-loading">Загружаем страницу аниме…</div></div>';
  try{
   const [detailRes,episodesRes]=await Promise.all([
-   apiFetch('https://shikimori.one/api/animes/'+encodeURIComponent(item.id),{headers:{Accept:'application/json'}}),
-   apiFetch('https://shikimori.one/api/animes/'+encodeURIComponent(item.id)+'/episodes',{headers:{Accept:'application/json'}})
+   apiFetch('https://shikimori.io/api/animes/'+encodeURIComponent(item.id),{headers:{Accept:'application/json'}}),
+   apiFetch('https://shikimori.io/api/animes/'+encodeURIComponent(item.id)+'/episodes',{headers:{Accept:'application/json'}})
   ]);
   if(!detailRes.ok)throw new Error('Не удалось загрузить описание ('+detailRes.status+')');
   const detail=await detailRes.json();
@@ -477,7 +477,7 @@ async function openAnimeDetails(item){
   const year=(detail.aired_on||a.startDate||'').slice(0,4)||'Год неизвестен';
   const score=detail.score&&detail.score!=='0.00'?detail.score:'Нет оценки';
   const episodeCount=detail.episodes||episodes.length||'Неизвестно';
-  const safePoster=poster|| (detail.image?.original?'https://shikimori.one'+detail.image.original:'');
+  const safePoster=poster|| (detail.image?.original?'https://shikimori.io'+detail.image.original:'');
   animeModal.innerHTML=`<div class="anime-detail"><button class="detail-close" type="button" aria-label="Закрыть">✕</button><div class="detail-hero">${safePoster?`<img class="detail-poster" src="${escapeHtml(safePoster)}" alt="">`:''}<div class="detail-copy"><span class="detail-kicker">SONEEPLAY · СТРАНИЦА АНИМЕ</span><h2 id="detailTitle">${escapeHtml(detail.russian||name)}</h2><p class="detail-meta">${escapeHtml(year)} · ${escapeHtml(detail.kind||'Аниме')} · ★ ${escapeHtml(score)}</p><p class="detail-description">${escapeHtml(description||'Описание пока отсутствует.')}</p><div class="detail-tags">${genres.slice(0,8).map(g=>'<span>'+escapeHtml(g)+'</span>').join('')}</div><button class="primary detail-watch" type="button">Перейти к плееру</button></div></div><div class="detail-episodes"><div class="detail-section-head"><h3>Серии</h3><label>Сезон <select id="detailSeason"><option value="all">Все серии</option><option value="1">Сезон 1</option></select></label></div><div class="detail-track-row"><label>Озвучка <select id="detailDub"><option>Русская (если доступна у источника)</option><option>Оригинал</option></select></label><label>Субтитры <select id="detailSubs"><option>Выключены</option><option>Русские (если доступны)</option><option>English (если доступны)</option></select></label></div><p class="detail-note">Выбор озвучки и субтитров здесь пока информационный. Доступные дорожки зависят от подключённого лицензированного виде источника.</p><div class="episode-list">${episodes.length?episodes.map(ep=>`<button class="episode-item" type="button" data-episode="${escapeHtml(ep.id)}"><b>${escapeHtml(ep.episode||ep.episode_num||'—')}</b><span>${escapeHtml(ep.name||ep.name_english||'Серия')}</span><small>${ep.aired_at?escapeHtml(String(ep.aired_at).slice(0,10)):'Серия'}</small></button>`).join(''):'<div class="detail-empty">Список серий пока не предоставлен каталогом. Можно выбрать аниме и добавить свой лицензированный виде источник в плеере.</div>'}</div><p class="detail-count">${escapeHtml(String(episodeCount))} серий по данным каталога</p></div></div>`;
   animeModal.querySelector('.detail-close').onclick=closeAnimeModal;
   animeModal.querySelector('.detail-watch').onclick=()=>{selected=item;document.getElementById('selectedTitle').textContent=detail.russian||name;document.getElementById('selectedSynopsis').textContent=description||'Описание отсутствует.';document.getElementById('nowPlaying').textContent=(detail.russian||name)+' · выбери лицензированный источник видео';closeAnimeModal();document.getElementById('player').scrollIntoView({behavior:'smooth'});};
