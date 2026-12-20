@@ -35,14 +35,50 @@ for (let page = 1; page <= 10; page++) {
   await new Promise(resolve => setTimeout(resolve, 800));
 }
 
+// List endpoint omits genre data, so enrich each anime with its detail record.
+const animeRows = [...all.values()];
+let completed = 0;
+const enriched = new Array(animeRows.length);
+let nextIndex = 0;
+async function worker() {
+  while (true) {
+    const index = nextIndex++;
+    if (index >= animeRows.length) return;
+    const anime = animeRows[index];
+    try {
+      const detail = await getJson(`/animes/${anime.id}`);
+      enriched[index] = {
+        ...anime,
+        genres: (detail?.genres || anime.genres || []).map(g => ({
+          id: String(g.id ?? ''),
+          name: String(g.russian || g.name || '').trim()
+        })).filter(g => g.name)
+      };
+    } catch (error) {
+      console.warn(`Could not load genres for anime ${anime.id}: ${error.message}`);
+      enriched[index] = { ...anime, genres: anime.genres || [] };
+    }
+    completed++;
+    if (completed % 25 === 0) console.log(`Loaded details for ${completed}/${animeRows.length}`);
+    await new Promise(resolve => setTimeout(resolve, 180));
+  }
+}
+await Promise.all(Array.from({ length: 4 }, () => worker()));
+
+const uniqueGenres = new Map();
+for (const genre of (genres || [])) {
+  if (genre?.id == null) continue;
+  const name = String(genre.russian || genre.name || '').trim();
+  if (name && !uniqueGenres.has(name.toLocaleLowerCase('ru'))) {
+    uniqueGenres.set(name.toLocaleLowerCase('ru'), { id: String(genre.id), name });
+  }
+}
 const catalog = {
   updatedAt: new Date().toISOString(),
   source: 'Shikimori',
-  genres: (genres || []).filter(g => g?.id != null && (g.russian || g.name))
-    .map(g => ({ id: String(g.id), name: String(g.russian || g.name).trim() }))
-    .filter(g => g.name),
-  animes: [...all.values()]
+  genres: [...uniqueGenres.values()],
+  animes: enriched
 };
 await mkdir('data', { recursive: true });
 await writeFile('data/catalog.json', JSON.stringify(catalog));
-console.log(`Saved ${catalog.animes.length} anime and ${catalog.genres.length} genres`);
+console.log(`Saved ${catalog.animes.length} anime and ${catalog.genres.length} genres with genre metadata`);
