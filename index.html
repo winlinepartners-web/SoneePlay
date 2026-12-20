@@ -175,7 +175,7 @@ function render(){
 async function loadCatalog(){
  grid.innerHTML='<div class="muted">Загружаем каталог аниме…</div>';
  try{
-   const url='https://kitsu.io/api/edge/anime?page[limit]=40&sort=popularityRank&include=genres';
+   const url='https://kitsu.io/api/edge/anime?page[limit]=20&sort=popularityRank&include=genres';
    const res=await fetch(url,{headers:{Accept:'application/vnd.api+json'}});
    if(!res.ok) throw new Error('Каталог временно недоступен ('+res.status+')');
    const data=await res.json();
