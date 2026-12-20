@@ -581,7 +581,7 @@ document.getElementById('saveProfileBtn').onclick=async()=>{
  if(nickname.length<2||nickname.length>24){profileNotice('Никнейм должен содержать от 2 до 24 символов.','error');return;}
  const profile={nickname,avatar:profileState.avatar,customImage:profileState.customImage};
  try{localStorage.setItem(profileKey(),JSON.stringify(profile));}catch(err){profileNotice('Не удалось сохранить аватар: изображение слишком большое для памяти браузера. Попробуй другое.','error');return;}
- if(profileState.user&&supabaseClient){const {error}=await supabaseClient.auth.updateUser({data:{profile_nickname:nickname,profile_avatar:profileState.customImage?'custom':profileState.avatar}});if(error){profileNotice('Профиль сохранён на этом устройстве, но синхронизация аккаунта не удалась: '+error.message,'error');return;}}
+ if(profileState.user&&supabaseClient){const {error}=await supabaseClient.auth.updateUser({data:{profile_nickname:nickname,profile_avatar:profileState.customImage?'🦊':profileState.avatar}});if(error){profileNotice('Профиль сохранён на этом устройстве, но синхронизация аккаунта не удалась: '+error.message,'error');return;}}
  document.getElementById('profileNamePreview').textContent=nickname;profileNotice('Профиль сохранён! ✨','success');
 };
 async function signInWithGoogle(){
