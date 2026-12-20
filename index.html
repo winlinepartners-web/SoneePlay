@@ -192,6 +192,17 @@ body,button,input,select{font-family:var(--font-ui)}
 @media(max-width:600px){.top .search-wrap{order:2;flex:1 1 100%;max-width:none;margin:8px 0 0}.top nav{order:3;gap:16px}.profile-layout{grid-template-columns:1fr}.profile-preview{padding:20px}.profile-panel{padding:17px}.avatar-presets{gap:8px}}
 
 .profile-entry{margin-left:8px;flex:0 0 44px;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#172638,#241638);border:1px solid #35e7ff88;color:#b9f7ff;box-shadow:0 0 18px #35e7ff18;transition:.2s}.profile-entry svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.profile-entry:hover{border-color:#ff55d7;color:#fff;box-shadow:0 0 20px #ff28c844;transform:translateY(-1px)}@media(max-width:520px){.top #accountBtn{margin-left:auto;width:40px;height:40px;flex-basis:40px}}
+
+/* Visible Hotline Miami 2-inspired tiger mask and live profile avatar */
+.hero-art{position:relative;min-height:270px;height:270px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#ffb13b55 0,transparent 48%),linear-gradient(145deg,#21152c,#101b2b 65%,#12313b)!important;border:1px solid #ffb13b88!important;box-shadow:0 0 38px #ff8a2a22,inset 0 0 55px #0009!important}
+.tiger-mask{width:min(94%,340px);height:220px;filter:drop-shadow(0 14px 14px #000b) drop-shadow(0 0 16px #ff9c3b66);transform:rotate(-3deg);animation:tigerFloat 4s ease-in-out infinite}
+.hero-art-label,.tiger-caption{position:absolute;z-index:2;font:800 9px ui-monospace,monospace;letter-spacing:2px;color:#ffcf72}.hero-art-label{top:14px;right:16px}.tiger-caption{bottom:13px;left:16px;color:#75edff}
+@keyframes tigerFloat{0%,100%{transform:translateY(2px) rotate(-3deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.profile-entry{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;overflow:hidden;border:1px solid #35e7ff66;border-radius:50%;background:#101b2a;color:#d9faff;padding:3px}
+.profile-entry svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.profile-entry img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+@media(max-width:850px){.hero-art{min-height:190px;height:190px}.tiger-mask{height:160px}.hero-art-label{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.tiger-mask{animation:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style id="soneeplay-desktop-cyberpunk">
@@ -274,7 +285,22 @@ body::after{
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
 <header class="top"><div class="logo"><i aria-hidden="true"></i>Sonee<span>Play</span></div><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a></nav><div class="search-wrap"><input class="search" id="search" placeholder="Поиск аниме…" autocomplete="off" aria-label="Поиск аниме"><button class="search-btn" id="searchBtn" type="button" aria-label="Найти аниме"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><div class="search-results" id="searchResults" hidden></div></div><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть и создать профиль" title="Мой профиль"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.8 20c.5-3.6 3.3-5.7 7.2-5.7s6.7 2.1 7.2 5.7"></path></svg></button></header>
 <main class="wrap">
-<section class="hero"><div><div class="eyebrow">Твоя аниме-вселенная</div><h1>Истории, которые<br>хочется смотреть.</h1><p>Удобный каталог, персональные настройки просмотра и единый плеер. Выбирай тайтл, сезон и дорожку — продолжай с того места, где остановился.</p><button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Открыть каталог</button><button class="secondary" onclick="document.querySelector('#player').scrollIntoView({behavior:'smooth'})">Перейти к плееру</button></div><div class="hero-art" role="img" aria-label="Неоновая 2D маска тигра"><span class="hero-art-label">SONEEPLAY // TIGER MODE</span></div></section>
+<section class="hero"><div><div class="eyebrow">Твоя аниме-вселенная</div><h1>Истории, которые<br>хочется смотреть.</h1><p>Удобный каталог, персональные настройки просмотра и единый плеер. Выбирай тайтл, сезон и дорожку — продолжай с того места, где остановился.</p><button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Открыть каталог</button><button class="secondary" onclick="document.querySelector('#player').scrollIntoView({behavior:'smooth'})">Перейти к плееру</button></div><div class="hero-art" role="img" aria-label="Неоновая тигриная маска в духе Hotline Miami 2">
+ <span class="hero-art-label">SONEEPLAY // TIGER MODE</span>
+ <svg class="tiger-mask" viewBox="0 0 320 260" aria-hidden="true">
+  <defs><linearGradient id="tigerShell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2d0"/><stop offset=".48" stop-color="#e8d7ad"/><stop offset="1" stop-color="#a89a80"/></linearGradient><linearGradient id="tigerShade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffcf5b"/><stop offset="1" stop-color="#e66a32"/></linearGradient></defs>
+  <path d="M57 80 31 19 104 48Q160 22 216 48L289 19 263 80Q286 117 270 178Q246 239 160 247Q74 239 50 178Q34 117 57 80Z" fill="url(#tigerShell)" stroke="#17202a" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M47 31 96 56 74 83 57 80ZM273 31 224 56 246 83 263 80Z" fill="#e9a33e" stroke="#17202a" stroke-width="7"/>
+  <path d="M91 57 111 91 91 112 72 94ZM229 57 209 91 229 112 248 94ZM142 43 160 81 178 43 170 100 150 100Z" fill="#20232a"/>
+  <path d="M69 122Q103 91 143 119L128 151Q99 139 77 157Z" fill="#141b22" stroke="#141b22" stroke-width="5"/>
+  <path d="M251 122Q217 91 177 119L192 151Q221 139 243 157Z" fill="#141b22" stroke="#141b22" stroke-width="5"/>
+  <path d="M88 125 132 121 112 137Z" fill="#ffdc72"/><path d="M232 125 188 121 208 137Z" fill="#ffdc72"/>
+  <path d="M145 155Q160 143 175 155L160 170Z" fill="#20232a"/><path d="M160 169 160 195M160 195Q139 214 116 192M160 195Q181 214 204 192" fill="none" stroke="#20232a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M64 159 105 166 80 181ZM256 159 215 166 240 181ZM119 216 137 193 146 235ZM201 216 183 193 174 235Z" fill="#20232a"/>
+  <path d="M25 130 5 115M295 130 315 115" stroke="#35e7ff" stroke-width="5" stroke-linecap="round"/>
+ </svg>
+ <span class="tiger-caption">TIGER MASK / MIAMI NIGHT</span>
+</div></section>
 
 <div class="ad-banner" id="topAd"><div><div class="ad-tag">РЕКЛАМНОЕ МЕСТО · БАННЕР 970×100</div><strong>Место для партнёрской рекламы SoneePlay</strong><p>Здесь будет размещаться рекламная кампания или предложение партнёра.</p></div><a class="ad-cta" href="#advertising">Подробнее</a></div>
 <section id="discover"><div class="section-head"><h2>Подборки для тебя</h2><span class="muted">Открой что-нибудь новое</span></div><div class="chips"><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">🔥 Популярное</button><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">✨ Новинки</button><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">📺 Онгоинги</button><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">🎬 Фильмы</button><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">🇷🇺 Русская озвучка</button></div></section>
@@ -697,7 +723,17 @@ async function loadAnimeAvatarImages(){
  }
  console.info('Real anime portraits loaded:',Object.keys(avatarImages).length,'of',avatarCatalog.length);
 }
-function setProfileAvatar(value){document.getElementById('profileAvatarPreview').innerHTML=avatarMarkup(value);}
+function setProfileAvatar(value){
+ const markup=avatarMarkup(value);
+ const preview=document.getElementById('profileAvatarPreview');
+ if(preview)preview.innerHTML=markup;
+ const account=document.getElementById('accountBtn');
+ if(account){
+  account.innerHTML=markup;
+  account.classList.toggle('has-avatar',!!(value&&value!==''));
+  account.setAttribute('aria-label','Открыть профиль');
+ }
+}
 function loadProfile(user){
  profileState.user=user||null;
  let saved={};try{saved=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch{}
