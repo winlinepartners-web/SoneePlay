@@ -157,13 +157,13 @@ function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','
 function render(){
  const q=search.value.trim().toLowerCase();
  const arr=titles.filter(x=>{
-   const name=(x.attributes.titles?.en||x.attributes.canonicalTitle||'').toLowerCase();
+   const name=(x.attributes.canonicalTitle||x.attributes.titles?.en||'').toLowerCase();
    const genres=(x.genres||[]).join(' ').toLowerCase();
    return (!q||name.includes(q)||genres.includes(q)) && (filter==='Все'||(x.genres||[]).some(g=>g.toLowerCase()===filter.toLowerCase()));
  });
  currentItems=arr;
  grid.innerHTML=arr.map((x,i)=>{
-   const a=x.attributes, name=a.titles?.en||a.canonicalTitle||'Без названия';
+   const a=x.attributes, name=a.canonicalTitle||a.titles?.en||'Без названия';
    const poster=a.posterImage?.large||a.posterImage?.medium||'';
    const year=a.startDate?.slice(0,4)||'Год неизвестен';
    const genres=(x.genres||[]).slice(0,2).join(' · ');
@@ -175,14 +175,22 @@ function render(){
 async function loadCatalog(){
  grid.innerHTML='<div class="muted">Загружаем каталог аниме…</div>';
  try{
-   const url='https://kitsu.io/api/edge/anime?page[limit]=20&sort=popularityRank&include=genres';
-   const res=await fetch(url,{headers:{Accept:'application/vnd.api+json'}});
-   if(!res.ok) throw new Error('Каталог временно недоступен ('+res.status+')');
+   const url='https://shikimori.one/api/animes?limit=20&order=popularity';
+   const res=await fetch(url,{headers:{Accept:'application/json'}});
+   if(!res.ok) throw new Error('Русский каталог временно недоступен ('+res.status+')');
    const data=await res.json();
-   const included=data.included||[];
-   const genreMap={};
-   included.filter(x=>x.type==='genres').forEach(g=>genreMap[g.id]=g.attributes.name);
-   titles=(data.data||[]).map(x=>({...x,genres:(x.relationships?.genres?.data||[]).map(g=>genreMap[g.id]).filter(Boolean)}));
+   titles=(data||[]).map(x=>({
+     id:String(x.id),
+     attributes:{
+       titles:{en:x.name||''},
+       canonicalTitle:x.russian||x.name||'Без названия',
+       posterImage:{large:x.image?.original?('https://shikimori.one'+x.image.original):'',medium:x.image?.preview?('https://shikimori.one'+x.image.preview):''},
+       startDate:x.aired_on||'',
+       status:x.status||'Аниме',
+       synopsis:x.description||''
+     },
+     genres:(x.genres||[]).map(g=>g.russian||g.name).filter(Boolean)
+   }));
    render();
  }catch(err){
    grid.innerHTML='';
@@ -198,7 +206,7 @@ grid.addEventListener('click',e=>{
  let item=titles.find(x=>x.id===card.dataset.id);if(!item)return;
  selected=item;
  let a=item.attributes;
- let name=a.titles?.en||a.canonicalTitle||'Выбранное аниме';
+ let name=a.canonicalTitle||a.titles?.en||'Выбранное аниме';
  document.getElementById('nowPlaying').textContent=name+' · выбери лицензированный источник видео';
  document.getElementById('player').scrollIntoView({behavior:'smooth'});
  document.getElementById('selectedTitle').textContent=name;
@@ -217,7 +225,7 @@ document.getElementById('speed').onchange=e=>v.playbackRate=Number(e.target.valu
 let activeList='favorites';
 const readLists=()=>{try{return JSON.parse(localStorage.getItem('kp_lists')||'{"favorites":[],"later":[],"history":[]}')}catch{return {favorites:[],later:[],history:[]}}};
 const saveLists=x=>localStorage.setItem('kp_lists',JSON.stringify(x));
-function listCard(item){const a=item.attributes||item;const name=a.titles?.en||a.canonicalTitle||a.name||'Аниме';const poster=a.posterImage?.medium||'';return `<article class="anime"><div class="poster" style="background:#171c2b ${poster?`url('${escapeHtml(poster)}') center/cover no-repeat`:''}">${poster?'':'🎬'}</div><div class="anime-info"><b>${escapeHtml(name)}</b><span>${escapeHtml(a.startDate?.slice(0,4)||'')}</span></div><div style="padding:0 12px 12px"><button class="chip removeItem" data-id="${escapeHtml(item.id)}">Убрать</button></div></article>`}
+function listCard(item){const a=item.attributes||item;const name=a.canonicalTitle||a.titles?.en||a.name||'Аниме';const poster=a.posterImage?.medium||'';return `<article class="anime"><div class="poster" style="background:#171c2b ${poster?`url('${escapeHtml(poster)}') center/cover no-repeat`:''}">${poster?'':'🎬'}</div><div class="anime-info"><b>${escapeHtml(name)}</b><span>${escapeHtml(a.startDate?.slice(0,4)||'')}</span></div><div style="padding:0 12px 12px"><button class="chip removeItem" data-id="${escapeHtml(item.id)}">Убрать</button></div></article>`}
 function renderMyList(){const data=readLists();const arr=data[activeList]||[];document.getElementById('myGrid').innerHTML=arr.map(listCard).join('');document.getElementById('myEmpty').style.display=arr.length?'none':'block';}
 function addToList(key,item){if(!item)return;const d=readLists();d[key]=d[key]||[];d[key]=[item,...d[key].filter(x=>x.id!==item.id)].slice(0,300);saveLists(d);renderMyList();}
 document.querySelectorAll('[data-list]').forEach(b=>b.addEventListener('click',()=>{document.querySelector('[data-list].active')?.classList.remove('active');b.classList.add('active');activeList=b.dataset.list;renderMyList()}));
