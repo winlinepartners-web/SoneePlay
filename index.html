@@ -692,36 +692,43 @@ function renderAvatarChoices(){
  host.innerHTML=list.map(c=>'<button type="button" class="avatar-choice'+(c.id===profileState.avatar&&!profileState.customImage?' active':'')+'" data-avatar="'+c.id+'" aria-label="'+c.name+'" title="'+c.name+'">'+avatarMarkup(c.id)+'</button>').join('');
 }
 async function loadAnimeAvatarImages(){
+ const cacheKey='soneeplay_avatar_urls_v3';
+ // Paint placeholders immediately; restore previously fetched URLs before networking.
  renderAvatarChoices();
- // AniList is the primary source; smaller batches avoid oversized GraphQL requests.
- for(let offset=0;offset<avatarCatalog.length;offset+=6){
-  const batch=avatarCatalog.slice(offset,offset+6);
-  const fields=batch.map((c,i)=>'a'+i+': Character(search: '+JSON.stringify(c.search)+') { image { large } }').join(' ');
+ let cached={};
+ try{cached=JSON.parse(localStorage.getItem(cacheKey)||'{}')||{};}catch{}
+ avatarCatalog.forEach(ch=>{if(typeof cached[ch.id]==='string'&&/^https:\/\//i.test(cached[ch.id]))avatarImages[ch.id]=cached[ch.id];});
+ renderAvatarChoices();
+ if(!profileState.customImage)setProfileAvatar(profileState.avatar);
+
+ // The selected portrait and popular characters are fetched first.
+ const selected=avatarCatalog.find(ch=>ch.id===profileState.avatar);
+ const priority=[...(selected?[selected]:[]),...avatarCatalog.filter(ch=>ch.id!==profileState.avatar)].slice(0,36);
+ const rest=avatarCatalog.filter(ch=>!priority.some(p=>p.id===ch.id));
+ const saveCache=()=>{try{localStorage.setItem(cacheKey,JSON.stringify(avatarImages));}catch{}};
+ const loadBatch=async(batch)=>{
+  if(!batch.length)return;
+  const fields=batch.map((ch,i)=>'c'+i+': Character(search: '+JSON.stringify(ch.search)+') { image { large } }').join(' ');
   try{
    const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:'query { '+fields+' }'})});
    if(!response.ok)throw new Error('AniList HTTP '+response.status);
    const json=await response.json();
-   batch.forEach((c,i)=>{const url=json.data?.['a'+i]?.image?.large;if(url)avatarImages[c.id]=url;});
-  }catch(error){console.warn('AniList portraits failed:',error);}
-  renderAvatarChoices();if(!profileState.customImage)setProfileAvatar(profileState.avatar);
- }
- // Jikan fallback: only use an exact character-name match.
- const missing=avatarCatalog.filter(c=>!avatarImages[c.id]);
- for(let offset=0;offset<missing.length;offset+=3){
-  const batch=missing.slice(offset,offset+3);
-  const results=await Promise.allSettled(batch.map(async c=>{
-   const response=await fetch('https://api.jikan.moe/v4/characters?q='+encodeURIComponent(c.search)+'&limit=5');
-   if(!response.ok)throw new Error('Jikan HTTP '+response.status);
-   const json=await response.json();
-   const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-   const wanted=norm(c.search);
-   const exact=(json.data||[]).find(row=>norm(row.name)===wanted||norm(row.name_kanji)===wanted);
-   return exact?.images?.webp?.image_url||exact?.images?.jpg?.image_url||null;
-  }));
-  results.forEach((r,i)=>{if(r.status==='fulfilled'&&r.value)avatarImages[batch[i].id]=r.value;});
-  renderAvatarChoices();if(!profileState.customImage)setProfileAvatar(profileState.avatar);
-  if(offset+3<missing.length)await new Promise(resolve=>setTimeout(resolve,1100));
- }
+   batch.forEach((ch,i)=>{const url=json.data?.['c'+i]?.image?.large;if(url)avatarImages[ch.id]=url;});
+  }catch(error){console.warn('AniList avatar batch failed:',error);}
+  saveCache();renderAvatarChoices();
+  if(!profileState.customImage)setProfileAvatar(profileState.avatar);
+ };
+ // Two requests at a time keep loading quick without overwhelming the image API.
+ const runQueue=async(items)=>{
+  const batches=[];for(let i=0;i<items.length;i+=12)batches.push(items.slice(i,i+12));
+  let next=0;
+  const worker=async()=>{while(next<batches.length){const batch=batches[next++];await loadBatch(batch);}};
+  await Promise.all([worker(),worker()]);
+ };
+ const uncachedPriority=priority.filter(ch=>!avatarImages[ch.id]);
+ await runQueue(uncachedPriority);
+ // Remaining portraits load in the background; cached and already loaded images stay visible.
+ await runQueue(rest.filter(ch=>!avatarImages[ch.id]));
  console.info('Anime portraits loaded:',Object.keys(avatarImages).length,'of',avatarCatalog.length);
 }
 function setProfileAvatar(value){
