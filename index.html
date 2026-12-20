@@ -228,6 +228,47 @@ body,button,input,select{font-family:var(--font-ui)}
 .anime-rating.unrated{color:#8794a8!important;font-weight:600}
 @media(max-width:760px){.anime-rating{margin-top:7px!important}}
 </style>
+
+<style id="soneeplay-tiger-reposition">
+/* Cyberpunk city becomes the page background; tiger stays in the hero artwork at the right of the title. */
+body::before{
+ content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+ background:
+  linear-gradient(180deg,rgba(5,3,15,.10) 0%,rgba(7,4,17,.16) 48%,rgba(5,7,18,.88) 100%),
+  radial-gradient(ellipse at 76% 20%,rgba(255,35,195,.35),transparent 32%),
+  radial-gradient(ellipse at 18% 34%,rgba(87,38,255,.28),transparent 34%),
+  radial-gradient(ellipse at 56% 62%,rgba(0,215,255,.17),transparent 35%),
+  repeating-linear-gradient(90deg,transparent 0 6.5%,rgba(14,9,29,.8) 6.6% 7.1%,transparent 7.2% 12%),
+  linear-gradient(180deg,transparent 0 44%,rgba(5,5,16,.94) 45% 100%)!important;
+ opacity:1!important;filter:none!important;
+}
+body::after{
+ opacity:.42!important;
+ background:
+  repeating-linear-gradient(0deg,transparent 0 47px,rgba(53,231,255,.09) 48px,transparent 49px),
+  repeating-linear-gradient(90deg,transparent 0 73px,rgba(255,40,200,.07) 74px,transparent 75px),
+  linear-gradient(180deg,transparent 35%,rgba(4,5,15,.18) 70%,rgba(4,5,15,.76) 100%)!important;
+}
+.hero{grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr)!important;align-items:center}
+.hero>div:first-child{max-width:760px}
+.hero-art{
+ min-height:300px!important;height:100%!important;max-height:390px;
+ background-color:#10071b!important;
+ background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
+ border:1px solid #ff39cb!important;border-radius:22px!important;
+ box-shadow:inset 0 0 45px #05030c88,0 0 32px #ff28c844,0 0 18px #35e7ff33!important;
+}
+.hero-art-label{z-index:2}
+@media(min-width:1100px){
+ body::before{background-size:cover,auto,auto,auto,auto,auto!important}
+ .hero{grid-template-columns:minmax(0,1.12fr) minmax(380px,.88fr)!important;gap:clamp(28px,4vw,60px)!important}
+ .hero-art{min-height:340px!important;max-height:430px}
+}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr!important}
+ .hero-art{min-height:235px!important;height:235px!important;max-height:none}
+}
+</style>
 </head>
 <body>
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
