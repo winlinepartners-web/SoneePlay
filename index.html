@@ -225,10 +225,10 @@ body,button,input,select{font-family:var(--font-ui)}
 </main><footer class="footer">SoneePlay · Концепт аниме-платформы · Каталог предоставляется Kitsu API. Права на видео и аудиодорожки принадлежат правообладателям.</footer>
 <script>
 
-let titles=[], filter='Все', selected=null;
+let titles=[], filter='Все', selected=null, genreCatalog=[], genreResults=null;
 const grid=document.getElementById('grid'), search=document.getElementById('search');
-const genreIds={'Экшен':'action','Фэнтези':'fantasy','Драма':'drama','Комедия':'comedy'};
 let currentItems=[];
+
 function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 async function renderWelcomeWall(){const wall=document.getElementById("welcomeWall");if(!wall)return;const seen=new Set();const posters=[];const addRows=rows=>{(rows||[]).forEach(x=>{const p=x.image?.original?("https://shikimori.one"+x.image.original):(x.image?.preview?("https://shikimori.one"+x.image.preview):"");if(p&&!seen.has(p)){seen.add(p);posters.push(p);}});};addRows(titles.map(x=>({image:{original:x.attributes?.posterImage?.large?.replace("https://shikimori.one",""),preview:x.attributes?.posterImage?.medium?.replace("https://shikimori.one","")}})));wall.innerHTML=posters.map((src,i)=>`<img src="${escapeHtml(src)}" alt="" loading="lazy">`).join("");for(let page=2;page<=20&&posters.length<1000;page++){try{await new Promise(resolve=>setTimeout(resolve,350));const res=await fetch(`https://shikimori.io/api/animes?limit=50&page=${page}&order=popularity`,{headers:{Accept:"application/json"}});if(!res.ok)break;const rows=await res.json();if(!rows.length)break;const before=posters.length;addRows(rows);if(posters.length>before){wall.insertAdjacentHTML("beforeend",posters.slice(before).map(src=>`<img src="${escapeHtml(src)}" alt="" loading="lazy">`).join(""));}}catch(e){break;}}wall.dataset.posterCount=String(posters.length);}
@@ -236,13 +236,27 @@ function normalizeGenre(value=''){return String(value).normalize('NFKC').toLocal
 function renderGenreFilters(){
  const holder=document.getElementById('genreFilters');if(!holder)return;
  const counts=new Map();
- titles.forEach(item=>(item.genres||[]).forEach(name=>{const label=String(name||'').trim();if(label)counts.set(label,(counts.get(label)||0)+1);}));
- const genres=[...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0],'ru'));
- holder.innerHTML='<button class="chip '+(filter==='Все'?'active':'')+'" type="button" data-filter="Все">Все тайтлы</button>'+genres.map(([name,count])=>'<button class="chip '+(normalizeGenre(filter)===normalizeGenre(name)?'active':'')+'" type="button" data-filter="'+escapeHtml(name)+'">'+escapeHtml(name)+' <span class="genre-count">'+count+'</span></button>').join('');
+ titles.forEach(item=>(item.genres||[]).forEach(name=>{const key=normalizeGenre(name);if(key)counts.set(key,(counts.get(key)||0)+1);}));
+ const all=genreCatalog.length?genreCatalog:[...counts.keys()].map((name,i)=>({id:'',name}));
+ holder.innerHTML='<button class="chip '+(filter==='Все'?'active':'')+'" type="button" data-filter="Все">Все тайтлы</button>'+
+ all.map(g=>'<button class="chip '+(normalizeGenre(filter)===normalizeGenre(g.name)?'active':'')+'" type="button" data-filter="'+escapeHtml(g.name)+'" data-genre-id="'+escapeHtml(String(g.id||''))+'">'+escapeHtml(g.name)+(counts.has(normalizeGenre(g.name))?' <span class="genre-count">'+counts.get(normalizeGenre(g.name))+'</span>':'')+'</button>').join('');
+}
+async function loadGenreCatalog(){
+ try{
+  const res=await fetch('https://shikimori.io/api/genres',{headers:{Accept:'application/json'}});
+  if(!res.ok)throw new Error('genres '+res.status);
+  const data=await res.json();
+  genreCatalog=(data||[]).filter(g=>g&&g.id!=null&&g.russian&&(!g.kind||String(g.kind).toLowerCase()==='anime'||String(g.kind).toLowerCase()==='genre'||String(g.kind).toLowerCase()==='demographic'||String(g.kind).toLowerCase()==='theme'))
+   .map(g=>({id:String(g.id),name:String(g.russian||g.name||'').trim()}))
+   .filter(g=>g.name)
+   .filter((g,i,a)=>a.findIndex(x=>normalizeGenre(x.name)===normalizeGenre(g.name))===i)
+   .sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+ }catch(e){genreCatalog=[];}
 }
 function render(){
  const q=search.value.trim().toLowerCase();
- const arr=titles.filter(x=>{
+ const source=(filter==='Все'||!genreResults)?titles:genreResults;
+ const arr=source.filter(x=>{
    const name=(x.attributes.canonicalTitle||x.attributes.titles?.en||'').toLowerCase();
    const genres=(x.genres||[]).join(' ').toLowerCase();
    return (!q||name.includes(q)||genres.includes(q)) && (filter==='Все'||(x.genres||[]).some(g=>normalizeGenre(g)===normalizeGenre(filter)));
@@ -258,33 +272,62 @@ function render(){
  document.getElementById('empty').style.display=arr.length?'none':'block';
  document.getElementById('count').textContent=`${arr.length} тайтлов · каталог Shikimori`;
 }
+function mapAnimeRows(data){
+ return (data||[]).map(x=>({
+  id:String(x.id),
+  attributes:{
+   titles:{en:x.name||''},
+   canonicalTitle:x.russian||x.name||'Без названия',
+   posterImage:{large:x.image?.original?('https://shikimori.one'+x.image.original):'',medium:x.image?.preview?('https://shikimori.one'+x.image.preview):''},
+   startDate:x.aired_on||'',
+   status:x.status||'Аниме',
+   synopsis:x.description||''
+  },
+  genres:(x.genres||[]).map(g=>g.russian||g.name).filter(Boolean)
+ }));
+}
 async function loadCatalog(){
  grid.innerHTML='<div class="muted">Загружаем каталог аниме…</div>';
  try{
-   const url='https://shikimori.io/api/animes?limit=60&order=popularity';
-   const res=await fetch(url,{headers:{Accept:'application/json'}});
-   if(!res.ok) throw new Error('Русский каталог временно недоступен ('+res.status+')');
-   const data=await res.json();
-   titles=(data||[]).map(x=>({
-     id:String(x.id),
-     attributes:{
-       titles:{en:x.name||''},
-       canonicalTitle:x.russian||x.name||'Без названия',
-       posterImage:{large:x.image?.original?('https://shikimori.one'+x.image.original):'',medium:x.image?.preview?('https://shikimori.one'+x.image.preview):''},
-       startDate:x.aired_on||'',
-       status:x.status||'Аниме',
-       synopsis:x.description||''
-     },
-     genres:(x.genres||[]).map(g=>g.russian||g.name).filter(Boolean)
-   }));
-   renderGenreFilters();
-   render();
-   renderWelcomeWall();
+  const [genreResponse,...pages]=await Promise.all([
+   fetch('https://shikimori.io/api/genres',{headers:{Accept:'application/json'}}),
+   ...[1,2,3,4,5].map(page=>fetch('https://shikimori.io/api/animes?limit=50&page='+page+'&order=popularity',{headers:{Accept:'application/json'}}))
+  ]);
+  if(!genreResponse.ok)throw new Error('Не удалось загрузить список жанров ('+genreResponse.status+')');
+  const genreData=await genreResponse.json();
+  genreCatalog=(genreData||[]).filter(g=>g&&g.id!=null&&g.russian&&(!g.kind||String(g.kind).toLowerCase()==='anime'||String(g.kind).toLowerCase()==='genre'||String(g.kind).toLowerCase()==='demographic'||String(g.kind).toLowerCase()==='theme'))
+   .map(g=>({id:String(g.id),name:String(g.russian||g.name||'').trim()})).filter(g=>g.name)
+   .filter((g,i,a)=>a.findIndex(x=>normalizeGenre(x.name)===normalizeGenre(g.name))===i)
+   .sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+  const responses=await Promise.all(pages.map(async res=>{if(!res.ok)throw new Error('Каталог временно недоступен ('+res.status+')');return res.json();}));
+  const unique=new Map();responses.flat().forEach(x=>{if(x?.id!=null)unique.set(String(x.id),x);});
+  titles=mapAnimeRows([...unique.values()]);
+  genreResults=null;renderGenreFilters();render();renderWelcomeWall();
  }catch(err){
-   grid.innerHTML='';
-   document.getElementById('empty').style.display='block';
-   document.getElementById('empty').textContent='Не удалось загрузить внешний каталог. Проверь подключение к интернету и обнови страницу. '+err.message;
-   document.getElementById('count').textContent='Ошибка загрузки';
+  grid.innerHTML='';document.getElementById('empty').style.display='block';
+  document.getElementById('empty').textContent='Не удалось загрузить внешний каталог. Проверь подключение к интернету и обнови страницу. '+err.message;
+  document.getElementById('count').textContent='Ошибка загрузки';
+ }
+}
+async function loadGenre(id,name){
+ filter=name;genreResults=null;
+ document.querySelectorAll('#genreFilters .chip').forEach(chip=>chip.classList.toggle('active',chip.dataset.filter===name));
+ grid.innerHTML='<div class="muted">Загружаем аниме жанра «'+escapeHtml(name)+'»…</div>';
+ document.getElementById('empty').style.display='none';
+ document.getElementById('count').textContent='Загружаем жанр…';
+ try{
+  const pages=await Promise.all([1,2].map(async page=>{
+   const res=await fetch('https://shikimori.io/api/animes?limit=50&page='+page+'&order=popularity&genre='+encodeURIComponent(id),{headers:{Accept:'application/json'}});
+   if(!res.ok)throw new Error('Ошибка загрузки жанра ('+res.status+')');
+   return res.json();
+  }));
+  const unique=new Map();pages.flat().forEach(x=>{if(x?.id!=null)unique.set(String(x.id),x);});
+  genreResults=mapAnimeRows([...unique.values()]);
+  renderGenreFilters();render();
+ }catch(err){
+  grid.innerHTML='';document.getElementById('empty').style.display='block';
+  document.getElementById('empty').textContent='Не удалось загрузить жанр. '+err.message;
+  document.getElementById('count').textContent='Ошибка загрузки жанра';
  }
 }
 render();loadCatalog();
@@ -356,7 +399,14 @@ searchResults.addEventListener('click',e=>{
  },250);
 });
 document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))hideSearchResults();});
-document.getElementById('genreFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('#genreFilters .chip').forEach(chip=>chip.classList.toggle('active',chip===b));render();});
+document.getElementById('genreFilters').addEventListener('click',e=>{
+ const b=e.target.closest('[data-filter]');if(!b)return;
+ const name=b.dataset.filter;
+ if(name==='Все'){filter='Все';genreResults=null;document.querySelectorAll('#genreFilters .chip').forEach(chip=>chip.classList.toggle('active',chip===b));render();return;}
+ const id=b.dataset.genreId;
+ if(id)loadGenre(id,name);
+ else{filter=name;genreResults=null;document.querySelectorAll('#genreFilters .chip').forEach(chip=>chip.classList.toggle('active',chip===b));render();}
+});
 const animeModal=document.createElement('div');
 animeModal.id='animeModal';animeModal.className='anime-modal';animeModal.hidden=true;
 animeModal.setAttribute('role','dialog');animeModal.setAttribute('aria-modal','true');animeModal.setAttribute('aria-labelledby','detailTitle');
