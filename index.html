@@ -682,7 +682,7 @@ function avatarMarkup(value){
  const character=avatarCatalog.find(x=>x.id===legacy);
  if(character){
   const url=avatarImages[character.id];
-  return url?'<img alt="'+character.name+'" loading="lazy" referrerpolicy="no-referrer" src="'+url+'">':'<span class="avatar-loading" title="'+character.name+'">✦</span>';
+  return url?'<img alt="'+character.name+'" loading="eager" decoding="async" referrerpolicy="no-referrer" src="'+url+'">':'<span class="avatar-loading" title="'+character.name+'">✦</span>';
  }
  return '<span aria-hidden="true">✦</span>';
 }
@@ -691,42 +691,26 @@ function renderAvatarChoices(){
  host.innerHTML=avatarCatalog.map(c=>'<button type="button" class="avatar-choice'+(c.id===profileState.avatar&&!profileState.customImage?' active':'')+'" data-avatar="'+c.id+'" aria-label="'+c.name+'" title="'+c.name+'">'+avatarMarkup(c.id)+'</button>').join('');
 }
 async function loadAnimeAvatarImages(){
- const cacheKey='soneeplay_avatar_urls_v4';
- // Show the complete avatar grid immediately and hydrate it from the local URL cache.
- renderAvatarChoices();
+ const cacheKey='soneeplay_avatar_urls_v5';
  let cached={};try{cached=JSON.parse(localStorage.getItem(cacheKey)||'{}')||{};}catch{}
  avatarCatalog.forEach(ch=>{const url=cached[ch.id];if(typeof url==='string'&&/^https:\/\//i.test(url))avatarImages[ch.id]=url;});
  renderAvatarChoices();
  if(!profileState.customImage)setProfileAvatar(profileState.avatar);
-
- const selected=avatarCatalog.find(ch=>ch.id===profileState.avatar);
- const priority=[...(selected?[selected]:[]),...avatarCatalog.filter(ch=>ch.id!==profileState.avatar)].slice(0,48);
- const rest=avatarCatalog.filter(ch=>!priority.some(p=>p.id===ch.id));
- let cacheDirty=false;
- const saveCache=()=>{if(!cacheDirty)return;try{localStorage.setItem(cacheKey,JSON.stringify(avatarImages));cacheDirty=false;}catch{}};
- const loadBatch=async(batch)=>{
-  if(!batch.length)return;
-  const fields=batch.map((ch,i)=>'c'+i+': Character(search: '+JSON.stringify(ch.search)+') { image { large } }').join(' ');
+ const missing=avatarCatalog.filter(ch=>!avatarImages[ch.id]);
+ for(let i=0;i<missing.length;i+=35){
+  const batch=missing.slice(i,i+35);
+  const fields=batch.map((ch,n)=>'c'+n+': Character(search: '+JSON.stringify(ch.search)+') { image { large } }').join(' ');
   try{
    const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:'query { '+fields+' }'}),cache:'force-cache'});
    if(!response.ok)throw new Error('AniList HTTP '+response.status);
    const json=await response.json();
-   batch.forEach((ch,i)=>{const url=json.data?.['c'+i]?.image?.large;if(url&&avatarImages[ch.id]!==url){avatarImages[ch.id]=url;cacheDirty=true;}});
-  }catch(error){console.warn('AniList avatar batch failed:',error);}
-  saveCache();renderAvatarChoices();
-  if(!profileState.customImage)setProfileAvatar(profileState.avatar);
- };
- // Four concurrent GraphQL batches reduce round trips; the selected avatar is in the first batch.
- const runQueue=async(items)=>{
-  const batches=[];for(let i=0;i<items.length;i+=18)batches.push(items.slice(i,i+18));
-  let next=0;
-  const worker=async()=>{while(next<batches.length){const batch=batches[next++];await loadBatch(batch);}};
-  await Promise.all(Array.from({length:Math.min(4,batches.length)},()=>worker()));
- };
- await runQueue(priority.filter(ch=>!avatarImages[ch.id]));
- // Load the rest after priority portraits without blocking the rest of the page.
- runQueue(rest.filter(ch=>!avatarImages[ch.id])).catch(error=>console.warn('Background avatar loading failed:',error));
- console.info('Anime avatar priority loaded; cached URLs:',Object.keys(avatarImages).length,'of',avatarCatalog.length);
+   batch.forEach((ch,n)=>{const url=json.data?.['c'+n]?.image?.large;if(url)avatarImages[ch.id]=url;});
+   try{localStorage.setItem(cacheKey,JSON.stringify(avatarImages));}catch{}
+   renderAvatarChoices();
+   if(!profileState.customImage)setProfileAvatar(profileState.avatar);
+  }catch(error){console.warn('AniList avatar batch failed:',error);break;}
+ }
+ console.info('Anime avatars ready:',Object.keys(avatarImages).length,'of',avatarCatalog.length);
 }
 function setProfileAvatar(value){
  const markup=avatarMarkup(value);
