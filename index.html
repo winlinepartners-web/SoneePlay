@@ -574,7 +574,7 @@ function loadProfile(user){
  let saved={};try{saved=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch{}
  const meta=user?.user_metadata||{};
  const nickname=saved.nickname||meta.profile_nickname||meta.full_name||'Аниме-фанат';
- profileState.avatar=saved.avatar||meta.profile_avatar||'anime-1';
+ const savedAvatar=saved.avatar||meta.profile_avatar||'anime-1';profileState.avatar=/^anime-[1-8]$/.test(savedAvatar)?savedAvatar:'anime-1';
  profileState.customImage=saved.customImage||'';
  profileState.publicId=meta.profile_public_id||saved.publicId||makePublicId();
  profileState.bgColor=saved.bgColor||meta.profile_bg_color||'#253d51';
