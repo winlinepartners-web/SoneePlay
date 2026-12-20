@@ -307,82 +307,36 @@ function mapAnimeRows(data){
  }));
 }
 async function loadCatalog(){
- grid.innerHTML='<div class="muted">Подключаемся к каталогу аниме…</div>';
+ grid.innerHTML='<div class="muted">Загружаем локальный каталог SoneePlay…</div>';
  document.getElementById('empty').style.display='none';
  document.getElementById('count').textContent='Загружаем данные…';
- const unique=new Map();
- let loadWarning='';
  try{
-  try{
-   const gr=await apiFetch(SHIKIMORI_API+'/genres');
-   if(gr.ok){
-    const gd=await gr.json();
-    genreCatalog=(gd||[]).filter(g=>g&&g.id!=null&&(g.russian||g.name))
-     .map(g=>({id:String(g.id),name:String(g.russian||g.name||'').trim()}))
-     .filter(g=>g.name)
-     .filter((g,i,a)=>a.findIndex(x=>normalizeGenre(x.name)===normalizeGenre(g.name))===i)
-     .sort((a,b)=>a.name.localeCompare(b.name,'ru'));
-   }else loadWarning='Не удалось обновить список жанров.';
-  }catch(e){loadWarning='Список жанров временно недоступен.';}
-  for(let page=1;page<=5;page++){
-   const url=SHIKIMORI_API+'/animes?limit=50&page='+page+'&order=popularity';
-   const res=await apiFetch(url);
-   if(!res.ok){
-    if(unique.size) {loadWarning='Часть каталога не загрузилась. Показаны доступные тайтлы.';break;}
-    throw new Error('Сервер вернул ошибку '+res.status);
-   }
-   const rows=await res.json();
-   if(!Array.isArray(rows))throw new Error('Сервер вернул неожиданный формат данных');
-   rows.forEach(x=>{if(x&&x.id!=null)unique.set(String(x.id),x);});
-   if(rows.length<50)break;
-   if(page<5)await new Promise(resolve=>setTimeout(resolve,250));
+  let response;
+  try{response=await fetch('data/catalog.json?'+Date.now(),{cache:'no-store'});}catch(e){}
+  if(!response||!response.ok){
+   response=await fetch('https://raw.githubusercontent.com/winlinepartners-web/SoneePlay/main/data/catalog.json?'+Date.now(),{cache:'no-store'});
   }
-  if(!unique.size)throw new Error('Сервер не вернул ни одного тайтла');
-  titles=mapAnimeRows([...unique.values()]);
-  genreResults=null;
+  if(!response.ok)throw new Error('Не найден файл каталога (HTTP '+response.status+'). Проверь GitHub Actions.');
+  const snapshot=await response.json();
+  if(!Array.isArray(snapshot.animes)||!snapshot.animes.length)throw new Error('Файл каталога пока пустой.');
+  genreCatalog=(snapshot.genres||[]).map(g=>({id:String(g.id),name:String(g.name||'').trim()})).filter(g=>g.name);
+  titles=mapAnimeRows(snapshot.animes);
+  genreResults=null;filter='Все';
   renderGenreFilters();render();
-  document.getElementById('count').textContent=`${titles.length} тайтлов · каталог Shikimori`+(loadWarning?' · '+loadWarning:'');
+  const stamp=snapshot.updatedAt?new Date(snapshot.updatedAt).toLocaleString('ru-RU'):'';
+  document.getElementById('count').textContent=`${titles.length} тайтлов · обновлено ${stamp}`;
   renderWelcomeWall();
  }catch(err){
-  if(unique.size){
-   titles=mapAnimeRows([...unique.values()]);genreResults=null;renderGenreFilters();render();
-   document.getElementById('count').textContent=`${titles.length} тайтлов · загружено частично`;
-  }else{
-   grid.innerHTML='';
-   document.getElementById('empty').style.display='block';
-   document.getElementById('empty').textContent='Не удалось загрузить каталог. Проверь доступность Shikimori API и попробуй обновить страницу. '+err.message;
-   document.getElementById('count').textContent='Ошибка загрузки';
-  }
+  grid.innerHTML='';document.getElementById('empty').style.display='block';
+  document.getElementById('empty').textContent='Не удалось загрузить каталог SoneePlay. '+err.message;
+  document.getElementById('count').textContent='Ошибка загрузки';
  }
 }
 async function loadGenre(id,name){
- filter=name;genreResults=null;
+ filter=name;
+ genreResults=titles.filter(item=>(item.genres||[]).some(g=>normalizeGenre(g)===normalizeGenre(name)));
  document.querySelectorAll('#genreFilters .chip').forEach(chip=>chip.classList.toggle('active',chip.dataset.filter===name));
- grid.innerHTML='<div class="muted">Загружаем аниме жанра «'+escapeHtml(name)+'»…</div>';
- document.getElementById('empty').style.display='none';
- document.getElementById('count').textContent='Загружаем жанр…';
- const unique=new Map();
- try{
-  for(let page=1;page<=3;page++){
-   const url=SHIKIMORI_API+'/animes?limit=50&page='+page+'&order=popularity&genre='+encodeURIComponent(id);
-   const res=await apiFetch(url);
-   if(!res.ok)throw new Error('Сервер вернул ошибку '+res.status);
-   const rows=await res.json();
-   if(!Array.isArray(rows))throw new Error('Неожиданный формат данных');
-   rows.forEach(x=>{if(x&&x.id!=null)unique.set(String(x.id),x);});
-   if(rows.length<50)break;
-   if(page<3)await new Promise(resolve=>setTimeout(resolve,250));
-  }
-  genreResults=mapAnimeRows([...unique.values()]);
-  renderGenreFilters();render();
- }catch(err){
-  if(unique.size){genreResults=mapAnimeRows([...unique.values()]);render();}
-  else{
-   grid.innerHTML='';document.getElementById('empty').style.display='block';
-   document.getElementById('empty').textContent='Не удалось загрузить жанр «'+escapeHtml(name)+'». '+err.message;
-   document.getElementById('count').textContent='Ошибка загрузки жанра';
-  }
- }
+ render();
 }
 render();loadCatalog();
 const searchResults=document.getElementById('searchResults');
@@ -403,27 +357,18 @@ function showSearchResults(items,message){
 }
 search.addEventListener('input',()=>{
  clearTimeout(searchTimer);
- const q=search.value.trim();
- if(!q){searchRequest++;latestSearchResults=[];hideSearchResults();filter='Все';genreResults=null;render();return;}
+ const q=search.value.trim().toLocaleLowerCase('ru');
+ if(!q){searchRequest++;latestSearchResults=[];hideSearchResults();render();return;}
  if(q.length<2){showSearchResults([],'Введи ещё хотя бы одну букву…');return;}
- searchTimer=setTimeout(async()=>{
-   const requestId=++searchRequest;
-   showSearchResults([],'Ищем аниме…');
-   try{
-     const url=SHIKIMORI_API+'/animes?limit=20&order=popularity&search='+encodeURIComponent(q);
-     const res=await apiFetch(url);
-     if(!res.ok)throw new Error('Поиск временно недоступен ('+res.status+')');
-     const data=await res.json();
-     if(requestId!==searchRequest)return;
-     const results=mapAnimeRows(data);
-     latestSearchResults=results;
-     showSearchResults(results);
-     document.getElementById('count').textContent=`${results.length} результатов поиска · Shikimori`;
-   }catch(err){
-     if(requestId!==searchRequest)return;
-     showSearchResults([],'Не удалось выполнить поиск. '+err.message);
-   }
- },450);
+ const results=titles.filter(x=>{
+  const a=x.attributes||{};
+  const name=(a.canonicalTitle||'').toLocaleLowerCase('ru');
+  const en=(a.titles?.en||'').toLocaleLowerCase('ru');
+  return name.includes(q)||en.includes(q)||(x.genres||[]).some(g=>g.toLocaleLowerCase('ru').includes(q));
+ }).slice(0,30);
+ latestSearchResults=results;
+ showSearchResults(results);
+ document.getElementById('count').textContent=`${results.length} результатов поиска · локальный каталог`;
 });
 searchResults.addEventListener('click',e=>{
  const button=e.target.closest('[data-search-id]');
