@@ -280,6 +280,14 @@ body::after{
  .hero-art{min-height:235px!important;height:235px!important;max-height:none}
 }
 </style>
+<style id="soneeplay-profile-header-fix">
+.profile-preview .profile-nickname{display:block!important;margin:14px 0 2px!important;padding:0 8px!important;color:#f7fbff!important;font:800 22px/1.3 Manrope,system-ui,sans-serif!important;text-shadow:0 0 14px #35e7ff55!important;overflow-wrap:anywhere}
+.profile-avatar{flex:0 0 132px}
+.profile-entry{width:68px!important;height:76px!important;min-width:68px!important;flex:0 0 68px!important;padding:5px 2px 3px!important;border-radius:14px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;overflow:visible!important;background:transparent!important}
+.profile-entry img{width:38px!important;height:38px!important;flex:0 0 38px!important;object-fit:cover!important;border-radius:50%!important;border:2px solid #35e7ff!important;display:block!important}
+.profile-entry .header-nickname{display:block!important;max-width:66px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:#f5f8ff!important;font:800 9px/1.15 Manrope,system-ui,sans-serif!important;text-align:center!important;text-shadow:0 0 8px #35e7ff66!important}
+@media(max-width:520px){.profile-entry{width:62px!important;min-width:62px!important;flex-basis:62px!important;height:68px!important}.profile-entry .header-nickname{max-width:60px!important;font-size:8px!important}}
+</style>
 </head>
 <body>
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
@@ -801,24 +809,3 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
  </div>
 </div>
 
-
-/* Make the nickname unmistakable directly below the profile avatar */
-.profile-preview .profile-nickname{display:block!important;margin:14px 0 2px!important;padding:0 8px!important;color:#f7fbff!important;font:800 22px/1.3 'Manrope',system-ui,sans-serif!important;letter-spacing:.2px!important;text-shadow:0 0 14px #35e7ff55!important;overflow-wrap:anywhere}
-.profile-nickname-label{display:block;margin:0 0 9px;color:#b7ff35;font:800 9px/1.4 ui-monospace,monospace;letter-spacing:2px}
-.profile-avatar{flex:0 0 132px}
-
-/* Header avatar with nickname directly underneath */
-.profile-entry{width:68px!important;height:76px!important;min-width:68px!important;flex:0 0 68px!important;padding:5px 2px 3px!important;border-radius:14px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;overflow:visible!important;background:transparent!important}
-.profile-entry img,.profile-entry>img{width:38px!important;height:38px!important;flex:0 0 38px!important;object-fit:cover!important;border-radius:50%!important;border:2px solid #35e7ff!important;display:block!important}
-.profile-entry .header-nickname{display:block!important;max-width:66px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:#f5f8ff!important;font:800 9px/1.15 'Manrope',system-ui,sans-serif!important;text-align:center!important;text-shadow:0 0 8px #35e7ff66!important}
-.profile-entry>svg{width:28px;height:28px;flex:0 0 28px}
-@media(max-width:520px){.profile-entry{width:62px!important;min-width:62px!important;flex-basis:62px!important;height:68px!important}.profile-entry .header-nickname{max-width:60px!important;font-size:8px!important}}
-</body></html>
-
-<!-- Catalog refresh workflow enabled -->
-
-/* SoneePlay profile identity, anime portraits and personal color */
-.profile-public-id{margin-top:12px!important;padding:7px 10px;border:1px solid #35e7ff44;border-radius:9px;color:#b9f7ff!important;font:800 10px ui-monospace,monospace!important;letter-spacing:1px}
-.profile-color-row{display:flex;align-items:center;gap:12px;margin:8px 0 18px;color:var(--muted);font-size:12px}
-.profile-color-row input{width:54px;height:42px;padding:3px;border:1px solid #426579;border-radius:10px;background:#0b1421;cursor:pointer}
-.profile-preview{transition:background .2s ease}
