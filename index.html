@@ -185,11 +185,17 @@ body,button,input,select{font-family:var(--font-ui)}
 .catalog-chips .genre-count{display:inline-block;margin-left:5px;padding:2px 6px;border-radius:20px;background:#ffffff12;color:inherit;font-size:10px;font-weight:800}
 .catalog-chips .chip.active .genre-count{background:#09151024}
 
+
+/* Profile editor and top search */
+.top{gap:16px}.top .search-wrap{flex:1;min-width:150px;max-width:340px;margin:0}.top .search{width:100%;min-width:0}.top nav{gap:14px;white-space:nowrap}.profile-panel{background:linear-gradient(145deg,#111b2b,#0c1421);border:1px solid #2b4658;border-radius:20px;padding:24px;margin:24px 0;box-shadow:0 18px 50px #0005}.profile-pill{font:800 10px ui-monospace,monospace;letter-spacing:2px;color:var(--accent);border:1px solid #b7ff3544;padding:7px 10px;border-radius:30px}.profile-layout{display:grid;grid-template-columns:260px 1fr;gap:24px}.profile-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;border:1px solid #2b4658;border-radius:17px;background:radial-gradient(circle at 50% 20%,#253d51,#101827 70%)}.profile-avatar{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;font-size:68px;background:linear-gradient(145deg,#263f59,#39264e);border:3px solid var(--accent2);box-shadow:0 0 28px #35e7ff28;overflow:hidden}.profile-avatar img{width:100%;height:100%;object-fit:cover}.profile-preview h3{margin:16px 0 3px;font-size:21px}.profile-preview p{margin:0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.profile-editor{padding:8px 0}.profile-label{display:block;color:#d8e6f3;font-weight:750;font-size:13px;margin:8px 0}.profile-input{width:100%;max-width:480px;padding:13px 14px;background:#0b1421;border:1px solid #30485d;border-radius:11px;color:var(--text);outline:none}.profile-input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px #35e7ff16}.avatar-presets{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}.avatar-choice{width:53px;height:53px;border-radius:14px;background:#18263a;border:1px solid #30485d;font-size:27px}.avatar-choice.active{border:2px solid var(--accent);background:#263b2b;box-shadow:0 0 16px #b7ff3522}.avatar-upload{display:flex;align-items:center;gap:13px;width:min(100%,480px);padding:14px;border:1px dashed #426579;border-radius:13px;background:#0c1724;cursor:pointer}.avatar-upload>span:first-child{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:#1d3545;color:var(--accent2);font-size:25px}.avatar-upload b,.avatar-upload small{display:block}.avatar-upload small{color:var(--muted);font-size:11px;margin-top:3px}.profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.profile-help{font-size:12px;color:var(--muted);min-height:18px}.profile-help.error{color:#ff9aa8}.profile-help.success{color:#a8f3ca}
+@media(max-width:1000px){.top{flex-wrap:wrap;height:auto;min-height:72px;padding-top:12px;padding-bottom:12px}.top nav{order:3;width:100%;overflow-x:auto;padding-bottom:3px}.top .search-wrap{margin-left:auto;max-width:300px}.top .search-wrap .search{width:100%}}
+@media(max-width:600px){.top .search-wrap{order:2;flex:1 1 100%;max-width:none;margin:8px 0 0}.top nav{order:3;gap:16px}.profile-layout{grid-template-columns:1fr}.profile-preview{padding:20px}.profile-panel{padding:17px}.avatar-presets{gap:8px}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
 <body>
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
-<header class="top"><div class="logo"><i aria-hidden="true"></i>Sonee<span>Play</span></div><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#settings" data-page="settings">Настройки</a></nav><button class="secondary" id="accountBtn">Войти</button></header>
+<header class="top"><div class="logo"><i aria-hidden="true"></i>Sonee<span>Play</span></div><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a></nav><div class="search-wrap"><input class="search" id="search" placeholder="Поиск аниме…" autocomplete="off" aria-label="Поиск аниме"><button class="search-btn" id="searchBtn" type="button" aria-label="Найти аниме"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><div class="search-results" id="searchResults" hidden></div></div><button class="secondary" id="accountBtn">Войти</button></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">Твоя аниме-вселенная</div><h1>Истории, которые<br>хочется смотреть.</h1><p>Удобный каталог, персональные настройки просмотра и единый плеер. Выбирай тайтл, сезон и дорожку — продолжай с того места, где остановился.</p><button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Открыть каталог</button><button class="secondary" onclick="document.querySelector('#player').scrollIntoView({behavior:'smooth'})">Перейти к плееру</button></div><div class="hero-art" role="img" aria-label="Неоновая 2D маска тигра"><span class="hero-art-label">SONEEPLAY // TIGER MODE</span></div></section>
 
@@ -197,7 +203,7 @@ body,button,input,select{font-family:var(--font-ui)}
 <section id="discover"><div class="section-head"><h2>Подборки для тебя</h2><span class="muted">Открой что-нибудь новое</span></div><div class="chips"><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">🔥 Популярное</button><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">✨ Новинки</button><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">📺 Онгоинги</button><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">🎬 Фильмы</button><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">🇷🇺 Русская озвучка</button></div></section>
 <section id="catalog" class="catalog-page">
  <div class="catalog-intro"><div><span class="catalog-eyebrow">SONEEPLAY / ANIME DATABASE</span><h2>Твоя следующая история начинается здесь</h2><p>Ищи любимые тайтлы, открывай новые миры и собирай личную коллекцию.</p></div><div class="catalog-stamp" aria-hidden="true">SP<span>✦</span></div></div>
- <div class="catalog-toolbar"><div class="catalog-search-label">ПОИСК ПО КАТАЛОГУ</div><div class="search-wrap"><input class="search" id="search" placeholder="Название аниме, жанр или ключевое слово…" autocomplete="off" aria-label="Поиск аниме"><button class="search-btn" id="searchBtn" type="button" aria-label="Найти аниме"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><div class="search-results" id="searchResults" hidden></div></div></div>
+ <div class="catalog-toolbar"><div class="catalog-search-label">ПОИСК ПО КАТАЛОГУ</div></div>
  <div class="catalog-filter-head"><div><b>Исследуй каталог</b><span class="muted" id="count">Загружаем аниме…</span></div><span class="catalog-filter-hint">ФИЛЬТРЫ ПО ЖАНРУ</span></div>
  <div class="chips catalog-chips" id="genreFilters"><button class="chip active" type="button" data-filter="Все">Все тайтлы</button></div>
  <div class="grid" id="grid"></div><div class="empty" id="empty">Ничего не найдено. Попробуй другое название или жанр.</div>
@@ -208,6 +214,24 @@ body,button,input,select{font-family:var(--font-ui)}
  <p class="auth-status" id="authMessage" role="status" aria-live="polite">Войди в SoneePlay через свой Google-аккаунт.</p>
  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="primary google-signin" id="accountGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button><button class="secondary" id="signOut" style="display:none">Выйти</button></div>
  <div class="notice">Вход и создание аккаунта выполняются через Google. Пароль Google вводится только на официальной странице Google.</div>
+</section>
+<section id="profile" class="profile-panel">
+ <div class="section-head"><div><h2>Мой профиль</h2><span class="muted">Твоя персональная страница SoneePlay</span></div><span class="profile-pill">SONEE ID</span></div>
+ <div class="profile-layout">
+  <div class="profile-preview"><div class="profile-avatar" id="profileAvatarPreview">🦊</div><h3 id="profileNamePreview">Аниме-фанат</h3><p id="profileEmailPreview">Настрой свой профиль</p></div>
+  <div class="profile-editor">
+   <label class="profile-label" for="profileNickname">Никнейм</label><input id="profileNickname" class="profile-input" maxlength="24" placeholder="Например, Neko">
+   <div class="profile-label">Базовые аватарки</div>
+   <div class="avatar-presets" id="avatarPresets">
+    <button type="button" class="avatar-choice active" data-avatar="🦊" aria-label="Лиса">🦊</button><button type="button" class="avatar-choice" data-avatar="🐺" aria-label="Волк">🐺</button><button type="button" class="avatar-choice" data-avatar="🐼" aria-label="Панда">🐼</button><button type="button" class="avatar-choice" data-avatar="🐱" aria-label="Кот">🐱</button><button type="button" class="avatar-choice" data-avatar="🐉" aria-label="Дракон">🐉</button><button type="button" class="avatar-choice" data-avatar="🌸" aria-label="Сакура">🌸</button><button type="button" class="avatar-choice" data-avatar="⚔️" aria-label="Меч">⚔️</button><button type="button" class="avatar-choice" data-avatar="🌙" aria-label="Луна">🌙</button>
+   </div>
+   <div class="profile-label">Своя аватарка</div>
+   <label class="avatar-upload" for="customAvatarInput"><span>＋</span><span><b>Загрузить изображение</b><small>Квадрат 512×512 px, JPG / PNG / WEBP, до 2 МБ</small></span></label>
+   <input id="customAvatarInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+   <div class="profile-actions"><button class="primary" id="saveProfileBtn" type="button">Сохранить профиль</button><button class="secondary" id="resetAvatarBtn" type="button">Сбросить аватар</button></div>
+   <p class="profile-help" id="profileMessage">Можно менять никнейм и аватар в любое время.</p>
+  </div>
+ </div>
 </section>
 <section id="myspace">
  <div class="section-head"><h2>Моя библиотека</h2><span class="muted" id="userStatus">Гостевой режим · списки на этом устройстве</span></div>
@@ -464,7 +488,7 @@ document.getElementById('laterBtn').onclick=()=>addToList('later',selected);
 grid.addEventListener('click',e=>{const card=e.target.closest('.anime');if(!card)return;const item=titles.find(x=>x.id===card.dataset.id);if(item)addToList('history',item);});
 renderMyList();
 const accountPanel=document.getElementById('account');
-document.getElementById('accountBtn').onclick=()=>showPage('account');
+document.getElementById('accountBtn').onclick=()=>showPage(supabaseClient?'profile':'account');
 document.getElementById('closeAccount').onclick=()=>showPage('catalog');
 document.getElementById('welcomeGoogle').onclick=signInWithGoogle;
 document.getElementById('accountGoogle').onclick=signInWithGoogle;
@@ -489,7 +513,7 @@ function showPage(page){
  const main=document.querySelector('main.wrap');
  const top=document.querySelector('.top');
  const ad=document.getElementById('topAd');
- const showIds={home:['discover'],catalog:['catalog'],library:['myspace'],player:['player'],settings:['settings'],advertising:['advertising'],account:['account']};
+ const showIds={home:['discover'],catalog:['catalog'],library:['myspace'],player:['player'],profile:['profile'],settings:['settings'],advertising:['advertising'],account:['account']};
  [...main.children].forEach(el=>el.classList.add('page-hidden'));
  (showIds[page]||showIds.catalog).forEach(id=>{const el=document.getElementById(id);if(el){el.classList.remove('page-hidden');if(id==='account')el.style.display='block';}});
  if(page==='home'){const hero=main.querySelector('.hero');if(hero)hero.classList.remove('page-hidden');if(ad)ad.classList.remove('page-hidden');}
@@ -501,11 +525,11 @@ function showPage(page){
 function openAuth(){document.body.classList.add('auth-mode');document.getElementById('account').style.display='block';}
 function updateAuthUI(session){
  const signed=!!session;
- document.getElementById('accountBtn').textContent=signed?'Аккаунт':'Войти через Google';
+ document.getElementById('accountBtn').textContent=signed?'Мой профиль':'Войти через Google';
  document.getElementById('signOut').style.display=signed?'inline-block':'none';
  document.getElementById('accountGoogle').style.display=signed?'none':'inline-flex';
  document.getElementById('userStatus').textContent=signed?'Вход выполнен: '+session.user.email:'Гостевой режим';
- if(signed){document.body.classList.add('app-authenticated');document.body.classList.remove('auth-mode');showPage('catalog');}
+ if(signed){document.body.classList.add('app-authenticated');document.body.classList.remove('auth-mode');loadProfile(session.user);showPage('catalog');}
  else{document.body.classList.remove('app-authenticated');if(document.body.classList.contains('auth-mode')){}else document.getElementById('welcomeScreen').hidden=false;}
 }
 function initSupabase(){
@@ -520,6 +544,46 @@ function initSupabase(){
  } catch(err) { setAuthMessage('Ошибка инициализации Supabase: '+(err.message||err),'error'); }
 }
 initSupabase();
+
+// Personal profile: nickname and avatar are saved to the signed-in Google account.
+const profileState={user:null,avatar:'🦊',customImage:''};
+const profileKey=()=> 'sonee_profile_'+(profileState.user?.id||'guest');
+function setProfileAvatar(value){
+ const preview=document.getElementById('profileAvatarPreview');
+ preview.innerHTML=value&&value.startsWith('data:image/')?'<img alt="Аватар профиля" src="'+value+'">':(value||'🦊');
+}
+function loadProfile(user){
+ profileState.user=user||null;
+ let saved={};try{saved=JSON.parse(localStorage.getItem(profileKey())||'{}')}catch{}
+ const meta=user?.user_metadata||{};
+ const nickname=saved.nickname||meta.profile_nickname||user?.user_metadata?.full_name||'Аниме-фанат';
+ profileState.avatar=saved.avatar||meta.profile_avatar||'🦊';
+ profileState.customImage=saved.customImage||'';
+ document.getElementById('profileNickname').value=nickname;
+ document.getElementById('profileNamePreview').textContent=nickname;
+ document.getElementById('profileEmailPreview').textContent=user?.email||'Локальный профиль';
+ setProfileAvatar(profileState.customImage||profileState.avatar);
+ document.querySelectorAll('.avatar-choice').forEach(b=>b.classList.toggle('active',b.dataset.avatar===profileState.avatar&&!profileState.customImage));
+}
+function profileNotice(message,type=''){const el=document.getElementById('profileMessage');el.textContent=message;el.className='profile-help'+(type?' '+type:'');}
+document.getElementById('profileNickname').addEventListener('input',e=>{document.getElementById('profileNamePreview').textContent=e.target.value.trim()||'Аниме-фанат';});
+document.getElementById('avatarPresets').addEventListener('click',e=>{const b=e.target.closest('[data-avatar]');if(!b)return;profileState.avatar=b.dataset.avatar;profileState.customImage='';setProfileAvatar(profileState.avatar);document.querySelectorAll('.avatar-choice').forEach(x=>x.classList.toggle('active',x===b));});
+document.getElementById('customAvatarInput').addEventListener('change',e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){profileNotice('Выбери изображение JPG, PNG или WEBP.','error');e.target.value='';return;}
+ if(file.size>2*1024*1024){profileNotice('Файл больше 2 МБ. Выбери изображение поменьше.','error');e.target.value='';return;}
+ const reader=new FileReader();reader.onload=()=>{
+  const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;const ctx=canvas.getContext('2d');const side=Math.min(img.width,img.height);const sx=(img.width-side)/2,sy=(img.height-side)/2;ctx.drawImage(img,sx,sy,side,side,0,0,512,512);profileState.customImage=canvas.toDataURL('image/jpeg',.82);setProfileAvatar(profileState.customImage);document.querySelectorAll('.avatar-choice').forEach(x=>x.classList.remove('active'));profileNotice('Аватарка подготовлена: квадрат 512×512 px. Не забудь сохранить профиль.','success');};img.onerror=()=>profileNotice('Не удалось открыть это изображение.','error');img.src=reader.result;};reader.readAsDataURL(file);
+});
+document.getElementById('resetAvatarBtn').onclick=()=>{profileState.customImage='';profileState.avatar='🦊';setProfileAvatar('🦊');document.querySelectorAll('.avatar-choice').forEach(x=>x.classList.toggle('active',x.dataset.avatar==='🦊'));profileNotice('Выбрана базовая аватарка. Нажми «Сохранить профиль».');};
+document.getElementById('saveProfileBtn').onclick=async()=>{
+ const nickname=document.getElementById('profileNickname').value.trim();
+ if(nickname.length<2||nickname.length>24){profileNotice('Никнейм должен содержать от 2 до 24 символов.','error');return;}
+ const profile={nickname,avatar:profileState.avatar,customImage:profileState.customImage};
+ try{localStorage.setItem(profileKey(),JSON.stringify(profile));}catch(err){profileNotice('Не удалось сохранить аватар: изображение слишком большое для памяти браузера. Попробуй другое.','error');return;}
+ if(profileState.user&&supabaseClient){const {error}=await supabaseClient.auth.updateUser({data:{profile_nickname:nickname,profile_avatar:profileState.customImage?'custom':profileState.avatar}});if(error){profileNotice('Профиль сохранён на этом устройстве, но синхронизация аккаунта не удалась: '+error.message,'error');return;}}
+ document.getElementById('profileNamePreview').textContent=nickname;profileNotice('Профиль сохранён! ✨','success');
+};
 async function signInWithGoogle(){
  if(!supabaseClient){setAuthMessage('Подключение к Supabase не готово. Обнови страницу и попробуй снова.','error');return;}
  showAuthLoading('signin');
