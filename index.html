@@ -175,7 +175,7 @@ function render(){
 async function loadCatalog(){
  grid.innerHTML='<div class="muted">Загружаем каталог аниме…</div>';
  try{
-   const url='https://shikimori.one/api/animes?limit=20&order=popularity';
+   const url='https://shikimori.io/api/animes?limit=20&order=popularity';
    const res=await fetch(url,{headers:{Accept:'application/json'}});
    if(!res.ok) throw new Error('Русский каталог временно недоступен ('+res.status+')');
    const data=await res.json();
