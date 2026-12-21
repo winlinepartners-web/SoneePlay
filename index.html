@@ -1394,3 +1394,37 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  .top>.header-notifications:hover{transform:translate(14px,-2px)!important}
 }
 </style>
+
+<style id="soneeplay-notification-profile-gap-unified">
+/* Одинаковое реальное расстояние между уведомлениями и профилем на ПК и телефоне */
+.top>.header-notifications{
+  margin-left:auto!important;
+  margin-right:0!important;
+  transform:none!important;
+  flex:0 0 42px!important;
+  position:relative!important;
+  z-index:3!important;
+}
+.top>.header-notifications:hover{
+  transform:translateY(-2px)!important;
+}
+.top>.profile-entry{
+  margin-left:0!important;
+  position:relative!important;
+  z-index:2!important;
+}
+.top{
+  column-gap:6px!important;
+}
+@media(max-width:850px){
+  .top .logo{margin-right:0!important}
+  .top>.header-notifications{margin-left:auto!important;transform:none!important}
+  .top>.header-notifications:hover{transform:translateY(-2px)!important}
+  .top>.profile-entry{margin-left:0!important}
+}
+@media(max-width:600px){
+  .top{column-gap:6px!important}
+  .top>.header-notifications{margin-left:auto!important}
+  .top>.profile-entry{margin-left:0!important}
+}
+</style>
