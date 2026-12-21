@@ -1396,37 +1396,27 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 </style>
 
 <style id="soneeplay-notification-profile-gap-unified">
-/* Уведомления стоят вплотную перед профилем; вся правая группа прижата к краю */
-.top{
-  column-gap:3px!important;
-}
+/* Минимальный зазор именно от кнопки уведомлений до круга аватара */
+.top{column-gap:1px!important}
 .top>.header-notifications{
-  margin-left:auto!important;
-  margin-right:0!important;
-  width:38px!important;
-  flex:0 0 38px!important;
-  transform:none!important;
-  position:relative!important;
-  z-index:3!important;
+  margin-left:auto!important;margin-right:0!important;
+  width:36px!important;height:36px!important;flex:0 0 36px!important;
+  transform:translateX(4px)!important;position:relative!important;z-index:3!important;
 }
-.top>.header-notifications:hover{
-  transform:translateY(-2px)!important;
-}
+.top>.header-notifications:hover{transform:translate(4px,-2px)!important}
 .top>.profile-entry{
-  margin-left:0!important;
-  margin-right:0!important;
-  transform:none!important;
-  position:relative!important;
-  z-index:2!important;
-  flex-shrink:0!important;
+  margin:0!important;padding:0 8px 0 0!important;gap:4px!important;
+  transform:none!important;position:relative!important;z-index:2!important;flex:0 0 auto!important;
 }
+.top>.profile-entry .header-avatar{margin-left:0!important}
 @media(max-width:850px){
   .top .logo{margin-right:auto!important}
   .top>.header-notifications{margin-left:0!important}
-  .top>.profile-entry{margin-left:0!important;transform:none!important}
+  .top>.profile-entry{margin:0!important;padding:0 8px 0 0!important;gap:0!important}
 }
 @media(max-width:600px){
-  .top{column-gap:3px!important}
-  .top>.header-notifications{width:36px!important;flex-basis:36px!important}
+  .top{column-gap:1px!important}
+  .top>.header-notifications{width:34px!important;height:34px!important;flex-basis:34px!important}
+  .top>.profile-entry{padding:0!important}
 }
 </style>
