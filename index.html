@@ -712,7 +712,7 @@ async function fetchKitsuAvatar(ch){
   if(!response.ok)return '';
   const json=await response.json();
   const rows=Array.isArray(json.data)?json.data:[];
-  const norm=s=>(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const norm=s=>(s||'').toLowerCase().match(/[a-z0-9]+/g)?.sort().join('')||'';
   const target=norm(ch.search);
   const exact=rows.find(row=>norm(row.attributes?.canonicalName||row.attributes?.name)===target);
   const chosen=exact||rows.find(row=>{const name=norm(row.attributes?.canonicalName||row.attributes?.name);return name&&target&&(name.includes(target)||target.includes(name));});
