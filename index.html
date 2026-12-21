@@ -366,7 +366,7 @@ body::after{
    <div class="profile-label">Своя аватарка</div>
    <label class="avatar-upload" for="customAvatarInput"><span>＋</span><span><b>Загрузить изображение</b><small>Квадрат 512×512 px, JPG / PNG / WEBP, до 2 МБ</small></span></label>
    <input id="customAvatarInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-   <div class="profile-actions"><button class="primary" id="saveProfileBtn" type="button">Сохранить профиль</button><button class="secondary" id="resetAvatarBtn" type="button">Сбросить аватар</button></div>
+   <div class="profile-actions"><button class="primary" id="saveProfileBtn" type="button">Создать профиль</button><button class="secondary" id="resetAvatarBtn" type="button">Сбросить аватар</button></div>
    <p class="profile-help" id="profileMessage">Можно менять никнейм и аватар в любое время.</p>
   </div>
  </div>
@@ -629,7 +629,7 @@ function renderHistoryRecommendations(){
  if(!titles.length||!watched.length){host.innerHTML='';empty.style.display='block';return;}
  const weights=new Map();watched.forEach(item=>(item.genres||[]).forEach(g=>{const k=normalizeGenre(g);if(k)weights.set(k,(weights.get(k)||0)+1)}));
  const scored=titles.filter(x=>!watchedIds.has(String(x.id))).map(item=>({item,score:(item.genres||[]).reduce((n,g)=>n+(weights.get(normalizeGenre(g))||0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||Number(b.item.attributes?.score||0)-Number(a.item.attributes?.score||0)).slice(0,12);
- host.innerHTML=scored.map(({item})=>{const a=item.attributes||{},name=a.canonicalTitle||a.titles?.en||'Аниме',poster=a.posterImage?.large||a.posterImage?.medium||'',genres=(item.genres||[]).slice(0,2).join(' · ');return '<article class="anime history-recommendation" data-id="'+escapeHtml(item.id)+'"><div class="poster" style="background:#171c2b '+(poster?"url('"+escapeHtml(poster)+"') center/cover no-repeat":'')+'">'+(poster?'':'🎬')+'</div><div class="anime-info"><b>'+escapeHtml(name)+'</b><span>'+escapeHtml(genres||'Похоже на просмотренное тобой')+'</span><span class="anime-rating">✦ По твоим интересам</span></div></article>'}).join('');
+ host.innerHTML=scored.map(({item})=>{const a=item.attributes||{},name=a.canonicalTitle||a.titles?.en||'Аниме',poster=a.posterImage?.large||a.posterImage?.medium||'',genres=(item.genres||[]).slice(0,2).join(' · '),year=a.startDate?.slice(0,4)||'Год неизвестен',score=Number(a.score||0),rating=score>0?'★ '+score.toFixed(2):'Оценка не указана';return '<article class="anime history-recommendation" data-id="'+escapeHtml(item.id)+'"><div class="poster" style="background:#171c2b '+(poster?"url('"+escapeHtml(poster)+"') center/cover no-repeat":'')+'">'+(poster?'':'🎬')+'</div><div class="anime-info"><b>'+escapeHtml(name)+'</b><span>'+escapeHtml(year)+' · '+escapeHtml(genres||'Похоже на просмотренное тобой')+'</span><span class="anime-rating">'+escapeHtml(rating)+'</span><span class="history-match">✦ Подобрано по твоей истории</span></div></article>'}).join('');
  empty.style.display=scored.length?'none':'block';if(!scored.length)empty.textContent='Пока не нашли похожие тайтлы. Добавь ещё несколько аниме в историю просмотра.';
 }
 function addToList(key,item){if(!item)return;const d=readLists();d[key]=d[key]||[];d[key]=[item,...d[key].filter(x=>x.id!==item.id)].slice(0,300);saveLists(d);renderMyList();if(key==='history')renderHistoryRecommendations();}
@@ -772,19 +772,31 @@ function showPage(page){
  if(location.hash!=='#'+page)history.replaceState(null,'','#'+page);
 }
 function openAuth(){document.body.classList.add('auth-mode');document.getElementById('account').style.display='block';}
+function showAccountToast(title,message){
+ let toast=document.getElementById('accountToast');
+ if(!toast){toast=document.createElement('div');toast.id='accountToast';toast.className='account-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);}
+ toast.innerHTML='<span class="account-toast-icon">✦</span><span><b>'+escapeHtml(title)+'</b><small>'+escapeHtml(message)+'</small></span><button type="button" aria-label="Закрыть уведомление">×</button>';
+ toast.classList.add('visible');toast.querySelector('button').onclick=()=>toast.classList.remove('visible');
+ clearTimeout(window.soneeToastTimer);window.soneeToastTimer=setTimeout(()=>toast.classList.remove('visible'),6500);
+}
 function updateAuthUI(session,eventType='INITIAL_SESSION'){
  const signed=!!session;
  window.soneeNotificationUserId=signed?session.user.id:'guest';
  const createdAt=signed?Date.parse(session.user.created_at||''):NaN;
  const newlyCreated=eventType==='SIGNED_UP'||(eventType==='SIGNED_IN'&&Number.isFinite(createdAt)&&Date.now()-createdAt<10*60*1000);
- if(signed&&newlyCreated)addNotification('account','Вы зарегистрировались в SoneePlay','Добро пожаловать! Твой профиль создан.','signup-'+session.user.id);
+ if(signed&&newlyCreated){addNotification('account','Аккаунт SoneePlay создан','Добро пожаловать! Теперь выбери аватарку и оформи профиль.','signup-'+session.user.id);showAccountToast('Аккаунт создан!','Добро пожаловать в SoneePlay. Давай оформим твою аватарку и профиль.');}
  else if(signed&&eventType==='SIGNED_IN')addNotification('account','Добро пожаловать в SoneePlay','Ты успешно вошёл в свой аккаунт.','signin-'+session.user.id+'-'+new Date().toISOString().slice(0,10));
  document.getElementById('accountBtn').setAttribute('aria-label',signed?'Открыть профиль':'Создать профиль');
  document.getElementById('signOut').style.display=signed?'inline-block':'none';
  document.getElementById('accountGoogle').style.display=signed?'none':'inline-flex';
  document.getElementById('userStatus').textContent=signed?'Вход выполнен: '+session.user.email:'Гостевой режим';
- if(signed){document.body.classList.add('app-authenticated');document.body.classList.remove('auth-mode');loadProfile(session.user);showPage('catalog');}
- else{loadProfile(null);document.body.classList.remove('app-authenticated');if(document.body.classList.contains('auth-mode')){}else document.getElementById('welcomeScreen').hidden=false;}
+ if(signed){
+  document.body.classList.add('app-authenticated');document.body.classList.remove('auth-mode');loadProfile(session.user);
+  const savedMeta=session.user.user_metadata||{},savedLocal=(()=>{try{return JSON.parse(localStorage.getItem('sonee_profile_'+session.user.id)||'{}')}catch{return {}}})();
+  const profileReady=savedMeta.profile_setup_complete===true||savedLocal.setupComplete===true;
+  if(!profileReady){showPage('profile');document.body.classList.add('profile-onboarding');profileNotice('Добро пожаловать! Выбери аватарку, придумай никнейм и нажми «Создать профиль».','success');}
+  else{document.body.classList.remove('profile-onboarding');showPage('catalog');}
+ }else{loadProfile(null);document.body.classList.remove('app-authenticated','profile-onboarding');if(document.body.classList.contains('auth-mode')){}else document.getElementById('welcomeScreen').hidden=false;}
 }
 function initSupabase(){
  if(!window.supabase?.createClient){setAuthMessage('Не загрузилась библиотека Supabase. Проверь интернет или открой сайт через хостинг, затем обнови страницу.','error');return;}
@@ -951,10 +963,11 @@ document.getElementById('resetAvatarBtn').onclick=()=>{profileState.customImage=
 document.getElementById('saveProfileBtn').onclick=async()=>{
  const nickname=document.getElementById('profileNickname').value.trim();
  if(nickname.length<2||nickname.length>24){profileNotice('Никнейм должен содержать от 2 до 24 символов.','error');return;}
- const profile={nickname,avatar:profileState.avatar,customImage:profileState.customImage,publicId:profileState.publicId,bgColor:profileState.bgColor};
+ const profile={nickname,avatar:profileState.avatar,customImage:profileState.customImage,publicId:profileState.publicId,bgColor:profileState.bgColor,setupComplete:true};
  try{localStorage.setItem(profileKey(),JSON.stringify(profile));}catch(err){profileNotice('Не удалось сохранить аватар: изображение слишком большое для памяти браузера. Попробуй другое.','error');return;}
- if(profileState.user&&supabaseClient){const {error}=await supabaseClient.auth.updateUser({data:{profile_nickname:nickname,profile_avatar:profileState.customImage?'anime-1':profileState.avatar,profile_public_id:profileState.publicId,profile_bg_color:profileState.bgColor}});if(error){profileNotice('Профиль сохранён на этом устройстве, но синхронизация аккаунта не удалась: '+error.message,'error');return;}}
+ if(profileState.user&&supabaseClient){const {error}=await supabaseClient.auth.updateUser({data:{profile_nickname:nickname,profile_avatar:profileState.customImage?'anime-1':profileState.avatar,profile_public_id:profileState.publicId,profile_bg_color:profileState.bgColor,profile_setup_complete:true}});if(error){profileNotice('Профиль сохранён на этом устройстве, но синхронизация аккаунта не удалась: '+error.message,'error');return;}}
  document.getElementById('profileNamePreview').textContent=nickname;setProfileAvatar(profileState.customImage||profileState.avatar);profileNotice('Профиль сохранён! ✨','success');
+ if(profileState.user){document.body.classList.remove('profile-onboarding');showAccountToast('Профиль готов!','Аватарка и никнейм сохранены. Переходим в каталог аниме.');setTimeout(()=>showPage('catalog'),1100);}
 };
 async function signInWithGoogle(){
  if(!supabaseClient){setAuthMessage('Подключение к Supabase не готово. Обнови страницу и попробуй снова.','error');return;}
@@ -978,4 +991,16 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
  </div>
 </div>
 
+<style id="soneeplay-onboarding">
+.profile-onboarding #profile{display:block!important}
+.profile-onboarding #profile .section-head h2{font-size:clamp(28px,4vw,38px)}
+.profile-onboarding #saveProfileBtn{min-width:210px}
+.history-match{display:block;color:#ff8bd8;font-size:11px;margin-top:3px}
+.account-toast{position:fixed;z-index:99999;right:20px;top:20px;display:flex;align-items:center;gap:12px;max-width:min(390px,calc(100vw - 28px));padding:15px 16px;border:1px solid #ff65c477;border-radius:16px;background:linear-gradient(135deg,#24172f,#111827);box-shadow:0 16px 55px #0009,0 0 25px #ff3cb533;color:#fff;opacity:0;transform:translateY(-18px);pointer-events:none;transition:opacity .25s,transform .25s}
+.account-toast.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.account-toast-icon{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#ff3d9b22;color:#ff8bd8;font-size:23px}
+.account-toast b,.account-toast small{display:block}.account-toast b{font-size:14px}.account-toast small{margin-top:3px;color:#c8bfd2;font-size:12px;line-height:1.4}
+.account-toast button{margin-left:auto;border:0;background:transparent;color:#cfc5d6;font-size:22px;cursor:pointer}
+@media(max-width:520px){.account-toast{right:12px;top:12px}}
+</style>
 <style id="soneeplay-cleanup">.hero-art,.tiger-mask,.hero-art-label,.tiger-caption{display:none!important}.hero{grid-template-columns:minmax(0,1fr)!important}.hero>div:first-child{max-width:900px}#historyRecommendations{margin-top:18px}#historyRecommendations .anime{cursor:pointer}</style>
