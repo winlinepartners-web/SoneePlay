@@ -330,25 +330,10 @@ body::after{
  <div class="side-menu-footer">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</div>
 </aside>
 <main class="wrap">
-<section class="hero"><div><div class="eyebrow">Твоя аниме-вселенная</div><h1>Истории, которые<br>хочется смотреть.</h1><p>Удобный каталог, персональные настройки просмотра и единый плеер. Выбирай тайтл, сезон и дорожку — продолжай с того места, где остановился.</p><button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Открыть каталог</button><button class="secondary" onclick="document.querySelector('#player').scrollIntoView({behavior:'smooth'})">Перейти к плееру</button></div><div class="hero-art" role="img" aria-label="Неоновая тигриная маска в духе Hotline Miami 2">
- <span class="hero-art-label">SONEEPLAY // TIGER MODE</span>
- <svg class="tiger-mask" viewBox="0 0 320 260" aria-hidden="true">
-  <defs><linearGradient id="tigerShell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2d0"/><stop offset=".48" stop-color="#e8d7ad"/><stop offset="1" stop-color="#a89a80"/></linearGradient><linearGradient id="tigerShade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffcf5b"/><stop offset="1" stop-color="#e66a32"/></linearGradient></defs>
-  <path d="M57 80 31 19 104 48Q160 22 216 48L289 19 263 80Q286 117 270 178Q246 239 160 247Q74 239 50 178Q34 117 57 80Z" fill="url(#tigerShell)" stroke="#17202a" stroke-width="10" stroke-linejoin="round"/>
-  <path d="M47 31 96 56 74 83 57 80ZM273 31 224 56 246 83 263 80Z" fill="#e9a33e" stroke="#17202a" stroke-width="7"/>
-  <path d="M91 57 111 91 91 112 72 94ZM229 57 209 91 229 112 248 94ZM142 43 160 81 178 43 170 100 150 100Z" fill="#20232a"/>
-  <path d="M69 122Q103 91 143 119L128 151Q99 139 77 157Z" fill="#141b22" stroke="#141b22" stroke-width="5"/>
-  <path d="M251 122Q217 91 177 119L192 151Q221 139 243 157Z" fill="#141b22" stroke="#141b22" stroke-width="5"/>
-  <path d="M88 125 132 121 112 137Z" fill="#ffdc72"/><path d="M232 125 188 121 208 137Z" fill="#ffdc72"/>
-  <path d="M145 155Q160 143 175 155L160 170Z" fill="#20232a"/><path d="M160 169 160 195M160 195Q139 214 116 192M160 195Q181 214 204 192" fill="none" stroke="#20232a" stroke-width="8" stroke-linecap="round"/>
-  <path d="M64 159 105 166 80 181ZM256 159 215 166 240 181ZM119 216 137 193 146 235ZM201 216 183 193 174 235Z" fill="#20232a"/>
-  <path d="M25 130 5 115M295 130 315 115" stroke="#35e7ff" stroke-width="5" stroke-linecap="round"/>
- </svg>
- <span class="tiger-caption">TIGER MASK / MIAMI NIGHT</span>
-</div></section>
+<section class="hero"><div><div class="eyebrow">Твоя аниме-вселенная</div><h1>Истории, которые<br>хочется смотреть.</h1><p>Удобный каталог, персональные настройки просмотра и единый плеер. Выбирай тайтл, сезон и дорожку — продолжай с того места, где остановился.</p><button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Открыть каталог</button><button class="secondary" onclick="document.querySelector('#player').scrollIntoView({behavior:'smooth'})">Перейти к плееру</button></div></section>
 
 <div class="ad-banner" id="topAd"><div><div class="ad-tag">РЕКЛАМНОЕ МЕСТО · БАННЕР 970×100</div><strong>Место для партнёрской рекламы SoneePlay</strong><p>Здесь будет размещаться рекламная кампания или предложение партнёра.</p></div><a class="ad-cta" href="#advertising">Подробнее</a></div>
-<section id="discover"><div class="section-head"><h2>Подборки для тебя</h2><span class="muted">Открой что-нибудь новое</span></div><div class="chips"><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">🔥 Популярное</button><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">✨ Новинки</button><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">📺 Онгоинги</button><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">🎬 Фильмы</button><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">🇷🇺 Русская озвучка</button></div></section>
+<section id="discover"><div class="section-head"><h2>Рекомендации по твоей истории</h2><span class="muted">На основе просмотренных тайтлов</span></div><div class="grid" id="historyRecommendations"></div><div class="empty" id="historyRecommendationsEmpty">Открой несколько аниме в каталоге — здесь появятся рекомендации по их жанрам.</div></section>
 <section id="upcoming" class="upcoming-page">
  <div class="upcoming-hero"><div><span class="catalog-eyebrow">SONEEPLAY / RELEASE RADAR</span><h2>Скоро на экранах</h2><p>Аниме, ожидаемые к выходу в ближайшем сезоне. Даты и постеры обновляются из каталога MyAnimeList.</p></div><div class="upcoming-orbit" aria-hidden="true">✦</div></div>
  <div class="upcoming-toolbar"><input id="upcomingSearch" type="search" placeholder="Найти ожидаемое аниме…" aria-label="Поиск ожидаемого аниме"><button class="chip" id="upcomingRefresh" type="button">↻ Обновить</button></div>
@@ -510,7 +495,7 @@ async function loadCatalog(){
   genreCatalog=(snapshot.genres||[]).map(g=>({id:String(g.id),name:String(g.name||'').trim()})).filter(g=>g.name);
   titles=mapAnimeRows(snapshot.animes);
   genreResults=null;filter='Все';
-  renderGenreFilters();render();
+  renderGenreFilters();render();renderHistoryRecommendations();
   const stamp=snapshot.updatedAt?new Date(snapshot.updatedAt).toLocaleString('ru-RU'):'';
   document.getElementById('count').textContent=`${titles.length} тайтлов · обновлено ${stamp}`;
   renderWelcomeWall();
@@ -645,13 +630,24 @@ const readLists=()=>{try{return JSON.parse(localStorage.getItem('kp_lists')||'{"
 const saveLists=x=>localStorage.setItem('kp_lists',JSON.stringify(x));
 function listCard(item){const a=item.attributes||item;const name=a.canonicalTitle||a.titles?.en||a.name||'Аниме';const poster=a.posterImage?.medium||'';return `<article class="anime"><div class="poster" style="background:#171c2b ${poster?`url('${escapeHtml(poster)}') center/cover no-repeat`:''}">${poster?'':'🎬'}</div><div class="anime-info"><b>${escapeHtml(name)}</b><span>${escapeHtml(a.startDate?.slice(0,4)||'')}</span></div><div style="padding:0 12px 12px"><button class="chip removeItem" data-id="${escapeHtml(item.id)}">Убрать</button></div></article>`}
 function renderMyList(){const data=readLists();const arr=data[activeList]||[];document.getElementById('myGrid').innerHTML=arr.map(listCard).join('');document.getElementById('myEmpty').style.display=arr.length?'none':'block';}
-function addToList(key,item){if(!item)return;const d=readLists();d[key]=d[key]||[];d[key]=[item,...d[key].filter(x=>x.id!==item.id)].slice(0,300);saveLists(d);renderMyList();}
+function renderHistoryRecommendations(){
+ const host=document.getElementById('historyRecommendations'),empty=document.getElementById('historyRecommendationsEmpty');if(!host||!empty)return;
+ const history=readLists().history||[],watchedIds=new Set(history.map(x=>String(x.id)));
+ const watched=history.map(x=>titles.find(t=>String(t.id)===String(x.id))||x).filter(Boolean);
+ if(!titles.length||!watched.length){host.innerHTML='';empty.style.display='block';return;}
+ const weights=new Map();watched.forEach(item=>(item.genres||[]).forEach(g=>{const k=normalizeGenre(g);if(k)weights.set(k,(weights.get(k)||0)+1)}));
+ const scored=titles.filter(x=>!watchedIds.has(String(x.id))).map(item=>({item,score:(item.genres||[]).reduce((n,g)=>n+(weights.get(normalizeGenre(g))||0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||Number(b.item.attributes?.score||0)-Number(a.item.attributes?.score||0)).slice(0,12);
+ host.innerHTML=scored.map(({item})=>{const a=item.attributes||{},name=a.canonicalTitle||a.titles?.en||'Аниме',poster=a.posterImage?.large||a.posterImage?.medium||'',genres=(item.genres||[]).slice(0,2).join(' · ');return '<article class="anime history-recommendation" data-id="'+escapeHtml(item.id)+'"><div class="poster" style="background:#171c2b '+(poster?"url('"+escapeHtml(poster)+"') center/cover no-repeat":'')+'">'+(poster?'':'🎬')+'</div><div class="anime-info"><b>'+escapeHtml(name)+'</b><span>'+escapeHtml(genres||'Похоже на просмотренное тобой')+'</span><span class="anime-rating">✦ По твоим интересам</span></div></article>'}).join('');
+ empty.style.display=scored.length?'none':'block';if(!scored.length)empty.textContent='Пока не нашли похожие тайтлы. Добавь ещё несколько аниме в историю просмотра.';
+}
+function addToList(key,item){if(!item)return;const d=readLists();d[key]=d[key]||[];d[key]=[item,...d[key].filter(x=>x.id!==item.id)].slice(0,300);saveLists(d);renderMyList();if(key==='history')renderHistoryRecommendations();}
 document.querySelectorAll('[data-list]').forEach(b=>b.addEventListener('click',()=>{document.querySelector('[data-list].active')?.classList.remove('active');b.classList.add('active');activeList=b.dataset.list;renderMyList()}));
+document.getElementById('historyRecommendations').addEventListener('click',e=>{const card=e.target.closest('.history-recommendation');if(!card)return;const item=titles.find(x=>String(x.id)===card.dataset.id);if(item){addToList('history',item);openAnimeDetails(item);}});
 document.getElementById('myGrid').addEventListener('click',e=>{const b=e.target.closest('.removeItem');if(!b)return;const d=readLists();d[activeList]=(d[activeList]||[]).filter(x=>x.id!==b.dataset.id);saveLists(d);renderMyList()});
 document.getElementById('favBtn').onclick=()=>addToList('favorites',selected);
 document.getElementById('laterBtn').onclick=()=>addToList('later',selected);
 grid.addEventListener('click',e=>{const card=e.target.closest('.anime');if(!card)return;const item=titles.find(x=>x.id===card.dataset.id);if(item)addToList('history',item);});
-renderMyList();
+renderMyList();renderHistoryRecommendations();
 const accountPanel=document.getElementById('account');
 document.getElementById('accountBtn').onclick=()=>showPage('profile');
 document.getElementById('closeAccount').onclick=()=>showPage('catalog');
@@ -990,13 +986,4 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
  </div>
 </div>
 
-
-/* SoneePlay custom cyber-runner emblem */
-.logo i{display:none!important}.logo-emblem{display:block;width:40px;height:40px;flex:0 0 40px;object-fit:contain;filter:drop-shadow(0 0 9px #ff315566)}
-@media(max-width:520px){.logo-emblem{width:34px;height:34px;flex-basis:34px}}
-
-/* SoneePlay wordmark only — no emblem or dash */
-.top .logo{display:flex!important;align-items:center!important;gap:0!important;transform:none!important;white-space:nowrap!important;line-height:1.15!important;font-family:'Permanent Marker','Trebuchet MS',cursive!important;font-size:clamp(27px,3vw,35px)!important;font-weight:400!important;letter-spacing:.1px!important;color:#fff8ff!important;text-shadow:1px 2px 0 #76215f,0 0 7px rgba(255,65,205,.72),0 0 17px rgba(255,38,202,.38)!important}
-.top .logo span{display:inline-block!important;color:#ff82df!important;text-shadow:1px 2px 0 #54204f,0 0 7px rgba(255,39,199,.72),0 0 16px rgba(255,39,199,.42)!important;transform:none!important}
-.top .logo i,.top .logo-emblem{display:none!important;width:0!important;height:0!important;margin:0!important}
-@media(max-width:520px){.top .logo{font-size:25px!important}}
+<style id="soneeplay-cleanup">.hero-art,.tiger-mask,.hero-art-label,.tiger-caption{display:none!important}.hero{grid-template-columns:minmax(0,1fr)!important}.hero>div:first-child{max-width:900px}#historyRecommendations{margin-top:18px}#historyRecommendations .anime{cursor:pointer}</style>
