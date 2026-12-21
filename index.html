@@ -304,7 +304,7 @@ body::after{
 </head>
 <body>
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
-<header class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sideMenu"><span></span><span></span><span></span></button><a class="logo" href="#discover" data-page="home" aria-label="SoneePlay — главная страница">Sonee<span>Play</span></a><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#upcoming" data-page="upcoming">Скоро</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a></nav><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть профиль" title="Мой профиль"><span class="header-avatar" id="headerAvatar"><span aria-hidden="true">✦</span></span><span class="header-nickname" id="headerNickname">Аниме-фанат</span></button></header>
+<header class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sideMenu"><span></span><span></span><span></span></button><a class="logo" href="#discover" data-page="home" aria-label="SoneePlay — главная страница">Sonee<span>Play</span></a><button class="header-notifications" id="headerNotifications" type="button" aria-label="Уведомления" title="Уведомления"><span aria-hidden="true">♧</span><em id="headerNotificationCount" hidden>0</em></button><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#upcoming" data-page="upcoming">Скоро</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a></nav><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть профиль" title="Мой профиль"><span class="header-avatar" id="headerAvatar"><span aria-hidden="true">✦</span></span><span class="header-nickname" id="headerNickname">Аниме-фанат</span></button></header>
 <div class="menu-backdrop" id="menuBackdrop" hidden></div>
 <aside class="side-menu" id="sideMenu" aria-hidden="true">
  <div class="side-menu-head"><div class="side-menu-brand">Sonee<span>Play</span></div><button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button></div>
@@ -452,7 +452,7 @@ function render(){
    const genres=(x.genres||[]).slice(0,2).join(' · ');
    const score=Number(a.score||0);
    const rating=score>0?`<span class="anime-rating" title="Оценка Shikimori"><i>★</i> ${score.toFixed(2)}</span>`:'<span class="anime-rating unrated">Нет оценки</span>';
-   return `<article class="anime" data-id="${x.id}"><div class="poster" style="background:#171c2b url('${escapeHtml(poster)}') center/cover no-repeat"><small>${escapeHtml(a.status||'Аниме')}</small>${poster?'': '🎬'}</div><div class="anime-info"><b>${escapeHtml(name)}</b><span>${escapeHtml(year)} · ${escapeHtml(genres||'Аниме')}</span>${rating}</div></article>`;
+   return `<article class="anime" data-id="${x.id}"><div class="poster" style="background:#171c2b url('${escapeHtml(poster)}') center/cover no-repeat"><small>${escapeHtml(a.status||'Аниме')}</small>${poster?'': '🎬'}</div><div class="anime-info"><b>${escapeHtml(name)}</b><span>${escapeHtml(year)} · ${escapeHtml(genres||'Аниме')}</span>${rating}</div><div class="anime-card-actions"><button type="button" class="chip catalog-later" data-later-id="${escapeHtml(x.id)}">◷ Смотреть позже</button></div></article>`;
  }).join('');
  document.getElementById('empty').style.display=arr.length?'none':'block';
  document.getElementById('count').textContent=`${arr.length} тайтлов · каталог Shikimori`;
@@ -605,6 +605,7 @@ async function openAnimeDetails(item){
 animeModal.addEventListener('click',e=>{if(e.target===animeModal)closeAnimeModal();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!animeModal.hidden)closeAnimeModal();});
 grid.addEventListener('click',e=>{
+ const laterButton=e.target.closest('[data-later-id]');if(laterButton){e.stopPropagation();const laterItem=currentItems.find(x=>String(x.id)===laterButton.dataset.laterId)||titles.find(x=>String(x.id)===laterButton.dataset.laterId);if(laterItem){addToList('later',laterItem);laterButton.textContent='✓ Сохранено';laterButton.disabled=true;}return;}
  const card=e.target.closest('.anime');if(!card)return;
  const item=currentItems.find(x=>x.id===card.dataset.id)||titles.find(x=>x.id===card.dataset.id);
  if(item){const a=item.attributes||item;addNotification('activity','Ты открыл аниме: '+(a.canonicalTitle||a.titles?.en||'Аниме'),'Карточка тайтла добавлена в историю активности.','opened-'+item.id+'-'+new Date().toISOString().slice(0,10));}
@@ -687,11 +688,13 @@ function addNotification(type,title,message,uniqueKey){
 function renderNotifications(){
  const host=document.getElementById('notificationList');if(!host)return;
  const items=readNotifications(),unread=items.filter(x=>!x.read).length;
- host.innerHTML=items.map(item=>'<article class="notification-item '+(item.read?'':'unread')+'"><div class="notification-icon">'+(item.type==='release'?'◷':item.type==='watch'?'▶':item.type==='account'?'✦':'•')+'</div><div class="notification-copy"><b>'+escapeHtml(item.title)+'</b><p>'+escapeHtml(item.message)+'</p><time>'+escapeHtml(new Date(item.createdAt).toLocaleString('ru-RU'))+'</time></div></article>').join('');
+ host.innerHTML=items.map(item=>'<article class="notification-item '+(item.read?'':'unread')+'" data-notification-id="'+escapeHtml(item.id)+'"><div class="notification-icon">'+(item.type==='release'?'◷':item.type==='watch'?'▶':item.type==='account'?'✦':'•')+'</div><div class="notification-copy"><b>'+escapeHtml(item.title)+'</b><p>'+escapeHtml(item.message)+'</p><time>'+escapeHtml(new Date(item.createdAt).toLocaleString('ru-RU'))+'</time></div><button class="notification-dismiss" type="button" data-dismiss-notification="'+escapeHtml(item.id)+'" aria-label="Отметить уведомление как прочитанное" title="Отметить как прочитанное">×</button></article>').join('');
  document.getElementById('notificationEmpty').hidden=items.length>0;
- const badge=document.getElementById('menuNotificationCount');badge.textContent=unread>99?'99+':String(unread);badge.hidden=!unread;
+ const badge=document.getElementById('menuNotificationCount');badge.textContent=unread>99?'99+':String(unread);badge.hidden=!unread;const headerBadge=document.getElementById('headerNotificationCount');if(headerBadge){headerBadge.textContent=unread>99?'99+':String(unread);headerBadge.hidden=!unread;}
 }
 document.getElementById('markNotificationsRead').addEventListener('click',()=>{saveNotifications(readNotifications().map(x=>({...x,read:true})))});
+document.getElementById('notificationList').addEventListener('click',e=>{const btn=e.target.closest('[data-dismiss-notification]');if(!btn)return;const id=btn.dataset.dismissNotification;saveNotifications(readNotifications().map(x=>x.id===id?{...x,read:true}:x));});
+document.getElementById('headerNotifications').addEventListener('click',()=>showPage('notifications'));
 function syncUpcomingNotifications(items){
  const now=new Date(),limit=new Date(now.getTime()+30*86400000);
  items.filter(item=>item.aired?.from).map(item=>({item,date:new Date(item.aired.from)})).filter(x=>!Number.isNaN(x.date.getTime())&&x.date>=new Date(now.toDateString())&&x.date<=limit).sort((a,b)=>a.date-b.date).slice(0,8).forEach(({item,date})=>{
@@ -1099,6 +1102,22 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 .account-toast b,.account-toast small{display:block}.account-toast b{font-size:14px}.account-toast small{margin-top:3px;color:#c8bfd2;font-size:12px;line-height:1.4}
 .account-toast button{margin-left:auto;border:0;background:transparent;color:#cfc5d6;font-size:22px;cursor:pointer}
 @media(max-width:520px){.account-toast{right:12px;top:12px}}
+
+/* Header notifications and independent watch-later actions */
+.header-notifications{position:relative;display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;margin-left:4px;border:1px solid #35e7ff66;border-radius:14px;background:linear-gradient(145deg,#142638,#211632);color:#eafaff;font-size:23px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.header-notifications:hover{transform:translateY(-2px);border-color:#b7ff35;box-shadow:0 0 18px #35e7ff44}
+.header-notifications em{position:absolute;right:-6px;top:-7px;min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border-radius:12px;background:#ff3d9b;color:#fff;font:800 10px/1 Arial;font-style:normal;border:2px solid #101827}
+.header-notifications em[hidden]{display:none}
+.notification-dismiss{flex:0 0 30px;width:30px;height:30px;border:1px solid #435166;border-radius:9px;background:#172235;color:#b8c7d8;font-size:21px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.notification-dismiss:hover{background:#3a2034;border-color:#ff72bd;color:#fff}
+.notification-item{animation:notification-arrive .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes notification-arrive{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.account-toast{transition:opacity .32s ease,transform .42s cubic-bezier(.2,.85,.2,1);transform:translate3d(0,-24px,0) scale(.96)}
+.account-toast.visible{transform:translate3d(0,0,0) scale(1)}
+.anime-card-actions{padding:0 12px 12px;display:flex;justify-content:flex-start}
+.anime-card-actions .catalog-later{width:100%;min-height:35px}
+@media(max-width:850px){.top .header-notifications{order:2;margin-left:auto}.top .profile-entry{order:3}.top .logo{margin-right:0}}
+@media(max-width:520px){.header-notifications{width:35px;height:35px;flex-basis:35px;font-size:20px}.top{gap:7px}.header-nickname{max-width:75px}}
 </style>
 <style id="soneeplay-cleanup">.hero-art,.tiger-mask,.hero-art-label,.tiger-caption{display:none!important}.hero{grid-template-columns:minmax(0,1fr)!important}.hero>div:first-child{max-width:900px}#historyRecommendations{margin-top:18px}#historyRecommendations .anime{cursor:pointer}</style>
 
