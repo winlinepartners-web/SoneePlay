@@ -607,7 +607,7 @@ grid.addEventListener('click',e=>{
  if(item){const a=item.attributes||item;addNotification('activity','Ты открыл аниме: '+(a.canonicalTitle||a.titles?.en||'Аниме'),'Карточка тайтла добавлена в историю активности.','opened-'+item.id+'-'+new Date().toISOString().slice(0,10));}
  openAnimeDetails(item);
 });
-const v=document.getElementById('video');v.addEventListener('play',()=>{if(selected){const a=selected.attributes||selected;addNotification('watch','Ты начал просмотр: '+(a.canonicalTitle||a.titles?.en||a.name||'Аниме'),'Приятного просмотра!','watch-'+selected.id+'-'+new Date().toISOString().slice(0,10));}});document.getElementById('play').onclick=()=>v.paused?v.play():v.pause();document.getElementById('fullscreen').onclick=()=>v.requestFullscreen?.();
+const v=document.getElementById('video');v.addEventListener('play',()=>{if(selected){const a=selected.attributes||selected;addToList('history',selected);addNotification('watch','Ты начал просмотр: '+(a.canonicalTitle||a.titles?.en||a.name||'Аниме'),'Приятного просмотра!','watch-'+selected.id+'-'+new Date().toISOString().slice(0,10));}});document.getElementById('play').onclick=()=>v.paused?v.play():v.pause();document.getElementById('fullscreen').onclick=()=>v.requestFullscreen?.();
 document.getElementById('loadStream').onclick=()=>{
  const url=document.getElementById('streamUrl').value.trim();
  if(!/^https:\/\/.+/i.test(url)){alert('Укажи безопасный HTTPS-адрес лицензированного видео.');return;}
@@ -634,11 +634,11 @@ function renderHistoryRecommendations(){
 }
 function addToList(key,item){if(!item)return;const d=readLists();d[key]=d[key]||[];d[key]=[item,...d[key].filter(x=>x.id!==item.id)].slice(0,300);saveLists(d);renderMyList();if(key==='history')renderHistoryRecommendations();}
 document.querySelectorAll('[data-list]').forEach(b=>b.addEventListener('click',()=>{document.querySelector('[data-list].active')?.classList.remove('active');b.classList.add('active');activeList=b.dataset.list;renderMyList()}));
-document.getElementById('historyRecommendations').addEventListener('click',e=>{const card=e.target.closest('.history-recommendation');if(!card)return;const item=titles.find(x=>String(x.id)===card.dataset.id);if(item){addToList('history',item);openAnimeDetails(item);}});
+document.getElementById('historyRecommendations').addEventListener('click',e=>{const card=e.target.closest('.history-recommendation');if(!card)return;const item=titles.find(x=>String(x.id)===card.dataset.id);if(item)openAnimeDetails(item);});
 document.getElementById('myGrid').addEventListener('click',e=>{const b=e.target.closest('.removeItem');if(!b)return;const d=readLists();d[activeList]=(d[activeList]||[]).filter(x=>x.id!==b.dataset.id);saveLists(d);renderMyList()});
 document.getElementById('favBtn').onclick=()=>addToList('favorites',selected);
 document.getElementById('laterBtn').onclick=()=>addToList('later',selected);
-grid.addEventListener('click',e=>{const card=e.target.closest('.anime');if(!card)return;const item=titles.find(x=>x.id===card.dataset.id);if(item)addToList('history',item);});
+
 renderMyList();renderHistoryRecommendations();
 const accountPanel=document.getElementById('account');
 document.getElementById('accountBtn').onclick=()=>showPage('profile');
