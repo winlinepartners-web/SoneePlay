@@ -881,7 +881,7 @@ function updateAuthUI(session,eventType='INITIAL_SESSION'){
  document.getElementById('accountBtn').setAttribute('aria-label',signed?'Открыть профиль':'Создать профиль');
  document.getElementById('signOut').style.display=signed?'inline-block':'none';
  document.getElementById('accountGoogle').style.display=signed?'none':'inline-flex';
- document.getElementById('userStatus').textContent=signed?'Вход выполнен: '+session.user.email:'Гостевой режим';
+ document.getElementById('userStatus').textContent=signed?'Твоя личная библиотека':'Гостевой режим';
  if(signed){
   document.body.classList.add('app-authenticated');document.body.classList.remove('auth-mode');loadProfile(session.user);
   const savedMeta=session.user.user_metadata||{},savedLocal=(()=>{try{return JSON.parse(localStorage.getItem('sonee_profile_'+session.user.id)||'{}')}catch{return {}}})();
