@@ -367,7 +367,7 @@ body::after{
    <div class="profile-label">Своя аватарка</div>
    <label class="avatar-upload" for="customAvatarInput"><span>＋</span><span><b>Загрузить изображение</b><small>Квадрат 512×512 px, JPG / PNG / WEBP, до 2 МБ</small></span></label>
    <input id="customAvatarInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-   <div class="profile-actions"><button class="primary" id="saveProfileBtn" type="button">Создать профиль</button><button class="secondary" id="resetAvatarBtn" type="button">Сбросить аватар</button></div>
+   <div class="profile-actions"><button class="primary" id="saveProfileBtn" type="button">Создать профиль</button><button class="secondary" id="resetAvatarBtn" type="button">Сбросить аватар</button><button class="secondary" id="profileSignOut" type="button" style="display:none;border-color:#a94b60;color:#ff9aaa">Выйти из аккаунта</button></div>
    <p class="profile-help" id="profileMessage">Можно менять никнейм и аватар в любое время.</p>
   </div>
  </div>
@@ -880,6 +880,7 @@ function updateAuthUI(session,eventType='INITIAL_SESSION'){
  else if(signed&&eventType==='SIGNED_IN')addNotification('account','Добро пожаловать в SoneePlay','Ты успешно вошёл в свой аккаунт.','signin-'+session.user.id+'-'+new Date().toISOString().slice(0,10));
  document.getElementById('accountBtn').setAttribute('aria-label',signed?'Открыть профиль':'Создать профиль');
  document.getElementById('signOut').style.display=signed?'inline-block':'none';
+  document.getElementById('profileSignOut').style.display=signed?'inline-flex':'none';
  document.getElementById('accountGoogle').style.display=signed?'none':'inline-flex';
  document.getElementById('userStatus').textContent=signed?'Твоя личная библиотека':'Гостевой режим';
  if(signed){
@@ -1069,7 +1070,9 @@ async function signInWithGoogle(){
   if(error){hideAuthLoading();setAuthMessage('Не удалось начать вход через Google: '+error.message,'error');}
  }catch(err){hideAuthLoading();setAuthMessage('Ошибка входа через Google: '+(err.message||String(err)),'error');}
 }
-document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;try{const {error}=await supabaseClient.auth.signOut();if(error)throw error;document.body.classList.remove('auth-mode');updateAuthUI(null);setAuthMessage('Ты вышел из аккаунта.');}catch(err){setAuthMessage('Не удалось выйти: '+err.message,'error');}};
+const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=await supabaseClient.auth.signOut();if(error)throw error;document.body.classList.remove('auth-mode');updateAuthUI(null);setAuthMessage('Ты вышел из аккаунта.');profileNotice('Ты вышел из аккаунта.','success');}catch(err){setAuthMessage('Не удалось выйти: '+err.message,'error');profileNotice('Не удалось выйти: '+err.message,'error');}};
+ document.getElementById('signOut').onclick=signOutFromAccount;
+ document.getElementById('profileSignOut').onclick=signOutFromAccount;
 </script>
 <div class="auth-loading" id="authLoading" role="status" aria-live="assertive" aria-hidden="true">
  <div class="auth-loading-card">
