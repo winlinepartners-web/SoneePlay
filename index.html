@@ -694,8 +694,8 @@ function showNotificationPopup(item){
  if(!item)return;
  let popup=document.getElementById('notificationPopup');
  if(!popup){popup=document.createElement('div');popup.id='notificationPopup';popup.className='notification-popup';popup.setAttribute('role','status');popup.setAttribute('aria-live','polite');document.body.appendChild(popup);}
- popup.innerHTML='<span class="notification-popup-icon">'+(item.type==='release'?'◷':item.type==='watch'?'▶':item.type==='account'?'✦':'•')+'</span><span class="notification-popup-copy"><b>'+escapeHtml(item.title)+'</b><small>'+escapeHtml(item.message)+'</small></span><button type="button" class="notification-popup-hide" aria-label="Скрыть уведомление">×</button>';
- popup.classList.add('visible');popup.querySelector('button').onclick=()=>{popup.classList.remove('visible');clearTimeout(window.soneeNotificationPopupTimer)};
+ popup.innerHTML='<span class="notification-popup-icon">'+(item.type==='release'?'◷':item.type==='watch'?'▶':item.type==='account'?'✦':'•')+'</span><span class="notification-popup-copy"><b>'+escapeHtml(item.title)+'</b><small>'+escapeHtml(item.message)+'</small></span><button type="button" class="notification-popup-hide" aria-label="Удалить уведомление">×</button>';
+ popup.dataset.notificationId=item.id;popup.classList.add('visible');popup.querySelector('button').onclick=()=>{const id=popup.dataset.notificationId;popup.classList.remove('visible');clearTimeout(window.soneeNotificationPopupTimer);if(id)saveNotifications(readNotifications().filter(x=>x.id!==id));};
  clearTimeout(window.soneeNotificationPopupTimer);window.soneeNotificationPopupTimer=setTimeout(()=>popup.classList.remove('visible'),7000);
 }
 function renderNotifications(){
@@ -926,7 +926,7 @@ function updateAuthUI(session,eventType='INITIAL_SESSION'){
  document.getElementById('accountBtn').setAttribute('aria-label',signed?'Открыть профиль':'Создать профиль');
  document.getElementById('signOut').style.display=signed?'inline-block':'none';
  document.getElementById('accountGoogle').style.display=signed?'none':'inline-flex';
- document.getElementById('userStatus').textContent=signed?'Вход выполнен: '+session.user.email:'Гостевой режим';
+ document.getElementById('userStatus').textContent=signed?'Твоя личная библиотека':'Гостевой режим · списки на этом устройстве';
  if(signed){
   document.body.classList.add('app-authenticated');document.body.classList.remove('auth-mode');loadProfile(session.user);
   const savedMeta=session.user.user_metadata||{},savedLocal=(()=>{try{return JSON.parse(localStorage.getItem('sonee_profile_'+session.user.id)||'{}')}catch{return {}}})();
