@@ -1453,3 +1453,21 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 }
 </style>
 
+
+<style id="soneeplay-desktop-notification-left-of-avatar">
+/* На ПК уведомления стоят слева от аватарки; отменяем прежний сдвиг вправо */
+@media(min-width:851px){
+  .top>.header-notifications{
+    transform:none!important;
+    margin-right:8px!important;
+    position:relative!important;
+    z-index:4!important;
+  }
+  .top>.header-notifications:hover{transform:translateY(-2px)!important}
+  .top>.profile-entry{
+    transform:none!important;
+    position:relative!important;
+    z-index:5!important;
+  }
+}
+</style>
