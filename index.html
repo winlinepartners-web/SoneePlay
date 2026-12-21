@@ -870,6 +870,7 @@ function showAccountToast(title,message){
  toast.classList.add('visible');toast.querySelector('button').onclick=()=>toast.classList.remove('visible');
  clearTimeout(window.soneeToastTimer);window.soneeToastTimer=setTimeout(()=>toast.classList.remove('visible'),6500);
 }
+function getPageFromHash(){const key=(location.hash||'').replace(/^#/,'').split('?')[0];const allowed=['home','catalog','upcoming','notifications','library','player','profile','settings','advertising','account'];if(key==='discover')return 'home';if(key==='myspace')return 'library';return allowed.includes(key)?key:null;}
 function updateAuthUI(session,eventType='INITIAL_SESSION'){
  const signed=!!session;
  window.soneeNotificationUserId=signed?session.user.id:'guest';
@@ -886,7 +887,7 @@ function updateAuthUI(session,eventType='INITIAL_SESSION'){
   const savedMeta=session.user.user_metadata||{},savedLocal=(()=>{try{return JSON.parse(localStorage.getItem('sonee_profile_'+session.user.id)||'{}')}catch{return {}}})();
   const profileReady=savedMeta.profile_setup_complete===true||savedLocal.setupComplete===true;
   if(!profileReady){document.body.classList.add('profile-onboarding');document.querySelector('#profile .section-head h2').textContent='Создай свой профиль';document.querySelector('#profile .section-head .muted').textContent='Выбери аватарку и никнейм — это займёт минуту';document.getElementById('saveProfileBtn').textContent='Создать профиль';showPage('profile');profileNotice('Добро пожаловать! Выбери аватарку, придумай никнейм и нажми «Создать профиль».','success');}
-  else{document.body.classList.remove('profile-onboarding');document.querySelector('#profile .section-head h2').textContent='Мой профиль';document.querySelector('#profile .section-head .muted').textContent='Твоя персональная страница SoneePlay';document.getElementById('saveProfileBtn').textContent='Сохранить профиль';showPage('catalog');}
+  else{document.body.classList.remove('profile-onboarding');document.querySelector('#profile .section-head h2').textContent='Мой профиль';document.querySelector('#profile .section-head .muted').textContent='Твоя персональная страница SoneePlay';document.getElementById('saveProfileBtn').textContent='Сохранить профиль';showPage(eventType==='INITIAL_SESSION'?(getPageFromHash()||'catalog'):'catalog');}
  }else{loadProfile(null);document.body.classList.remove('app-authenticated','profile-onboarding');if(document.body.classList.contains('auth-mode')){}else document.getElementById('welcomeScreen').hidden=false;}
 }
 function initSupabase(){
@@ -1095,3 +1096,22 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
 @media(max-width:520px){.account-toast{right:12px;top:12px}}
 </style>
 <style id="soneeplay-cleanup">.hero-art,.tiger-mask,.hero-art-label,.tiger-caption{display:none!important}.hero{grid-template-columns:minmax(0,1fr)!important}.hero>div:first-child{max-width:900px}#historyRecommendations{margin-top:18px}#historyRecommendations .anime{cursor:pointer}</style>
+
+<style id="soneeplay-neon-navigation">
+/* Единый неоновый стиль названия и навигации */
+.top .logo,.side-menu-brand{color:#fff4ff;text-shadow:0 0 7px #ff28c8aa,0 0 18px #ff28c855,0 0 30px #36eaff22;letter-spacing:.5px}
+.top .logo span,.side-menu-brand span{color:#36eaff;text-shadow:0 0 7px #36eaff,0 0 17px #36eaffaa,0 0 28px #ff28c855}
+.top nav{gap:8px;align-items:center}
+.top nav a{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid #632b7966;border-radius:11px;background:linear-gradient(135deg,#ff28c80d,#36eaff0a);color:#d9c8e7;font-size:13px;font-weight:750;letter-spacing:.15px;transition:color .2s,border-color .2s,background .2s,box-shadow .2s,text-shadow .2s}
+.top nav a:hover,.top nav a.active{color:#fff;border-color:#ff28c8aa;background:linear-gradient(120deg,#ff28c825,#36eaff18);box-shadow:0 0 9px #ff28c833,inset 0 0 12px #36eaff0d;text-shadow:0 0 9px #ff8bd8}
+.top nav a.active:after{content:"";position:absolute;left:18%;right:18%;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,#ff28c8,#36eaff);box-shadow:0 0 9px #36eaff}
+.side-menu-links a{border:1px solid #632b7944;background:linear-gradient(110deg,#ff28c807,#36eaff06);box-shadow:inset 0 0 14px #ff28c805}
+.side-menu-links a span{color:#ff72d8;text-shadow:0 0 10px #ff28c899}
+.side-menu-links a:hover,.side-menu-links a.active{border-color:#ff28c899;background:linear-gradient(110deg,#ff28c826,#36eaff16);box-shadow:0 0 16px #ff28c822,inset 0 0 16px #36eaff0c;color:#fff;text-shadow:0 0 9px #ff8bd8}
+.side-menu-links a.active span,.side-menu-links a:hover span{color:#36eaff;text-shadow:0 0 12px #36eaff}
+@media(max-width:1100px){.top nav{gap:5px}.top nav a{padding:8px 9px;font-size:12px}}
+@media(max-width:850px){.top nav{display:none!important}}
+</style>
+<script id="soneeplay-restore-navigation">
+(()=>{const page=getPageFromHash();if(!location.hash)history.replaceState(null,'','#discover');if(page&&!document.body.classList.contains('profile-onboarding'))showPage(page);})();
+</script>
