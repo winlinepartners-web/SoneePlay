@@ -778,7 +778,9 @@ function openAuth(){document.body.classList.add('auth-mode');document.getElement
 function updateAuthUI(session,eventType='INITIAL_SESSION'){
  const signed=!!session;
  window.soneeNotificationUserId=signed?session.user.id:'guest';
- if(signed&&eventType==='SIGNED_UP')addNotification('account','Вы зарегистрировались в SoneePlay','Добро пожаловать! Твой профиль создан.','signup-'+session.user.id);
+ const createdAt=signed?Date.parse(session.user.created_at||''):NaN;
+ const newlyCreated=eventType==='SIGNED_UP'||(eventType==='SIGNED_IN'&&Number.isFinite(createdAt)&&Date.now()-createdAt<10*60*1000);
+ if(signed&&newlyCreated)addNotification('account','Вы зарегистрировались в SoneePlay','Добро пожаловать! Твой профиль создан.','signup-'+session.user.id);
  else if(signed&&eventType==='SIGNED_IN')addNotification('account','Добро пожаловать в SoneePlay','Ты успешно вошёл в свой аккаунт.','signin-'+session.user.id+'-'+new Date().toISOString().slice(0,10));
  document.getElementById('accountBtn').setAttribute('aria-label',signed?'Открыть профиль':'Создать профиль');
  document.getElementById('signOut').style.display=signed?'inline-block':'none';
