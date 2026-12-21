@@ -685,12 +685,22 @@ function addNotification(type,title,message,uniqueKey){
  items.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),type,title,message,createdAt:new Date().toISOString(),read:false,key:uniqueKey||''});
  saveNotifications(items);
 }
+let headerNotificationBadgeTimer=null;
 function renderNotifications(){
  const host=document.getElementById('notificationList');if(!host)return;
- const items=readNotifications(),unread=items.filter(x=>!x.read).length;
+ const items=readNotifications(),unreadItems=items.filter(x=>!x.read),unread=unreadItems.length;
  host.innerHTML=items.map(item=>'<article class="notification-item '+(item.read?'':'unread')+'" data-notification-id="'+escapeHtml(item.id)+'"><div class="notification-icon">'+(item.type==='release'?'◷':item.type==='watch'?'▶':item.type==='account'?'✦':'•')+'</div><div class="notification-copy"><b>'+escapeHtml(item.title)+'</b><p>'+escapeHtml(item.message)+'</p><time>'+escapeHtml(new Date(item.createdAt).toLocaleString('ru-RU'))+'</time></div><button class="notification-dismiss" type="button" data-delete-notification="'+escapeHtml(item.id)+'" aria-label="Удалить уведомление" title="Удалить уведомление">⌫</button></article>').join('');
  document.getElementById('notificationEmpty').hidden=items.length>0;
- const badge=document.getElementById('menuNotificationCount');badge.textContent=unread>99?'99+':String(unread);badge.hidden=!unread;const headerBadge=document.getElementById('headerNotificationCount');if(headerBadge){headerBadge.textContent=unread>99?'99+':String(unread);headerBadge.hidden=!unread;}
+ const badge=document.getElementById('menuNotificationCount');badge.textContent=unread>99?'99+':String(unread);badge.hidden=!unread;
+ const headerBadge=document.getElementById('headerNotificationCount');
+ if(headerBadge){
+  if(headerNotificationBadgeTimer)clearTimeout(headerNotificationBadgeTimer);
+  const newestUnreadAt=unreadItems.reduce((latest,item)=>Math.max(latest,Date.parse(item.createdAt)||0),0);
+  const remaining=10000-(Date.now()-newestUnreadAt);
+  headerBadge.textContent=unread>99?'99+':String(unread);
+  headerBadge.hidden=!unread||remaining<=0;
+  if(!headerBadge.hidden)headerNotificationBadgeTimer=setTimeout(()=>{headerBadge.hidden=true;headerNotificationBadgeTimer=null;},remaining);
+ }
 }
 document.getElementById('markNotificationsRead').addEventListener('click',()=>{saveNotifications(readNotifications().map(x=>({...x,read:true})))});
 document.getElementById('notificationsBack').addEventListener('click',()=>showPage('home'));
