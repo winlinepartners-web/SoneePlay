@@ -682,7 +682,7 @@ function avatarMarkup(value){
  const character=avatarCatalog.find(x=>x.id===legacy);
  if(character){
   const url=avatarImages[character.id];
-  return url?'<img alt="'+character.name+'" loading="eager" decoding="async" referrerpolicy="no-referrer" src="'+url+'">':'<span class="avatar-loading" title="'+character.name+'">✦</span>';
+  return url?'<img alt="'+character.name+'" loading="eager" decoding="async" referrerpolicy="no-referrer" src="'+url+'" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'avatar-loading\',textContent:'+JSON.stringify(character.name.trim().charAt(0).toUpperCase())+'}))">':'<span class="avatar-loading" title="'+character.name+'">'+character.name.trim().charAt(0).toUpperCase()+'</span>';
  }
  return '<span aria-hidden="true">✦</span>';
 }
