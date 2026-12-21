@@ -907,7 +907,7 @@ function updateAuthUI(session,eventType='INITIAL_SESSION'){
   const profileReady=savedMeta.profile_setup_complete===true||savedLocal.setupComplete===true;
   if(!profileReady){document.body.classList.add('profile-onboarding');document.querySelector('#profile .section-head h2').textContent='Создай свой профиль';document.querySelector('#profile .section-head .muted').textContent='Выбери аватарку и никнейм — это займёт минуту';document.getElementById('saveProfileBtn').textContent='Создать профиль';showPage('profile');profileNotice('Добро пожаловать! Выбери аватарку, придумай никнейм и нажми «Создать профиль».','success');}
   else{document.body.classList.remove('profile-onboarding');document.querySelector('#profile .section-head h2').textContent='Мой профиль';document.querySelector('#profile .section-head .muted').textContent='Твоя персональная страница SoneePlay';document.getElementById('saveProfileBtn').textContent='Сохранить профиль';showPage(eventType==='INITIAL_SESSION'?(getPageFromHash()||'catalog'):'catalog');}
- }else{loadProfile(null);document.body.classList.remove('app-authenticated','profile-onboarding');if(document.body.classList.contains('auth-mode')){}else document.getElementById('welcomeScreen').hidden=false;}
+ }else{loadProfile(null);document.body.classList.add('app-authenticated');document.body.classList.remove('auth-mode','profile-onboarding');document.getElementById('welcomeScreen').hidden=true;}
 }
 function initSupabase(){
  if(!window.supabase?.createClient){setAuthMessage('Не загрузилась библиотека Supabase. Проверь интернет или открой сайт через хостинг, затем обнови страницу.','error');return;}
