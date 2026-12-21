@@ -1351,3 +1351,19 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 .notifications-actions .danger:hover{background:#542438;border-color:#ff668f;color:#fff}
 @media(max-width:600px){.notifications-actions{width:100%;justify-content:flex-start}.notifications-actions .chip{font-size:11px;padding:8px 10px}}
 </style>
+
+
+<style id="soneeplay-notification-avatar-micro-gap">
+/* Визуально придвигаем кнопку уведомлений к аватару, не сдвигая профиль */
+.top>.header-notifications{transform:translateX(15px)!important;z-index:2!important}
+.top>.header-notifications:hover{transform:translate(15px,-2px)!important}
+.top>.profile-entry{position:relative!important;z-index:1!important}
+@media(max-width:850px){
+ .top>.header-notifications{transform:translateX(8px)!important}
+ .top>.header-notifications:hover{transform:translate(8px,-2px)!important}
+}
+@media(max-width:420px){
+ .top>.header-notifications{transform:translateX(6px)!important}
+ .top>.header-notifications:hover{transform:translate(6px,-2px)!important}
+}
+</style>
