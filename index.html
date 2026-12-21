@@ -1367,3 +1367,30 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  .top>.header-notifications:hover{transform:translate(6px,-2px)!important}
 }
 </style>
+
+
+<style id="soneeplay-header-final-spacing">
+/* Максимально сближаем уведомления с профилем на всех размерах экрана */
+.top>.header-notifications{transform:translateX(25px)!important;z-index:3!important}
+.top>.header-notifications:hover{transform:translate(25px,-2px)!important}
+.top>.profile-entry{position:relative!important;z-index:2!important}
+/* На широких экранах делаем бренд заметно крупнее и визуально шире */
+@media(min-width:851px){
+ .top>.logo{
+  font-size:28px!important;
+  font-weight:850!important;
+  letter-spacing:.15px!important;
+  transform:scaleX(1.12)!important;
+  transform-origin:left center!important;
+  margin-right:8px!important;
+ }
+}
+@media(max-width:850px){
+ .top>.header-notifications{transform:translateX(17px)!important}
+ .top>.header-notifications:hover{transform:translate(17px,-2px)!important}
+}
+@media(max-width:420px){
+ .top>.header-notifications{transform:translateX(14px)!important}
+ .top>.header-notifications:hover{transform:translate(14px,-2px)!important}
+}
+</style>
