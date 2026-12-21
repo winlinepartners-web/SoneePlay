@@ -1433,3 +1433,15 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 }
 @media(max-width:850px){.header-anime-tagline{display:none!important}}
 </style>
+
+<style id="soneeplay-desktop-avatar-visibility">
+/* На ПК выводим аватар левее и поверх кнопки уведомлений, чтобы он не перекрывался */
+@media(min-width:851px){
+  .top>.profile-entry{z-index:7!important}
+  .top>.profile-entry .header-avatar{
+    position:relative!important;
+    left:-16px!important;
+  }
+}
+</style>
+
