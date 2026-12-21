@@ -304,7 +304,7 @@ body::after{
 </head>
 <body>
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
-<header class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sideMenu"><span></span><span></span><span></span></button><a class="logo" href="#discover" data-page="home" aria-label="SoneePlay — главная страница">Sonee<span>Play</span></a><button class="header-notifications" id="headerNotifications" type="button" aria-label="Уведомления" title="Уведомления"><span aria-hidden="true">♧</span><em id="headerNotificationCount" hidden>0</em></button><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#upcoming" data-page="upcoming">Скоро</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a></nav><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть профиль" title="Мой профиль"><span class="header-avatar" id="headerAvatar"><span aria-hidden="true">✦</span></span><span class="header-nickname" id="headerNickname">Аниме-фанат</span></button></header>
+<header class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sideMenu"><span></span><span></span><span></span></button><a class="logo" href="#discover" data-page="home" aria-label="SoneePlay — главная страница">Sonee<span>Play</span></a><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#upcoming" data-page="upcoming">Скоро</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a></nav><button class="header-notifications" id="headerNotifications" type="button" aria-label="Уведомления" title="Уведомления"><span aria-hidden="true">♧</span><em id="headerNotificationCount" hidden>0</em></button><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть профиль" title="Мой профиль"><span class="header-avatar" id="headerAvatar"><span aria-hidden="true">✦</span></span><span class="header-nickname" id="headerNickname">Аниме-фанат</span></button></header>
 <div class="menu-backdrop" id="menuBackdrop" hidden></div>
 <aside class="side-menu" id="sideMenu" aria-hidden="true">
  <div class="side-menu-head"><div class="side-menu-brand">Sonee<span>Play</span></div><button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button></div>
@@ -1241,5 +1241,49 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 @media(max-width:420px){
   .top .header-nickname{display:none}
   .top .profile-entry{padding:4px;border-radius:50%}
+}
+</style>
+
+<style id="soneeplay-header-alignment-fix">
+/* Единая линия шапки: бренд, навигация, уведомления и профиль */
+.top{
+  display:flex!important;align-items:center!important;
+  gap:clamp(9px,1.35vw,18px)!important;
+  min-width:0;
+}
+.top>.menu-toggle,.top>.logo,.top>.header-notifications,.top>.profile-entry{align-self:center;flex-shrink:0}
+.top>.logo{display:inline-flex;align-items:center;height:42px;line-height:1;white-space:nowrap;margin:0!important}
+.top>nav{display:flex!important;align-items:center;align-self:center;flex:1 1 auto;min-width:0;margin:0!important;gap:clamp(0px,.35vw,5px)!important}
+.top>nav a{min-height:38px;padding:0 clamp(6px,.8vw,11px);display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.top>.header-notifications{
+  position:relative;display:grid;place-items:center;
+  width:38px;height:38px;flex:0 0 38px;margin:0!important;
+  border-radius:12px;font-size:21px;line-height:1;
+}
+.top>.profile-entry{
+  display:flex;align-items:center;justify-content:flex-start;
+  gap:8px;height:42px;min-width:0;max-width:170px;
+  margin:0!important;padding:4px 11px 4px 5px;
+  border-radius:24px;flex:0 1 auto;
+}
+.top>.profile-entry .header-avatar{display:block;width:32px;height:32px;flex:0 0 32px}
+.top>.profile-entry .header-nickname{display:block;max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}
+@media(max-width:1120px){
+ .top{gap:9px!important}
+ .top>nav a{padding:0 6px;font-size:11px}
+ .top>.profile-entry .header-nickname{max-width:78px}
+}
+@media(max-width:850px){
+ .top{height:62px!important;gap:10px!important;padding:0 14px!important}
+ .top>nav{display:none!important}
+ .top>.logo{font-size:21px}
+ .top>.header-notifications{margin-left:auto!important;width:36px;height:36px;flex-basis:36px}
+ .top>.profile-entry{margin-left:0!important;max-width:150px}
+ .top>.profile-entry .header-nickname{max-width:90px}
+}
+@media(max-width:420px){
+ .top{gap:8px!important}
+ .top>.profile-entry{padding:4px!important;width:40px;height:40px;justify-content:center}
+ .top>.profile-entry .header-nickname{display:none!important}
 }
 </style>
