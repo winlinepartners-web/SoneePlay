@@ -383,7 +383,16 @@ body::after{
  </div>
  <div class="grid" id="myGrid"></div><div class="empty" id="myEmpty">Здесь пока пусто. Добавляй аниме из каталога.</div>
 </section>
-<section id="player"><div class="section-head"><h2>Аниме-плеер</h2><span class="muted" id="nowPlaying">Выбери тайтл в каталоге</span></div><div class="playerbox"><div style="padding:14px 16px;background:#121624"><b id="selectedTitle">Выбери аниме в каталоге</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="secondary" id="favBtn">♥ В избранное</button><button class="secondary" id="laterBtn">＋ Смотреть позже</button></div><div id="selectedSynopsis" class="muted" style="font-size:13px;margin-top:5px">Каталог загружается из Kitsu.</div></div><video class="video" id="video" controls playsinline poster=""><source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video><div class="ad-slot" id="episodeAd"><span class="ad-tag">РЕКЛАМНЫЙ БЛОК ВО ВРЕМЯ ПРОСМОТРА</span><b>Здесь будет видеореклама партнёров</b><span>Для реальной вставки роликов подключается рекламная система VAST/VMAP.</span></div><div class="player-controls"><button id="play">▶ / ⏸</button><span class="muted">Озвучка</span><select id="dub"><option>Демо-дорожка</option><option>Оригинал (демо)</option><option>Русская озвучка (пример)</option></select><span class="muted">Субтитры</span><select id="subs"><option>Выключены</option><option>Русские</option><option>English</option></select><button id="fullscreen">⛶ На весь экран</button></div></div><div class="player-controls"><input id="streamUrl" placeholder="Вставь URL своего лицензированного видео (.mp4 / HLS)" style="flex:1;min-width:220px;background:#1a2032;border:1px solid #252d43;color:white;padding:10px;border-radius:9px"><button id="loadStream">Загрузить видео</button></div><p class="muted" style="font-size:13px">Каталог получает карточки, постеры и описания через публичный API Kitsu. , а не серия аниме. Выбор тайтла меняет карточку и название, но не подменяет видео на нелицензионный источник.</p></section>
+<section id="player"><div class="section-head"><h2>Аниме-плеер</h2><span class="muted" id="nowPlaying">Выбери тайтл в каталоге</span></div><div class="playerbox"><div style="padding:14px 16px;background:#121624"><b id="selectedTitle">Выбери аниме в каталоге</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="secondary" id="favBtn">♥ В избранное</button><button class="secondary" id="laterBtn">＋ Смотреть позже</button></div><div id="selectedSynopsis" class="muted" style="font-size:13px;margin-top:5px">Каталог загружается из Kitsu.</div></div><video class="video" id="video" controls playsinline poster=""><source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video><div class="sp-player-tools" aria-label="Дополнительные функции плеера">
+ <button type="button" id="spBack10" title="Назад на 10 секунд">↶ 10 сек</button>
+ <button type="button" id="spForward10" title="Вперёд на 10 секунд">10 сек ↷</button>
+ <button type="button" id="spTheater" aria-pressed="false">▣ Кинотеатр</button>
+ <span class="sp-player-clock" id="spPlayerClock">00:00 / 00:00</span>
+ <span class="sp-player-tools-spacer"></span>
+ <select id="spMomentMood" aria-label="Настроение метки"><option value="✨">✨ Вау-момент</option><option value="😭">😭 До слёз</option><option value="⚔️">⚔️ Эпично</option><option value="😂">😂 Смешно</option><option value="🧠">🧠 Теория</option></select>
+ <button type="button" id="spSaveMoment" class="sp-moment-save">✦ Сохранить момент</button>
+ </div>
+ <div class="sp-memory-panel"><div class="sp-memory-heading"><div><b>Память просмотра</b><small>Твои любимые сцены — в одном месте</small></div><button type="button" id="spResume" hidden>▶ Продолжить с места остановки</button></div><div id="spMoments" class="sp-moments"><span class="sp-memory-empty">Выбери аниме и сохрани первый момент.</span></div></div><div class="ad-slot" id="episodeAd"><span class="ad-tag">РЕКЛАМНЫЙ БЛОК ВО ВРЕМЯ ПРОСМОТРА</span><b>Здесь будет видеореклама партнёров</b><span>Для реальной вставки роликов подключается рекламная система VAST/VMAP.</span></div><div class="player-controls"><button id="play">▶ / ⏸</button><span class="muted">Озвучка</span><select id="dub"><option>Демо-дорожка</option><option>Оригинал (демо)</option><option>Русская озвучка (пример)</option></select><span class="muted">Субтитры</span><select id="subs"><option>Выключены</option><option>Русские</option><option>English</option></select><button id="fullscreen">⛶ На весь экран</button></div></div><div class="player-controls"><input id="streamUrl" placeholder="Вставь URL своего лицензированного видео (.mp4 / HLS)" style="flex:1;min-width:220px;background:#1a2032;border:1px solid #252d43;color:white;padding:10px;border-radius:9px"><button id="loadStream">Загрузить видео</button></div><p class="muted" style="font-size:13px">Каталог получает карточки, постеры и описания через публичный API Kitsu. , а не серия аниме. Выбор тайтла меняет карточку и название, но не подменяет видео на нелицензионный источник.</p></section>
 
 <section id="advertising"><div class="section-head"><h2>Рекламные размещения</h2><span class="muted">Для будущих партнёров</span></div><div class="settings"><div class="setting"><div class="ad-tag">БАННЕР</div><h3>Главный баннер</h3><p class="muted">Размещение на главной странице над каталогом.</p><b>970 × 100 px</b></div><div class="setting"><div class="ad-tag">ВИДЕОРЕКЛАМА</div><h3>Реклама в серии</h3><p class="muted">Pre-roll перед серией и mid-roll в согласованных точках.</p><b>VAST / VMAP</b></div><div class="setting"><div class="ad-tag">ПАРТНЁРСКИЙ БЛОК</div><h3>Рекомендации партнёров</h3><p class="muted">Нативная карточка между подборками каталога.</p><b>Карточка 16:9</b></div></div><div class="notice">Пока это подготовленные рекламные места интерфейса. Реальная показ и учёт рекламы потребуют договора с рекламодателем или рекламной сетью, серверной интеграции VAST/VMAP, правил частоты показов и аналитики. Рекламу нужно явно маркировать.</div></section>
 <section id="settings"><div class="section-head"><h2>Настройки просмотра</h2><span class="muted">Сохраняются в этом браузере</span></div><div class="settings"><div class="setting"><label>Качество видео</label><select id="quality"><option>Авто</option><option>1080p</option><option>720p</option><option>480p</option><option>360p</option></select></div><div class="setting"><label>Скорость воспроизведения</label><select id="speed"><option value="1">Обычная (1×)</option><option value=".75">0.75×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div><div class="setting"><label>Размер субтитров</label><select id="subsize"><option>Средний</option><option>Маленький</option><option>Большой</option></select></div><div class="setting"><label>Автопереход к следующей серии</label><select id="autonext"><option>Выключен</option><option>Включён</option></select></div><div class="setting"><label>Тема интерфейса</label><select id="theme"><option>Тёмная</option><option>Контрастная</option></select></div><div class="setting"><label>Язык интерфейса</label><select><option>Русский</option><option>English</option></select></div></div><div class="notice">Важно: переключатель качества в демо сохраняет предпочтение, но фактическое качество меняется только при подключении видеопотока с несколькими доступными вариантами. Озвучки и субтитры должны поступать из лицензированного источника.</div></section>
@@ -595,7 +604,7 @@ async function openAnimeDetails(item){
   animeModal.querySelector('.detail-close').onclick=closeAnimeModal;
   animeModal.querySelector('.detail-favorite').onclick=()=>{addToList('favorites',item);showAccountToast('Добавлено в избранное',detail.russian||name);};
   animeModal.querySelector('.detail-later').onclick=()=>{addToList('later',item);showAccountToast('Добавлено в «Смотреть позже»',detail.russian||name);};
-  animeModal.querySelector('.detail-watch').onclick=()=>{selected=item;document.getElementById('selectedTitle').textContent=detail.russian||name;document.getElementById('selectedSynopsis').textContent=description||'Описание отсутствует.';document.getElementById('nowPlaying').textContent=(detail.russian||name)+' · выбери лицензированный источник видео';closeAnimeModal();document.getElementById('player').scrollIntoView({behavior:'smooth'});};
+  animeModal.querySelector('.detail-watch').onclick=()=>{selected=item;window.soneePlayerRefresh?.();document.getElementById('selectedTitle').textContent=detail.russian||name;document.getElementById('selectedSynopsis').textContent=description||'Описание отсутствует.';document.getElementById('nowPlaying').textContent=(detail.russian||name)+' · выбери лицензированный источник видео';closeAnimeModal();document.getElementById('player').scrollIntoView({behavior:'smooth'});};
   animeModal.querySelectorAll('.episode-item').forEach(btn=>btn.addEventListener('click',()=>{animeModal.querySelectorAll('.episode-item').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const episodeLabel=btn.querySelector('b').textContent;animeModal.querySelector('.detail-note').textContent='Выбрана серия '+episodeLabel+'. Для просмотра добавь лицензированный виде источник в плеере ниже.';}));
   animeModal.querySelector('#detailSeason').addEventListener('change',e=>{animeModal.querySelector('.detail-note').textContent=e.target.value==='all'?'Показаны все серии, предоставленные каталогом.':'Каталог не разделяет этот список на отдельные сезоны; показаны доступные серии.';});
  }catch(err){
@@ -603,7 +612,7 @@ async function openAnimeDetails(item){
   animeModal.querySelector('.detail-close').onclick=closeAnimeModal;
   animeModal.querySelector('.detail-favorite').onclick=()=>{addToList('favorites',item);showAccountToast('Добавлено в избранное',name);};
   animeModal.querySelector('.detail-later').onclick=()=>{addToList('later',item);showAccountToast('Добавлено в «Смотреть позже»',name);};
-  animeModal.querySelector('.detail-watch').onclick=()=>{selected=item;document.getElementById('selectedTitle').textContent=name;closeAnimeModal();document.getElementById('player').scrollIntoView({behavior:'smooth'});};
+  animeModal.querySelector('.detail-watch').onclick=()=>{selected=item;window.soneePlayerRefresh?.();document.getElementById('selectedTitle').textContent=name;closeAnimeModal();document.getElementById('player').scrollIntoView({behavior:'smooth'});};
  }
 }
 animeModal.addEventListener('click',e=>{if(e.target===animeModal)closeAnimeModal();});
@@ -1505,3 +1514,80 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
  .notification-item,.notification-icon,.notification-close-page,.notification-popup{transition:none!important}
 }
 </style>
+
+<style id="soneeplay-cinema-style">
+.playerbox{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 0%,#1d2544 0,#080a10 58%);border:1px solid #6f5bb055;box-shadow:0 18px 55px #0008;transition:box-shadow .35s,border-color .35s}
+.playerbox:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(115deg,transparent 20%,#bda8ff08 48%,transparent 72%);transform:translateX(-100%);animation:spCinemaSheen 9s ease-in-out infinite}
+.playerbox>*{position:relative;z-index:1}
+@keyframes spCinemaSheen{0%,65%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.playerbox.sp-theater{position:relative;z-index:20;width:min(100vw - 24px,1500px);margin:0 calc((100% - min(100vw - 24px,1500px))/2);box-shadow:0 0 0 100vmax #03040beF,0 24px 100px #000}
+.playerbox.sp-theater .video{max-height:calc(100vh - 190px);background:#000}
+.sp-player-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 14px;background:linear-gradient(100deg,#11192a,#17132a);border-top:1px solid #a78bfa30}
+.sp-player-tools button,.sp-player-tools select,.sp-memory-heading button{border:1px solid #ffffff20;border-radius:10px;padding:9px 12px;background:#ffffff0b;color:#edf0ff;font-weight:700;font-size:12px}
+.sp-player-tools button:hover,.sp-memory-heading button:hover{border-color:#b7ff35;color:#b7ff35;transform:translateY(-1px)}
+.sp-player-tools select{max-width:155px}
+.sp-player-clock{font-size:12px;color:#c5cbe0;font-variant-numeric:tabular-nums}
+.sp-player-tools-spacer{flex:1}
+.sp-player-tools .sp-moment-save{background:linear-gradient(110deg,#6448a7,#283e69);border-color:#a78bfa88}
+.sp-memory-panel{padding:13px 15px 16px;background:#0d1320;border-top:1px solid #ffffff10}
+.sp-memory-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sp-memory-heading b{display:block;font-size:13px}.sp-memory-heading small{display:block;color:#8492ad;font-size:11px;margin-top:3px}
+.sp-memory-heading button{background:#b7ff3518;border-color:#b7ff3566;color:#d9ff9c}
+.sp-moments{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 6px;scrollbar-width:thin}
+.sp-moment-chip{flex:0 0 auto;display:flex;align-items:center;gap:7px;border:1px solid #ffffff1b;border-radius:11px;padding:8px 10px;background:#ffffff08;color:#e9eaff;text-align:left;cursor:pointer;transition:.2s}
+.sp-moment-chip:hover{border-color:#b7ff35;background:#b7ff3510}
+.sp-moment-chip b{font-size:11px}.sp-moment-chip small{color:#9ba8c2;font-size:10px}
+.sp-memory-empty{color:#77849d;font-size:11px;padding:5px 2px}
+@media(max-width:600px){.sp-player-tools{gap:6px;padding:10px}.sp-player-tools button,.sp-player-tools select{padding:8px;font-size:11px}.sp-player-tools-spacer{display:none}.sp-player-clock{margin-left:auto}.sp-memory-heading{align-items:flex-start}.sp-memory-heading button{max-width:170px}.playerbox.sp-theater{width:calc(100vw - 12px);margin-left:calc((100% - (100vw - 12px))/2)}}
+@media(prefers-reduced-motion:reduce){.playerbox:before{animation:none}.playerbox,.sp-player-tools button,.sp-moment-chip{transition:none}}
+</style>
+<script id="soneeplay-cinema-features">
+(()=>{
+ const video=document.getElementById('video'),box=video?.closest('.playerbox');
+ if(!video||!box)return;
+ const $=id=>document.getElementById(id),fmt=n=>{if(!Number.isFinite(n))return '00:00';const t=Math.max(0,Math.floor(n));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+ const animeKey=()=>String(window.selected?.id||'demo');
+ const progressKey=()=> 'sonee_player_progress_'+animeKey();
+ const momentsKey=()=> 'sonee_player_moments_'+animeKey();
+ let lastSaved=0;
+ function updateClock(){ $('spPlayerClock').textContent=fmt(video.currentTime)+' / '+fmt(video.duration); }
+ function renderMoments(){
+  let rows=[];try{rows=JSON.parse(localStorage.getItem(momentsKey())||'[]')}catch{}
+  $('spMoments').innerHTML=rows.length?rows.map((m,i)=>'<button type="button" class="sp-moment-chip" data-moment-index="'+i+'"><span>'+moodSafe(m.mood)+'</span><b>'+fmt(m.time)+'</b><small>'+escapeMoment(m.label||'Момент')+'</small></button>').join(''):'<span class="sp-memory-empty">Пока нет сохранённых сцен. Нажми «Сохранить момент» во время просмотра.</span>';
+ }
+ function moodSafe(v){return ['✨','😭','⚔️','😂','🧠'].includes(v)?v:'✦'}
+ function escapeMoment(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function refreshForAnime(){
+  renderMoments();let saved=0;try{saved=Number(localStorage.getItem(progressKey())||0)}catch{}
+  $('spResume').hidden=!(saved>5&&(!Number.isFinite(video.duration)||saved<video.duration-8));
+  $('spResume').textContent='▶ Продолжить с '+fmt(saved);
+ }
+ $('spBack10').addEventListener('click',()=>{video.currentTime=Math.max(0,video.currentTime-10)});
+ $('spForward10').addEventListener('click',()=>{video.currentTime=Math.min(video.duration||Infinity,video.currentTime+10)});
+ $('spTheater').addEventListener('click',()=>{const active=box.classList.toggle('sp-theater');$('spTheater').setAttribute('aria-pressed',String(active));$('spTheater').textContent=active?'▣ Обычный режим':'▣ Кинотеатр';});
+ $('spResume').addEventListener('click',()=>{let saved=0;try{saved=Number(localStorage.getItem(progressKey())||0)}catch{}if(saved>0){video.currentTime=saved;video.play().catch(()=>{});}});
+ $('spSaveMoment').addEventListener('click',()=>{
+  if(!Number.isFinite(video.currentTime)||video.currentTime<1){$('spPlayerClock').textContent='Сначала запусти видео';setTimeout(updateClock,1800);return;}
+  let rows=[];try{rows=JSON.parse(localStorage.getItem(momentsKey())||'[]')}catch{}
+  rows.unshift({time:video.currentTime,mood:$('spMomentMood').value,label:$('spMomentMood').selectedOptions[0]?.textContent||'Момент'});
+  try{localStorage.setItem(momentsKey(),JSON.stringify(rows.slice(0,40)))}catch{}
+  renderMoments();$('spSaveMoment').textContent='✓ Сцена сохранена';setTimeout(()=>$('spSaveMoment').textContent='✦ Сохранить момент',1400);
+ });
+ $('spMoments').addEventListener('click',e=>{const b=e.target.closest('[data-moment-index]');if(!b)return;let rows=[];try{rows=JSON.parse(localStorage.getItem(momentsKey())||'[]')}catch{}const m=rows[Number(b.dataset.momentIndex)];if(m){video.currentTime=m.time;video.play().catch(()=>{});}});
+ video.addEventListener('timeupdate',()=>{updateClock();if(video.currentTime-lastSaved>=8){lastSaved=video.currentTime;try{localStorage.setItem(progressKey(),String(video.currentTime))}catch{}}});
+ video.addEventListener('loadedmetadata',()=>{updateClock();refreshForAnime()});
+ video.addEventListener('ended',()=>{try{localStorage.removeItem(progressKey())}catch{}$('spResume').hidden=true});
+ document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;
+  if(!document.getElementById('player')?.getBoundingClientRect().height)return;
+  const r=box.getBoundingClientRect(),visible=r.bottom>0&&r.top<innerHeight;if(!visible)return;
+  if(e.code==='Space'){e.preventDefault();video.paused?video.play().catch(()=>{}):video.pause()}
+  else if(e.key==='ArrowLeft'){e.preventDefault();video.currentTime=Math.max(0,video.currentTime-10)}
+  else if(e.key==='ArrowRight'){e.preventDefault();video.currentTime=Math.min(video.duration||Infinity,video.currentTime+10)}
+  else if(e.key.toLowerCase()==='f'){e.preventDefault();video.requestFullscreen?.()}
+  else if(e.key.toLowerCase()==='t'){$('spTheater').click()}
+ });
+ window.soneePlayerRefresh=refreshForAnime;
+ updateClock();refreshForAnime();
+})();
+</script>
