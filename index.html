@@ -1616,3 +1616,65 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
 .detail-official-list a span,.detail-official-links>small{font-size:11px;color:#9aa8bf}
 .detail-official-links>small{display:block;margin-top:10px;line-height:1.5}
 </style>
+<script id="soneeplay-audio-track-engine">
+(()=>{
+ const video=document.getElementById('video'),loadBtn=document.getElementById('loadStream'),urlInput=document.getElementById('streamUrl');
+ const dub=document.getElementById('dub'),subs=document.getElementById('subs');
+ if(!video||!loadBtn||!urlInput||!dub||!subs)return;
+ let hls=null,hlsLoader=null;
+ const baseDub='<option value="-1">Авто / основная дорожка</option>';
+ const baseSubs='<option value="-1">Выключены</option>';
+ function safe(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function setTrackOptions(select,tracks,kind){
+  const first=kind==='audio'?baseDub:baseSubs;
+  select.innerHTML=first+(tracks||[]).map((t,i)=>'<option value="'+i+'">'+safe(t.name||t.lang||((kind==='audio'?'Дорожка ':'Субтитры ')+(i+1)))+'</option>').join('');
+  select.disabled=!(tracks&&tracks.length);
+ }
+ function loadHls(){
+  if(window.Hls)return Promise.resolve(window.Hls);
+  if(hlsLoader)return hlsLoader;
+  hlsLoader=new Promise((resolve,reject)=>{
+   const tag=document.createElement('script');tag.src='https://cdn.jsdelivr.net/npm/hls.js@1';
+   tag.onload=()=>window.Hls?resolve(window.Hls):reject(new Error('HLS.js не загрузился'));
+   tag.onerror=()=>reject(new Error('Не удалось загрузить HLS.js'));document.head.appendChild(tag);
+  });
+  return hlsLoader;
+ }
+ function refreshNativeTracks(){
+  const audio=video.audioTracks?Array.from(video.audioTracks).map(t=>({name:t.label||t.language||'Аудио',ref:t})): [];
+  const text=Array.from(video.textTracks||[]).filter(t=>t.kind==='subtitles'||t.kind==='captions').map(t=>({name:t.label||t.language||'Субтитры',ref:t}));
+  setTrackOptions(dub,audio,'audio');setTrackOptions(subs,text,'subs');
+ }
+ async function startSource(url){
+  if(hls){hls.destroy();hls=null;}
+  dub.innerHTML=baseDub;subs.innerHTML=baseSubs;dub.disabled=true;subs.disabled=true;
+  if(/\.m3u8(?:[?#]|$)/i.test(url)&&!video.canPlayType('application/vnd.apple.mpegurl')){
+   try{
+    const Hls=await loadHls();
+    if(!Hls.isSupported())throw new Error('Этот браузер не поддерживает HLS.');
+    hls=new Hls({enableWorker:true,lowLatencyMode:false});
+    hls.loadSource(url);hls.attachMedia(video);
+    hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+     setTrackOptions(dub,hls.audioTracks,'audio');setTrackOptions(subs,hls.subtitleTracks,'subs');
+     video.play().catch(()=>{});
+    });
+    hls.on(Hls.Events.AUDIO_TRACKS_UPDATED,()=>setTrackOptions(dub,hls.audioTracks,'audio'));
+    hls.on(Hls.Events.SUBTITLE_TRACKS_UPDATED,()=>setTrackOptions(subs,hls.subtitleTracks,'subs'));
+    hls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)console.warn('HLS playback error:',data.type,data.details)});
+   }catch(err){alert('Не удалось запустить HLS-поток: '+err.message);return;}
+  }else{
+   video.src=url;video.load();
+   video.addEventListener('loadedmetadata',refreshNativeTracks,{once:true});
+   video.play().catch(()=>{});
+  }
+ }
+ dub.addEventListener('change',()=>{const n=Number(dub.value);if(hls&&n>=0)hls.audioTrack=n;else if(video.audioTracks){Array.from(video.audioTracks).forEach((t,i)=>t.enabled=n<0?i===0:i===n)}});
+ subs.addEventListener('change',()=>{const n=Number(subs.value);if(hls)hls.subtitleTrack=n;else Array.from(video.textTracks||[]).forEach((t,i)=>t.mode=n<0?'disabled':i===n?'showing':'disabled')});
+ loadBtn.onclick=()=>{
+  const url=urlInput.value.trim();
+  if(!/^https:\/\//i.test(url)){alert('Укажи безопасный HTTPS-адрес лицензированного видео.');return;}
+  startSource(url);
+ };
+ window.addEventListener('pagehide',()=>{if(hls){hls.destroy();hls=null}});
+})();
+</script>
