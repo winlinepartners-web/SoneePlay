@@ -328,7 +328,7 @@ body::after{
 <section id="discover"><div class="section-head"><h2>Рекомендации по твоей истории</h2><span class="muted">На основе просмотренных тайтлов</span></div><div class="grid" id="historyRecommendations"></div><div class="empty" id="historyRecommendationsEmpty">Открой несколько аниме в каталоге — здесь появятся рекомендации по их жанрам.</div></section>
 <section id="upcoming" class="upcoming-page">
  <div class="upcoming-hero"><div><span class="catalog-eyebrow">SONEEPLAY / RELEASE RADAR</span><h2>Скоро на экранах</h2><p>Аниме, ожидаемые к выходу в ближайшем сезоне. Даты и постеры обновляются из каталога MyAnimeList.</p></div><div class="upcoming-orbit" aria-hidden="true">✦</div></div>
- <div class="upcoming-toolbar"><input id="upcomingSearch" type="search" placeholder="Найти ожидаемое аниме…" aria-label="Поиск ожидаемого аниме"><button class="chip" id="upcomingRefresh" type="button">↻ Обновить</button></div>
+ <div class="upcoming-toolbar"><span class="muted">До 50 ближайших премьер и продолжений</span><button class="chip" id="upcomingRefresh" type="button">↻ Обновить список</button></div>
  <div class="upcoming-meta"><b id="upcomingCount">Загружаем премьеры…</b><span id="upcomingSeason">Ближайшие релизы</span></div>
  <div class="upcoming-grid" id="upcomingGrid"></div>
  <div class="upcoming-empty" id="upcomingEmpty" hidden>Пока не удалось загрузить список. Попробуй обновить страницу чуть позже.</div>
@@ -711,51 +711,55 @@ function upcomingDateLabel(item){
  return 'Дата уточняется';
 }
 function renderUpcoming(){
- const q=(document.getElementById('upcomingSearch')?.value||'').trim().toLocaleLowerCase('ru');
- const filtered=upcomingItems.filter(item=>[item.title,item.title_english,item.title_japanese,...(item.titles||[]).map(t=>t.title)].filter(Boolean).join(' ').toLocaleLowerCase('ru').includes(q));
- upcomingGrid.innerHTML=filtered.map(item=>{
+ const visible=upcomingItems.slice(0,50);
+ upcomingGrid.innerHTML=visible.map(item=>{
   const title=item.title||item.title_english||'Без названия';
   const poster=item.images?.webp?.large_image_url||item.images?.jpg?.large_image_url||item.images?.webp?.image_url||'';
   const type=item.type||'Аниме';
   const status=item.status||'Анонсировано';
   const synopsis=item.synopsis||'Описание пока не добавлено.';
   const link=item.url||'https://myanimelist.net/';
-  return '<article class="upcoming-card"><div class="upcoming-poster">'+(poster?'<img src="'+escapeHtml(poster)+'" alt="'+escapeHtml(title)+'" loading="lazy" onerror="this.remove()">':'✦')+'<span class="upcoming-date">📅 '+escapeHtml(upcomingDateLabel(item))+'</span></div><div class="upcoming-card-info"><b>'+escapeHtml(title)+'</b><p>'+escapeHtml(type+' · '+status+' · '+synopsis)+'</p><a href="'+escapeHtml(link)+'" target="_blank" rel="noopener noreferrer">Подробнее ↗</a></div></article>';
+  const sequel=/2nd season|3rd season|4th season|season [2-9]|続編|続編|part [2-9]|second season|third season/i.test([title,item.title_english||'',synopsis].join(' '));
+  return '<article class="upcoming-card"><div class="upcoming-poster">'+(poster?'<img src="'+escapeHtml(poster)+'" alt="'+escapeHtml(title)+'" loading="lazy" onerror="this.remove()">':'✦')+'<span class="upcoming-date">📅 '+escapeHtml(upcomingDateLabel(item))+'</span></div><div class="upcoming-card-info"><b>'+escapeHtml(title)+'</b><p><span class="upcoming-kind">'+(sequel?'Продолжение':'Премьера')+'</span> · '+escapeHtml(type+' · '+status+' · '+synopsis)+'</p><a href="'+escapeHtml(link)+'" target="_blank" rel="noopener noreferrer">Подробнее ↗</a></div></article>';
  }).join('');
- document.getElementById('upcomingCount').textContent=q?('Найдено: '+filtered.length):('В списке: '+upcomingItems.length+' тайтлов');
- document.getElementById('upcomingEmpty').hidden=filtered.length>0||upcomingItems.length>0;
- document.getElementById('upcomingMore').hidden=!upcomingHasMore||!!q;
+ document.getElementById('upcomingCount').textContent=visible.length?'Показано '+visible.length+' из '+Math.min(50,visible.length)+' ожидаемых тайтлов':'Ожидаемые аниме пока не найдены';
+ document.getElementById('upcomingEmpty').hidden=visible.length>0;
+ document.getElementById('upcomingMore').hidden=true;
 }
 async function loadUpcoming(reset=false){
  if(upcomingBusy)return;
  if(reset){upcomingPage=1;upcomingItems=[];upcomingHasMore=true;upcomingLoaded=false;}
- if(!upcomingHasMore||upcomingLoaded&&!reset&&upcomingPage===1)return;
+ if(upcomingLoaded&&!reset)return;
  upcomingBusy=true;
- document.getElementById('upcomingCount').textContent='Загружаем премьеры…';
+ document.getElementById('upcomingCount').textContent='Загружаем до 50 премьер и продолжений…';
+ document.getElementById('upcomingEmpty').hidden=true;
  try{
-  const response=await fetch('https://api.jikan.moe/v4/seasons/upcoming?sfw&limit=24&page='+upcomingPage,{headers:{Accept:'application/json'}});
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const json=await response.json();
-  const rows=Array.isArray(json.data)?json.data:[];
-  const seen=new Set(upcomingItems.map(x=>String(x.mal_id)));
-  upcomingItems.push(...rows.filter(x=>!seen.has(String(x.mal_id))));
-  upcomingHasMore=!!json.pagination?.has_next_page;
-  upcomingPage++;
-  upcomingLoaded=true;
-  document.getElementById('upcomingSeason').textContent='Следующий аниме-сезон · данные MyAnimeList';
+  const collected=[],seen=new Set();
+  for(let page=1;page<=2&&collected.length<50;page++){
+   if(page>1)await new Promise(resolve=>setTimeout(resolve,1200));
+   const response=await fetch('https://api.jikan.moe/v4/seasons/upcoming?sfw&limit=25&page='+page,{headers:{Accept:'application/json'}});
+   if(!response.ok)throw new Error('Источник премьер ответил: HTTP '+response.status);
+   const json=await response.json();
+   const rows=Array.isArray(json.data)?json.data:[];
+   rows.forEach(item=>{const id=String(item.mal_id||item.url||item.title);if(!seen.has(id)){seen.add(id);collected.push(item);}});
+   if(!json.pagination?.has_next_page||!rows.length)break;
+  }
+  upcomingItems=collected.slice(0,50);
+  upcomingHasMore=false;upcomingPage=3;upcomingLoaded=true;
+  document.getElementById('upcomingSeason').textContent='Ближайшие анонсированные релизы · MyAnimeList';
   renderUpcoming();
   syncUpcomingNotifications(upcomingItems);
-  if(!upcomingItems.length)document.getElementById('upcomingEmpty').hidden=false;
+  if(!upcomingItems.length){document.getElementById('upcomingEmpty').hidden=false;document.getElementById('upcomingEmpty').textContent='Сейчас источник не вернул ожидаемые релизы. Попробуй обновить список позже.';}
  }catch(error){
   console.warn('Upcoming anime load failed:',error);
-  document.getElementById('upcomingCount').textContent='Не удалось получить список премьер';
+  upcomingLoaded=false;
+  document.getElementById('upcomingCount').textContent='Не удалось загрузить премьеры';
   document.getElementById('upcomingEmpty').hidden=false;
-  document.getElementById('upcomingEmpty').textContent='Источник временно не отвечает. Нажми «Обновить» чуть позже.';
+  document.getElementById('upcomingEmpty').textContent='Источник временно не отвечает. Нажми «Обновить список» чуть позже.';
  }finally{upcomingBusy=false;}
 }
-document.getElementById('upcomingSearch').addEventListener('input',renderUpcoming);
 document.getElementById('upcomingRefresh').addEventListener('click',()=>loadUpcoming(true));
-document.getElementById('upcomingMore').addEventListener('click',()=>loadUpcoming(false));
+document.getElementById('upcomingMore').addEventListener('click',()=>{});
 function showPage(page){
  if(document.body.classList.contains('profile-onboarding')&&page!=='profile'){showAccountToast('Сначала оформи профиль','Выбери аватарку и никнейм, затем откроется каталог.');return;}
  const main=document.querySelector('main.wrap');
