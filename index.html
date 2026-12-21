@@ -289,10 +289,12 @@ body::after{
 @media(max-width:520px){.profile-entry{width:68px!important;min-width:68px!important;flex-basis:68px!important;height:76px!important;min-height:76px!important}.profile-entry img{width:40px!important;height:40px!important;flex-basis:40px!important}.profile-entry .header-nickname{max-width:64px!important;font-size:8px!important}}
 </style>
 <link rel="preconnect" href="https://graphql.anilist.co" crossorigin><link rel="preconnect" href="https://s4.anilist.co" crossorigin>
-</head>
+<style id="upcoming-release-styles">
+.upcoming-page{padding-top:12px}.upcoming-hero{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:30px 34px;border:1px solid #315064;border-radius:22px;background:radial-gradient(circle at 85% 40%,#17434a 0,transparent 32%),linear-gradient(115deg,#17152e,#101e2b);overflow:hidden}.upcoming-hero h2{font:700 clamp(25px,4vw,38px)/1.15 var(--font-display,var(--font-ui));margin:9px 0}.upcoming-hero p{max-width:620px;color:#bdc9d8;margin:0}.upcoming-orbit{width:104px;height:104px;flex:0 0 104px;border:1px solid #35e7ff66;border-radius:50%;display:grid;place-items:center;color:#b7ff35;font-size:48px;box-shadow:0 0 0 13px #35e7ff0a,0 0 45px #35e7ff24}.upcoming-toolbar{display:flex;gap:10px;margin:22px 0 15px}.upcoming-toolbar input{flex:1;min-width:0;background:#101827;border:1px solid #294254;border-radius:11px;padding:11px 14px;color:#fff}.upcoming-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin-bottom:13px}.upcoming-meta b{color:#e9f8ff}.upcoming-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.upcoming-card{min-width:0;overflow:hidden;border:1px solid #26394d;border-radius:15px;background:linear-gradient(150deg,#121b29,#0e1420)}.upcoming-poster{height:220px;background:linear-gradient(145deg,#172d3a,#241b3c);position:relative;display:grid;place-items:center;color:#b7ff35;font-size:42px;overflow:hidden}.upcoming-poster img{width:100%;height:100%;object-fit:cover;display:block}.upcoming-date{position:absolute;left:9px;right:9px;bottom:9px;padding:7px 9px;border:1px solid #35e7ff55;border-radius:9px;background:#07111be8;color:#dfffff;font-size:11px;font-weight:800;backdrop-filter:blur(8px)}.upcoming-card-info{padding:12px}.upcoming-card-info b{display:block;line-height:1.35;min-height:38px}.upcoming-card-info p{margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.upcoming-card-info a{display:inline-block;margin-top:10px;color:#35e7ff;font-size:12px;text-decoration:none}.upcoming-empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed #385265;border-radius:14px}.upcoming-more{display:block;margin:20px auto 0}.upcoming-footnote{color:#8495a8;font-size:11px;margin-top:18px}@media(max-width:850px){.upcoming-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.upcoming-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.upcoming-poster{height:175px}.upcoming-hero{padding:22px}.upcoming-orbit{width:65px;height:65px;flex-basis:65px;font-size:30px}.upcoming-toolbar{flex-wrap:wrap}.upcoming-toolbar input{flex-basis:100%}.upcoming-meta{font-size:11px}}
+</style></head>
 <body>
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
-<header class="top"><div class="logo"><i aria-hidden="true"></i>Sonee<span>Play</span></div><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a></nav><div class="search-wrap"><input class="search" id="search" placeholder="Поиск аниме…" autocomplete="off" aria-label="Поиск аниме"><button class="search-btn" id="searchBtn" type="button" aria-label="Найти аниме"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><div class="search-results" id="searchResults" hidden></div></div><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть и создать профиль" title="Мой профиль"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.8 20c.5-3.6 3.3-5.7 7.2-5.7s6.7 2.1 7.2 5.7"></path></svg></button></header>
+<header class="top"><div class="logo"><i aria-hidden="true"></i>Sonee<span>Play</span></div><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#upcoming" data-page="upcoming">Скоро</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a></nav><div class="search-wrap"><input class="search" id="search" placeholder="Поиск аниме…" autocomplete="off" aria-label="Поиск аниме"><button class="search-btn" id="searchBtn" type="button" aria-label="Найти аниме"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><div class="search-results" id="searchResults" hidden></div></div><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть и создать профиль" title="Мой профиль"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.8 20c.5-3.6 3.3-5.7 7.2-5.7s6.7 2.1 7.2 5.7"></path></svg></button></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">Твоя аниме-вселенная</div><h1>Истории, которые<br>хочется смотреть.</h1><p>Удобный каталог, персональные настройки просмотра и единый плеер. Выбирай тайтл, сезон и дорожку — продолжай с того места, где остановился.</p><button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Открыть каталог</button><button class="secondary" onclick="document.querySelector('#player').scrollIntoView({behavior:'smooth'})">Перейти к плееру</button></div><div class="hero-art" role="img" aria-label="Неоновая тигриная маска в духе Hotline Miami 2">
  <span class="hero-art-label">SONEEPLAY // TIGER MODE</span>
@@ -313,6 +315,15 @@ body::after{
 
 <div class="ad-banner" id="topAd"><div><div class="ad-tag">РЕКЛАМНОЕ МЕСТО · БАННЕР 970×100</div><strong>Место для партнёрской рекламы SoneePlay</strong><p>Здесь будет размещаться рекламная кампания или предложение партнёра.</p></div><a class="ad-cta" href="#advertising">Подробнее</a></div>
 <section id="discover"><div class="section-head"><h2>Подборки для тебя</h2><span class="muted">Открой что-нибудь новое</span></div><div class="chips"><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">🔥 Популярное</button><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">✨ Новинки</button><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">📺 Онгоинги</button><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">🎬 Фильмы</button><button class="chip" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">🇷🇺 Русская озвучка</button></div></section>
+<section id="upcoming" class="upcoming-page">
+ <div class="upcoming-hero"><div><span class="catalog-eyebrow">SONEEPLAY / RELEASE RADAR</span><h2>Скоро на экранах</h2><p>Аниме, ожидаемые к выходу в ближайшем сезоне. Даты и постеры обновляются из каталога MyAnimeList.</p></div><div class="upcoming-orbit" aria-hidden="true">✦</div></div>
+ <div class="upcoming-toolbar"><input id="upcomingSearch" type="search" placeholder="Найти ожидаемое аниме…" aria-label="Поиск ожидаемого аниме"><button class="chip" id="upcomingRefresh" type="button">↻ Обновить</button></div>
+ <div class="upcoming-meta"><b id="upcomingCount">Загружаем премьеры…</b><span id="upcomingSeason">Ближайшие релизы</span></div>
+ <div class="upcoming-grid" id="upcomingGrid"></div>
+ <div class="upcoming-empty" id="upcomingEmpty" hidden>Пока не удалось загрузить список. Попробуй обновить страницу чуть позже.</div>
+ <button class="primary upcoming-more" id="upcomingMore" type="button" hidden>Показать ещё</button>
+ <p class="upcoming-footnote">Даты предварительные и могут изменяться студиями и правообладателями. Если точный день ещё не объявлен, будет показан месяц или статус «Дата уточняется».</p>
+</section>
 <section id="catalog" class="catalog-page">
  <div class="catalog-intro"><div><span class="catalog-eyebrow">SONEEPLAY / ANIME DATABASE</span><h2>Твоя следующая история начинается здесь</h2><p>Ищи любимые тайтлы, открывай новые миры и собирай личную коллекцию.</p></div><div class="catalog-stamp" aria-hidden="true">SP<span>✦</span></div></div>
  <div class="catalog-toolbar"><div class="catalog-search-label">ПОИСК ПО КАТАЛОГУ</div></div>
@@ -623,13 +634,71 @@ function hideAuthLoading(){
  const overlay=document.getElementById('authLoading');
  overlay.classList.remove('show');overlay.setAttribute('aria-hidden','true');
 }
+// Upcoming anime releases powered by the public Jikan API.
+let upcomingItems=[],upcomingPage=1,upcomingHasMore=true,upcomingBusy=false,upcomingLoaded=false;
+const upcomingGrid=document.getElementById('upcomingGrid');
+function upcomingDateLabel(item){
+ const raw=item.aired?.from;
+ if(raw){
+  const d=new Date(raw);
+  if(!Number.isNaN(d.getTime()))return new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'}).format(d);
+ }
+ if(item.year&&item.season)return ({winter:'Зима',spring:'Весна',summer:'Лето',fall:'Осень'}[item.season]||item.season)+' '+item.year;
+ return 'Дата уточняется';
+}
+function renderUpcoming(){
+ const q=(document.getElementById('upcomingSearch')?.value||'').trim().toLocaleLowerCase('ru');
+ const filtered=upcomingItems.filter(item=>[item.title,item.title_english,item.title_japanese,...(item.titles||[]).map(t=>t.title)].filter(Boolean).join(' ').toLocaleLowerCase('ru').includes(q));
+ upcomingGrid.innerHTML=filtered.map(item=>{
+  const title=item.title||item.title_english||'Без названия';
+  const poster=item.images?.webp?.large_image_url||item.images?.jpg?.large_image_url||item.images?.webp?.image_url||'';
+  const type=item.type||'Аниме';
+  const status=item.status||'Анонсировано';
+  const synopsis=item.synopsis||'Описание пока не добавлено.';
+  const link=item.url||'https://myanimelist.net/';
+  return '<article class="upcoming-card"><div class="upcoming-poster">'+(poster?'<img src="'+escapeHtml(poster)+'" alt="'+escapeHtml(title)+'" loading="lazy" onerror="this.remove()">':'✦')+'<span class="upcoming-date">📅 '+escapeHtml(upcomingDateLabel(item))+'</span></div><div class="upcoming-card-info"><b>'+escapeHtml(title)+'</b><p>'+escapeHtml(type+' · '+status+' · '+synopsis)+'</p><a href="'+escapeHtml(link)+'" target="_blank" rel="noopener noreferrer">Подробнее ↗</a></div></article>';
+ }).join('');
+ document.getElementById('upcomingCount').textContent=q?('Найдено: '+filtered.length):('В списке: '+upcomingItems.length+' тайтлов');
+ document.getElementById('upcomingEmpty').hidden=filtered.length>0||upcomingItems.length>0;
+ document.getElementById('upcomingMore').hidden=!upcomingHasMore||!!q;
+}
+async function loadUpcoming(reset=false){
+ if(upcomingBusy)return;
+ if(reset){upcomingPage=1;upcomingItems=[];upcomingHasMore=true;upcomingLoaded=false;}
+ if(!upcomingHasMore||upcomingLoaded&&!reset)return;
+ upcomingBusy=true;
+ document.getElementById('upcomingCount').textContent='Загружаем премьеры…';
+ try{
+  const response=await fetch('https://api.jikan.moe/v4/seasons/upcoming?sfw&limit=24&page='+upcomingPage,{headers:{Accept:'application/json'}});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const json=await response.json();
+  const rows=Array.isArray(json.data)?json.data:[];
+  const seen=new Set(upcomingItems.map(x=>String(x.mal_id)));
+  upcomingItems.push(...rows.filter(x=>!seen.has(String(x.mal_id))));
+  upcomingHasMore=!!json.pagination?.has_next_page;
+  upcomingPage++;
+  upcomingLoaded=true;
+  document.getElementById('upcomingSeason').textContent='Следующий аниме-сезон · данные MyAnimeList';
+  renderUpcoming();
+  if(!upcomingItems.length)document.getElementById('upcomingEmpty').hidden=false;
+ }catch(error){
+  console.warn('Upcoming anime load failed:',error);
+  document.getElementById('upcomingCount').textContent='Не удалось получить список премьер';
+  document.getElementById('upcomingEmpty').hidden=false;
+  document.getElementById('upcomingEmpty').textContent='Источник временно не отвечает. Нажми «Обновить» чуть позже.';
+ }finally{upcomingBusy=false;}
+}
+document.getElementById('upcomingSearch').addEventListener('input',renderUpcoming);
+document.getElementById('upcomingRefresh').addEventListener('click',()=>loadUpcoming(true));
+document.getElementById('upcomingMore').addEventListener('click',()=>loadUpcoming(false));
 function showPage(page){
  const main=document.querySelector('main.wrap');
  const top=document.querySelector('.top');
  const ad=document.getElementById('topAd');
- const showIds={home:['discover'],catalog:['catalog'],library:['myspace'],player:['player'],profile:['profile'],settings:['settings'],advertising:['advertising'],account:['account']};
+ const showIds={home:['discover'],catalog:['catalog'],upcoming:['upcoming'],library:['myspace'],player:['player'],profile:['profile'],settings:['settings'],advertising:['advertising'],account:['account']};
  [...main.children].forEach(el=>el.classList.add('page-hidden'));
  (showIds[page]||showIds.catalog).forEach(id=>{const el=document.getElementById(id);if(el){el.classList.remove('page-hidden');if(id==='account')el.style.display='block';}});
+ if(page==='upcoming')loadUpcoming();
  if(page==='home'){const hero=main.querySelector('.hero');if(hero)hero.classList.remove('page-hidden');if(ad)ad.classList.remove('page-hidden');}
  top.classList.toggle('page-catalog',page==='catalog');
  top.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===page));
