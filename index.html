@@ -1613,8 +1613,8 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
   else if(e.key.toLowerCase()==='f'){e.preventDefault();video.requestFullscreen?.()}
   else if(e.key.toLowerCase()==='t'){$('spTheater').click()}
   else if(e.key.toLowerCase()==='m'){video.muted=!video.muted}
-  else if(e.key===']'||e.key==='+'){video.playbackRate=Math.min(2,Math.round((video.playbackRate+.25)*100)/100);const speed=$('speed');if(speed)speed.value=String(video.playbackRate)}
-  else if(e.key==='['||e.key==='-'){video.playbackRate=Math.max(.25,Math.round((video.playbackRate-.25)*100)/100);const speed=$('speed');if(speed)speed.value=String(video.playbackRate)}
+  else if(e.key===']'||e.key==='+'){const rates=[.75,1,1.25,1.5,2],i=rates.indexOf(video.playbackRate);video.playbackRate=rates[Math.min(rates.length-1,(i<0?1:i)+1)];const speed=$('speed');if(speed)speed.value=String(video.playbackRate);try{localStorage.setItem('kp_speed',String(video.playbackRate))}catch{}}
+  else if(e.key==='['||e.key==='-'){const rates=[.75,1,1.25,1.5,2],i=rates.indexOf(video.playbackRate);video.playbackRate=rates[Math.max(0,(i<0?1:i)-1)];const speed=$('speed');if(speed)speed.value=String(video.playbackRate);try{localStorage.setItem('kp_speed',String(video.playbackRate))}catch{}}
  });
  window.soneePlayerRefresh=refreshForAnime;
  updateClock();refreshForAnime();
