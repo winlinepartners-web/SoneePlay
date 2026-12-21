@@ -1395,21 +1395,13 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 }
 </style>
 
-<style id="soneeplay-anilist-header-controls">
-/* Компактная правая группа как в AniList: уведомления, затем аватар профиля */
-.top{
-  display:flex!important;
-  align-items:center!important;
-  column-gap:10px!important;
-}
+<style id="soneeplay-notification-profile-gap-unified">
+/* Возвращаем прежнее расположение группы уведомлений и профиля */
 .top>.header-notifications{
-  order:90!important;
   margin-left:auto!important;
   margin-right:0!important;
-  width:38px!important;
-  height:38px!important;
-  flex:0 0 38px!important;
   transform:none!important;
+  flex:0 0 42px!important;
   position:relative!important;
   z-index:3!important;
 }
@@ -1417,21 +1409,23 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
   transform:translateY(-2px)!important;
 }
 .top>.profile-entry{
-  order:91!important;
   margin-left:0!important;
   position:relative!important;
   z-index:2!important;
-  flex-shrink:0!important;
+  transform:translateX(8px)!important;
+}
+.top{
+  column-gap:6px!important;
 }
 @media(max-width:850px){
-  .top>.menu-toggle{order:0!important}
-  .top>.logo{order:1!important;margin-right:auto!important}
-  .top>nav{display:none!important}
-  .top>.header-notifications{order:90!important;margin-left:0!important}
-  .top>.profile-entry{order:91!important;margin-left:0!important}
+  .top .logo{margin-right:0!important}
+  .top>.header-notifications{margin-left:auto!important;transform:none!important}
+  .top>.header-notifications:hover{transform:translateY(-2px)!important}
+  .top>.profile-entry{margin-left:0!important;transform:translateX(8px)!important}
 }
 @media(max-width:600px){
-  .top{column-gap:8px!important}
-  .top>.header-notifications{width:36px!important;height:36px!important;flex-basis:36px!important}
+  .top{column-gap:6px!important}
+  .top>.header-notifications{margin-left:auto!important}
+  .top>.profile-entry{margin-left:0!important;transform:translateX(6px)!important}
 }
 </style>
