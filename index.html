@@ -190,11 +190,6 @@ body,button,input,select{font-family:var(--font-ui)}
 
 .profile-entry{margin-left:8px;flex:0 0 44px;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#172638,#241638);border:1px solid #35e7ff88;color:#b9f7ff;box-shadow:0 0 18px #35e7ff18;transition:.2s}.profile-entry svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.profile-entry:hover{border-color:#ff55d7;color:#fff;box-shadow:0 0 20px #ff28c844;transform:translateY(-1px)}@media(max-width:520px){.top #accountBtn{margin-left:auto;width:40px;height:40px;flex-basis:40px}}
 
-/* Visible Hotline Miami 2-inspired tiger mask and live profile avatar */
-.hero-art{position:relative;min-height:270px;height:270px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#ffb13b55 0,transparent 48%),linear-gradient(145deg,#21152c,#101b2b 65%,#12313b)!important;border:1px solid #ffb13b88!important;box-shadow:0 0 38px #ff8a2a22,inset 0 0 55px #0009!important}
-
-.tiger-caption{bottom:13px;left:16px;color:#75edff}
-50%{transform:translateY(-7px) rotate(2deg)}}
 .profile-entry{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;overflow:hidden;border:1px solid #35e7ff66;border-radius:50%;background:#101b2a;color:#d9faff;padding:3px}
 .profile-entry svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .profile-entry img{width:100%;height:100%;object-fit:cover;border-radius:50%}
@@ -983,4 +978,4 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
  </div>
 </div>
 
-<style id="soneeplay-cleanup">.hero-art,.tiger-mask,.hero{grid-template-columns:minmax(0,1fr)!important}.hero>div:first-child{max-width:900px}#historyRecommendations{margin-top:18px}#historyRecommendations .anime{cursor:pointer}</style>
+<style id="soneeplay-cleanup">.hero-art,.tiger-mask,.hero-art-label,.tiger-caption{display:none!important}.hero{grid-template-columns:minmax(0,1fr)!important}.hero>div:first-child{max-width:900px}#historyRecommendations{margin-top:18px}#historyRecommendations .anime{cursor:pointer}</style>
