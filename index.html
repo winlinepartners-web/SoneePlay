@@ -300,10 +300,11 @@ body::after{
 .top .logo:hover{filter:brightness(1.15)}
 @media(max-width:850px){.top #accountBtn{max-width:148px!important;flex-basis:148px!important}}
 @media(max-width:520px){.top #accountBtn{width:auto!important;max-width:132px!important;min-width:0!important;height:40px!important;min-height:40px!important;flex:0 1 132px!important;margin-left:auto!important;padding:3px 8px 3px 3px!important;gap:6px!important}.top #accountBtn .header-avatar{width:32px!important;height:32px!important;min-width:32px!important;flex-basis:32px!important}.top #accountBtn .header-nickname{max-width:82px!important;font-size:10px!important}}
+#welcomeScreen,#account,.google-signin,#accountGoogle,#signOut{display:none!important}body:not(.app-authenticated) .top,body:not(.app-authenticated) .footer{display:flex!important}body:not(.app-authenticated) .footer{display:block!important}body:not(.app-authenticated) .wrap{display:block!important}body:not(.app-authenticated) .welcome-screen{display:none!important}
 </style>
 </head>
-<body>
-<section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
+<body class="app-authenticated">
+<section class="welcome-screen" id="welcomeScreen" hidden><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Добро пожаловать в SoneePlay. Смотри аниме без регистрации.</p><div class="welcome-actions"><button class="primary" id="welcomeGuest" type="button">Открыть каталог</button></div><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
 <header class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sideMenu"><span></span><span></span><span></span></button><a class="logo" href="#discover" data-page="home" aria-label="SoneePlay — главная страница">Sonee<span>Play</span></a><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#upcoming" data-page="upcoming">Скоро</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a></nav><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть профиль" title="Мой профиль"><span class="header-avatar" id="headerAvatar"><span aria-hidden="true">✦</span></span><span class="header-nickname" id="headerNickname">Аниме-фанат</span></button></header>
 <div class="menu-backdrop" id="menuBackdrop" hidden></div>
 <aside class="side-menu" id="sideMenu" aria-hidden="true">
@@ -351,9 +352,9 @@ body::after{
 
 <section id="account" style="display:none;background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:18px;margin:24px 0">
  <div class="section-head" style="margin-top:0"><h2>Аккаунт SoneePlay</h2><button class="secondary" id="closeAccount">Закрыть</button></div>
- <p class="auth-status" id="authMessage" role="status" aria-live="polite">Войди в SoneePlay через свой Google-аккаунт.</p>
- <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="primary google-signin" id="accountGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button><button class="secondary" id="signOut" style="display:none">Выйти</button></div>
- <div class="notice">Вход и создание аккаунта выполняются через Google. Пароль Google вводится только на официальной странице Google.</div>
+ <p class="auth-status" id="authMessage" role="status" aria-live="polite">Гостевой режим — регистрация не требуется.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="primary google-signin" id="accountGoogle" type="button" hidden>Продолжить с Google</button><button class="secondary" id="signOut" style="display:none">Выйти</button></div>
+ <div class="notice">SoneePlay работает в гостевом режиме. Регистрация и вход не требуются.</div>
 </section>
 <section id="profile" class="profile-panel">
  <div class="section-head"><div><h2>Мой профиль</h2><span class="muted">Твоя персональная страница SoneePlay</span></div><span class="profile-pill">SONEE ID</span></div>
@@ -880,7 +881,7 @@ function showPage(page){
  window.scrollTo({top:0,behavior:'smooth'});
  if(location.hash!=='#'+page)history.replaceState(null,'','#'+page);
 }
-function openAuth(){document.body.classList.add('auth-mode');document.getElementById('account').style.display='block';}
+function openAuth(){showPage('catalog');}
 function showAccountToast(title,message){
  let toast=document.getElementById('accountToast');
  if(!toast){toast=document.createElement('div');toast.id='accountToast';toast.className='account-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);}
@@ -919,7 +920,7 @@ function initSupabase(){
   supabaseClient.auth.onAuthStateChange((event,session)=>updateAuthUI(session,event));
  } catch(err) { setAuthMessage('Ошибка инициализации Supabase: '+(err.message||err),'error'); }
 }
-initSupabase();
+// SoneePlay intentionally runs without authentication: guest mode is the default.
 
 // Personal profile: nickname and avatar are saved to the signed-in Google account.
 const profileState={user:null,avatar:'gojo',customImage:'',publicId:'',bgColor:'#253d51'};
