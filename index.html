@@ -195,7 +195,6 @@ body,button,input,select{font-family:var(--font-ui)}
 .profile-entry img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 @media(max-width:850px){.hero-art{min-height:190px;height:190px}}
 @media(prefers-reduced-motion:reduce){}
-.catalog-poster-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.poster-missing{background:linear-gradient(145deg,#172d3a,#241b3c)!important;color:#b7ff35}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style id="soneeplay-desktop-cyberpunk">
@@ -437,23 +436,6 @@ async function loadGenreCatalog(){
    .sort((a,b)=>a.name.localeCompare(b.name,'ru'));
  }catch(e){genreCatalog=[];}
 }
-async function enrichCatalogPosters(rows){
- const targets=(rows||[]).filter(x=>x?.id&&(!x.attributes?.posterImage?.large||x.attributes.posterImage.large.includes('shikimori.io')));
- for(let offset=0;offset<targets.length;offset+=25){
-  const batch=targets.slice(offset,offset+25);
-  const fields=batch.map((item,i)=>'a'+i+': Media(idMal:'+Number(item.id)+',type:ANIME){coverImage{extraLarge large}}').join(' ');
-  try{
-   const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:'query { '+fields+' }'}),signal:AbortSignal.timeout(16000)});
-   if(!response.ok)continue;
-   const data=(await response.json()).data||{};
-   batch.forEach((item,i)=>{
-    const cover=data['a'+i]?.coverImage?.extraLarge||data['a'+i]?.coverImage?.large;
-    if(cover){item.attributes.posterImage.fallback=item.attributes.posterImage.large||item.attributes.posterImage.medium||'';item.attributes.posterImage.alternative=cover;item.attributes.posterImage.large=cover;}
-   });
-  }catch(error){console.warn('Catalog poster fallback batch failed:',error);}
-  if(offset+25<targets.length)await new Promise(resolve=>setTimeout(resolve,250));
- }
-}
 function render(){
  const q=search.value.trim().toLowerCase();
  const source=(filter==='Все'||!genreResults)?titles:genreResults;
@@ -470,8 +452,7 @@ function render(){
    const genres=(x.genres||[]).slice(0,2).join(' · ');
    const score=Number(a.score||0);
    const rating=score>0?`<span class="anime-rating" title="Оценка Shikimori"><i>★</i> ${score.toFixed(2)}</span>`:'<span class="anime-rating unrated">Нет оценки</span>';
-   const backup=a.posterImage?.fallback||'';
-   return `<article class="anime" data-id="${x.id}"><div class="poster"><small>${escapeHtml(a.status||'Аниме')}</small>${poster?`<img class="catalog-poster-img" src="${escapeHtml(poster)}" data-backup="${escapeHtml(backup)}" alt="${escapeHtml(name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(this.dataset.backup&&this.src!==this.dataset.backup){this.src=this.dataset.backup;this.dataset.backup='';}else{this.remove();this.parentElement.classList.add('poster-missing');this.parentElement.insertAdjacentText('beforeend','✦');}">`:'🎬'}</div><div class="anime-info"><b>${escapeHtml(name)}</b><span>${escapeHtml(year)} · ${escapeHtml(genres||'Аниме')}</span>${rating}</div></article>`;
+   return `<article class="anime" data-id="${x.id}"><div class="poster" style="background:#171c2b url('${escapeHtml(poster)}') center/cover no-repeat"><small>${escapeHtml(a.status||'Аниме')}</small>${poster?'': '🎬'}</div><div class="anime-info"><b>${escapeHtml(name)}</b><span>${escapeHtml(year)} · ${escapeHtml(genres||'Аниме')}</span>${rating}</div></article>`;
  }).join('');
  document.getElementById('empty').style.display=arr.length?'none':'block';
  document.getElementById('count').textContent=`${arr.length} тайтлов · каталог Shikimori`;
@@ -506,7 +487,6 @@ async function loadCatalog(){
   if(!Array.isArray(snapshot.animes)||!snapshot.animes.length)throw new Error('Файл каталога пока пустой.');
   genreCatalog=(snapshot.genres||[]).map(g=>({id:String(g.id),name:String(g.name||'').trim()})).filter(g=>g.name);
   titles=mapAnimeRows(snapshot.animes);
-  await enrichCatalogPosters(titles);
   genreResults=null;filter='Все';
   renderGenreFilters();render();renderHistoryRecommendations();
   const stamp=snapshot.updatedAt?new Date(snapshot.updatedAt).toLocaleString('ru-RU'):'';
