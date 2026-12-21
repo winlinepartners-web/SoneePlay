@@ -918,10 +918,11 @@ function showAccountToast(title,message){
 function getPageFromHash(){const key=(location.hash||'').replace(/^#/,'').split('?')[0];const allowed=['home','catalog','upcoming','notifications','library','player','profile','settings','advertising','account'];if(key==='discover')return 'home';if(key==='myspace')return 'library';return allowed.includes(key)?key:null;}
 function updateAuthUI(session,eventType='INITIAL_SESSION'){
  const signed=!!session;
+ const previousNotificationUserId=window.soneeNotificationUserId;
  window.soneeNotificationUserId=signed?session.user.id:'guest';
  if(signed&&eventType==='SIGNED_UP')showAccountToast('Аккаунт создан!','Добро пожаловать в SoneePlay. Давай оформим твою аватарку и профиль.');
  if(signed&&eventType==='SIGNED_IN'){const loginKey='sonee_login_notified_'+session.user.id;let alreadyNotified=false;try{alreadyNotified=sessionStorage.getItem(loginKey)==='1';}catch{}if(!alreadyNotified){addNotification('account','Вы вошли в аккаунт','Добро пожаловать обратно в SoneePlay!','signin-'+session.user.id+'-'+Date.now());try{sessionStorage.setItem(loginKey,'1');}catch{}}}
- if(eventType==='SIGNED_OUT'&&window.soneeNotificationUserId){try{sessionStorage.removeItem('sonee_login_notified_'+window.soneeNotificationUserId);}catch{}}
+ if(eventType==='SIGNED_OUT'&&previousNotificationUserId){try{sessionStorage.removeItem('sonee_login_notified_'+previousNotificationUserId);}catch{}}
  document.getElementById('accountBtn').setAttribute('aria-label',signed?'Открыть профиль':'Создать профиль');
  document.getElementById('signOut').style.display=signed?'inline-block':'none';
  document.getElementById('accountGoogle').style.display=signed?'none':'inline-flex';
