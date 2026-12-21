@@ -3,15 +3,17 @@ name: Refresh anime catalog
 on:
   push:
     paths:
-      - 'index.html'
       - 'scripts/update-catalog.mjs'
-      - '.github/workflows/refresh-catalog.yml'
   workflow_dispatch:
   schedule:
     - cron: '17 */6 * * *'
 
 permissions:
   contents: write
+
+concurrency:
+  group: refresh-anime-catalog
+  cancel-in-progress: true
 
 jobs:
   refresh:
