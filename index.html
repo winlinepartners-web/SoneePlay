@@ -604,7 +604,7 @@ async function openAnimeDetails(item){
   animeModal.querySelector('.detail-close').onclick=closeAnimeModal;
   animeModal.querySelector('.detail-favorite').onclick=()=>{addToList('favorites',item);showAccountToast('Добавлено в избранное',detail.russian||name);};
   animeModal.querySelector('.detail-later').onclick=()=>{addToList('later',item);showAccountToast('Добавлено в «Смотреть позже»',detail.russian||name);};
-  animeModal.querySelector('.detail-watch').onclick=()=>{selected=item;window.soneePlayerRefresh?.();document.getElementById('selectedTitle').textContent=detail.russian||name;document.getElementById('selectedSynopsis').textContent=description||'Описание отсутствует.';document.getElementById('nowPlaying').textContent=(detail.russian||name)+' · выбери лицензированный источник видео';closeAnimeModal();document.getElementById('player').scrollIntoView({behavior:'smooth'});};
+  animeModal.querySelector('.detail-watch').onclick=()=>{selected=item;window.soneeCurrentAnimeId=String(item.id);window.soneePlayerRefresh?.();document.getElementById('selectedTitle').textContent=detail.russian||name;document.getElementById('selectedSynopsis').textContent=description||'Описание отсутствует.';document.getElementById('nowPlaying').textContent=(detail.russian||name)+' · выбери лицензированный источник видео';closeAnimeModal();document.getElementById('player').scrollIntoView({behavior:'smooth'});};
   animeModal.querySelectorAll('.episode-item').forEach(btn=>btn.addEventListener('click',()=>{animeModal.querySelectorAll('.episode-item').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const episodeLabel=btn.querySelector('b').textContent;animeModal.querySelector('.detail-note').textContent='Выбрана серия '+episodeLabel+'. Для просмотра добавь лицензированный виде источник в плеере ниже.';}));
   animeModal.querySelector('#detailSeason').addEventListener('change',e=>{animeModal.querySelector('.detail-note').textContent=e.target.value==='all'?'Показаны все серии, предоставленные каталогом.':'Каталог не разделяет этот список на отдельные сезоны; показаны доступные серии.';});
  }catch(err){
@@ -1546,7 +1546,7 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
  const video=document.getElementById('video'),box=video?.closest('.playerbox');
  if(!video||!box)return;
  const $=id=>document.getElementById(id),fmt=n=>{if(!Number.isFinite(n))return '00:00';const t=Math.max(0,Math.floor(n));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
- const animeKey=()=>String(window.selected?.id||'demo');
+ const animeKey=()=>String(window.soneeCurrentAnimeId||'demo');
  const progressKey=()=> 'sonee_player_progress_'+animeKey();
  const momentsKey=()=> 'sonee_player_moments_'+animeKey();
  let lastSaved=0;
