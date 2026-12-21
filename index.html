@@ -429,7 +429,7 @@ async function apiFetch(url,options={}){
 }
 function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-async function renderWelcomeWall(){const wall=document.getElementById("welcomeWall");if(!wall)return;const seen=new Set();const posters=[];const addRows=rows=>{(rows||[]).forEach(x=>{const p=x.image?.original?("https://shikimori.io"+x.image.original):(x.image?.preview?("https://shikimori.io"+x.image.preview):"");if(p&&!seen.has(p)){seen.add(p);posters.push(p);}});};addRows(titles.map(x=>({image:{original:x.attributes?.posterImage?.large?.replace("https://shikimori.io",""),preview:x.attributes?.posterImage?.medium?.replace("https://shikimori.io","")}})));wall.innerHTML=posters.map((src,i)=>`<img src="${escapeHtml(src)}" alt="" loading="lazy">`).join("");for(let page=2;page<=20&&posters.length<1000;page++){try{await new Promise(resolve=>setTimeout(resolve,350));const res=await apiFetch(`https://shikimori.io/api/animes?limit=50&page=${page}&order=popularity`,{headers:{Accept:"application/json"}});if(!res.ok)break;const rows=await res.json();if(!rows.length)break;const before=posters.length;addRows(rows);if(posters.length>before){wall.insertAdjacentHTML("beforeend",posters.slice(before).map(src=>`<img src="${escapeHtml(src)}" alt="" loading="lazy">`).join(""));}}catch(e){break;}}wall.dataset.posterCount=String(posters.length);}
+async function renderWelcomeWall(){const wall=document.getElementById("welcomeWall");if(!wall)return;const seen=new Set();const posters=[];const addRows=rows=>{(rows||[]).forEach(x=>{if(posters.length>=120)return;const p=x.image?.original?("https://shikimori.io"+x.image.original):(x.image?.preview?("https://shikimori.io"+x.image.preview):"");if(p&&!seen.has(p)){seen.add(p);posters.push(p);}});};addRows(titles.map(x=>({image:{original:x.attributes?.posterImage?.large?.replace("https://shikimori.io",""),preview:x.attributes?.posterImage?.medium?.replace("https://shikimori.io","")}})));wall.innerHTML=posters.map((src,i)=>`<img src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async" fetchpriority="low">`).join("");for(let page=2;page<=20&&posters.length<120;page++){try{await new Promise(resolve=>setTimeout(resolve,350));const res=await apiFetch(`https://shikimori.io/api/animes?limit=50&page=${page}&order=popularity`,{headers:{Accept:"application/json"}});if(!res.ok)break;const rows=await res.json();if(!rows.length)break;const before=posters.length;addRows(rows);if(posters.length>before){wall.insertAdjacentHTML("beforeend",posters.slice(before).map(src=>`<img src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async" fetchpriority="low">`).join(""));}}catch(e){break;}}wall.dataset.posterCount=String(posters.length);}
 function normalizeGenre(value=''){return String(value).normalize('NFKC').toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[\s-]+/g,' ').trim();}
 function renderGenreFilters(){
  const holder=document.getElementById('genreFilters');if(!holder)return;
@@ -493,9 +493,9 @@ async function loadCatalog(){
  document.getElementById('count').textContent='Загружаем данные…';
  try{
   let response;
-  try{response=await fetch('data/catalog.json?'+Date.now(),{cache:'no-store'});}catch(e){}
+  try{response=await fetch('data/catalog.json',{cache:'no-cache'});}catch(e){}
   if(!response||!response.ok){
-   response=await fetch('https://raw.githubusercontent.com/winlinepartners-web/SoneePlay/main/data/catalog.json?'+Date.now(),{cache:'no-store'});
+   response=await fetch('https://raw.githubusercontent.com/winlinepartners-web/SoneePlay/main/data/catalog.json',{cache:'no-cache'});
   }
   if(!response.ok)throw new Error('Не найден файл каталога (HTTP '+response.status+'). Проверь GitHub Actions.');
   const snapshot=await response.json();
