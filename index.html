@@ -1396,12 +1396,16 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 </style>
 
 <style id="soneeplay-notification-profile-gap-unified">
-/* Возвращаем прежнее расположение группы уведомлений и профиля */
+/* Уведомления стоят вплотную перед профилем; вся правая группа прижата к краю */
+.top{
+  column-gap:3px!important;
+}
 .top>.header-notifications{
   margin-left:auto!important;
   margin-right:0!important;
+  width:38px!important;
+  flex:0 0 38px!important;
   transform:none!important;
-  flex:0 0 42px!important;
   position:relative!important;
   z-index:3!important;
 }
@@ -1410,22 +1414,19 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 }
 .top>.profile-entry{
   margin-left:0!important;
+  margin-right:0!important;
+  transform:none!important;
   position:relative!important;
   z-index:2!important;
-  transform:translateX(8px)!important;
-}
-.top{
-  column-gap:6px!important;
+  flex-shrink:0!important;
 }
 @media(max-width:850px){
-  .top .logo{margin-right:0!important}
-  .top>.header-notifications{margin-left:auto!important;transform:none!important}
-  .top>.header-notifications:hover{transform:translateY(-2px)!important}
-  .top>.profile-entry{margin-left:0!important;transform:translateX(8px)!important}
+  .top .logo{margin-right:auto!important}
+  .top>.header-notifications{margin-left:0!important}
+  .top>.profile-entry{margin-left:0!important;transform:none!important}
 }
 @media(max-width:600px){
-  .top{column-gap:6px!important}
-  .top>.header-notifications{margin-left:auto!important}
-  .top>.profile-entry{margin-left:0!important;transform:translateX(6px)!important}
+  .top{column-gap:3px!important}
+  .top>.header-notifications{width:36px!important;flex-basis:36px!important}
 }
 </style>
