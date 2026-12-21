@@ -328,7 +328,7 @@ body::after{
 <div class="ad-banner" id="topAd"><div><div class="ad-tag">РЕКЛАМНОЕ МЕСТО · БАННЕР 970×100</div><strong>Место для партнёрской рекламы SoneePlay</strong><p>Здесь будет размещаться рекламная кампания или предложение партнёра.</p></div><a class="ad-cta" href="#advertising">Подробнее</a></div>
 <section id="discover"><div class="section-head"><h2>Рекомендации по твоей истории</h2><span class="muted">На основе просмотренных тайтлов</span></div><div class="grid" id="historyRecommendations"></div><div class="empty" id="historyRecommendationsEmpty">Открой несколько аниме в каталоге — здесь появятся рекомендации по их жанрам.</div></section>
 <section id="upcoming" class="upcoming-page">
- <div class="upcoming-hero"><div><span class="catalog-eyebrow">SONEEPLAY / RELEASE RADAR</span><h2>Скоро на экранах</h2><p>Аниме, ожидаемые к выходу в ближайшем сезоне. Даты и постеры обновляются из каталога MyAnimeList.</p></div><div class="upcoming-orbit" aria-hidden="true">✦</div></div>
+ <div class="upcoming-hero"><div><span class="catalog-eyebrow">SONEEPLAY / RELEASE RADAR</span><h2>Скоро на экранах</h2><p>Аниме, ожидаемые к выходу в ближайшем сезоне. Даты обновляются из каталога релизов, все обложки загружаются из AniList.</p></div><div class="upcoming-orbit" aria-hidden="true">✦</div></div>
  <div class="upcoming-toolbar"><span class="muted">До 50 ближайших премьер и продолжений</span><button class="chip" id="upcomingRefresh" type="button">↻ Обновить список</button></div>
  <div class="upcoming-meta"><b id="upcomingCount">Загружаем премьеры…</b><span id="upcomingSeason">Ближайшие релизы</span></div>
  <div class="upcoming-grid" id="upcomingGrid"></div>
@@ -717,7 +717,7 @@ function renderUpcoming(){
  const visible=upcomingItems.slice(0,50);
  upcomingGrid.innerHTML=visible.map(item=>{
   const title=item.title||item.title_english||item.title_romaji||'Без названия';
-  const poster=item.images?.webp?.large_image_url||item.images?.jpg?.large_image_url||item.images?.webp?.image_url||item.poster||'';
+  const poster=item.poster||'';
   const type=item.type||'Аниме',status=item.status||'Анонсировано';
   const synopsis=item.synopsis||item.description||'Описание пока не добавлено.';
   const link=item.url||item.siteUrl||'https://anilist.co/search/anime';
@@ -791,6 +791,23 @@ const upcomingVerifiedFallback=[
  ['Spice and Wolf: MERCHANT MEETS THE WISE WOLF Season 2','2027-01-13','Продолжение'],
  ['Lord of Mysteries Season 2','2027-01','Продолжение']
 ].map((x,i)=>({source:'Crunchyroll Winter 2027 schedule',sourceId:'cr-fallback-'+i,mal_id:'cr-fallback-'+i,title:x[0],title_english:x[0],type:'TV',status:'Анонсировано',synopsis:'В расписании зимнего сезона 2027. Дата премьеры может измениться.',startDate:{full:x[1]},year:2027,season:'winter',siteUrl:'https://www.crunchyroll.com/news/seasonal-lineup/2026/12/15/winter-2027-anime-crunchyroll',fallbackKind:x[2]}));
+// Все обложки раздела ожидаемых релизов загружаются только из AniList.
+async function loadUpcomingAniListCovers(items){
+ const targets=items.filter(item=>item.title||item.title_english);
+ for(let offset=0;offset<targets.length;offset+=20){
+  const batch=targets.slice(offset,offset+20);
+  const fields=batch.map((item,i)=>'c'+i+': Media(search:'+JSON.stringify(item.title_english||item.title)+',type:ANIME,isAdult:false){coverImage{extraLarge large}}').join(' ');
+  const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:'query { '+fields+' }'}),signal:AbortSignal.timeout(18000)});
+  if(!response.ok)throw new Error('AniList covers HTTP '+response.status);
+  const json=await response.json();
+  if(json.errors?.length)throw new Error('AniList covers GraphQL error');
+  batch.forEach((item,i)=>{
+   const cover=json.data?.['c'+i]?.coverImage?.extraLarge||json.data?.['c'+i]?.coverImage?.large||'';
+   item.poster=cover;
+  });
+ }
+ return items;
+}
 async function loadUpcoming(reset=false){
  if(upcomingBusy)return;
  if(reset){upcomingItems=[];upcomingLoaded=false;}
@@ -825,6 +842,7 @@ async function loadUpcoming(reset=false){
    if(da&&db)return da.localeCompare(db);if(da)return -1;if(db)return 1;return 0;
   });
   upcomingItems=normalized.slice(0,50);
+  try{await loadUpcomingAniListCovers(upcomingItems);}catch(coverError){console.warn('AniList covers unavailable:',coverError);upcomingItems.forEach(item=>{item.poster='';});}
   upcomingHasMore=false;upcomingPage=1;upcomingLoaded=upcomingItems.length>0;
   const used=successful.map(x=>labels[tasks.indexOf(x)]||'Источник');
   if(upcomingItems.some(x=>String(x.source||'').includes('Crunchyroll')))used.push('Резервный список премьер');
