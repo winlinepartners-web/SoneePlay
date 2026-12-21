@@ -337,7 +337,7 @@ body::after{
  <p class="upcoming-footnote">Даты предварительные и могут изменяться студиями и правообладателями. Если точный день ещё не объявлен, будет показан месяц или статус «Дата уточняется».</p>
 </section>
 <section id="notifications" class="notifications-page">
- <div class="notifications-hero"><div><span class="catalog-eyebrow">SONEEPLAY / YOUR ACTIVITY</span><h2>Уведомления</h2><p>Премьеры, события профиля и твоя история в SoneePlay.</p></div><div class="notification-actions"><button class="chip" id="markNotificationsRead" type="button">Прочитать все</button><button class="chip notification-clear" id="clearNotifications" type="button">Очистить всё</button></div></div>
+ <div class="notifications-hero"><div><span class="catalog-eyebrow">SONEEPLAY / YOUR ACTIVITY</span><h2>Уведомления</h2><p>Премьеры, события профиля и твоя история в SoneePlay.</p></div><div class="notification-actions"><button class="chip notification-close-page" id="closeNotificationsPage" type="button" aria-label="Закрыть уведомления" title="Вернуться в каталог">×</button><button class="chip" id="markNotificationsRead" type="button">Прочитать все</button><button class="chip notification-clear" id="clearNotifications" type="button">Очистить всё</button></div></div>
  <div class="notification-list" id="notificationList"></div>
  <div class="notification-empty" id="notificationEmpty">Пока уведомлений нет. Здесь появятся премьеры и события твоего профиля.</div>
 </section>
@@ -591,8 +591,8 @@ async function openAnimeDetails(item){
   const safePoster=poster|| (detail.image?.original?'https://shikimori.io'+detail.image.original:'');
   animeModal.innerHTML=`<div class="anime-detail"><button class="detail-close" type="button" aria-label="Закрыть">✕</button><div class="detail-hero">${safePoster?`<img class="detail-poster" src="${escapeHtml(safePoster)}" alt="">`:''}<div class="detail-copy"><span class="detail-kicker">SONEEPLAY · СТРАНИЦА АНИМЕ</span><h2 id="detailTitle">${escapeHtml(detail.russian||name)}</h2><p class="detail-meta">${escapeHtml(year)} · ${escapeHtml(detail.kind||'Аниме')} · ★ ${escapeHtml(score)}</p><p class="detail-description">${escapeHtml(description||'Описание пока отсутствует.')}</p><div class="detail-tags">${genres.slice(0,8).map(g=>'<span>'+escapeHtml(g)+'</span>').join('')}</div><button class="primary detail-watch" type="button">Перейти к плееру</button></div></div><div class="detail-episodes"><div class="detail-section-head"><h3>Серии</h3><label>Сезон <select id="detailSeason"><option value="all">Все серии</option><option value="1">Сезон 1</option></select></label></div><div class="detail-track-row"><label>Озвучка <select id="detailDub"><option>Русская (если доступна у источника)</option><option>Оригинал</option></select></label><label>Субтитры <select id="detailSubs"><option>Выключены</option><option>Русские (если доступны)</option><option>English (если доступны)</option></select></label></div><p class="detail-note">Выбор озвучки и субтитров здесь пока информационный. Доступные дорожки зависят от подключённого лицензированного виде источника.</p><div class="episode-list">${episodes.length?episodes.map(ep=>`<button class="episode-item" type="button" data-episode="${escapeHtml(ep.id)}"><b>${escapeHtml(ep.episode||ep.episode_num||'—')}</b><span>${escapeHtml(ep.name||ep.name_english||'Серия')}</span><small>${ep.aired_at?escapeHtml(String(ep.aired_at).slice(0,10)):'Серия'}</small></button>`).join(''):'<div class="detail-empty">Список серий пока не предоставлен каталогом. Можно выбрать аниме и добавить свой лицензированный виде источник в плеере.</div>'}</div><p class="detail-count">${escapeHtml(String(episodeCount))} серий по данным каталога</p></div></div>`;
   animeModal.querySelector('.detail-close').onclick=closeAnimeModal;
-  animeModal.querySelector('.detail-watch').onclick=()=>{selected=item;document.getElementById('selectedTitle').textContent=detail.russian||name;document.getElementById('selectedSynopsis').textContent=description||'Описание отсутствует.';document.getElementById('nowPlaying').textContent=(detail.russian||name)+' · выбери лицензированный источник видео';closeAnimeModal();document.getElementById('player').scrollIntoView({behavior:'smooth'});};
-  animeModal.querySelectorAll('.episode-item').forEach(btn=>btn.addEventListener('click',()=>{animeModal.querySelectorAll('.episode-item').forEach(x=>x.classList.remove('active'));btn.classList.add('active');animeModal.querySelector('.detail-note').textContent='Выбрана серия '+btn.querySelector('b').textContent+'. Для просмотра добавь лицензированный виде источник в плеере ниже.';}));
+  animeModal.querySelector('.detail-watch').onclick=()=>{selected=item;addNotification('watch','Выбрано аниме: '+(detail.russian||name),'Аниме выбрано для просмотра в плеере.','anime-selected-'+item.id+'-'+Date.now());document.getElementById('selectedTitle').textContent=detail.russian||name;document.getElementById('selectedSynopsis').textContent=description||'Описание отсутствует.';document.getElementById('nowPlaying').textContent=(detail.russian||name)+' · выбери лицензированный источник видео';closeAnimeModal();document.getElementById('player').scrollIntoView({behavior:'smooth'});};
+  animeModal.querySelectorAll('.episode-item').forEach(btn=>btn.addEventListener('click',()=>{animeModal.querySelectorAll('.episode-item').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const episodeLabel=btn.querySelector('b').textContent;animeModal.querySelector('.detail-note').textContent='Выбрана серия '+episodeLabel+'. Для просмотра добавь лицензированный виде источник в плеере ниже.';addNotification('watch','Выбрана серия '+episodeLabel+': '+name,'Серия выбрана. Можно перейти к плееру и начать просмотр.','episode-selected-'+item.id+'-'+btn.dataset.episode+'-'+Date.now());}));
   animeModal.querySelector('#detailSeason').addEventListener('change',e=>{animeModal.querySelector('.detail-note').textContent=e.target.value==='all'?'Показаны все серии, предоставленные каталогом.':'Каталог не разделяет этот список на отдельные сезоны; показаны доступные серии.';});
  }catch(err){
   if(!animeModal.hidden)animeModal.innerHTML='<div class="anime-detail"><button class="detail-close" type="button" aria-label="Закрыть">✕</button><h2>'+escapeHtml(name)+'</h2><p class="detail-empty">'+escapeHtml(err.message)+'</p><button class="primary detail-watch" type="button">Перейти к плееру</button></div>';
@@ -702,6 +702,7 @@ function renderNotifications(){
 }
 document.getElementById('markNotificationsRead').addEventListener('click',()=>{saveNotifications(readNotifications().map(x=>({...x,read:true})))});
 document.getElementById('clearNotifications').addEventListener('click',()=>{saveNotifications([]);const popup=document.getElementById('notificationPopup');if(popup)popup.classList.remove('visible')});
+document.getElementById('closeNotificationsPage').addEventListener('click',()=>showPage('catalog'));
 document.getElementById('notificationList').addEventListener('click',e=>{const btn=e.target.closest('[data-hide-notification]');if(!btn)return;const id=btn.getAttribute('data-hide-notification');saveNotifications(readNotifications().filter(item=>item.id!==id));});
 function syncUpcomingNotifications(items){
  const now=new Date(),limit=new Date(now.getTime()+30*86400000);
@@ -1347,7 +1348,7 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
 /* One aligned header row: menu, brand, notifications, navigation, profile. */
 .top{
  display:grid!important;
- grid-template-columns:38px max-content 42px minmax(0,1fr) max-content!important;
+ grid-template-columns:38px max-content minmax(0,1fr) 42px max-content!important;
  align-items:center!important;
  justify-content:stretch!important;
  column-gap:clamp(8px,1.1vw,16px)!important;
@@ -1359,8 +1360,8 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
 }
 .top .menu-toggle{grid-column:1!important;grid-row:1!important;justify-self:start!important;margin:0!important}
 .top .logo{grid-column:2!important;grid-row:1!important;justify-self:start!important;align-self:center!important;margin:0!important;white-space:nowrap!important}
-.top .header-notifications{grid-column:3!important;grid-row:1!important;justify-self:center!important;align-self:center!important;width:42px!important;height:42px!important;min-width:42px!important;flex:0 0 42px!important;margin:0!important}
-.top nav{grid-column:4!important;grid-row:1!important;justify-self:center!important;align-self:center!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;min-width:0!important;width:100%!important;margin:0!important;gap:clamp(2px,.45vw,8px)!important;overflow:visible!important}
+.top nav{grid-column:3!important;grid-row:1!important;justify-self:center!important;align-self:center!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;min-width:0!important;width:100%!important;margin:0!important;gap:clamp(2px,.45vw,8px)!important;overflow:visible!important}
+.top .header-notifications{grid-column:4!important;grid-row:1!important;justify-self:center!important;align-self:center!important;width:42px!important;height:42px!important;min-width:42px!important;flex:0 0 42px!important;margin:0!important}
 .top nav a{white-space:nowrap!important}
 .top #accountBtn{grid-column:5!important;grid-row:1!important;justify-self:end!important;align-self:center!important;margin:0!important;min-width:0!important;max-width:180px!important}
 @media(min-width:851px) and (max-width:1100px){
@@ -1371,7 +1372,7 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
 }
 @media(max-width:850px){
  .top{
-  grid-template-columns:36px max-content 38px minmax(0,1fr) max-content!important;
+  grid-template-columns:36px minmax(0,1fr) 38px max-content!important;
   column-gap:clamp(6px,2vw,10px)!important;
   height:auto!important;min-height:66px!important;
   padding:10px 14px!important;
@@ -1409,4 +1410,21 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
 .notification-popup-copy small{margin-top:3px;font-size:12px;line-height:1.4;opacity:.78}
 .notification-popup-hide{border:0;background:transparent;color:var(--text);font-size:22px;cursor:pointer;padding:4px 7px}
 @media(max-width:600px){.notifications-hero{gap:12px}.notification-actions{width:100%}.notification-item{align-items:flex-start;flex-wrap:wrap}.notification-hide{margin-left:auto}.notification-popup{top:10px;right:10px}}
+</style>
+
+<style id="soneeplay-notifications-close-and-header-final">
+/* Header order: menu, service, navigation, notifications, profile. */
+@media(min-width:851px){
+ .top{grid-template-columns:38px max-content minmax(0,1fr) 42px max-content!important}
+ .top nav{grid-column:3!important}
+ .top #headerNotificationsBtn{grid-column:4!important}
+ .top #accountBtn{grid-column:5!important}
+}
+@media(max-width:850px){
+ .top{grid-template-columns:36px minmax(0,1fr) 38px max-content!important}
+ .top #headerNotificationsBtn{grid-column:3!important}
+ .top #accountBtn{grid-column:4!important}
+}
+.notification-close-page{font-size:22px!important;line-height:1!important;min-width:38px!important;width:38px!important;height:38px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.notification-popup{z-index:10050!important}
 </style>
