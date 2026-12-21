@@ -1331,3 +1331,53 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
  .top nav{grid-row:2!important}
 }
 </style>
+
+<style id="soneeplay-header-alignment-fix">
+/* One aligned header row: menu, brand, notifications, navigation, profile. */
+.top{
+ display:grid!important;
+ grid-template-columns:38px max-content 42px minmax(0,1fr) max-content!important;
+ align-items:center!important;
+ justify-content:stretch!important;
+ column-gap:clamp(8px,1.1vw,16px)!important;
+ row-gap:0!important;
+ height:82px!important;
+ min-height:82px!important;
+ padding-top:0!important;
+ padding-bottom:0!important;
+}
+.top .menu-toggle{grid-column:1!important;grid-row:1!important;justify-self:start!important;margin:0!important}
+.top .logo{grid-column:2!important;grid-row:1!important;justify-self:start!important;align-self:center!important;margin:0!important;white-space:nowrap!important}
+.top .header-notifications{grid-column:3!important;grid-row:1!important;justify-self:center!important;align-self:center!important;width:42px!important;height:42px!important;min-width:42px!important;flex:0 0 42px!important;margin:0!important}
+.top nav{grid-column:4!important;grid-row:1!important;justify-self:center!important;align-self:center!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;min-width:0!important;width:100%!important;margin:0!important;gap:clamp(2px,.45vw,8px)!important;overflow:visible!important}
+.top nav a{white-space:nowrap!important}
+.top #accountBtn{grid-column:5!important;grid-row:1!important;justify-self:end!important;align-self:center!important;margin:0!important;min-width:0!important;max-width:180px!important}
+@media(min-width:851px) and (max-width:1100px){
+ .top{column-gap:7px!important;padding-left:18px!important;padding-right:18px!important}
+ .top nav{gap:0!important}
+ .top nav a{padding-left:5px!important;padding-right:5px!important;font-size:11px!important}
+ .top #accountBtn{max-width:145px!important}
+}
+@media(max-width:850px){
+ .top{
+  grid-template-columns:36px max-content 38px minmax(0,1fr) max-content!important;
+  column-gap:clamp(6px,2vw,10px)!important;
+  height:auto!important;min-height:66px!important;
+  padding:10px 14px!important;
+ }
+ .top .menu-toggle{grid-column:1!important;grid-row:1!important}
+ .top .logo{grid-column:2!important;grid-row:1!important}
+ .top .header-notifications{grid-column:3!important;grid-row:1!important;width:38px!important;height:38px!important;min-width:38px!important;flex-basis:38px!important}
+ .top nav{display:none!important}
+ .top #accountBtn{grid-column:5!important;grid-row:1!important;max-width:150px!important}
+}
+@media(max-width:520px){
+ .top{grid-template-columns:34px max-content 36px minmax(0,1fr) max-content!important;column-gap:6px!important;padding:9px 10px!important}
+ .top .menu-toggle{width:34px!important;height:34px!important;flex-basis:34px!important}
+ .top .logo{font-size:clamp(17px,5vw,21px)!important}
+ .top .header-notifications{width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important}
+ .top #accountBtn{max-width:116px!important;height:40px!important;min-height:40px!important;padding:3px 7px 3px 3px!important;gap:6px!important}
+ .top #accountBtn .header-avatar{width:32px!important;height:32px!important;min-width:32px!important;flex-basis:32px!important}
+ .top #accountBtn .header-nickname{max-width:70px!important;font-size:10px!important}
+}
+</style>
