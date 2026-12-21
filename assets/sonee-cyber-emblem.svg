@@ -1,11 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
-<defs><linearGradient id="r" x2="0" y2="1"><stop stop-color="#ff465d"/><stop offset="1" stop-color="#8d102b"/></linearGradient><linearGradient id="s" x2="1" y2="1"><stop stop-color="#f2f0e8"/><stop offset="1" stop-color="#596477"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<path d="M31 51 12 12l43 19Q80 8 105 31l43-19-18 42 8 43-31 40-27 14-28-14-31-40z" fill="#101522" stroke="#ff3155" stroke-width="4"/>
-<path d="M37 55 24 25l34 18Q80 21 102 43l34-18-13 31-5 28-38 39-39-39z" fill="url(#r)" stroke="#ff5369" stroke-width="2"/>
-<path d="m38 68 28 8-9 13-22-5z" fill="#090d16" stroke="url(#s)" stroke-width="3"/><path d="m122 68-28 8 9 13 22-5z" fill="#090d16" stroke="url(#s)" stroke-width="3"/>
-<path d="m42 74 20 5-9 4-11-3zM118 74l-20 5 9 4 11-3z" fill="#35e7ff" filter="url(#g)"/>
-<path d="M80 69 67 94l13 10 13-10z" fill="url(#s)" stroke="#171d2a" stroke-width="3"/>
-<path d="m48 103 16 5 16-7 16 7 16-5-9 28-23 14-23-14z" fill="url(#s)" stroke="#1b2431" stroke-width="4"/>
-<path d="m58 117 10 4 12-5 12 5 10-4-7 10-15 8-15-8z" fill="#101522" stroke="#ff405d" stroke-width="2"/>
-<path d="m70 122 5 7h10l5-7M80 105v30M39 47l-17-9M121 47l17-9" fill="none" stroke="#ff405d" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<defs>
+ <radialGradient id="bg"><stop stop-color="#32101c"/><stop offset=".72" stop-color="#080a12"/><stop offset="1" stop-color="#02040a"/></radialGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4e8"/><stop offset=".32" stop-color="#aab0bc"/><stop offset=".58" stop-color="#343b4b"/><stop offset="1" stop-color="#080c16"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff7880"/><stop offset=".45" stop-color="#ff183d"/><stop offset="1" stop-color="#71051f"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="128" cy="128" r="121" fill="url(#bg)" stroke="#7f102a" stroke-width="3"/>
+<g fill="none" stroke="#ff173f" opacity=".85" filter="url(#glow)">
+ <path d="M31 84A104 104 0 0 1 224 74M24 112A112 112 0 0 0 232 148" stroke-width="3"/>
+ <path d="M45 43 30 29m181 14 15-14M29 177l-12 13m210-13 12 13" stroke-width="4"/>
+ <path d="M50 56 42 48m164 8 8-8M46 202l-8 8m172-8 8 8" stroke-width="2"/>
+</g>
+<path d="M67 74 31 20l55 29Q128 16 170 49l55-29-36 58 5 80-66 82-66-82z" fill="#111724" stroke="#ff2748" stroke-width="4"/>
+<path d="M76 76 49 35l41 28q38-31 76 0l41-28-27 42-4 70-48 66-48-66z" fill="url(#metal)" stroke="#333c4d" stroke-width="4"/>
+<path d="m87 87-30-20 18 44 34 15 19-16 19 16 34-15 18-44-30 20q-41-20-82 0z" fill="#111724" stroke="#596171" stroke-width="3"/>
+<path d="m62 66 25 17-9 28-17-13zM194 66l-25 17 9 28 17-13z" fill="#252d3a"/>
+<path d="m76 111 39 5-12 22-34-10zM180 111l-39 5 12 22 34-10z" fill="#070b13" stroke="#c5cad2" stroke-width="3"/>
+<path d="m79 119 27 4-12 8-15-3zM177 119l-27 4 12 8 15-3z" fill="#ff143d" filter="url(#glow)"/>
+<path d="m128 105-16 40 16 14 16-14z" fill="#151b27" stroke="#9299a8" stroke-width="3"/>
+<path d="m110 154 18 10 18-10-5 24-13 12-13-12z" fill="#090d16" stroke="#626b7b" stroke-width="3"/>
+<path d="M83 161 64 151l13 49 27 28 24 12 24-12 27-28 13-49-19 10-19 28-18 8-18-8z" fill="url(#metal)" stroke="#343d4d" stroke-width="4"/>
+<path d="m91 177 17 13 20-7 20 7 17-13-10 32-27 16-27-16z" fill="#0a0e17" stroke="#aab0bd" stroke-width="3"/>
+<path d="m102 190 15 5 11-4 11 4 15-5-10 16-16 10-16-10z" fill="#080b12" stroke="#ff2447" stroke-width="2"/>
+<path d="m115 198 8 7h10l8-7" fill="none" stroke="#d8dce3" stroke-width="3" stroke-linecap="round"/>
+<path d="m73 145-18-5 10 18m118-13 18-5-10 18M91 64l-4-20m78 20 4-20" stroke="#ff405a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g fill="#ff3152" filter="url(#glow)"><circle cx="51" cy="128" r="2"/><circle cx="205" cy="128" r="2"/><circle cx="128" cy="24" r="2"/></g>
 </svg>
