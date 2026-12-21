@@ -1320,6 +1320,12 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 </style>
 
 <style id="soneeplay-notifications-controls-and-header">
+/* Минимальный визуальный зазор между уведомлениями и кнопкой профиля */
+.top>.header-notifications{margin-left:auto!important;margin-right:-18px!important}
+.top>.profile-entry{margin-left:0!important}
+@media(max-width:850px){.top>.header-notifications{margin-right:-14px!important}}
+@media(max-width:420px){.top>.header-notifications{margin-right:-12px!important}}
+
 /* Прижимаем уведомления к аватару; свободное место остаётся слева под будущие кнопки */
 .top>.header-notifications{margin-left:auto!important;margin-right:-10px!important;position:relative!important;z-index:1}
 .top>.profile-entry{position:relative!important;z-index:0}
