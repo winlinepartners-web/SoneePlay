@@ -599,8 +599,10 @@ async function openAnimeDetails(item){
   animeModal.querySelectorAll('.episode-item').forEach(btn=>btn.addEventListener('click',()=>{animeModal.querySelectorAll('.episode-item').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const episodeLabel=btn.querySelector('b').textContent;animeModal.querySelector('.detail-note').textContent='Выбрана серия '+episodeLabel+'. Для просмотра добавь лицензированный виде источник в плеере ниже.';addNotification('watch','Выбрана серия '+episodeLabel+': '+name,'Серия выбрана. Можно перейти к плееру и начать просмотр.','episode-selected-'+item.id+'-'+btn.dataset.episode+'-'+Date.now());}));
   animeModal.querySelector('#detailSeason').addEventListener('change',e=>{animeModal.querySelector('.detail-note').textContent=e.target.value==='all'?'Показаны все серии, предоставленные каталогом.':'Каталог не разделяет этот список на отдельные сезоны; показаны доступные серии.';});
  }catch(err){
-  if(!animeModal.hidden)animeModal.innerHTML='<div class="anime-detail"><button class="detail-close" type="button" aria-label="Закрыть">✕</button><h2>'+escapeHtml(name)+'</h2><p class="detail-empty">'+escapeHtml(err.message)+'</p><button class="primary detail-watch" type="button">Перейти к плееру</button></div>';
+  if(!animeModal.hidden)animeModal.innerHTML='<div class="anime-detail"><button class="detail-close" type="button" aria-label="Закрыть">✕</button><h2>'+escapeHtml(name)+'</h2><p class="detail-empty">'+escapeHtml(err.message)+'</p><div class="detail-list-actions"><button class="secondary detail-favorite" type="button">♥ В избранное</button><button class="secondary detail-later" type="button">◷ Смотреть позже</button></div><button class="primary detail-watch" type="button">Перейти к плееру</button></div>';
   animeModal.querySelector('.detail-close').onclick=closeAnimeModal;
+  animeModal.querySelector('.detail-favorite').onclick=()=>{addToList('favorites',item);showAccountToast('Добавлено в избранное',name);};
+  animeModal.querySelector('.detail-later').onclick=()=>{addToList('later',item);showAccountToast('Добавлено в «Смотреть позже»',name);};
   animeModal.querySelector('.detail-watch').onclick=()=>{selected=item;document.getElementById('selectedTitle').textContent=name;closeAnimeModal();document.getElementById('player').scrollIntoView({behavior:'smooth'});};
  }
 }
