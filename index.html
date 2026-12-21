@@ -304,7 +304,7 @@ body::after{
 </head>
 <body>
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
-<header class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sideMenu"><span></span><span></span><span></span></button><a class="logo" href="#discover" data-page="home" aria-label="SoneePlay — главная страница">Sonee<span>Play</span></a><button class="header-notifications" id="headerNotificationsBtn" type="button" aria-label="Открыть уведомления" title="Уведомления"><span aria-hidden="true">♧</span><em class="header-notification-count" id="headerNotificationCount" hidden>0</em></button><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#upcoming" data-page="upcoming">Скоро</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#myspace" data-page="favorites">♥ Избранное</a><a href="#myspace" data-page="later">◷ Смотреть позже</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a></nav><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть профиль" title="Мой профиль"><span class="header-avatar" id="headerAvatar"><span aria-hidden="true">✦</span></span><span class="header-nickname" id="headerNickname">Аниме-фанат</span></button></header>
+<header class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sideMenu"><span></span><span></span><span></span></button><a class="logo" href="#discover" data-page="home" aria-label="SoneePlay — главная страница">Sonee<span>Play</span></a><button class="header-notifications" id="headerNotificationsBtn" type="button" aria-label="Открыть уведомления" title="Уведомления"><span aria-hidden="true">♧</span><em class="header-notification-count" id="headerNotificationCount" hidden>0</em></button><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#upcoming" data-page="upcoming">Скоро</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#myspace" data-page="favorites">♥ Избранное</a><a href="#myspace" data-page="later">◷ Смотреть позже</a><a href="#profile" data-page="profile">Профиль</a><a href="#identity" data-page="identity">Аниме-ДНК</a><a href="#settings" data-page="settings">Настройки</a></nav><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть профиль" title="Мой профиль"><span class="header-avatar" id="headerAvatar"><span aria-hidden="true">✦</span></span><span class="header-nickname" id="headerNickname">Аниме-фанат</span></button></header>
 <div class="menu-backdrop" id="menuBackdrop" hidden></div>
 <aside class="side-menu" id="sideMenu" aria-hidden="true">
  <div class="side-menu-head"><div class="side-menu-brand">Sonee<span>Play</span></div><button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button></div>
@@ -318,7 +318,7 @@ body::after{
   <a href="#myspace" data-page="library"><span>♡</span>Моя библиотека</a>
   <a href="#myspace" data-page="favorites"><span>♥</span>Избранное</a>
   <a href="#myspace" data-page="later"><span>◷</span>Смотреть позже</a>
-  <a href="#profile" data-page="profile"><span>◉</span>Профиль</a>
+  <a href="#profile" data-page="profile"><span>◉</span>Профиль</a><a href="#identity" data-page="identity"><span>✧</span>Аниме-ДНК и достижения</a>
   <a href="#settings" data-page="settings"><span>⚙</span>Настройки</a>
   <a href="#notifications" data-page="notifications"><span>♧</span>Уведомления <em class="notification-count" id="menuNotificationCount" hidden>0</em></a>
  </nav>
@@ -351,6 +351,17 @@ body::after{
  <div class="grid" id="grid"></div><div class="empty" id="empty">Ничего не найдено. Попробуй другое название или жанр.</div>
 </section>
 
+<section id="identity" class="identity-page">
+ <div class="identity-hero"><div><span class="catalog-eyebrow">SONEEPLAY / YOUR ANIME DNA</span><h2>Твоя аниме-ДНК</h2><p>Не просто список просмотренного. Твой стиль историй, любимые миры и достижения, которые складываются в личную аниме-вселенную.</p></div><div class="identity-orbit" aria-hidden="true">✦</div></div>
+ <div class="identity-stats" id="identityStats"></div>
+ <div class="identity-columns">
+  <section class="identity-card"><div class="identity-card-head"><div><span class="identity-kicker">ТВОЙ ВКУС</span><h3>Жанровый отпечаток</h3></div><span class="identity-symbol">◈</span></div><div id="dnaGenres" class="dna-genres"></div><p class="identity-note" id="dnaSummary">Добавляй аниме в историю просмотра — SoneePlay постепенно соберёт твой профиль вкусов.</p></section>
+  <section class="identity-card"><div class="identity-card-head"><div><span class="identity-kicker">ПРОГРЕСС</span><h3>Достижения</h3></div><span class="identity-symbol">✧</span></div><div id="dnaAchievements" class="dna-achievements"></div></section>
+ </div>
+ <div class="identity-section-head"><div><span class="identity-kicker">ТВОЯ КОЛЛЕКЦИЯ</span><h3>Персонажи твоей вселенной</h3><p>Открывай карточки за просмотр разных жанров и исследование каталога.</p></div><span class="identity-collection-count" id="dnaCollectionCount">0 / 6</span></div>
+ <div class="dna-collection" id="dnaCollection"></div>
+ <div class="identity-footer"><span>✦</span> Данные собираются из твоей локальной истории SoneePlay. Ничего не публикуется без твоего действия.</div>
+</section>
 <section id="account" style="display:none;background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:18px;margin:24px 0">
  <div class="section-head" style="margin-top:0"><h2>Аккаунт SoneePlay</h2><button class="secondary" id="closeAccount">Закрыть</button></div>
  <p class="auth-status" id="authMessage" role="status" aria-live="polite">Войди в SoneePlay через свой Google-аккаунт.</p>
@@ -921,7 +932,7 @@ function showPage(page){
  const main=document.querySelector('main.wrap');
  const top=document.querySelector('.top');
  const ad=document.getElementById('topAd');
- const showIds={home:['discover'],catalog:['catalog'],upcoming:['upcoming'],notifications:['notifications'],library:['myspace'],favorites:['myspace'],later:['myspace'],player:['player'],profile:['profile'],settings:['settings'],advertising:['advertising'],account:['account']};
+ const showIds={home:['discover'],catalog:['catalog'],upcoming:['upcoming'],notifications:['notifications'],library:['myspace'],favorites:['myspace'],later:['myspace'],player:['player'],profile:['profile'],identity:['identity'],settings:['settings'],advertising:['advertising'],account:['account']};
  if(page==='favorites'||page==='later'){activeList=page;document.querySelectorAll('[data-list]').forEach(b=>b.classList.toggle('active',b.dataset.list===page));renderMyList();}
  [...main.children].forEach(el=>el.classList.add('page-hidden'));
  (showIds[page]||showIds.catalog).forEach(id=>{const el=document.getElementById(id);if(el){el.classList.remove('page-hidden');if(id==='account')el.style.display='block';}});
@@ -1700,3 +1711,91 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
 @media(max-width:600px){.sp-player-tools button,.sp-player-tools select{min-height:42px;flex:1 1 auto}.sp-player-clock{width:100%;text-align:right}}
 @media(prefers-reduced-motion:reduce){.sp-player-tools button,.sp-player-tools select{transition:none}}
 </style>
+
+<style id="soneeplay-anime-dna-style">
+.identity-page{margin:24px 0;padding:clamp(17px,3vw,32px);border:1px solid #4a315f;border-radius:25px;background:radial-gradient(ellipse at 88% 0%,#52235a33,transparent 36%),linear-gradient(145deg,#111426,#0b101d);box-shadow:0 22px 65px #0005}
+.identity-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:6px 3px 24px;border-bottom:1px solid #ffffff12}
+.identity-hero h2{font:700 clamp(24px,4vw,38px) var(--font-display);margin:12px 0 8px;letter-spacing:-.05em}
+.identity-hero p,.identity-section-head p{max-width:650px;margin:0;color:#aeb5cb;font-size:13px;line-height:1.7}
+.identity-orbit{width:86px;height:86px;flex:0 0 86px;display:grid;place-items:center;border-radius:28px;border:1px solid #ff28c866;background:radial-gradient(circle,#ff28c82b,#36eaff0a 68%);color:#ff8be0;font-size:39px;box-shadow:0 0 35px #ff28c822;animation:dnaFloat 4s ease-in-out infinite}
+.identity-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:18px 0}
+.identity-stat{padding:15px;border:1px solid #ffffff12;border-radius:15px;background:linear-gradient(145deg,#1a1a31,#101827)}
+.identity-stat b{display:block;font:700 25px var(--font-display);color:#f8eaff}
+.identity-stat span{display:block;margin-top:5px;color:#9ca9bf;font-size:11px}
+.identity-columns{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.identity-card{min-width:0;padding:18px;border:1px solid #ffffff14;border-radius:18px;background:#111827bb}
+.identity-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.identity-kicker{font-size:9px;letter-spacing:2px;font-weight:900;color:#36eaff}
+.identity-card h3,.identity-section-head h3{font:700 17px var(--font-display);margin:7px 0 0;letter-spacing:-.04em}
+.identity-symbol{font-size:24px;color:#ff65d2}
+.dna-genres{display:grid;gap:10px;margin:20px 0 14px}
+.dna-genre-row{display:grid;grid-template-columns:82px 1fr 28px;gap:9px;align-items:center;font-size:11px;color:#dfe3f2}
+.dna-genre-track{height:7px;border-radius:20px;background:#ffffff10;overflow:hidden}
+.dna-genre-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#ff28c8,#36eaff);transform-origin:left;animation:dnaBar .65s ease-out both}
+.identity-note{font-size:11px;line-height:1.65;color:#9ba8bf;margin:12px 0 0}
+.dna-achievements{display:grid;gap:9px;margin-top:15px}
+.dna-achievement{display:flex;align-items:center;gap:10px;padding:9px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff0d}
+.dna-achievement-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#ff28c81c;color:#ff9add;font-size:17px}
+.dna-achievement.locked{opacity:.46;filter:saturate(.35)}
+.dna-achievement b{display:block;font-size:11px}.dna-achievement small{display:block;margin-top:2px;color:#9ba8bf;font-size:10px}
+.identity-section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:28px 0 13px}
+.identity-section-head h3{font-size:19px;margin:7px 0}
+.identity-collection-count{white-space:nowrap;border:1px solid #ff28c855;border-radius:11px;padding:8px 11px;color:#ff9add;font-weight:900;font-size:12px}
+.dna-collection{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.dna-character{position:relative;min-width:0;overflow:hidden;min-height:150px;padding:14px 9px;border-radius:15px;border:1px solid #ffffff18;background:radial-gradient(circle at 50% 12%,var(--glow),transparent 55%),#101827;text-align:center;transition:transform .2s,border-color .2s,box-shadow .2s}
+.dna-character.unlocked{border-color:color-mix(in srgb,var(--glow) 55%,#ffffff22);box-shadow:inset 0 0 22px color-mix(in srgb,var(--glow) 10%,transparent)}
+.dna-character:hover{transform:translateY(-3px);border-color:var(--glow)}
+.dna-character .dna-avatar{width:55px;height:55px;margin:2px auto 10px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,var(--glow),#17172b);font-size:27px;filter:drop-shadow(0 6px 12px #0008)}
+.dna-character.locked .dna-avatar{filter:grayscale(1);opacity:.45}
+.dna-character b{display:block;font-size:11px}.dna-character small{display:block;margin-top:5px;color:#9ca9bf;font-size:9px;line-height:1.4}
+.dna-lock{position:absolute;right:8px;top:7px;color:#aab3c5;font-size:11px}
+.identity-footer{margin-top:17px;padding-top:14px;border-top:1px solid #ffffff10;color:#8f9bb0;font-size:10px;line-height:1.6}
+.identity-footer span{color:#b7ff35;margin-right:5px}
+@keyframes dnaFloat{50%{transform:translateY(-5px) rotate(5deg)}}@keyframes dnaBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:760px){.identity-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.identity-columns{grid-template-columns:1fr}.dna-collection{grid-template-columns:repeat(3,minmax(0,1fr))}.identity-orbit{width:60px;height:60px;flex-basis:60px;border-radius:20px;font-size:28px}}
+@media(max-width:420px){.dna-collection{grid-template-columns:repeat(2,minmax(0,1fr))}.identity-stat{padding:12px}.identity-stat b{font-size:21px}.identity-hero{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.identity-orbit,.dna-genre-track i{animation:none!important}.dna-character{transition:none}}
+</style>
+<script id="soneeplay-anime-dna-engine">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const read=()=>{try{const x=JSON.parse(localStorage.getItem('kp_lists')||'{}');return{history:Array.isArray(x.history)?x.history:[],favorites:Array.isArray(x.favorites)?x.favorites:[],later:Array.isArray(x.later)?x.later:[]}}catch{return{history:[],favorites:[],later:[]}}};
+ const chars=[
+  {name:'Гатс',emoji:'⚔️',genre:['Экшен','Драма','Фэнтези','Приключения'],hint:'Тьма и стойкость',glow:'#ff5578'},
+  {name:'Годжо',emoji:'🔮',genre:['Экшен','Сверхъестественное','Фэнтези'],hint:'Сила и стиль',glow:'#5deaff'},
+  {name:'Фрирен',emoji:'✨',genre:['Фэнтези','Приключения','Драма'],hint:'Магия и открытия',glow:'#b7ff75'},
+  {name:'Луффи',emoji:'☠️',genre:['Приключения','Комедия','Экшен'],hint:'Свобода и дружба',glow:'#ffb34d'},
+  {name:'Холо',emoji:'🌙',genre:['Романтика','Драма','Фэнтези'],hint:'Тёплые истории',glow:'#d59cff'},
+  {name:'Хината',emoji:'🏐',genre:['Спорт','Комедия','Драма'],hint:'Команда и рост',glow:'#ff8dcb'}
+ ];
+ function render(){
+  const data=read(),history=data.history,ids=new Set(history.map(x=>String(x.id)));
+  const source=Array.isArray(window.titles)?window.titles:[];
+  const watched=history.map(x=>source.find(t=>String(t.id)===String(x.id))||x);
+  const counts=new Map();watched.forEach(item=>{const a=item.attributes||item;(a.genres||item.genres||[]).forEach(g=>{const n=typeof g==='string'?g:(g.russian||g.name||'');if(n)counts.set(n,(counts.get(n)||0)+1)})});
+  const genres=[...counts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5),max=genres[0]?.[1]||1;
+  const stat=(v,l)=>'<div class="identity-stat"><b>'+v+'</b><span>'+l+'</span></div>';
+  $('identityStats').innerHTML=stat(history.length,'Аниме в истории')+stat(data.favorites.length,'В избранном')+stat(data.later.length,'Смотреть позже')+stat(new Set([...history,...data.favorites,...data.later].map(x=>String(x.id))).size,'Уникальных тайтлов');
+  $('dnaGenres').innerHTML=genres.length?genres.map(([name,n])=>'<div class="dna-genre-row"><span>'+safe(name)+'</span><span class="dna-genre-track"><i style="width:'+Math.max(8,Math.round(n/max*100))+'%"></i></span><b>'+n+'</b></div>').join(''):'<div class="identity-note">Пока мало данных. Открой несколько аниме и добавляй просмотренные в историю — твой жанровый отпечаток появится здесь.</div>';
+  const top=genres.slice(0,3).map(x=>x[0]);
+  $('dnaSummary').textContent=genres.length?'Твой топ: '+top.join(' · ')+'. Чем больше историй ты отмечаешь просмотренными, тем точнее становится твоя аниме-ДНК.':'Твой вкус ещё формируется. Начни с нескольких просмотренных тайтлов.';
+  const achievements=[
+   {icon:'🌱',name:'Первый шаг',desc:'Добавь первое аниме в историю',ok:history.length>=1},
+   {icon:'📚',name:'Коллекционер',desc:'Собери 5 просмотренных аниме',ok:history.length>=5},
+   {icon:'🔥',name:'Марафонец',desc:'Собери 20 просмотренных аниме',ok:history.length>=20},
+   {icon:'🧭',name:'Исследователь',desc:'Попробуй 3 разных жанра',ok:genres.length>=3},
+   {icon:'💎',name:'Куратор',desc:'Добавь 10 тайтлов в избранное',ok:data.favorites.length>=10}
+  ];
+  $('dnaAchievements').innerHTML=achievements.map(a=>'<div class="dna-achievement '+(a.ok?'':'locked')+'"><span class="dna-achievement-icon">'+a.icon+'</span><span><b>'+a.name+(a.ok?' · открыто':'')+'</b><small>'+a.desc+'</small></span></div>').join('');
+  const opened=chars.filter(c=>history.length>=2&&c.genre.some(g=>genres.some(([n])=>n.toLowerCase().includes(g.toLowerCase())||g.toLowerCase().includes(n.toLowerCase()))));
+  $('dnaCollectionCount').textContent=opened.length+' / '+chars.length;
+  $('dnaCollection').innerHTML=chars.map(c=>{const ok=opened.includes(c);return '<article class="dna-character '+(ok?'unlocked':'locked')+'" style="--glow:'+c.glow+'"><span class="dna-lock">'+(ok?'✦':'🔒')+'</span><div class="dna-avatar">'+(ok?c.emoji:'?')+'</div><b>'+(ok?c.name:'???')+'</b><small>'+(ok?c.hint:'Открой подходящие жанры в истории просмотра')+'</small></article>'}).join('');
+ }
+ document.addEventListener('click',e=>{if(e.target.closest('[data-page="identity"]'))setTimeout(render,60);if(e.target.closest('#identity'))return;if(e.target.closest('[data-list],.removeItem'))setTimeout(render,80)});
+ window.addEventListener('storage',e=>{if(e.key==='kp_lists')render()});
+ document.addEventListener('DOMContentLoaded',render);
+ setTimeout(render,0);
+ window.soneeRenderAnimeDNA=render;
+})();
+</script>
