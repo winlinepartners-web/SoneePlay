@@ -1771,7 +1771,7 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
  ];
  function render(){
   const data=read(),history=data.history,ids=new Set(history.map(x=>String(x.id)));
-  const source=Array.isArray(window.titles)?window.titles:[];
+  const source=typeof titles!=='undefined'&&Array.isArray(titles)?titles:[];
   const watched=history.map(x=>source.find(t=>String(t.id)===String(x.id))||x);
   const counts=new Map();watched.forEach(item=>{const a=item.attributes||item;(a.genres||item.genres||[]).forEach(g=>{const n=typeof g==='string'?g:(g.russian||g.name||'');if(n)counts.set(n,(counts.get(n)||0)+1)})});
   const genres=[...counts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5),max=genres[0]?.[1]||1;
