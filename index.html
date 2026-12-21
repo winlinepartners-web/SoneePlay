@@ -337,7 +337,7 @@ body::after{
  <p class="upcoming-footnote">Даты предварительные и могут изменяться студиями и правообладателями. Если точный день ещё не объявлен, будет показан месяц или статус «Дата уточняется».</p>
 </section>
 <section id="notifications" class="notifications-page">
- <div class="notifications-hero"><div><span class="catalog-eyebrow">SONEEPLAY / YOUR ACTIVITY</span><h2>Уведомления</h2><p>Премьеры, события профиля и твоя история в SoneePlay.</p></div><button class="chip" id="markNotificationsRead" type="button">Прочитать все</button></div>
+ <div class="notifications-hero"><div><span class="catalog-eyebrow">SONEEPLAY / YOUR ACTIVITY</span><h2>Уведомления</h2><p>Премьеры, события профиля и твоя история в SoneePlay.</p></div><div class="notifications-actions"><button class="chip" id="notificationsBack" type="button">← Выйти из уведомлений</button><button class="chip" id="markNotificationsRead" type="button">Прочитать все</button><button class="chip danger" id="clearNotifications" type="button">Удалить все</button></div></div>
  <div class="notification-list" id="notificationList"></div>
  <div class="notification-empty" id="notificationEmpty">Пока уведомлений нет. Здесь появятся премьеры и события твоего профиля.</div>
 </section>
@@ -688,12 +688,14 @@ function addNotification(type,title,message,uniqueKey){
 function renderNotifications(){
  const host=document.getElementById('notificationList');if(!host)return;
  const items=readNotifications(),unread=items.filter(x=>!x.read).length;
- host.innerHTML=items.map(item=>'<article class="notification-item '+(item.read?'':'unread')+'" data-notification-id="'+escapeHtml(item.id)+'"><div class="notification-icon">'+(item.type==='release'?'◷':item.type==='watch'?'▶':item.type==='account'?'✦':'•')+'</div><div class="notification-copy"><b>'+escapeHtml(item.title)+'</b><p>'+escapeHtml(item.message)+'</p><time>'+escapeHtml(new Date(item.createdAt).toLocaleString('ru-RU'))+'</time></div><button class="notification-dismiss" type="button" data-dismiss-notification="'+escapeHtml(item.id)+'" aria-label="Отметить уведомление как прочитанное" title="Отметить как прочитанное">×</button></article>').join('');
+ host.innerHTML=items.map(item=>'<article class="notification-item '+(item.read?'':'unread')+'" data-notification-id="'+escapeHtml(item.id)+'"><div class="notification-icon">'+(item.type==='release'?'◷':item.type==='watch'?'▶':item.type==='account'?'✦':'•')+'</div><div class="notification-copy"><b>'+escapeHtml(item.title)+'</b><p>'+escapeHtml(item.message)+'</p><time>'+escapeHtml(new Date(item.createdAt).toLocaleString('ru-RU'))+'</time></div><button class="notification-dismiss" type="button" data-delete-notification="'+escapeHtml(item.id)+'" aria-label="Удалить уведомление" title="Удалить уведомление">⌫</button></article>').join('');
  document.getElementById('notificationEmpty').hidden=items.length>0;
  const badge=document.getElementById('menuNotificationCount');badge.textContent=unread>99?'99+':String(unread);badge.hidden=!unread;const headerBadge=document.getElementById('headerNotificationCount');if(headerBadge){headerBadge.textContent=unread>99?'99+':String(unread);headerBadge.hidden=!unread;}
 }
 document.getElementById('markNotificationsRead').addEventListener('click',()=>{saveNotifications(readNotifications().map(x=>({...x,read:true})))});
-document.getElementById('notificationList').addEventListener('click',e=>{const btn=e.target.closest('[data-dismiss-notification]');if(!btn)return;const id=btn.dataset.dismissNotification;saveNotifications(readNotifications().map(x=>x.id===id?{...x,read:true}:x));});
+document.getElementById('notificationsBack').addEventListener('click',()=>showPage('home'));
+document.getElementById('clearNotifications').addEventListener('click',()=>saveNotifications([]));
+document.getElementById('notificationList').addEventListener('click',e=>{const btn=e.target.closest('[data-delete-notification]');if(!btn)return;const id=btn.dataset.deleteNotification;saveNotifications(readNotifications().filter(x=>x.id!==id));});
 document.getElementById('headerNotifications').addEventListener('click',()=>showPage('notifications'));
 function syncUpcomingNotifications(items){
  const now=new Date(),limit=new Date(now.getTime()+30*86400000);
