@@ -1575,6 +1575,8 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
  });
  $('spMoments').addEventListener('click',e=>{const b=e.target.closest('[data-moment-index]');if(!b)return;let rows=[];try{rows=JSON.parse(localStorage.getItem(momentsKey())||'[]')}catch{}const m=rows[Number(b.dataset.momentIndex)];if(m){video.currentTime=m.time;video.play().catch(()=>{});}});
  video.addEventListener('timeupdate',()=>{updateClock();if(video.currentTime-lastSaved>=8){lastSaved=video.currentTime;try{localStorage.setItem(progressKey(),String(video.currentTime))}catch{}}});
+ const persistProgress=()=>{if(animeKey()!=='demo'&&Number.isFinite(video.currentTime)&&video.currentTime>0){try{localStorage.setItem(progressKey(),String(video.currentTime))}catch{}}};
+ video.addEventListener('pause',persistProgress);window.addEventListener('pagehide',persistProgress);
  video.addEventListener('loadedmetadata',()=>{updateClock();refreshForAnime()});
  video.addEventListener('ended',()=>{try{localStorage.removeItem(progressKey())}catch{}$('spResume').hidden=true});
  document.addEventListener('keydown',e=>{
