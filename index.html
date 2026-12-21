@@ -337,7 +337,7 @@ body::after{
  <p class="upcoming-footnote">Даты предварительные и могут изменяться студиями и правообладателями. Если точный день ещё не объявлен, будет показан месяц или статус «Дата уточняется».</p>
 </section>
 <section id="notifications" class="notifications-page">
- <div class="notifications-hero"><div><span class="catalog-eyebrow">SONEEPLAY / YOUR ACTIVITY</span><h2>Уведомления</h2><p>Премьеры, события профиля и твоя история в SoneePlay.</p></div><button class="chip" id="markNotificationsRead" type="button">Прочитать все</button></div>
+ <div class="notifications-hero"><div><span class="catalog-eyebrow">SONEEPLAY / YOUR ACTIVITY</span><h2>Уведомления</h2><p>Премьеры, события профиля и твоя история в SoneePlay.</p></div><div class="notification-actions"><button class="chip" id="markNotificationsRead" type="button">Прочитать все</button><button class="chip notification-clear" id="clearNotifications" type="button">Очистить всё</button></div></div>
  <div class="notification-list" id="notificationList"></div>
  <div class="notification-empty" id="notificationEmpty">Пока уведомлений нет. Здесь появятся премьеры и события твоего профиля.</div>
 </section>
@@ -682,16 +682,27 @@ function addNotification(type,title,message,uniqueKey){
  if(uniqueKey&&items.some(x=>x.key===uniqueKey))return;
  items.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),type,title,message,createdAt:new Date().toISOString(),read:false,key:uniqueKey||''});
  saveNotifications(items);
+ showNotificationPopup(items[0]);
+}
+function showNotificationPopup(item){
+ if(!item)return;
+ let popup=document.getElementById('notificationPopup');
+ if(!popup){popup=document.createElement('div');popup.id='notificationPopup';popup.className='notification-popup';popup.setAttribute('role','status');popup.setAttribute('aria-live','polite');document.body.appendChild(popup);}
+ popup.innerHTML='<span class="notification-popup-icon">'+(item.type==='release'?'◷':item.type==='watch'?'▶':item.type==='account'?'✦':'•')+'</span><span class="notification-popup-copy"><b>'+escapeHtml(item.title)+'</b><small>'+escapeHtml(item.message)+'</small></span><button type="button" class="notification-popup-hide" aria-label="Скрыть уведомление">×</button>';
+ popup.classList.add('visible');popup.querySelector('button').onclick=()=>{popup.classList.remove('visible');clearTimeout(window.soneeNotificationPopupTimer)};
+ clearTimeout(window.soneeNotificationPopupTimer);window.soneeNotificationPopupTimer=setTimeout(()=>popup.classList.remove('visible'),7000);
 }
 function renderNotifications(){
  const host=document.getElementById('notificationList');if(!host)return;
  const items=readNotifications(),unread=items.filter(x=>!x.read).length;
- host.innerHTML=items.map(item=>'<article class="notification-item '+(item.read?'':'unread')+'"><div class="notification-icon">'+(item.type==='release'?'◷':item.type==='watch'?'▶':item.type==='account'?'✦':'•')+'</div><div class="notification-copy"><b>'+escapeHtml(item.title)+'</b><p>'+escapeHtml(item.message)+'</p><time>'+escapeHtml(new Date(item.createdAt).toLocaleString('ru-RU'))+'</time></div></article>').join('');
+ host.innerHTML=items.map(item=>'<article class="notification-item '+(item.read?'':'unread')+'"><div class="notification-icon">'+(item.type==='release'?'◷':item.type==='watch'?'▶':item.type==='account'?'✦':'•')+'</div><div class="notification-copy"><b>'+escapeHtml(item.title)+'</b><p>'+escapeHtml(item.message)+'</p><time>'+escapeHtml(new Date(item.createdAt).toLocaleString('ru-RU'))+'</time></div><button class="notification-hide" type="button" data-hide-notification="'+escapeHtml(item.id)+'" aria-label="Скрыть уведомление">Скрыть</button></article>').join('');
  document.getElementById('notificationEmpty').hidden=items.length>0;
  const badge=document.getElementById('menuNotificationCount');badge.textContent=unread>99?'99+':String(unread);badge.hidden=!unread;
   const headerBadge=document.getElementById('headerNotificationCount');if(headerBadge){headerBadge.textContent=unread>99?'99+':String(unread);headerBadge.hidden=!unread;}
 }
 document.getElementById('markNotificationsRead').addEventListener('click',()=>{saveNotifications(readNotifications().map(x=>({...x,read:true})))});
+document.getElementById('clearNotifications').addEventListener('click',()=>{saveNotifications([]);const popup=document.getElementById('notificationPopup');if(popup)popup.classList.remove('visible')});
+document.getElementById('notificationList').addEventListener('click',e=>{const btn=e.target.closest('[data-hide-notification]');if(!btn)return;const id=btn.getAttribute('data-hide-notification');saveNotifications(readNotifications().filter(item=>item.id!==id));});
 function syncUpcomingNotifications(items){
  const now=new Date(),limit=new Date(now.getTime()+30*86400000);
  items.filter(item=>item.aired?.from).map(item=>({item,date:new Date(item.aired.from)})).filter(x=>!Number.isNaN(x.date.getTime())&&x.date>=new Date(now.toDateString())&&x.date<=limit).sort((a,b)=>a.date-b.date).slice(0,8).forEach(({item,date})=>{
@@ -1380,4 +1391,22 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
  .top #accountBtn .header-avatar{width:32px!important;height:32px!important;min-width:32px!important;flex-basis:32px!important}
  .top #accountBtn .header-nickname{max-width:70px!important;font-size:10px!important}
 }
+</style>
+
+<style id="soneeplay-notification-actions-and-popups">
+.notification-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.notification-clear,.notification-hide{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:9px 13px;cursor:pointer}
+.notification-clear:hover,.notification-hide:hover{border-color:var(--accent)}
+.notification-item{display:flex;align-items:center;gap:14px}
+.notification-copy{flex:1;min-width:0}
+.notification-hide{flex:0 0 auto;font-size:12px;padding:7px 11px}
+.notification-popup{position:fixed;z-index:100000;top:18px;right:18px;width:min(410px,calc(100vw - 28px));display:flex;align-items:center;gap:12px;padding:14px 15px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);box-shadow:0 16px 50px #0009;opacity:0;transform:translateY(-14px);pointer-events:none;transition:opacity .22s,transform .22s}
+.notification-popup.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.notification-popup-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:var(--panel-2,var(--bg));font-size:21px}
+.notification-popup-copy{flex:1;min-width:0}
+.notification-popup-copy b,.notification-popup-copy small{display:block}
+.notification-popup-copy b{font-size:14px}
+.notification-popup-copy small{margin-top:3px;font-size:12px;line-height:1.4;opacity:.78}
+.notification-popup-hide{border:0;background:transparent;color:var(--text);font-size:22px;cursor:pointer;padding:4px 7px}
+@media(max-width:600px){.notifications-hero{gap:12px}.notification-actions{width:100%}.notification-item{align-items:flex-start;flex-wrap:wrap}.notification-hide{margin-left:auto}.notification-popup{top:10px;right:10px}}
 </style>
