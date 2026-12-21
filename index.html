@@ -796,9 +796,10 @@ async function loadUpcoming(reset=false){
  if(reset){upcomingItems=[];upcomingLoaded=false;}
  if(upcomingLoaded&&!reset)return;
  upcomingBusy=true;
- document.getElementById('upcomingCount').textContent='Загружаем список из AniList, Kitsu и MyAnimeList…';
+ upcomingItems=upcomingVerifiedFallback.slice(0,50);
+ renderUpcoming();
+ document.getElementById('upcomingCount').textContent='Показываем подтверждённые премьеры · обновляем данные источников…';
  document.getElementById('upcomingEmpty').hidden=true;
- upcomingGrid.innerHTML='<div class="muted">Подключаем несколько источников премьер и продолжений…</div>';
  try{
   const tasks=await Promise.allSettled([fetchUpcomingAniList(),fetchUpcomingKitsu(),fetchUpcomingJikan()]);
   const labels=['AniList','Kitsu','MyAnimeList'];
