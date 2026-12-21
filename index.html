@@ -1445,3 +1445,69 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
 }
 @media(max-width:850px){.top nav{display:none!important}}
 </style>
+
+
+<style id="soneeplay-notifications-motion">
+/* Живые, но ненавязчивые переходы на странице уведомлений */
+.notifications-page:not(.page-hidden) .notifications-hero{
+ animation:spNoticeHeroIn .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.notifications-page:not(.page-hidden) .notification-item{
+ transform-origin:50% 100%;
+ animation:spNoticeCardIn .48s cubic-bezier(.2,.8,.2,1) both;
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;
+}
+.notifications-page:not(.page-hidden) .notification-item:nth-child(1){animation-delay:.04s}
+.notifications-page:not(.page-hidden) .notification-item:nth-child(2){animation-delay:.10s}
+.notifications-page:not(.page-hidden) .notification-item:nth-child(3){animation-delay:.16s}
+.notifications-page:not(.page-hidden) .notification-item:nth-child(4){animation-delay:.22s}
+.notifications-page:not(.page-hidden) .notification-item:nth-child(5){animation-delay:.28s}
+.notifications-page:not(.page-hidden) .notification-item:nth-child(n+6){animation-delay:.32s}
+.notification-item:hover{
+ transform:translateY(-3px);
+ border-color:#a64bba99;
+ box-shadow:0 12px 30px #0005,0 0 18px #ff28c811;
+}
+.notification-icon{transition:transform .28s ease,box-shadow .28s ease}
+.notification-item:hover .notification-icon{
+ transform:rotate(-8deg) scale(1.08);
+ box-shadow:0 0 18px #ff28c833;
+}
+.notification-close-page{
+ transition:transform .22s ease,background .22s ease,color .22s ease,border-color .22s ease!important;
+}
+.notification-close-page:hover{
+ transform:rotate(90deg) scale(1.08);
+ background:#ff28c822!important;
+ color:#fff!important;
+ border-color:#ff28c8!important;
+}
+.notification-popup{
+ transform:translate3d(28px,-12px,0) scale(.94)!important;
+ filter:blur(3px);
+ transition:opacity .3s ease,transform .42s cubic-bezier(.18,.89,.32,1.28),filter .3s ease!important;
+}
+.notification-popup.visible{
+ transform:translate3d(0,0,0) scale(1)!important;
+ filter:blur(0);
+}
+.notification-popup-icon{animation:spNoticeIconPulse 1.8s ease-in-out infinite}
+@keyframes spNoticeHeroIn{
+ from{opacity:0;transform:translateY(16px) scale(.985);filter:blur(5px)}
+ to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@keyframes spNoticeCardIn{
+ from{opacity:0;transform:translateY(18px) scale(.975);filter:blur(4px)}
+ to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@keyframes spNoticeIconPulse{
+ 0%,100%{box-shadow:0 0 0 0 #ff28c800}
+ 50%{box-shadow:0 0 0 7px #ff28c815}
+}
+@media(prefers-reduced-motion:reduce){
+ .notifications-page:not(.page-hidden) .notifications-hero,
+ .notifications-page:not(.page-hidden) .notification-item,
+ .notification-popup-icon{animation:none!important}
+ .notification-item,.notification-icon,.notification-close-page,.notification-popup{transition:none!important}
+}
+</style>
