@@ -1318,3 +1318,15 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  .top>.header-notifications{width:30px!important;height:30px!important;flex-basis:30px!important;font-size:16px!important}
 }
 </style>
+
+<style id="soneeplay-notifications-controls-and-header">
+.top>.logo{font-size:23px!important;letter-spacing:-.45px!important}
+.top>.header-notifications{margin-left:auto!important;width:34px!important;height:34px!important;flex-basis:34px!important}
+@media(max-width:850px){.top>.logo{font-size:21px!important}.top>.header-notifications{margin-left:auto!important;width:32px!important;height:32px!important;flex-basis:32px!important}}
+.notifications-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px}
+.notification-dismiss{display:grid;place-items:center;font-size:17px;background:#291b27;border-color:#754052;color:#ff9bb7}
+.notification-dismiss:hover{background:#542438;border-color:#ff668f;color:#fff}
+.notifications-actions .danger{border-color:#a44b63;color:#ff9bb7}
+.notifications-actions .danger:hover{background:#542438;border-color:#ff668f;color:#fff}
+@media(max-width:600px){.notifications-actions{width:100%;justify-content:flex-start}.notifications-actions .chip{font-size:11px;padding:8px 10px}}
+</style>
