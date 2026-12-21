@@ -675,7 +675,7 @@ function hideAuthLoading(){
  overlay.classList.remove('show');overlay.setAttribute('aria-hidden','true');
 }
 // Personal activity notifications are stored in this browser for the current profile.
-const notificationKey=()=> 'sonee_notifications_'+(profileState?.user?.id||'guest');
+const notificationKey=()=> 'sonee_notifications_'+(window.soneeNotificationUserId||'guest');
 function readNotifications(){try{return JSON.parse(localStorage.getItem(notificationKey())||'[]')}catch{return []}}
 function saveNotifications(items){try{localStorage.setItem(notificationKey(),JSON.stringify(items.slice(0,120)))}catch{}renderNotifications()}
 function addNotification(type,title,message,uniqueKey){
@@ -777,6 +777,7 @@ function showPage(page){
 function openAuth(){document.body.classList.add('auth-mode');document.getElementById('account').style.display='block';}
 function updateAuthUI(session,eventType='INITIAL_SESSION'){
  const signed=!!session;
+ window.soneeNotificationUserId=signed?session.user.id:'guest';
  if(signed&&eventType==='SIGNED_UP')addNotification('account','Вы зарегистрировались в SoneePlay','Добро пожаловать! Твой профиль создан.','signup-'+session.user.id);
  else if(signed&&eventType==='SIGNED_IN')addNotification('account','Добро пожаловать в SoneePlay','Ты успешно вошёл в свой аккаунт.','signin-'+session.user.id+'-'+new Date().toISOString().slice(0,10));
  document.getElementById('accountBtn').setAttribute('aria-label',signed?'Открыть профиль':'Создать профиль');
