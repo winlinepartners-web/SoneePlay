@@ -1115,3 +1115,107 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
 <script id="soneeplay-restore-navigation">
 (()=>{const page=getPageFromHash();if(!location.hash)history.replaceState(null,'','#discover');if(page&&!document.body.classList.contains('profile-onboarding'))showPage(page);})();
 </script>
+
+
+<style id="soneeplay-anilist-inspired-navigation">
+/* Компоновка навигации в духе AniList: компактная верхняя панель и чистые вкладки */
+.top{
+  height:68px;gap:18px;padding:0 clamp(14px,3.5vw,48px);
+  display:flex;align-items:center;
+  background:rgba(8,10,20,.94);
+  border-bottom:1px solid rgba(104,93,155,.24);
+  box-shadow:0 8px 30px rgba(0,0,0,.24);
+}
+.top .menu-toggle{
+  width:34px;height:34px;flex-basis:34px;border:0;background:transparent;
+  border-radius:9px;gap:5px;
+}
+.top .menu-toggle:hover{background:#ffffff0d;box-shadow:none}
+.top .menu-toggle span{width:19px;height:2px;background:#d9d5ef}
+.top .logo{
+  flex:0 0 auto;font-size:22px;letter-spacing:-.7px;
+  white-space:nowrap;margin-right:5px;
+}
+.top nav{
+  display:flex!important;align-items:center;gap:3px;
+  flex:1 1 auto;min-width:0;margin-left:8px;
+}
+.top nav a{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;padding:0 12px;border:0;border-radius:9px;
+  background:transparent;color:#aeb3c9;
+  font-size:13px;font-weight:700;letter-spacing:0;
+  white-space:nowrap;text-shadow:none;box-shadow:none;
+  transition:color .18s ease,background .18s ease;
+}
+.top nav a:after{
+  content:"";position:absolute;left:13px;right:13px;bottom:2px;height:2px;
+  border-radius:3px;background:linear-gradient(90deg,#ff45c8,#48eaff);
+  box-shadow:0 0 10px #48eaff66;opacity:0;transform:scaleX(.55);
+  transition:opacity .18s ease,transform .18s ease;
+}
+.top nav a:hover{
+  color:#fff;background:rgba(255,255,255,.055);
+  border:0;box-shadow:none;text-shadow:0 0 12px #e95acb44;
+}
+.top nav a.active{
+  color:#fff;background:rgba(184,111,255,.11);
+  border:0;box-shadow:inset 0 0 0 1px rgba(191,132,255,.12);
+  text-shadow:0 0 12px #e95acb55;
+}
+.top nav a.active:after{opacity:1;transform:scaleX(1)}
+.top .profile-entry{
+  flex:0 0 auto;display:flex;align-items:center;gap:9px;
+  max-width:180px;padding:5px 11px 5px 6px;
+  border:1px solid rgba(128,113,174,.27);border-radius:24px;
+  background:rgba(255,255,255,.045);color:#eee9fb;
+  transition:border-color .18s,background .18s,box-shadow .18s;
+}
+.top .profile-entry:hover{
+  border-color:#d75cc8aa;background:rgba(207,91,193,.10);
+  box-shadow:0 0 18px #d75cc822;
+}
+.top .header-avatar{width:32px;height:32px;flex:0 0 32px;border-radius:50%;overflow:hidden}
+.top .header-nickname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:750}
+.side-menu{
+  background:linear-gradient(160deg,#171326 0%,#0c1222 78%);
+  border-right:1px solid #a64bba66;
+}
+.side-menu-kicker{color:#a58ab9}
+.side-menu-links{gap:5px}
+.side-menu-links a{
+  min-height:46px;padding:10px 13px;border-radius:10px;
+  border:1px solid transparent;background:transparent;
+  color:#c9c5d9;font-size:14px;font-weight:650;
+  box-shadow:none;text-shadow:none;
+}
+.side-menu-links a span{
+  width:25px;height:25px;display:grid;place-items:center;
+  border-radius:8px;background:#ffffff0a;color:#d68ad9;
+  font-size:17px;text-shadow:none;
+}
+.side-menu-links a:hover{
+  background:#ffffff0a;border-color:#ffffff12;color:#fff;box-shadow:none;
+}
+.side-menu-links a.active{
+  background:linear-gradient(90deg,#a13f9c2b,#4c8bb522);
+  border-color:#c35ab844;color:#fff;box-shadow:inset 3px 0 #ed69d1;
+}
+.side-menu-links a.active span{background:#d95acb22;color:#6beaff}
+@media(max-width:1120px){
+  .top{gap:12px}
+  .top nav{gap:0;margin-left:0}
+  .top nav a{padding:0 8px;font-size:12px}
+  .top .header-nickname{max-width:85px}
+}
+@media(max-width:850px){
+  .top{height:62px;gap:12px;padding:0 14px}
+  .top nav{display:none!important}
+  .top .logo{font-size:21px}
+  .top .profile-entry{margin-left:auto}
+}
+@media(max-width:420px){
+  .top .header-nickname{display:none}
+  .top .profile-entry{padding:4px;border-radius:50%}
+}
+</style>
