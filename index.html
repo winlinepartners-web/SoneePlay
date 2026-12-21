@@ -748,6 +748,49 @@ async function fetchUpcomingJikan(){
  const json=await response.json();
  return (json.data||[]).map(x=>({...x,source:'MyAnimeList',sourceId:'mal-'+x.mal_id,poster:x.images?.webp?.large_image_url||x.images?.jpg?.large_image_url||'',siteUrl:x.url}));
 }
+const upcomingVerifiedFallback=[
+ ['Spirit Circle','2026-12-27','Премьера'],
+ ['The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend','2026-12-30','Премьера'],
+ ['Star Gate','2026-12-30','Премьера'],
+ ['The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me','2027-01-01','Премьера'],
+ ['The Cat and the Dragon Season 2','2027-01-02','Продолжение'],
+ ['The Kept Man of the Princess Knight','2027-01-03','Премьера'],
+ ['My Sword Saint Master Is Too Cute to Live With!','2027-01-03','Премьера'],
+ ['The Eternal Fool’s Words of Wisdom: A Pawsitively Fantastic Adventure','2027-01-03','Премьера'],
+ ['Welcome to Demon School! Iruma-kun: IruMafia Edition','2027-01-04','Спин-офф'],
+ ['Shin Oishinbo','2027-01-04','Премьера'],
+ ['Magical Buffs: The Support Caster is Stronger Than He Realized!','2027-01-04','Премьера'],
+ ['The Diary of a Middle-Aged Sage’s Carefree Life in Another World','2027-01-04','Премьера'],
+ ['The Fledgling Demon Lord’s Starter Shop','2027-01-04','Премьера'],
+ ['MARRIAGETOXIN Season 2','2027-01-05','Продолжение'],
+ ['Medaka Kuroiwa is Impervious to My Charms Season 2','2027-01-05','Продолжение'],
+ ['Tales of Matsurika: The Girl Who Never Forgets','2027-01-05','Премьера'],
+ ['SSS-Class Revival Hunter','2027-01-06','Премьера'],
+ ['Multi-mind Mayhem','2027-01-06','Премьера'],
+ ['Are You a Jirai Girl, Chihara-san?','2027-01-07','Премьера'],
+ ['Gacha Girl Corps','2027-01-07','Премьера'],
+ ['Isshiki-san Wants to Know Love','2027-01-07','Премьера'],
+ ['I Lost My Adventurer’s License, but It’s Fine Because I Have an Adorable Daughter Now','2027-01-07','Премьера'],
+ ['Otherworldly Munchkin: Let’s Speedrun the Dungeon with Only 1 HP!','2027-01-07','Премьера'],
+ ['The Guy She Was Interested In Wasn’t a Guy at All','2027-01-08','Премьера'],
+ ['BLESS','2027-01-08','Премьера'],
+ ['Now That We Draw','2027-01-08','Премьера'],
+ ['ARCANADEA','2027-01-09','Премьера'],
+ ['Dengeki Daisy','2027-01-09','Премьера'],
+ ['MASHLE: MAGIC AND MUSCLES Season 3','2027-01-09','Продолжение'],
+ ['One-Punch Man Season 3 Part 2','2027-01-09','Продолжение'],
+ ['Wound & Bandage','2027-01-09','Премьера'],
+ ['Shangri-La Frontier Season 3','2027-01-10','Продолжение'],
+ ['Because I, the True Saint, was Banished, that Country is Done For!','2027-01-10','Премьера'],
+ ['I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too 2nd Season','2027-01-10','Продолжение'],
+ ['Though I Am an Inept Villainess Cour 2','2027-01-10','Продолжение'],
+ ['Inherit the Winds','2027-01-10','Премьера'],
+ ['Mercedes and the Waning Moon','2027-01-10','Премьера'],
+ ['Red Riding Hood: A Detective Story','2027-01-11','Премьера'],
+ ['The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2','2027-01-13','Продолжение'],
+ ['Spice and Wolf: MERCHANT MEETS THE WISE WOLF Season 2','2027-01-13','Продолжение'],
+ ['Lord of Mysteries Season 2','2027-01','Продолжение']
+].map((x,i)=>({source:'Crunchyroll Winter 2027 schedule',sourceId:'cr-fallback-'+i,mal_id:'cr-fallback-'+i,title:x[0],title_english:x[0],type:'TV',status:'Анонсировано',synopsis:'В расписании зимнего сезона 2027. Дата премьеры может измениться.',startDate:{full:x[1]},year:2027,season:'winter',siteUrl:'https://www.crunchyroll.com/news/seasonal-lineup/2026/12/15/winter-2027-anime-crunchyroll',fallbackKind:x[2]}));
 async function loadUpcoming(reset=false){
  if(upcomingBusy)return;
  if(reset){upcomingItems=[];upcomingLoaded=false;}
@@ -771,9 +814,19 @@ async function loadUpcoming(reset=false){
    const da=a.startDate?.full||a.aired?.from||'',db=b.startDate?.full||b.aired?.from||'';
    if(da&&db)return da.localeCompare(db);if(da)return -1;if(db)return 1;return 0;
   });
+  const fallbackNames=new Set(normalized.map(x=>(x.title||'').toLocaleLowerCase('ru').replace(/[^\\p{L}\\p{N}]/gu,'')));
+  upcomingVerifiedFallback.forEach(item=>{
+   const key=item.title.toLocaleLowerCase('ru').replace(/[^\\p{L}\\p{N}]/gu,'');
+   if(!fallbackNames.has(key)){fallbackNames.add(key);normalized.push(item);}
+  });
+  normalized.sort((a,b)=>{
+   const da=a.startDate?.full||a.aired?.from||'',db=b.startDate?.full||b.aired?.from||'';
+   if(da&&db)return da.localeCompare(db);if(da)return -1;if(db)return 1;return 0;
+  });
   upcomingItems=normalized.slice(0,50);
   upcomingHasMore=false;upcomingPage=1;upcomingLoaded=upcomingItems.length>0;
-  const used=successful.map((x,i)=>labels[tasks.indexOf(x)]||'Источник');
+  const used=successful.map(x=>labels[tasks.indexOf(x)]||'Источник');
+  if(upcomingItems.some(x=>String(x.source||'').includes('Crunchyroll')))used.push('Резервный список премьер');
   document.getElementById('upcomingSeason').textContent='Источники: '+(used.length?used.join(' · '):'нет доступных');
   renderUpcoming();
   if(upcomingItems.length)syncUpcomingNotifications(upcomingItems);
