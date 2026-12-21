@@ -1493,5 +1493,12 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
   .header-anime-copy .header-anime-extra{flex:1 1 auto!important;min-width:0}
   .header-anime-subline{display:block;color:#7886a5;font-size:9px;font-weight:700;letter-spacing:2.1px;line-height:1.2;padding-left:16px;white-space:nowrap;text-shadow:0 0 10px #35e7ff22}
 }
-@media(max-width:850px){.header-anime-copy{display:none!important}}
+@media(max-width:850px){
+  .top{height:auto!important;min-height:72px!important;flex-wrap:wrap!important;row-gap:0!important;padding-top:10px!important;padding-bottom:8px!important}
+  .top>.header-anime-copy{display:flex!important;order:10!important;flex:0 0 100%!important;width:100%!important;min-width:0!important;align-self:auto!important;gap:3px!important;padding:5px 0 0 40px!important}
+  .header-anime-copy-top{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:5px 10px!important}
+  .header-anime-copy .header-anime-tagline{display:inline-flex!important;flex:0 1 auto!important;margin:0!important;font-size:12px!important;letter-spacing:1.1px!important}
+  .header-anime-copy .header-anime-extra{display:inline-flex!important;flex:0 1 auto!important;font-size:8px!important;letter-spacing:1px!important;padding-left:8px!important}
+  .header-anime-subline{display:block!important;font-size:8px!important;letter-spacing:1.2px!important;line-height:1.3!important;padding-left:0!important;white-space:normal!important}
+}
 </style>
