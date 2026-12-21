@@ -716,13 +716,13 @@ function upcomingDateLabel(item){
 function renderUpcoming(){
  const visible=upcomingItems.slice(0,50);
  upcomingGrid.innerHTML=visible.map(item=>{
-  const title=item.title||item.title_english||item.title_romaji||'Без названия';
+  const title=item.title_ru||upcomingRussianTitles[item.title]||item.title||item.title_english||item.title_romaji||'Без названия';
   const poster=item.images?.webp?.large_image_url||item.images?.jpg?.large_image_url||item.images?.webp?.image_url||item.poster||'';
   const type=item.type||'Аниме',status=item.status||'Анонсировано';
   const synopsis=item.synopsis||item.description||'Описание пока не добавлено.';
   const link=item.url||item.siteUrl||'https://anilist.co/search/anime';
   const sequel=/2nd season|3rd season|4th season|season [2-9]|part [2-9]|second season|third season|cour [2-9]|続編/i.test([title,item.title_english||'',synopsis].join(' '));
-  return '<article class="upcoming-card"><div class="upcoming-poster">'+(poster?'<img src="'+escapeHtml(poster)+'" alt="'+escapeHtml(title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'+ '':'✦')+'<span class="upcoming-date">📅 '+escapeHtml(upcomingDateLabel(item))+'</span></div><div class="upcoming-card-info"><b>'+escapeHtml(title)+'</b><p><span class="upcoming-kind">'+(sequel?'Продолжение':'Премьера')+'</span> · '+escapeHtml(type+' · '+status+' · '+synopsis)+'</p><a href="'+escapeHtml(link)+'" target="_blank" rel="noopener noreferrer">Подробнее ↗</a></div></article>';
+  return '<article class="upcoming-card"><div class="upcoming-poster">'+(poster?'<img src="'+escapeHtml(poster)+'" alt="'+escapeHtml(title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'✦'}))">'+ '':'✦')+'<span class="upcoming-date">📅 '+escapeHtml(upcomingDateLabel(item))+'</span></div><div class="upcoming-card-info"><b>'+escapeHtml(title)+'</b><p><span class="upcoming-kind">'+(sequel?'Продолжение':'Премьера')+'</span> · '+escapeHtml(type+' · '+status+' · '+synopsis)+'</p><a href="'+escapeHtml(link)+'" target="_blank" rel="noopener noreferrer">Подробнее ↗</a></div></article>';
  }).join('');
  document.getElementById('upcomingCount').textContent=visible.length?'Показано '+visible.length+' из '+visible.length+' ожидаемых тайтлов':'Ожидаемые аниме пока не найдены';
  document.getElementById('upcomingEmpty').hidden=visible.length>0;
@@ -791,6 +791,16 @@ const upcomingVerifiedFallback=[
  ['Spice and Wolf: MERCHANT MEETS THE WISE WOLF Season 2','2027-01-13','Продолжение'],
  ['Lord of Mysteries Season 2','2027-01','Продолжение']
 ].map((x,i)=>({source:'Crunchyroll Winter 2027 schedule',sourceId:'cr-fallback-'+i,mal_id:'cr-fallback-'+i,title:x[0],title_english:x[0],type:'TV',status:'Анонсировано',synopsis:'В расписании зимнего сезона 2027. Дата премьеры может измениться.',startDate:{full:x[1]},year:2027,season:'winter',siteUrl:'https://www.crunchyroll.com/news/seasonal-lineup/2026/12/15/winter-2027-anime-crunchyroll',fallbackKind:x[2]}));
+const upcomingRussianTitles={
+'Spirit Circle':'Круг духов','Star Gate':'Звёздные врата','The Cat and the Dragon Season 2':'Кот и дракон — 2 сезон','The Kept Man of the Princess Knight':'Содержанец рыцаря-принцессы','My Sword Saint Master Is Too Cute to Live With!':'Мой наставник — святой мечник — слишком милый!','Welcome to Demon School! Iruma-kun: IruMafia Edition':'Добро пожаловать в ад, Ирума! — Мафия','Magical Buffs: The Support Caster is Stronger Than He Realized!':'Магические усиления: сила саппорта','MARRIAGETOXIN Season 2':'Яд брака — 2 сезон','Medaka Kuroiwa is Impervious to My Charms Season 2':'Мэдака Куроива не поддаётся моему обаянию — 2 сезон','Tales of Matsurika: The Girl Who Never Forgets':'Легенда о Мацурике: девушка, которая ничего не забывает','SSS-Class Revival Hunter':'Охотник SSS-класса, возродившийся','Are You a Jirai Girl, Chihara-san?':'Ты что, девушка-дзирай, Тихара-сан?','Gacha Girl Corps':'Корпус девушек гачи','The Guy She Was Interested In Wasn’t a Guy at All':'Парень, который ей нравился, оказался вовсе не парнем','MASHLE: MAGIC AND MUSCLES Season 3':'Мэшл: магия и мускулы — 3 сезон','One-Punch Man Season 3 Part 2':'Ванпанчмен — 3 сезон, часть 2','Shangri-La Frontier Season 3':'Рубеж Шангри-Ла — 3 сезон','Lord of Mysteries Season 2':'Повелитель тайн — 2 сезон','Spice and Wolf: MERCHANT MEETS THE WISE WOLF Season 2':'Волчица и пряности — 2 сезон','The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2':'Лучший в мире убийца переродился в другом мире аристократом — 2 сезон','I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too 2nd Season':'Получив читерский навык в другом мире, я стал непобедимым и в реальном мире — 2 сезон'};
+async function enrichUpcomingFallback(){
+ for(let i=0;i<upcomingVerifiedFallback.length;i+=5){
+  await Promise.all(upcomingVerifiedFallback.slice(i,i+5).map(async item=>{
+   try{const r=await fetch('https://shikimori.one/api/animes?search='+encodeURIComponent(item.title)+'&limit=1',{headers:{Accept:'application/json'}});if(!r.ok)return;const row=(await r.json())?.[0];if(!row)return;if(row.russian)item.title_ru=row.russian;const p=row.image?.original||row.image?.large||row.image?.preview;if(p)item.poster='https://shikimori.one'+p;if(row.url)item.siteUrl=row.url.startsWith('http')?row.url:'https://shikimori.one'+row.url;}catch(e){console.debug('Poster lookup unavailable',item.title);}
+  }));
+ }
+ upcomingItems=upcomingVerifiedFallback.slice(0,50);renderUpcoming();
+}
 async function loadUpcoming(reset=false){
  if(upcomingBusy)return;
  if(reset){upcomingItems=[];upcomingLoaded=false;}
@@ -798,6 +808,7 @@ async function loadUpcoming(reset=false){
  upcomingBusy=true;
  upcomingItems=upcomingVerifiedFallback.slice(0,50);
  renderUpcoming();
+ enrichUpcomingFallback();
  document.getElementById('upcomingCount').textContent='Показываем подтверждённые премьеры · обновляем данные источников…';
  document.getElementById('upcomingEmpty').hidden=true;
  try{
