@@ -595,8 +595,8 @@ async function openAnimeDetails(item){
   animeModal.querySelector('.detail-close').onclick=closeAnimeModal;
   animeModal.querySelector('.detail-favorite').onclick=()=>{addToList('favorites',item);showAccountToast('Добавлено в избранное',detail.russian||name);};
   animeModal.querySelector('.detail-later').onclick=()=>{addToList('later',item);showAccountToast('Добавлено в «Смотреть позже»',detail.russian||name);};
-  animeModal.querySelector('.detail-watch').onclick=()=>{selected=item;addNotification('watch','Выбрано аниме: '+(detail.russian||name),'Аниме выбрано для просмотра в плеере.','anime-selected-'+item.id+'-'+Date.now());document.getElementById('selectedTitle').textContent=detail.russian||name;document.getElementById('selectedSynopsis').textContent=description||'Описание отсутствует.';document.getElementById('nowPlaying').textContent=(detail.russian||name)+' · выбери лицензированный источник видео';closeAnimeModal();document.getElementById('player').scrollIntoView({behavior:'smooth'});};
-  animeModal.querySelectorAll('.episode-item').forEach(btn=>btn.addEventListener('click',()=>{animeModal.querySelectorAll('.episode-item').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const episodeLabel=btn.querySelector('b').textContent;animeModal.querySelector('.detail-note').textContent='Выбрана серия '+episodeLabel+'. Для просмотра добавь лицензированный виде источник в плеере ниже.';addNotification('watch','Выбрана серия '+episodeLabel+': '+name,'Серия выбрана. Можно перейти к плееру и начать просмотр.','episode-selected-'+item.id+'-'+btn.dataset.episode+'-'+Date.now());}));
+  animeModal.querySelector('.detail-watch').onclick=()=>{selected=item;document.getElementById('selectedTitle').textContent=detail.russian||name;document.getElementById('selectedSynopsis').textContent=description||'Описание отсутствует.';document.getElementById('nowPlaying').textContent=(detail.russian||name)+' · выбери лицензированный источник видео';closeAnimeModal();document.getElementById('player').scrollIntoView({behavior:'smooth'});};
+  animeModal.querySelectorAll('.episode-item').forEach(btn=>btn.addEventListener('click',()=>{animeModal.querySelectorAll('.episode-item').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const episodeLabel=btn.querySelector('b').textContent;animeModal.querySelector('.detail-note').textContent='Выбрана серия '+episodeLabel+'. Для просмотра добавь лицензированный виде источник в плеере ниже.';}));
   animeModal.querySelector('#detailSeason').addEventListener('change',e=>{animeModal.querySelector('.detail-note').textContent=e.target.value==='all'?'Показаны все серии, предоставленные каталогом.':'Каталог не разделяет этот список на отдельные сезоны; показаны доступные серии.';});
  }catch(err){
   if(!animeModal.hidden)animeModal.innerHTML='<div class="anime-detail"><button class="detail-close" type="button" aria-label="Закрыть">✕</button><h2>'+escapeHtml(name)+'</h2><p class="detail-empty">'+escapeHtml(err.message)+'</p><div class="detail-list-actions"><button class="secondary detail-favorite" type="button">♥ В избранное</button><button class="secondary detail-later" type="button">◷ Смотреть позже</button></div><button class="primary detail-watch" type="button">Перейти к плееру</button></div>';
@@ -611,10 +611,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!animeModal.hidden)
 grid.addEventListener('click',e=>{
  const card=e.target.closest('.anime');if(!card)return;
  const item=currentItems.find(x=>x.id===card.dataset.id)||titles.find(x=>x.id===card.dataset.id);
- if(item){const a=item.attributes||item;addNotification('activity','Ты открыл аниме: '+(a.canonicalTitle||a.titles?.en||'Аниме'),'Карточка тайтла добавлена в историю активности.','opened-'+item.id+'-'+new Date().toISOString().slice(0,10));}
+ if(item){/* Открытие карточки не создаёт уведомление. */}
  openAnimeDetails(item);
 });
-const v=document.getElementById('video');v.addEventListener('play',()=>{if(selected){const a=selected.attributes||selected;addToList('history',selected);addNotification('watch','Ты начал просмотр: '+(a.canonicalTitle||a.titles?.en||a.name||'Аниме'),'Приятного просмотра!','watch-'+selected.id+'-'+new Date().toISOString().slice(0,10));}});document.getElementById('play').onclick=()=>v.paused?v.play():v.pause();document.getElementById('fullscreen').onclick=()=>v.requestFullscreen?.();
+const v=document.getElementById('video');v.addEventListener('play',()=>{if(selected){const a=selected.attributes||selected;addToList('history',selected);addNotification('watch','Вы начали смотреть первую серию: '+(a.canonicalTitle||a.titles?.en||a.name||'Аниме'),'Приятного просмотра!','first-watch-'+selected.id);}});document.getElementById('play').onclick=()=>v.paused?v.play():v.pause();document.getElementById('fullscreen').onclick=()=>v.requestFullscreen?.();
 document.getElementById('loadStream').onclick=()=>{
  const url=document.getElementById('streamUrl').value.trim();
  if(!/^https:\/\/.+/i.test(url)){alert('Укажи безопасный HTTPS-адрес лицензированного видео.');return;}
@@ -639,7 +639,7 @@ function renderHistoryRecommendations(){
  host.innerHTML=scored.map(({item})=>{const a=item.attributes||{},name=a.canonicalTitle||a.titles?.en||'Аниме',poster=a.posterImage?.large||a.posterImage?.medium||'',genres=(item.genres||[]).slice(0,2).join(' · '),year=a.startDate?.slice(0,4)||'Год неизвестен',score=Number(a.score||0),rating=score>0?'★ '+score.toFixed(2):'Оценка не указана';return '<article class="anime history-recommendation" data-id="'+escapeHtml(item.id)+'"><div class="poster" style="background:#171c2b '+(poster?"url('"+escapeHtml(poster)+"') center/cover no-repeat":'')+'">'+(poster?'':'🎬')+'</div><div class="anime-info"><b>'+escapeHtml(name)+'</b><span>'+escapeHtml(year)+' · '+escapeHtml(genres||'Похоже на просмотренное тобой')+'</span><span class="anime-rating">'+escapeHtml(rating)+'</span><span class="history-match">✦ Подобрано по твоей истории</span></div></article>'}).join('');
  empty.style.display=scored.length?'none':'block';if(!scored.length)empty.textContent='Пока не нашли похожие тайтлы. Добавь ещё несколько аниме в историю просмотра.';
 }
-function addToList(key,item){if(!item)return;const d=readLists();d[key]=d[key]||[];d[key]=[item,...d[key].filter(x=>x.id!==item.id)].slice(0,300);saveLists(d);renderMyList();if(key==='history')renderHistoryRecommendations();}
+function addToList(key,item){if(!item)return;const d=readLists();d[key]=d[key]||[];const alreadyAdded=d[key].some(x=>String(x.id)===String(item.id));d[key]=[item,...d[key].filter(x=>x.id!==item.id)].slice(0,300);saveLists(d);renderMyList();if(key==='history')renderHistoryRecommendations();if(!alreadyAdded&&(key==='favorites'||key==='later')){const a=item.attributes||item;const name=a.canonicalTitle||a.titles?.en||a.name||'Аниме';addNotification('activity',key==='favorites'?'Вы добавили в избранное':'Вы добавили в «Смотреть позже»',name,'list-'+key+'-'+item.id+'-'+Date.now());}}
 document.querySelectorAll('[data-list]').forEach(b=>b.addEventListener('click',()=>{document.querySelector('[data-list].active')?.classList.remove('active');b.classList.add('active');activeList=b.dataset.list;renderMyList()}));
 document.getElementById('historyRecommendations').addEventListener('click',e=>{const card=e.target.closest('.history-recommendation');if(!card)return;const item=titles.find(x=>String(x.id)===card.dataset.id);if(item)openAnimeDetails(item);});
 document.getElementById('myGrid').addEventListener('click',e=>{const b=e.target.closest('.removeItem');if(!b)return;const d=readLists();d[activeList]=(d[activeList]||[]).filter(x=>x.id!==b.dataset.id);saveLists(d);renderMyList()});
@@ -710,13 +710,7 @@ document.getElementById('markNotificationsRead').addEventListener('click',()=>{s
 document.getElementById('clearNotifications').addEventListener('click',()=>{saveNotifications([]);const popup=document.getElementById('notificationPopup');if(popup)popup.classList.remove('visible')});
 document.getElementById('closeNotificationsPage').addEventListener('click',()=>showPage('catalog'));
 document.getElementById('notificationList').addEventListener('click',e=>{const btn=e.target.closest('[data-hide-notification]');if(!btn)return;const id=btn.getAttribute('data-hide-notification');saveNotifications(readNotifications().filter(item=>item.id!==id));});
-function syncUpcomingNotifications(items){
- const now=new Date(),limit=new Date(now.getTime()+30*86400000);
- items.filter(item=>item.aired?.from).map(item=>({item,date:new Date(item.aired.from)})).filter(x=>!Number.isNaN(x.date.getTime())&&x.date>=new Date(now.toDateString())&&x.date<=limit).sort((a,b)=>a.date-b.date).slice(0,8).forEach(({item,date})=>{
-  const name=item.title||item.title_english||'Новое аниме';
-  addNotification('release','Скоро премьера: '+name,'Ожидаемая дата выхода: '+date.toLocaleDateString('ru-RU')+'. Открой раздел «Ожидаемые аниме», чтобы посмотреть подробности.','release-'+item.mal_id);
- });
-}
+function syncUpcomingNotifications(items){/* Анонсы премьер не отправляются в уведомления. */}
 renderNotifications();
 
 // Upcoming anime releases: AniList + Kitsu + Jikan fallback/merge.
@@ -925,10 +919,9 @@ function getPageFromHash(){const key=(location.hash||'').replace(/^#/,'').split(
 function updateAuthUI(session,eventType='INITIAL_SESSION'){
  const signed=!!session;
  window.soneeNotificationUserId=signed?session.user.id:'guest';
- const createdAt=signed?Date.parse(session.user.created_at||''):NaN;
- const newlyCreated=eventType==='SIGNED_UP'||(eventType==='SIGNED_IN'&&Number.isFinite(createdAt)&&Date.now()-createdAt<10*60*1000);
- if(signed&&newlyCreated){addNotification('account','Аккаунт SoneePlay создан','Добро пожаловать! Теперь выбери аватарку и оформи профиль.','signup-'+session.user.id);showAccountToast('Аккаунт создан!','Добро пожаловать в SoneePlay. Давай оформим твою аватарку и профиль.');}
- else if(signed&&eventType==='SIGNED_IN')addNotification('account','Добро пожаловать в SoneePlay','Ты успешно вошёл в свой аккаунт.','signin-'+session.user.id+'-'+new Date().toISOString().slice(0,10));
+ if(signed&&eventType==='SIGNED_UP')showAccountToast('Аккаунт создан!','Добро пожаловать в SoneePlay. Давай оформим твою аватарку и профиль.');
+ if(signed&&eventType==='SIGNED_IN'){const loginKey='sonee_login_notified_'+session.user.id;let alreadyNotified=false;try{alreadyNotified=sessionStorage.getItem(loginKey)==='1';}catch{}if(!alreadyNotified){addNotification('account','Вы вошли в аккаунт','Добро пожаловать обратно в SoneePlay!','signin-'+session.user.id+'-'+Date.now());try{sessionStorage.setItem(loginKey,'1');}catch{}}}
+ if(eventType==='SIGNED_OUT'&&window.soneeNotificationUserId){try{sessionStorage.removeItem('sonee_login_notified_'+window.soneeNotificationUserId);}catch{}}
  document.getElementById('accountBtn').setAttribute('aria-label',signed?'Открыть профиль':'Создать профиль');
  document.getElementById('signOut').style.display=signed?'inline-block':'none';
  document.getElementById('accountGoogle').style.display=signed?'none':'inline-flex';
