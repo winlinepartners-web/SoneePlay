@@ -757,6 +757,7 @@ document.getElementById('upcomingSearch').addEventListener('input',renderUpcomin
 document.getElementById('upcomingRefresh').addEventListener('click',()=>loadUpcoming(true));
 document.getElementById('upcomingMore').addEventListener('click',()=>loadUpcoming(false));
 function showPage(page){
+ if(document.body.classList.contains('profile-onboarding')&&page!=='profile'){showAccountToast('Сначала оформи профиль','Выбери аватарку и никнейм, затем откроется каталог.');return;}
  const main=document.querySelector('main.wrap');
  const top=document.querySelector('.top');
  const ad=document.getElementById('topAd');
@@ -794,8 +795,8 @@ function updateAuthUI(session,eventType='INITIAL_SESSION'){
   document.body.classList.add('app-authenticated');document.body.classList.remove('auth-mode');loadProfile(session.user);
   const savedMeta=session.user.user_metadata||{},savedLocal=(()=>{try{return JSON.parse(localStorage.getItem('sonee_profile_'+session.user.id)||'{}')}catch{return {}}})();
   const profileReady=savedMeta.profile_setup_complete===true||savedLocal.setupComplete===true;
-  if(!profileReady){showPage('profile');document.body.classList.add('profile-onboarding');profileNotice('Добро пожаловать! Выбери аватарку, придумай никнейм и нажми «Создать профиль».','success');}
-  else{document.body.classList.remove('profile-onboarding');showPage('catalog');}
+  if(!profileReady){document.body.classList.add('profile-onboarding');document.querySelector('#profile .section-head h2').textContent='Создай свой профиль';document.querySelector('#profile .section-head .muted').textContent='Выбери аватарку и никнейм — это займёт минуту';document.getElementById('saveProfileBtn').textContent='Создать профиль';showPage('profile');profileNotice('Добро пожаловать! Выбери аватарку, придумай никнейм и нажми «Создать профиль».','success');}
+  else{document.body.classList.remove('profile-onboarding');document.querySelector('#profile .section-head h2').textContent='Мой профиль';document.querySelector('#profile .section-head .muted').textContent='Твоя персональная страница SoneePlay';document.getElementById('saveProfileBtn').textContent='Сохранить профиль';showPage('catalog');}
  }else{loadProfile(null);document.body.classList.remove('app-authenticated','profile-onboarding');if(document.body.classList.contains('auth-mode')){}else document.getElementById('welcomeScreen').hidden=false;}
 }
 function initSupabase(){
@@ -967,7 +968,7 @@ document.getElementById('saveProfileBtn').onclick=async()=>{
  try{localStorage.setItem(profileKey(),JSON.stringify(profile));}catch(err){profileNotice('Не удалось сохранить аватар: изображение слишком большое для памяти браузера. Попробуй другое.','error');return;}
  if(profileState.user&&supabaseClient){const {error}=await supabaseClient.auth.updateUser({data:{profile_nickname:nickname,profile_avatar:profileState.customImage?'anime-1':profileState.avatar,profile_public_id:profileState.publicId,profile_bg_color:profileState.bgColor,profile_setup_complete:true}});if(error){profileNotice('Профиль сохранён на этом устройстве, но синхронизация аккаунта не удалась: '+error.message,'error');return;}}
  document.getElementById('profileNamePreview').textContent=nickname;setProfileAvatar(profileState.customImage||profileState.avatar);profileNotice('Профиль сохранён! ✨','success');
- if(profileState.user){document.body.classList.remove('profile-onboarding');showAccountToast('Профиль готов!','Аватарка и никнейм сохранены. Переходим в каталог аниме.');setTimeout(()=>showPage('catalog'),1100);}
+ if(profileState.user){document.body.classList.remove('profile-onboarding');document.querySelector('#profile .section-head h2').textContent='Мой профиль';document.querySelector('#profile .section-head .muted').textContent='Твоя персональная страница SoneePlay';document.getElementById('saveProfileBtn').textContent='Сохранить профиль';showAccountToast('Профиль готов!','Аватарка и никнейм сохранены. Переходим в каталог аниме.');setTimeout(()=>showPage('catalog'),1100);}
 };
 async function signInWithGoogle(){
  if(!supabaseClient){setAuthMessage('Подключение к Supabase не готово. Обнови страницу и попробуй снова.','error');return;}
