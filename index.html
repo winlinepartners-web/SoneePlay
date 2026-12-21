@@ -1287,3 +1287,32 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  .top>.profile-entry .header-nickname{display:none!important}
 }
 </style>
+
+<style id="soneeplay-compact-header">
+/* Более компактные логотип и кнопки шапки */
+.top>.logo{
+  font-size:18px!important;
+  letter-spacing:-.8px!important;
+  line-height:1!important;
+  height:34px!important;
+}
+.top>.menu-toggle{
+  width:30px!important;height:30px!important;flex:0 0 30px!important;
+  padding:5px!important;gap:4px!important;
+}
+.top>.menu-toggle span{width:17px!important;height:2px!important}
+.top>.header-notifications{
+  width:32px!important;height:32px!important;flex:0 0 32px!important;
+  border-radius:10px!important;font-size:17px!important;
+}
+.top>.header-notifications em{
+  min-width:16px!important;height:16px!important;
+  right:-5px!important;top:-5px!important;font-size:9px!important;
+}
+@media(max-width:850px){
+ .top>.logo{font-size:17px!important}
+ .top>.menu-toggle{width:28px!important;height:28px!important;flex-basis:28px!important}
+ .top>.menu-toggle span{width:16px!important}
+ .top>.header-notifications{width:30px!important;height:30px!important;flex-basis:30px!important;font-size:16px!important}
+}
+</style>
