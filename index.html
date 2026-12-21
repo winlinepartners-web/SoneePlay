@@ -328,7 +328,7 @@ body::after{
 <div class="ad-banner" id="topAd"><div><div class="ad-tag">РЕКЛАМНОЕ МЕСТО · БАННЕР 970×100</div><strong>Место для партнёрской рекламы SoneePlay</strong><p>Здесь будет размещаться рекламная кампания или предложение партнёра.</p></div><a class="ad-cta" href="#advertising">Подробнее</a></div>
 <section id="discover"><div class="section-head"><h2>Рекомендации по твоей истории</h2><span class="muted">На основе просмотренных тайтлов</span></div><div class="grid" id="historyRecommendations"></div><div class="empty" id="historyRecommendationsEmpty">Открой несколько аниме в каталоге — здесь появятся рекомендации по их жанрам.</div></section>
 <section id="upcoming" class="upcoming-page">
- <div class="upcoming-hero"><div><span class="catalog-eyebrow">SONEEPLAY / RELEASE RADAR</span><h2>Скоро на экранах</h2><p>Аниме, ожидаемые к выходу в ближайшем сезоне. Даты обновляются из каталога релизов, все обложки загружаются из AniList.</p></div><div class="upcoming-orbit" aria-hidden="true">✦</div></div>
+ <div class="upcoming-hero"><div><span class="catalog-eyebrow">SONEEPLAY / RELEASE RADAR</span><h2>Скоро на экранах</h2><p>Аниме, ожидаемые к выходу в ближайшем сезоне. Даты обновляются из каталога релизов, все обложки загружаются из Kitsu.</p></div><div class="upcoming-orbit" aria-hidden="true">✦</div></div>
  <div class="upcoming-toolbar"><span class="muted">До 50 ближайших премьер и продолжений</span><button class="chip" id="upcomingRefresh" type="button">↻ Обновить список</button></div>
  <div class="upcoming-meta"><b id="upcomingCount">Загружаем премьеры…</b><span id="upcomingSeason">Ближайшие релизы</span></div>
  <div class="upcoming-grid" id="upcomingGrid"></div>
@@ -791,37 +791,33 @@ const upcomingVerifiedFallback=[
  ['Spice and Wolf: MERCHANT MEETS THE WISE WOLF Season 2','2027-01-13','Продолжение'],
  ['Lord of Mysteries Season 2','2027-01','Продолжение']
 ].map((x,i)=>({source:'Crunchyroll Winter 2027 schedule',sourceId:'cr-fallback-'+i,mal_id:'cr-fallback-'+i,title:x[0],title_english:x[0],type:'TV',status:'Анонсировано',synopsis:'В расписании зимнего сезона 2027. Дата премьеры может измениться.',startDate:{full:x[1]},year:2027,season:'winter',siteUrl:'https://www.crunchyroll.com/news/seasonal-lineup/2026/12/15/winter-2027-anime-crunchyroll',fallbackKind:x[2]}));
-// Все обложки раздела ожидаемых релизов загружаются только из AniList.
-// Единый источник обложек — AniList. Ошибка одной карточки не затрагивает остальные.
-async function loadUpcomingAniListCovers(items){
+// Единый источник обложек — Kitsu. Ищем постеры для карточек без изображения.
+async function loadUpcomingKitsuCovers(items){
  const targets=items.filter(item=>!item.poster&&(item.title_english||item.title));
- for(let offset=0;offset<targets.length;offset+=5){
-  const batch=targets.slice(offset,offset+5);
-  const fields=batch.map((item,i)=>'c'+i+': Media(search:'+JSON.stringify(item.title_english||item.title)+',type:ANIME,isAdult:false){coverImage{extraLarge large}}').join(' ');
-  try{
-   const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:'query { '+fields+' }'}),signal:AbortSignal.timeout(18000)});
-   if(!response.ok)throw new Error('AniList covers HTTP '+response.status);
-   const json=await response.json();
-   if(json.errors?.length)throw new Error('AniList covers GraphQL error');
-   batch.forEach((item,i)=>{
-    const cover=json.data?.['c'+i]?.coverImage?.extraLarge||json.data?.['c'+i]?.coverImage?.large||'';
-    if(cover)item.poster=cover;
-   });
-  }catch(error){
-   console.warn('AniList cover batch failed; existing covers preserved:',error);
-   // Retry individually so one bad title/query cannot block the rest.
-   for(const item of batch){
-    try{
-     const query='query { Media(search:'+JSON.stringify(item.title_english||item.title)+',type:ANIME,isAdult:false){coverImage{extraLarge large}} }';
-     const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query}),signal:AbortSignal.timeout(18000)});
-     if(!response.ok)continue;
-     const json=await response.json();
-     const cover=json.data?.Media?.coverImage?.extraLarge||json.data?.Media?.coverImage?.large||'';
-     if(cover)item.poster=cover;
-    }catch(singleError){console.warn('AniList cover missing for:',item.title,singleError);}
-   }
+ let cursor=0;
+ async function worker(){
+  while(cursor<targets.length){
+   const item=targets[cursor++];
+   try{
+    const title=item.title_english||item.title;
+    const url='https://kitsu.io/api/edge/anime?filter%5Btext%5D='+encodeURIComponent(title)+'&page%5Blimit%5D=5';
+    const response=await fetch(url,{headers:{Accept:'application/vnd.api+json'},signal:AbortSignal.timeout(16000)});
+    if(!response.ok)continue;
+    const json=await response.json();
+    const rows=json.data||[];
+    const norm=v=>String(v||'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+    const exact=rows.find(row=>{
+     const a=row.attributes||{};
+     return [a.canonicalTitle,a.titles?.en,a.titles?.en_jp,a.titles?.en_us].some(name=>norm(name)===norm(title));
+    });
+    const chosen=exact||rows[0];
+    const a=chosen?.attributes||{};
+    const poster=a.posterImage?.original||a.posterImage?.large||a.posterImage?.medium||a.coverImage?.original||a.coverImage?.large||'';
+    if(poster)item.poster=poster;
+   }catch(error){console.warn('Kitsu poster lookup failed:',item.title,error);}
   }
  }
+ await Promise.all(Array.from({length:4},()=>worker()));
  return items;
 }
 async function loadUpcoming(reset=false){
@@ -858,7 +854,7 @@ async function loadUpcoming(reset=false){
    if(da&&db)return da.localeCompare(db);if(da)return -1;if(db)return 1;return 0;
   });
   upcomingItems=normalized.slice(0,50);
-  await loadUpcomingAniListCovers(upcomingItems);
+  await loadUpcomingKitsuCovers(upcomingItems);
   upcomingHasMore=false;upcomingPage=1;upcomingLoaded=upcomingItems.length>0;
   const used=successful.map(x=>labels[tasks.indexOf(x)]||'Источник');
   if(upcomingItems.some(x=>String(x.source||'').includes('Crunchyroll')))used.push('Резервный список премьер');
