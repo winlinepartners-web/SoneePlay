@@ -300,7 +300,7 @@ body::after{
 .top .logo:hover{filter:brightness(1.15)}
 @media(max-width:850px){.top #accountBtn{max-width:148px!important;flex-basis:148px!important}}
 @media(max-width:520px){.top #accountBtn{width:auto!important;max-width:132px!important;min-width:0!important;height:40px!important;min-height:40px!important;flex:0 1 132px!important;margin-left:auto!important;padding:3px 8px 3px 3px!important;gap:6px!important}.top #accountBtn .header-avatar{width:32px!important;height:32px!important;min-width:32px!important;flex-basis:32px!important}.top #accountBtn .header-nickname{max-width:82px!important;font-size:10px!important}}
-#welcomeScreen,#account,#accountGoogle,#signOut{display:none!important}#profileGoogleButton{display:inline-flex!important}body:not(.app-authenticated) .top,body:not(.app-authenticated) .footer{display:flex!important}body:not(.app-authenticated) .footer{display:block!important}body:not(.app-authenticated) .wrap{display:block!important}body:not(.app-authenticated) .welcome-screen{display:none!important}
+#welcomeScreen,#account,.google-signin,#accountGoogle,#signOut{display:none!important}body:not(.app-authenticated) .top,body:not(.app-authenticated) .footer{display:flex!important}body:not(.app-authenticated) .footer{display:block!important}body:not(.app-authenticated) .wrap{display:block!important}body:not(.app-authenticated) .welcome-screen{display:none!important}
 </style>
 </head>
 <body class="app-authenticated">
@@ -368,7 +368,7 @@ body::after{
    <div class="profile-label">Своя аватарка</div>
    <label class="avatar-upload" for="customAvatarInput"><span>＋</span><span><b>Загрузить изображение</b><small>Квадрат 512×512 px, JPG / PNG / WEBP, до 2 МБ</small></span></label>
    <input id="customAvatarInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-   <div class="profile-actions"><button class="primary" id="saveProfileBtn" type="button">Создать профиль</button><button class="secondary" id="resetAvatarBtn" type="button">Сбросить аватар</button></div><div class="profile-actions" style="margin-top:12px"><button class="secondary" id="profileGoogleButton" type="button">G · Привязать Google-аккаунт</button></div><p class="profile-help" id="googleAccountStatus">Можно пользоваться сайтом без входа. Google нужен только для сохранения профиля между устройствами.</p>
+   <div class="profile-actions"><button class="primary" id="saveProfileBtn" type="button">Создать профиль</button><button class="secondary" id="resetAvatarBtn" type="button">Сбросить аватар</button></div>
    <p class="profile-help" id="profileMessage">Можно менять никнейм и аватар в любое время.</p>
   </div>
  </div>
@@ -907,12 +907,12 @@ function updateAuthUI(session,eventType='INITIAL_SESSION'){
   const profileReady=savedMeta.profile_setup_complete===true||savedLocal.setupComplete===true;
   if(!profileReady){document.body.classList.add('profile-onboarding');document.querySelector('#profile .section-head h2').textContent='Создай свой профиль';document.querySelector('#profile .section-head .muted').textContent='Выбери аватарку и никнейм — это займёт минуту';document.getElementById('saveProfileBtn').textContent='Создать профиль';showPage('profile');profileNotice('Добро пожаловать! Выбери аватарку, придумай никнейм и нажми «Создать профиль».','success');}
   else{document.body.classList.remove('profile-onboarding');document.querySelector('#profile .section-head h2').textContent='Мой профиль';document.querySelector('#profile .section-head .muted').textContent='Твоя персональная страница SoneePlay';document.getElementById('saveProfileBtn').textContent='Сохранить профиль';showPage(eventType==='INITIAL_SESSION'?(getPageFromHash()||'catalog'):'catalog');}
- }else{loadProfile(null);document.body.classList.add('app-authenticated');document.body.classList.remove('auth-mode','profile-onboarding');document.getElementById('welcomeScreen').hidden=true;}
+ }else{loadProfile(null);document.body.classList.remove('app-authenticated','profile-onboarding');if(document.body.classList.contains('auth-mode')){}else document.getElementById('welcomeScreen').hidden=false;}
 }
 function initSupabase(){
  if(!window.supabase?.createClient){setAuthMessage('Не загрузилась библиотека Supabase. Проверь интернет или открой сайт через хостинг, затем обнови страницу.','error');return;}
  try {
-  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
   supabaseClient.auth.getSession().then(({data,error})=>{
    if(error) setAuthMessage('Не удалось проверить сессию: '+error.message,'error');
    updateAuthUI(data?.session||null);
@@ -920,7 +920,7 @@ function initSupabase(){
   supabaseClient.auth.onAuthStateChange((event,session)=>updateAuthUI(session,event));
  } catch(err) { setAuthMessage('Ошибка инициализации Supabase: '+(err.message||err),'error'); }
 }
-initSupabase();
+// SoneePlay intentionally runs without authentication: guest mode is the default.
 
 // Personal profile: nickname and avatar are saved to the signed-in Google account.
 const profileState={user:null,avatar:'gojo',customImage:'',publicId:'',bgColor:'#253d51'};
@@ -1088,8 +1088,7 @@ async function signInWithGoogle(){
   if(error){hideAuthLoading();setAuthMessage('Не удалось начать вход через Google: '+error.message,'error');}
  }catch(err){hideAuthLoading();setAuthMessage('Ошибка входа через Google: '+(err.message||String(err)),'error');}
 }
-document.getElementById('profileGoogleButton').onclick=signInWithGoogle;
- document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;try{const {error}=await supabaseClient.auth.signOut();if(error)throw error;document.body.classList.remove('auth-mode');updateAuthUI(null);setAuthMessage('Ты вышел из аккаунта.');}catch(err){setAuthMessage('Не удалось выйти: '+err.message,'error');}};
+document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;try{const {error}=await supabaseClient.auth.signOut();if(error)throw error;document.body.classList.remove('auth-mode');updateAuthUI(null);setAuthMessage('Ты вышел из аккаунта.');}catch(err){setAuthMessage('Не удалось выйти: '+err.message,'error');}};
 </script>
 <div class="auth-loading" id="authLoading" role="status" aria-live="assertive" aria-hidden="true">
  <div class="auth-loading-card">
