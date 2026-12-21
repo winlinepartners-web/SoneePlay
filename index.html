@@ -387,6 +387,10 @@ body::after{
  <button type="button" id="spBack10" title="Назад на 10 секунд">↶ 10 сек</button>
  <button type="button" id="spForward10" title="Вперёд на 10 секунд">10 сек ↷</button>
  <button type="button" id="spTheater" aria-pressed="false">▣ Кинотеатр</button>
+ <button type="button" id="spPip" title="Картинка в картинке">▣ PiP</button>
+ <button type="button" id="spIntroStart" title="Отметить начало опенинга">◎ Начало опенинга</button>
+ <button type="button" id="spIntroEnd" title="Отметить конец опенинга">◎ Конец опенинга</button>
+ <button type="button" id="spSkipIntro" hidden>⏭ Пропустить опенинг</button>
  <span class="sp-player-clock" id="spPlayerClock">00:00 / 00:00</span>
  <span class="sp-player-tools-spacer"></span>
  <select id="spMomentMood" aria-label="Настроение метки"><option value="✨">✨ Вау-момент</option><option value="😭">😭 До слёз</option><option value="⚔️">⚔️ Эпично</option><option value="😂">😂 Смешно</option><option value="🧠">🧠 Теория</option></select>
@@ -625,7 +629,7 @@ async function openAnimeDetails(item){
   animeModal.querySelector('.detail-close').onclick=closeAnimeModal;
   animeModal.querySelector('.detail-favorite').onclick=()=>{addToList('favorites',item);showAccountToast('Добавлено в избранное',name);};
   animeModal.querySelector('.detail-later').onclick=()=>{addToList('later',item);showAccountToast('Добавлено в «Смотреть позже»',name);};
-  animeModal.querySelector('.detail-watch').onclick=()=>{selected=item;window.soneePlayerRefresh?.();document.getElementById('selectedTitle').textContent=name;closeAnimeModal();document.getElementById('player').scrollIntoView({behavior:'smooth'});};
+  animeModal.querySelector('.detail-watch').onclick=()=>{selected=item;window.soneeCurrentAnimeId=String(item.id);window.soneePlayerRefresh?.();document.getElementById('selectedTitle').textContent=name;document.getElementById('selectedSynopsis').textContent='Описание временно недоступно.';document.getElementById('nowPlaying').textContent=name+' · выбери лицензированный источник видео';closeAnimeModal();document.getElementById('player').scrollIntoView({behavior:'smooth'});};
  }
 }
 animeModal.addEventListener('click',e=>{if(e.target===animeModal)closeAnimeModal();});
@@ -1563,6 +1567,9 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
  const progressKey=()=> 'sonee_player_progress_'+animeKey();
  const momentsKey=()=> 'sonee_player_moments_'+animeKey();
  let lastSaved=0;
+ const introKey=()=> 'sonee_player_intro_'+animeKey();
+ function readIntro(){try{const x=JSON.parse(localStorage.getItem(introKey())||'null');return x&&Number.isFinite(x.start)&&Number.isFinite(x.end)&&x.end>x.start?x:null}catch{return null}}
+ function refreshIntro(){const x=readIntro();$('spSkipIntro').hidden=!x;$('spSkipIntro').title=x?'Перейти к '+fmt(x.end):'Сначала отметь начало и конец опенинга';}
  function updateClock(){ $('spPlayerClock').textContent=fmt(video.currentTime)+' / '+fmt(video.duration); }
  function renderMoments(){
   let rows=[];try{rows=JSON.parse(localStorage.getItem(momentsKey())||'[]')}catch{}
@@ -1571,13 +1578,17 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
  function moodSafe(v){return ['✨','😭','⚔️','😂','🧠'].includes(v)?v:'✦'}
  function escapeMoment(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
  function refreshForAnime(){
-  renderMoments();let saved=0;try{saved=Number(localStorage.getItem(progressKey())||0)}catch{}
+  lastSaved=0;renderMoments();refreshIntro();let saved=0;try{saved=Number(localStorage.getItem(progressKey())||0)}catch{}
   $('spResume').hidden=!(saved>5&&(!Number.isFinite(video.duration)||saved<video.duration-8));
   $('spResume').textContent='▶ Продолжить с '+fmt(saved);
  }
  $('spBack10').addEventListener('click',()=>{video.currentTime=Math.max(0,video.currentTime-10)});
  $('spForward10').addEventListener('click',()=>{video.currentTime=Math.min(video.duration||Infinity,video.currentTime+10)});
  $('spTheater').addEventListener('click',()=>{const active=box.classList.toggle('sp-theater');$('spTheater').setAttribute('aria-pressed',String(active));$('spTheater').textContent=active?'▣ Обычный режим':'▣ Кинотеатр';});
+ $('spPip').addEventListener('click',async()=>{try{if(document.pictureInPictureElement)await document.exitPictureInPicture();else if(document.pictureInPictureEnabled&&video.requestPictureInPicture)await video.requestPictureInPicture();else throw new Error('Картинка в картинке не поддерживается этим браузером.')}catch(err){$('spPlayerClock').textContent=err.message;setTimeout(updateClock,2200)}});
+ $('spIntroStart').addEventListener('click',()=>{try{localStorage.setItem(introKey(),JSON.stringify({start:video.currentTime,end:null}))}catch{}$('spSkipIntro').hidden=true;$('spPlayerClock').textContent='Начало опенинга: '+fmt(video.currentTime);setTimeout(updateClock,1800)});
+ $('spIntroEnd').addEventListener('click',()=>{let x;try{x=JSON.parse(localStorage.getItem(introKey())||'null')}catch{}if(!x||!Number.isFinite(x.start)||video.currentTime<=x.start){$('spPlayerClock').textContent='Сначала отметь начало опенинга';setTimeout(updateClock,1800);return}try{localStorage.setItem(introKey(),JSON.stringify({start:x.start,end:video.currentTime}))}catch{}refreshIntro();$('spPlayerClock').textContent='Опенинг сохранён: '+fmt(x.start)+'–'+fmt(video.currentTime);setTimeout(updateClock,2200)});
+ $('spSkipIntro').addEventListener('click',()=>{const x=readIntro();if(x){video.currentTime=x.end;video.play().catch(()=>{})}});
  $('spResume').addEventListener('click',()=>{let saved=0;try{saved=Number(localStorage.getItem(progressKey())||0)}catch{}if(saved>0){video.currentTime=saved;video.play().catch(()=>{});}});
  $('spSaveMoment').addEventListener('click',()=>{
   if(!Number.isFinite(video.currentTime)||video.currentTime<1){$('spPlayerClock').textContent='Сначала запусти видео';setTimeout(updateClock,1800);return;}
@@ -1593,7 +1604,7 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
  video.addEventListener('loadedmetadata',()=>{updateClock();refreshForAnime()});
  video.addEventListener('ended',()=>{try{localStorage.removeItem(progressKey())}catch{}$('spResume').hidden=true});
  document.addEventListener('keydown',e=>{
-  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;
+  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||'')||e.target?.closest?.('button,a,[contenteditable="true"]'))return;
   if(!document.getElementById('player')?.getBoundingClientRect().height)return;
   const r=box.getBoundingClientRect(),visible=r.bottom>0&&r.top<innerHeight;if(!visible)return;
   if(e.code==='Space'){e.preventDefault();video.paused?video.play().catch(()=>{}):video.pause()}
@@ -1601,6 +1612,9 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
   else if(e.key==='ArrowRight'){e.preventDefault();video.currentTime=Math.min(video.duration||Infinity,video.currentTime+10)}
   else if(e.key.toLowerCase()==='f'){e.preventDefault();video.requestFullscreen?.()}
   else if(e.key.toLowerCase()==='t'){$('spTheater').click()}
+  else if(e.key.toLowerCase()==='m'){video.muted=!video.muted}
+  else if(e.key===']'||e.key==='+'){video.playbackRate=Math.min(2,Math.round((video.playbackRate+.25)*100)/100);const speed=$('speed');if(speed)speed.value=String(video.playbackRate)}
+  else if(e.key==='['||e.key==='-'){video.playbackRate=Math.max(.25,Math.round((video.playbackRate-.25)*100)/100);const speed=$('speed');if(speed)speed.value=String(video.playbackRate)}
  });
  window.soneePlayerRefresh=refreshForAnime;
  updateClock();refreshForAnime();
@@ -1645,7 +1659,7 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
   const text=Array.from(video.textTracks||[]).filter(t=>t.kind==='subtitles'||t.kind==='captions').map(t=>({name:t.label||t.language||'Субтитры',ref:t}));
   setTrackOptions(dub,audio,'audio');setTrackOptions(subs,text,'subs');
  }
- async async function startSource(url){
+ async function startSource(url){
   if(hls){hls.destroy();hls=null;}
   dub.innerHTML=baseDub;subs.innerHTML=baseSubs;dub.disabled=true;subs.disabled=true;
   if(/\.m3u8(?:[?#]|$)/i.test(url)&&!video.canPlayType('application/vnd.apple.mpegurl')){
@@ -1678,3 +1692,11 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
  window.addEventListener('pagehide',()=>{if(hls){hls.destroy();hls=null}});
 })();
 </script>
+<style id="soneeplay-player-polish">
+.sp-player-tools button,.sp-player-tools select{min-height:40px;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;touch-action:manipulation}
+.sp-player-tools button:focus-visible,.sp-player-tools select:focus-visible,.player-controls button:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+.sp-player-tools button:hover{box-shadow:0 5px 18px #0005}
+#spSkipIntro{background:linear-gradient(110deg,#b7ff35,#72e9a6);color:#08110a;border-color:#b7ff35}
+@media(max-width:600px){.sp-player-tools button,.sp-player-tools select{min-height:42px;flex:1 1 auto}.sp-player-clock{width:100%;text-align:right}}
+@media(prefers-reduced-motion:reduce){.sp-player-tools button,.sp-player-tools select{transition:none}}
+</style>
