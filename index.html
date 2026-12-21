@@ -1645,7 +1645,7 @@ document.getElementById('signOut').onclick=async()=>{if(!supabaseClient)return;t
   const text=Array.from(video.textTracks||[]).filter(t=>t.kind==='subtitles'||t.kind==='captions').map(t=>({name:t.label||t.language||'Субтитры',ref:t}));
   setTrackOptions(dub,audio,'audio');setTrackOptions(subs,text,'subs');
  }
- async function startSource(url){
+ async async function startSource(url){
   if(hls){hls.destroy();hls=null;}
   dub.innerHTML=baseDub;subs.innerHTML=baseSubs;dub.disabled=true;subs.disabled=true;
   if(/\.m3u8(?:[?#]|$)/i.test(url)&&!video.canPlayType('application/vnd.apple.mpegurl')){
