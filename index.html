@@ -665,7 +665,7 @@ function renderUpcoming(){
 async function loadUpcoming(reset=false){
  if(upcomingBusy)return;
  if(reset){upcomingPage=1;upcomingItems=[];upcomingHasMore=true;upcomingLoaded=false;}
- if(!upcomingHasMore||upcomingLoaded&&!reset)return;
+ if(!upcomingHasMore||upcomingLoaded&&!reset&&upcomingPage===1)return;
  upcomingBusy=true;
  document.getElementById('upcomingCount').textContent='Загружаем премьеры…';
  try{
