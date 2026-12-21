@@ -310,6 +310,7 @@ body::after{
  <div class="side-menu-head"><div class="side-menu-brand">Sonee<span>Play</span></div><button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button></div>
  <div class="side-menu-kicker">НАВИГАЦИЯ</div>
  <nav class="side-menu-links" aria-label="Главная навигация">
+  <a href="#discover" data-page="home"><span>⌂</span>Главная</a>
   <a href="#catalog" data-page="catalog"><span>▦</span>Каталог</a>
   <a href="#player" data-page="player"><span>▷</span>Плеер</a>
   <a href="#upcoming" data-page="upcoming"><span>◷</span>Ожидаемые аниме</a>
@@ -698,64 +699,95 @@ function syncUpcomingNotifications(items){
 }
 renderNotifications();
 
-// Upcoming anime releases powered by the public Jikan API.
+// Upcoming anime releases: AniList + Kitsu + Jikan fallback/merge.
 let upcomingItems=[],upcomingPage=1,upcomingHasMore=true,upcomingBusy=false,upcomingLoaded=false;
 const upcomingGrid=document.getElementById('upcomingGrid');
 function upcomingDateLabel(item){
- const raw=item.aired?.from;
+ const raw=item.aired?.from||item.startDate?.full||'';
  if(raw){
   const d=new Date(raw);
   if(!Number.isNaN(d.getTime()))return new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'}).format(d);
  }
- if(item.year&&item.season)return ({winter:'Зима',spring:'Весна',summer:'Лето',fall:'Осень'}[item.season]||item.season)+' '+item.year;
+ const year=item.year||item.startDate?.year,season=item.season;
+ if(year&&season)return ({winter:'Зима',spring:'Весна',summer:'Лето',fall:'Осень'}[String(season).toLowerCase()]||season)+' '+year;
+ if(year)return 'В '+year+' году';
  return 'Дата уточняется';
 }
 function renderUpcoming(){
  const visible=upcomingItems.slice(0,50);
  upcomingGrid.innerHTML=visible.map(item=>{
-  const title=item.title||item.title_english||'Без названия';
-  const poster=item.images?.webp?.large_image_url||item.images?.jpg?.large_image_url||item.images?.webp?.image_url||'';
-  const type=item.type||'Аниме';
-  const status=item.status||'Анонсировано';
-  const synopsis=item.synopsis||'Описание пока не добавлено.';
-  const link=item.url||'https://myanimelist.net/';
-  const sequel=/2nd season|3rd season|4th season|season [2-9]|続編|続編|part [2-9]|second season|third season/i.test([title,item.title_english||'',synopsis].join(' '));
-  return '<article class="upcoming-card"><div class="upcoming-poster">'+(poster?'<img src="'+escapeHtml(poster)+'" alt="'+escapeHtml(title)+'" loading="lazy" onerror="this.remove()">':'✦')+'<span class="upcoming-date">📅 '+escapeHtml(upcomingDateLabel(item))+'</span></div><div class="upcoming-card-info"><b>'+escapeHtml(title)+'</b><p><span class="upcoming-kind">'+(sequel?'Продолжение':'Премьера')+'</span> · '+escapeHtml(type+' · '+status+' · '+synopsis)+'</p><a href="'+escapeHtml(link)+'" target="_blank" rel="noopener noreferrer">Подробнее ↗</a></div></article>';
+  const title=item.title||item.title_english||item.title_romaji||'Без названия';
+  const poster=item.images?.webp?.large_image_url||item.images?.jpg?.large_image_url||item.images?.webp?.image_url||item.poster||'';
+  const type=item.type||'Аниме',status=item.status||'Анонсировано';
+  const synopsis=item.synopsis||item.description||'Описание пока не добавлено.';
+  const link=item.url||item.siteUrl||'https://anilist.co/search/anime';
+  const sequel=/2nd season|3rd season|4th season|season [2-9]|part [2-9]|second season|third season|cour [2-9]|続編/i.test([title,item.title_english||'',synopsis].join(' '));
+  return '<article class="upcoming-card"><div class="upcoming-poster">'+(poster?'<img src="'+escapeHtml(poster)+'" alt="'+escapeHtml(title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'+ '':'✦')+'<span class="upcoming-date">📅 '+escapeHtml(upcomingDateLabel(item))+'</span></div><div class="upcoming-card-info"><b>'+escapeHtml(title)+'</b><p><span class="upcoming-kind">'+(sequel?'Продолжение':'Премьера')+'</span> · '+escapeHtml(type+' · '+status+' · '+synopsis)+'</p><a href="'+escapeHtml(link)+'" target="_blank" rel="noopener noreferrer">Подробнее ↗</a></div></article>';
  }).join('');
- document.getElementById('upcomingCount').textContent=visible.length?'Показано '+visible.length+' из '+Math.min(50,visible.length)+' ожидаемых тайтлов':'Ожидаемые аниме пока не найдены';
+ document.getElementById('upcomingCount').textContent=visible.length?'Показано '+visible.length+' из '+visible.length+' ожидаемых тайтлов':'Ожидаемые аниме пока не найдены';
  document.getElementById('upcomingEmpty').hidden=visible.length>0;
  document.getElementById('upcomingMore').hidden=true;
 }
+async function fetchUpcomingAniList(){
+ const query='query { Page(page: 1, perPage: 50) { media(type: ANIME, status: NOT_YET_RELEASED, sort: START_DATE, isAdult: false) { id title { romaji english native } coverImage { large extraLarge } startDate { year month day } season seasonYear format status description siteUrl } } }';
+ const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query}),signal:AbortSignal.timeout(14000)});
+ if(!response.ok)throw new Error('AniList HTTP '+response.status);
+ const json=await response.json();if(json.errors?.length)throw new Error('AniList GraphQL error');
+ return (json.data?.Page?.media||[]).map(x=>({source:'AniList',sourceId:'anilist-'+x.id,mal_id:'anilist-'+x.id,title:x.title?.english||x.title?.romaji||x.title?.native||'Без названия',title_english:x.title?.english||'',type:x.format||'Аниме',status:x.status||'Анонсировано',synopsis:(x.description||'').replace(/<[^>]*>/g,' '),poster:x.coverImage?.extraLarge||x.coverImage?.large||'',startDate:x.startDate,year:x.startDate?.year||x.seasonYear,season:x.season?.toLowerCase()||'',siteUrl:x.siteUrl||'https://anilist.co'}));
+}
+async function fetchUpcomingKitsu(){
+ const url='https://kitsu.io/api/edge/anime?filter%5Bstatus%5D=upcoming&page%5Blimit%5D=50&sort=startDate';
+ const response=await fetch(url,{headers:{Accept:'application/vnd.api+json'},signal:AbortSignal.timeout(14000)});
+ if(!response.ok)throw new Error('Kitsu HTTP '+response.status);
+ const json=await response.json();
+ return (json.data||[]).map(x=>{const a=x.attributes||{};const date=a.startDate||a.startDate;return {source:'Kitsu',sourceId:'kitsu-'+x.id,mal_id:'kitsu-'+x.id,title:a.canonicalTitle||a.titles?.en||a.titles?.en_jp||'Без названия',title_english:a.titles?.en||'',type:a.subtype||'Аниме',status:'Анонсировано',synopsis:a.synopsis||'',poster:a.posterImage?.large||a.posterImage?.original||a.coverImage?.large||'',startDate:date?{full:date,year:Number(date.slice(0,4)),month:Number(date.slice(5,7)),day:Number(date.slice(8,10))}:null,year:date?Number(date.slice(0,4)):null,siteUrl:'https://kitsu.io/anime/'+x.id};});
+}
+async function fetchUpcomingJikan(){
+ const response=await fetch('https://api.jikan.moe/v4/seasons/upcoming?sfw&limit=25&page=1',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(14000)});
+ if(!response.ok)throw new Error('Jikan HTTP '+response.status);
+ const json=await response.json();
+ return (json.data||[]).map(x=>({...x,source:'MyAnimeList',sourceId:'mal-'+x.mal_id,poster:x.images?.webp?.large_image_url||x.images?.jpg?.large_image_url||'',siteUrl:x.url}));
+}
 async function loadUpcoming(reset=false){
  if(upcomingBusy)return;
- if(reset){upcomingPage=1;upcomingItems=[];upcomingHasMore=true;upcomingLoaded=false;}
+ if(reset){upcomingItems=[];upcomingLoaded=false;}
  if(upcomingLoaded&&!reset)return;
  upcomingBusy=true;
- document.getElementById('upcomingCount').textContent='Загружаем до 50 премьер и продолжений…';
+ document.getElementById('upcomingCount').textContent='Загружаем список из AniList, Kitsu и MyAnimeList…';
  document.getElementById('upcomingEmpty').hidden=true;
+ upcomingGrid.innerHTML='<div class="muted">Подключаем несколько источников премьер и продолжений…</div>';
  try{
-  const collected=[],seen=new Set();
-  for(let page=1;page<=2&&collected.length<50;page++){
-   if(page>1)await new Promise(resolve=>setTimeout(resolve,1200));
-   const response=await fetch('https://api.jikan.moe/v4/seasons/upcoming?sfw&limit=25&page='+page,{headers:{Accept:'application/json'}});
-   if(!response.ok)throw new Error('Источник премьер ответил: HTTP '+response.status);
-   const json=await response.json();
-   const rows=Array.isArray(json.data)?json.data:[];
-   rows.forEach(item=>{const id=String(item.mal_id||item.url||item.title);if(!seen.has(id)){seen.add(id);collected.push(item);}});
-   if(!json.pagination?.has_next_page||!rows.length)break;
-  }
-  upcomingItems=collected.slice(0,50);
-  upcomingHasMore=false;upcomingPage=3;upcomingLoaded=true;
-  document.getElementById('upcomingSeason').textContent='Ближайшие анонсированные релизы · MyAnimeList';
+  const tasks=await Promise.allSettled([fetchUpcomingAniList(),fetchUpcomingKitsu(),fetchUpcomingJikan()]);
+  const labels=['AniList','Kitsu','MyAnimeList'];
+  const successful=tasks.filter(x=>x.status==='fulfilled');
+  const failed=tasks.map((x,i)=>x.status==='rejected'?labels[i]+': '+(x.reason?.message||'ошибка'):null).filter(Boolean);
+  const merged=[],seen=new Set();
+  successful.forEach(result=>result.value.forEach(item=>{
+   const key=String(item.mal_id||item.sourceId||item.title||'').toLowerCase();
+   if(!key||seen.has(key))return;seen.add(key);merged.push(item);
+  }));
+  const normalized=merged.map(item=>({...item,title:item.title||item.title_english||'Без названия'}));
+  normalized.sort((a,b)=>{
+   const da=a.startDate?.full||a.aired?.from||'',db=b.startDate?.full||b.aired?.from||'';
+   if(da&&db)return da.localeCompare(db);if(da)return -1;if(db)return 1;return 0;
+  });
+  upcomingItems=normalized.slice(0,50);
+  upcomingHasMore=false;upcomingPage=1;upcomingLoaded=upcomingItems.length>0;
+  const used=successful.map((x,i)=>labels[tasks.indexOf(x)]||'Источник');
+  document.getElementById('upcomingSeason').textContent='Источники: '+(used.length?used.join(' · '):'нет доступных');
   renderUpcoming();
-  syncUpcomingNotifications(upcomingItems);
-  if(!upcomingItems.length){document.getElementById('upcomingEmpty').hidden=false;document.getElementById('upcomingEmpty').textContent='Сейчас источник не вернул ожидаемые релизы. Попробуй обновить список позже.';}
+  if(upcomingItems.length)syncUpcomingNotifications(upcomingItems);
+  if(!upcomingItems.length){
+   document.getElementById('upcomingEmpty').hidden=false;
+   document.getElementById('upcomingEmpty').textContent='Сейчас все источники временно недоступны. Нажми «Обновить список» позже. '+failed.join(' · ');
+  }
+  console.info('Upcoming sources:',{loaded:upcomingItems.length,used,failed});
  }catch(error){
   console.warn('Upcoming anime load failed:',error);
-  upcomingLoaded=false;
+  upcomingLoaded=false;upcomingGrid.innerHTML='';
   document.getElementById('upcomingCount').textContent='Не удалось загрузить премьеры';
   document.getElementById('upcomingEmpty').hidden=false;
-  document.getElementById('upcomingEmpty').textContent='Источник временно не отвечает. Нажми «Обновить список» чуть позже.';
+  document.getElementById('upcomingEmpty').textContent='Источники временно не отвечают. Нажми «Обновить список» позже.';
  }finally{upcomingBusy=false;}
 }
 document.getElementById('upcomingRefresh').addEventListener('click',()=>loadUpcoming(true));
