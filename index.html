@@ -907,8 +907,33 @@ async function openAnimeDetails(item){
    viewer.append(close,prev,photo,next,count,hint);animeModal.querySelector('.anime-detail').appendChild(viewer);show(activeIndex);document.addEventListener('keydown',viewerKeys);
   }));
   animeModal.querySelector('.detail-close').onclick=closeAnimeModal;
-  animeModal.querySelector('.detail-add-library').onclick=()=>{addToList('collection',item);animeModal.querySelector('.detail-add-library').textContent='✓ В библиотеке';};
-  animeModal.querySelector('.detail-add-later').onclick=()=>{addToList('later',item);animeModal.querySelector('.detail-add-later').textContent='✓ В списке «Смотреть позже»';};
+  const libraryButton=animeModal.querySelector('.detail-add-library');
+  const laterButton=animeModal.querySelector('.detail-add-later');
+  const isInCollection=()=>readLists().collection.some(entry=>String(entry.id)===String(item.id));
+  const isInLater=()=>readLists().later.some(entry=>String(entry.id)===String(item.id));
+  const paintLibraryButton=()=>{
+   const active=isInCollection();
+   libraryButton.classList.toggle('is-in-library',active);
+   libraryButton.setAttribute('aria-pressed',String(active));
+   libraryButton.textContent=active?'✓ Убрать из библиотеки':'＋ В мою библиотеку';
+  };
+  const paintLaterButton=()=>{
+   const active=isInLater();
+   laterButton.classList.toggle('is-in-later',active);
+   laterButton.setAttribute('aria-pressed',String(active));
+   laterButton.textContent=active?'◷ Убрать из «Смотреть позже»':'◷ Смотреть позже';
+  };
+  const togglePersonalList=(listType,active)=>{
+   if(active){
+    const lists=readLists();
+    lists[listType]=lists[listType].filter(entry=>String(entry.id)!==String(item.id));
+    saveLists(lists);renderMyList();
+    if(cloudListTypes.includes(listType))deleteAnimeListItem(listType,item.id).catch(reportCloudListError);
+   }else addToList(listType,item);
+  };
+  paintLibraryButton();paintLaterButton();
+  libraryButton.onclick=()=>{togglePersonalList('collection',isInCollection());paintLibraryButton();};
+  laterButton.onclick=()=>{togglePersonalList('later',isInLater());paintLaterButton();};
   const trailerButton=animeModal.querySelector('.detail-trailer-button');
   trailerButton.onclick=async()=>{
    if(trailerButton.disabled)return;
@@ -3562,6 +3587,19 @@ header.top>.sonee-emoji-atmosphere span{font-size:clamp(20px,2.1vw,29px);opacity
 .catalog-toolbar .search{background:rgba(7,13,25,.88);backdrop-filter:blur(7px)}
 
 
+/* Library and watch-later buttons reflect saved state and can be toggled off. */
+.detail-actions .detail-add-library.is-in-library{
+ background:#248b57!important;background-image:linear-gradient(135deg,#36b875,#167344)!important;
+ color:#fff!important;border-color:#48c985!important;
+}
+.detail-actions .detail-add-later{
+ color:#fff!important;
+}
+.detail-actions .detail-add-later.is-in-later{
+ background:#218c55!important;background-image:linear-gradient(135deg,#38bd78,#167344)!important;
+ color:#fff!important;border-color:#49ce89!important;
+ box-shadow:0 4px 15px #218c5555!important;
+}
 /* Favorite button: white by default, red when saved; toggles back on removal. */
 .detail-actions .detail-add-favorite{
  background:#fff!important;
