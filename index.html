@@ -892,6 +892,21 @@ html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(24
 html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(24),
 html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(24){left:88%!important;top:82%!important;--tilt:12deg}
 </style>
+<style id="soneeplay-catalog-emoji-blur-lock">
+/* Keep the catalog atmosphere soft-focused after all later theme overrides. */
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span,
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span,
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span{
+ filter:blur(4.5px) drop-shadow(0 0 8px rgba(231,91,215,.38))!important;
+ text-shadow:0 0 18px rgba(231,91,215,.4)!important;
+ opacity:.28!important;
+}
+html[data-theme="light"] body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span,
+html[data-theme="light"] body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span,
+html[data-theme="light"] body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span{
+ filter:blur(4.5px) drop-shadow(0 0 8px rgba(80,130,220,.28))!important;
+}
+</style>
 </head>
 <body class="auth-pending">
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><p id="welcomeAuthMessage" role="status" aria-live="polite" style="display:none;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #a75b70;border-radius:12px;background:#261522;color:#ffd4df;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere"></p><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
@@ -3742,18 +3757,4 @@ html[data-theme="light"] body .sonee-weather-layer .sonee-falling-snow{
 @media screen and (max-width:370px){html body header.top{grid-template-columns:26px minmax(0,1fr) 34px minmax(90px,112px)!important;padding-left:8px!important;padding-right:8px!important}html body header.top>.profile-entry{max-width:112px!important;gap:6px!important;padding-left:4px!important;padding-right:5px!important}html body header.top>.profile-entry .header-avatar{width:29px!important;min-width:29px!important;height:29px!important;flex-basis:29px!important}html body header.top>.profile-entry .header-nickname{font-size:10px!important}}
 </style>
 
-<style id="soneeplay-catalog-emoji-blur-lock">
-/* Keep the catalog atmosphere soft-focused after all later theme overrides. */
-html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span,
-html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span,
-html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span{
- filter:blur(4.5px) drop-shadow(0 0 8px rgba(231,91,215,.38))!important;
- text-shadow:0 0 18px rgba(231,91,215,.4)!important;
- opacity:.28!important;
-}
-html[data-theme="light"] body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span,
-html[data-theme="light"] body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span,
-html[data-theme="light"] body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span{
- filter:blur(4.5px) drop-shadow(0 0 8px rgba(80,130,220,.28))!important;
-}
-</style>
+
