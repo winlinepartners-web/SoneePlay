@@ -1136,8 +1136,8 @@ async function translateUpcomingDescription(value){
  return source;
 }
 async function enrichUpcomingAniListFallbackPosters(items,onUpdate=()=>{}){
- const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
- const score=(a,b)=>{const left=normalize(a),right=normalize(b);if(!left||!right)return 0;if(left===right)return 1;if(left.includes(right)||right.includes(left))return 0.86;const aa=new Set(left.split(/\\s+/).filter(x=>x.length>2)),bb=new Set(right.split(/\\s+/).filter(x=>x.length>2));if(!aa.size||!bb.size)return 0;let common=0;aa.forEach(x=>{if(bb.has(x))common++;});return common/Math.max(aa.size,bb.size);};
+ const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const score=(a,b)=>{const left=normalize(a),right=normalize(b);if(!left||!right)return 0;if(left===right)return 1;if(left.includes(right)||right.includes(left))return 0.86;const aa=new Set(left.split(/\s+/).filter(x=>x.length>2)),bb=new Set(right.split(/\s+/).filter(x=>x.length>2));if(!aa.size||!bb.size)return 0;let common=0;aa.forEach(x=>{if(bb.has(x))common++;});return common/Math.max(aa.size,bb.size);};
  for(const fallback of upcomingVerifiedFallback.slice(0,41)){
   const item=(items||[]).find(x=>score(fallback[0],x.title_english||x.title||x.title_romaji)>=0.72||score(fallback[0],x.title||x.title_english||x.title_romaji)>=0.72);
   if(!item||item.poster)continue;
@@ -1149,7 +1149,7 @@ async function enrichUpcomingAniListFallbackPosters(items,onUpdate=()=>{}){
    const rows=(json.data?.Media?[json.data.Media]:[]).map(row=>({row,match:Math.max(score(fallback[0],row.title?.english),score(fallback[0],row.title?.romaji),score(fallback[0],row.title?.native))})).sort((a,b)=>b.match-a.match);
    const best=rows[0];
    if(!best||best.match<0.68)continue;
-   const urls=[best.row.coverImage?.extraLarge,best.row.coverImage?.large].filter(url=>typeof url==='string'&&/^https?:\\/\\//i.test(url));
+   const urls=[best.row.coverImage?.extraLarge,best.row.coverImage?.large].filter(url=>typeof url==='string'&&/^https?:\/\//i.test(url));
    if(!urls.length)continue;
    item.poster=urls[0];item.posterCandidates=[...new Set([...(item.posterCandidates||[]),...urls])];item.posterSource='AniList';
    onUpdate();
