@@ -1770,7 +1770,8 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  const safeParse=(key)=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}};
  const setText=(id,value)=>{const el=$(id);if(el)el.textContent=value};
  function updateStats(){
-  const collection=safeParse('sonee_collection'),later=safeParse('sonee_later'),history=safeParse('sonee_history');
+  const lists=safeParse('kp_lists');
+  const collection=Array.isArray(lists.collection)?lists.collection:[],later=Array.isArray(lists.later)?lists.later:[],history=Array.isArray(lists.history)?lists.history:[];
   setText('statCollection',collection.length);setText('statLater',later.length);setText('statHistory',history.length);
   setText('achievementLine',collection.length>=25?'🏆 Коллекционер: 25+ тайтлов в библиотеке':collection.length>=10?'✦ Знаток аниме: 10+ тайтлов в библиотеке':collection.length?'Первый шаг сделан — продолжай собирать любимые истории.':'Добавь первое аниме в библиотеку, чтобы открыть достижение.');
  }
@@ -1813,7 +1814,7 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  video?.addEventListener('play',()=>{introDone=false;outroDone=false;});
  video?.addEventListener('timeupdate',()=>{
   if(!Number.isFinite(video.duration)||!video.duration)return;
-  if(autoI?.value==='on'&&!introDone&&video.currentTime<2){introDone=true;video.currentTime=Math.min(video.duration,Math.max(5,Number(intro?.value)||90));setText('skipStatus','Опенинг пропущен автоматически');}
+  if(autoI?.value==='on'&&!introDone&&video.currentTime<=3){introDone=true;video.currentTime=Math.min(video.duration,Math.max(5,Number(intro?.value)||90));setText('skipStatus','Опенинг пропущен автоматически');}
   const remaining=video.duration-video.currentTime;
   if(autoO?.value==='on'&&!outroDone&&remaining<Math.max(5,Number(outro?.value)||90)){outroDone=true;video.currentTime=video.duration;setText('skipStatus','Эндинг пропущен автоматически');}
  });
