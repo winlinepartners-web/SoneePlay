@@ -846,8 +846,11 @@ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_AQc0Ub1j4SeLxpxOPuvWSw_F3i630Nj';
 let supabaseClient=null;
 const authMessage=document.getElementById('authMessage');
 function setAuthMessage(message,type='') { authMessage.textContent=message; authMessage.className='auth-status'+(type?' '+type:''); }
-function showAuthLoading(kind){
+function showAuthLoading(kind,page){
  const overlay=document.getElementById('authLoading');
+ const hero=overlay.querySelector('.auth-hero');
+ const transitionEmojis={home:'🦊',catalog:'🐉',upcoming:'🚀',notifications:'🦉',library:'📚',player:'🎬',profile:'🐺',settings:'🧙',advertising:'🦁',account:'🐼'};
+ if(hero)hero.textContent=kind==='transition'?(transitionEmojis[page]||'✨'):'🥷';
  document.getElementById('authLoadingTitle').textContent=kind==='signup'?'Создаём твой аккаунт…':kind==='transition'?'Открываем следующий раздел…':'Входим в SoneePlay…';
  document.getElementById('authLoadingCaption').textContent=kind==='signup'?'Настраиваем твою личную аниме-вселенную':kind==='transition'?'Готовим твою аниме-вселенную':'Проверяем данные и загружаем профиль';
  overlay.classList.add('show');overlay.setAttribute('aria-hidden','false');
@@ -1094,7 +1097,7 @@ function showPage(page){
  if(!overlay||window.matchMedia('(prefers-reduced-motion: reduce)').matches){showPageNow(page);return;}
  const token=++pageTransitionToken;
  clearTimeout(pageTransitionTimer);
- showAuthLoading('transition');
+ showAuthLoading('transition',page);
  pageTransitionTimer=setTimeout(()=>{
   if(token!==pageTransitionToken)return;
   showPageNow(page);
