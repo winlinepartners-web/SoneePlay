@@ -1045,7 +1045,6 @@ async function loadUpcoming(reset=false){
   const labels=['AniList','Kitsu'];
   const successful=tasks.filter(x=>x.status==='fulfilled');
   const failed=tasks.map((x,i)=>x.status==='rejected'?labels[i]+': '+(x.reason?.message||'ошибка'):null).filter(Boolean);
-  await enrichUpcomingFallbackPosters(upcomingVerifiedFallback);
   const merged=[],seen=new Set();
   const normalizeUpcomingTitle=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'').trim();
   successful.forEach(result=>result.value.forEach(item=>{
@@ -1072,6 +1071,7 @@ async function loadUpcoming(reset=false){
    const da=a.startDate?.full||a.aired?.from||'',db=b.startDate?.full||b.aired?.from||'';
    if(da&&db)return da.localeCompare(db);if(da)return -1;if(db)return 1;return 0;
   });
+  await enrichUpcomingFallbackPosters(normalized);
   upcomingItems=normalized.slice(0,50);
   upcomingHasMore=false;upcomingPage=1;upcomingLoaded=upcomingItems.length>0;
   const used=successful.map(x=>labels[tasks.indexOf(x)]||'Источник');
