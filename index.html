@@ -660,7 +660,7 @@ html[data-theme="light"] .anime-info b{color:#172238!important}
 .sonee-weather-layer{position:absolute;top:0;right:0;left:0;height:var(--sonee-weather-height,100vh);z-index:4;overflow:hidden;pointer-events:none;contain:strict}
 .sonee-falling-petal,.sonee-falling-snow{position:absolute;top:-24px;left:var(--x);pointer-events:none;will-change:transform,opacity;backface-visibility:hidden}
 .sonee-falling-petal{font-family:serif;color:#ffb9d8;font-size:var(--size);opacity:0;animation:soneePetalFall var(--duration) linear var(--delay) infinite}
-.sonee-falling-snow{width:var(--size);height:var(--size);border-radius:50%;background:radial-gradient(circle at 35% 30%,#333 0,#000 100%);opacity:0;animation:soneeSnowFall var(--duration) linear var(--delay) infinite}
+.sonee-falling-snow{width:var(--size);height:var(--size);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#dcefff 100%);opacity:0;animation:soneeSnowFall var(--duration) linear var(--delay) infinite}
 @keyframes soneePetalFall{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(0)}8%{opacity:var(--opacity)}100%{opacity:0;transform:translate3d(var(--drift),calc(var(--sonee-weather-height,100vh) + 40px),0) rotate(360deg)}}
 @keyframes soneeSnowFall{0%{opacity:0;transform:translate3d(0,-20px,0)}10%{opacity:var(--opacity)}100%{opacity:0;transform:translate3d(var(--drift),calc(100vh + 40px),0)}}
 @media(prefers-reduced-motion:reduce){.sonee-weather-layer{display:none!important}}
@@ -3931,14 +3931,18 @@ header.top>.sonee-emoji-atmosphere span{font-size:clamp(20px,2.1vw,29px);opacity
 }
 .detail-actions .detail-add-favorite.is-favorite:hover{filter:brightness(1.08)}
 
-/* Day theme: keep the notification control clearly visible. */
+/* Day theme: white notification icon on a dark, high-contrast button. */
 html[data-theme="light"] body header.top>.header-notifications{
- color:#172238!important;
- background:#e8eef7!important;
- border:1px solid #b9c7d9!important;
- box-shadow:0 2px 8px rgba(23,34,56,.16)!important;
+ color:#fff!important;
+ background:#24364f!important;
+ border:1px solid #14243a!important;
+ box-shadow:0 2px 9px rgba(23,34,56,.24)!important;
 }
 html[data-theme="light"] body header.top>.header-notifications:hover{
- color:#0b172b!important;background:#d8e3f1!important;border-color:#91a6c2!important;
+ color:#fff!important;background:#172a43!important;border-color:#0c1b30!important;
+}
+/* Snow is black only in day theme; night theme keeps its white snow. */
+html[data-theme="light"] body .sonee-weather-layer .sonee-falling-snow{
+ background:radial-gradient(circle at 35% 30%,#333 0,#000 100%)!important;
 }
 </style>
