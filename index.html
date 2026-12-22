@@ -1678,7 +1678,7 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 @media(max-width:850px){.top nav{display:none!important}}
 </style>
 <script id="soneeplay-restore-navigation">
-(()=>{const page=getPageFromHash();if(!location.hash)history.replaceState(null,'','#discover');if(page&&!document.body.classList.contains('profile-onboarding'))showPage(page);})();
+(()=>{const page=getPageFromHash();if(!location.hash)history.replaceState(null,'','#discover');if(page&&!document.body.classList.contains('profile-onboarding'))showPage(page,true);})();
 </script>
 
 
