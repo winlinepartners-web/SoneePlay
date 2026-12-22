@@ -1453,6 +1453,28 @@ function initSupabase(){
   let authEventVersion=0;
   let initialAuthEventReceived=false;
   let initialRestoreStarted=false;
+  // Read only non-secret session metadata so a missing persisted session can be
+  // diagnosed on the user's device without exposing access or refresh tokens.
+  const inspectAuthStorage=()=>{
+   const key='sb-bnnxcdwwoeqlvyhcwldr-auth-token';
+   let storageWritable=false,recordPresent=false,recordValid=false,hasRefreshToken=false,hasAccessToken=false;
+   try{
+    const probe='soneeplay_storage_probe_v1';
+    const marker='ok-'+Date.now();
+    localStorage.setItem(probe,marker);
+    storageWritable=localStorage.getItem(probe)===marker;
+    localStorage.removeItem(probe);
+    const raw=localStorage.getItem(key);
+    recordPresent=raw!==null;
+    if(raw){
+     const parsed=JSON.parse(raw);
+     recordValid=!!parsed&&typeof parsed==='object';
+     hasRefreshToken=!!parsed?.refresh_token;
+     hasAccessToken=!!parsed?.access_token;
+    }
+   }catch{}
+   return {storageWritable,recordPresent,recordValid,hasRefreshToken,hasAccessToken};
+  };
   // A delayed INITIAL_SESSION must not expose the login screen before the saved
   // session has been checked. Re-read storage once, outside the auth callback.
   const reconcileInitialSession=async()=>{
@@ -1462,6 +1484,13 @@ function initSupabase(){
     const {data,error}=await supabaseClient.auth.getSession();
     if(error)throw error;
     if(data?.session)releaseGoogleOAuthLock();
+    else{
+     const d=inspectAuthStorage();
+     const storage=d.storageWritable?'доступно для записи':'недоступно для записи';
+     const record=d.recordPresent?(d.recordValid?'найдена':'повреждена'):'не найдена';
+     const tokens=d.hasAccessToken&&d.hasRefreshToken?'токены присутствуют':d.hasAccessToken?'есть access token, нет refresh token':d.hasRefreshToken?'есть refresh token, нет access token':'токены отсутствуют';
+     setAuthMessage('Диагностика сохранения входа: хранилище '+storage+'; запись сессии '+record+'; '+tokens+'.','error');
+    }
     updateAuthUI(data?.session||null,'INITIAL_SESSION');
    }catch(err){
     releaseBootGate();
