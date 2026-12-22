@@ -1131,8 +1131,10 @@ async function loadUpcoming(reset=false){
    const da=a.startDate?.full||a.aired?.from||'',db=b.startDate?.full||b.aired?.from||'';
    if(da&&db)return da.localeCompare(db);if(da)return -1;if(db)return 1;return 0;
   });
-  await enrichUpcomingFallbackPosters(normalized);
   upcomingItems=normalized.slice(0,50);
+  renderUpcoming();
+  await enrichUpcomingFallbackPosters(upcomingItems);
+  renderUpcoming();
   upcomingHasMore=false;upcomingPage=1;upcomingLoaded=upcomingItems.length>0;
   const used=successful.map(x=>labels[tasks.indexOf(x)]||'Источник');
   if(upcomingItems.some(x=>String(x.source||'').includes('Crunchyroll')))used.push('Резервный список премьер');
