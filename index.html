@@ -3741,3 +3741,19 @@ html[data-theme="light"] body .sonee-weather-layer .sonee-falling-snow{
 }
 @media screen and (max-width:370px){html body header.top{grid-template-columns:26px minmax(0,1fr) 34px minmax(90px,112px)!important;padding-left:8px!important;padding-right:8px!important}html body header.top>.profile-entry{max-width:112px!important;gap:6px!important;padding-left:4px!important;padding-right:5px!important}html body header.top>.profile-entry .header-avatar{width:29px!important;min-width:29px!important;height:29px!important;flex-basis:29px!important}html body header.top>.profile-entry .header-nickname{font-size:10px!important}}
 </style>
+
+<style id="soneeplay-catalog-emoji-blur-lock">
+/* Keep the catalog atmosphere soft-focused after all later theme overrides. */
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span,
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span,
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span{
+ filter:blur(4.5px) drop-shadow(0 0 8px rgba(231,91,215,.38))!important;
+ text-shadow:0 0 18px rgba(231,91,215,.4)!important;
+ opacity:.28!important;
+}
+html[data-theme="light"] body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span,
+html[data-theme="light"] body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span,
+html[data-theme="light"] body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span{
+ filter:blur(4.5px) drop-shadow(0 0 8px rgba(80,130,220,.28))!important;
+}
+</style>
