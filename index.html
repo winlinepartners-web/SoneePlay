@@ -431,6 +431,51 @@ body::after{
 }
 </style>
 
+<style id="soneeplay-anilist-final-override">
+/* Final desktop override: ensure AniList-style horizontal header wins over legacy header rules. */
+@media (min-width:1101px){
+  header.top{
+    display:grid!important;grid-template-columns:132px minmax(0,1fr) 42px 158px!important;
+    grid-template-rows:68px!important;align-items:center!important;column-gap:22px!important;
+    height:68px!important;min-height:68px!important;max-height:68px!important;
+    padding:0 24px!important;background:#0b1622!important;
+    border-bottom:1px solid rgba(128,160,202,.14)!important;
+    box-shadow:0 2px 14px rgba(0,0,0,.2)!important;
+  }
+  header.top>.menu-toggle,header.top>.header-anime-copy{display:none!important}
+  header.top>.logo{grid-column:1!important;grid-row:1!important;display:flex!important;
+    width:132px!important;min-width:132px!important;margin:0!important;padding:0!important;
+    color:#edf2f8!important;font-size:27px!important;font-weight:900!important;
+    letter-spacing:-1px!important;text-shadow:none!important}
+  header.top>.logo span{color:#7da5d8!important;text-shadow:none!important}
+  header.top>nav{grid-column:2!important;grid-row:1!important;display:flex!important;
+    align-items:center!important;justify-content:flex-start!important;gap:clamp(12px,1.55vw,24px)!important;
+    width:100%!important;height:100%!important;margin:0!important;padding:0!important;
+    background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+  header.top>nav>a{position:relative!important;display:inline-flex!important;align-items:center!important;
+    justify-content:center!important;height:100%!important;padding:0 2px!important;
+    color:#9eacc0!important;background:transparent!important;border:0!important;border-radius:0!important;
+    box-shadow:none!important;font-size:13px!important;font-weight:650!important;white-space:nowrap!important}
+  header.top>nav>a:hover{color:#e8f1ff!important;background:transparent!important}
+  header.top>nav>a.active,header.top>nav>a[aria-current="page"]{color:#91b9ed!important}
+  header.top>nav>a.active:after,header.top>nav>a[aria-current="page"]:after{
+    content:""!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;
+    height:2px!important;border-radius:2px 2px 0 0!important;background:#7da5d8!important}
+  header.top>.header-notifications{grid-column:3!important;grid-row:1!important;justify-self:center!important;
+    display:grid!important;place-items:center!important;width:38px!important;height:38px!important;
+    margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;
+    background:transparent!important;color:#aabbd1!important;box-shadow:none!important}
+  header.top>.profile-entry{grid-column:4!important;grid-row:1!important;justify-self:end!important;
+    display:flex!important;align-items:center!important;gap:9px!important;width:auto!important;
+    max-width:158px!important;height:40px!important;margin:0!important;padding:4px 10px 4px 5px!important;
+    border:1px solid rgba(142,169,204,.16)!important;border-radius:22px!important;
+    background:rgba(28,44,63,.72)!important;color:#dce6f4!important;box-shadow:none!important}
+  header.top>.profile-entry .header-avatar{width:30px!important;height:30px!important;min-width:30px!important;
+    border-radius:50%!important;background:#29415f!important;color:#c7dcfa!important}
+  header.top>.profile-entry .header-nickname{max-width:105px!important;overflow:hidden!important;
+    text-overflow:ellipsis!important;white-space:nowrap!important;color:#dce6f4!important;font-size:12px!important}
+}
+</style>
 </head>
 <body class="auth-pending">
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><p id="welcomeAuthMessage" role="status" aria-live="polite" style="display:none;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #a75b70;border-radius:12px;background:#261522;color:#ffd4df;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere"></p><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
