@@ -657,13 +657,13 @@ html[data-theme="light"] .hero .eyebrow{color:#176f78!important}
 html[data-theme="light"] .anime-info b{color:#172238!important}
 
 /* Slow, graceful sakura petals and soft snow across the whole page. */
-.sonee-weather-layer{position:absolute;top:0;right:0;left:0;height:var(--sonee-weather-height,100vh);z-index:4;overflow:hidden;pointer-events:none;contain:strict}
+.sonee-weather-layer{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:2147483648;overflow:hidden;pointer-events:none;contain:strict}
 .sonee-falling-petal,.sonee-falling-snow{position:absolute;top:-24px;left:var(--x);pointer-events:none;will-change:transform,opacity;backface-visibility:hidden}
 .sonee-falling-petal{font-family:serif;color:#ffb9d8;font-size:var(--size);opacity:0;animation:soneePetalFall var(--duration) linear var(--delay) infinite}
 .sonee-falling-snow{width:var(--size);height:var(--size);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#dcefff 100%);opacity:0;animation:soneeSnowFall var(--duration) linear var(--delay) infinite}
 @keyframes soneePetalFall{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(0)}8%{opacity:var(--opacity)}100%{opacity:0;transform:translate3d(var(--drift),calc(var(--sonee-weather-height,100vh) + 40px),0) rotate(360deg)}}
 @keyframes soneeSnowFall{0%{opacity:0;transform:translate3d(0,-20px,0)}10%{opacity:var(--opacity)}100%{opacity:0;transform:translate3d(var(--drift),calc(100vh + 40px),0)}}
-@media(prefers-reduced-motion:reduce){.sonee-weather-layer{display:none!important}}
+/* Effects stay enabled until disabled in animation settings. */
 </style>
 
 <style id="soneeplay-side-menu-above-header">
@@ -3184,33 +3184,32 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
   localStorage.setItem('sonee_site_animation',enabled[0]||'none');
  };
  saveAnimations();
- // Animated weather and neon dust share one lightweight full-page layer.
- if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const weather=document.createElement('div');weather.className='sonee-weather-layer';weather.setAttribute('aria-hidden','true');weatherLayer=weather;
-  const updateWeatherHeight=()=>weather.style.setProperty('--sonee-weather-height',Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,window.innerHeight)+'px');
-  updateWeatherHeight();window.addEventListener('resize',updateWeatherHeight,{passive:true});
-  if('ResizeObserver' in window){const pageSizeObserver=new ResizeObserver(updateWeatherHeight);pageSizeObserver.observe(document.body);}
-  const makeParticle=(kind,index)=>{
-   const particle=document.createElement('i');
-   const effectName=kind==='petal'?'sakura':kind;
-   particle.dataset.particleKind=effectName;
-   particle.className=kind==='petal'?'sonee-falling-petal':kind==='snow'?'sonee-falling-snow':'sonee-neon-dust';
-   particle.style.setProperty('--x',(Math.random()*100)+'%');
-   particle.style.setProperty('--size',kind==='petal'?(10+Math.random()*10)+'px':kind==='snow'?(2+Math.random()*3)+'px':(2+Math.random()*3)+'px');
-   particle.style.setProperty('--duration',(kind==='petal'?22+Math.random()*15:kind==='snow'?19+Math.random()*16:7+Math.random()*12)+'s');
-   particle.style.setProperty('--delay',(-Math.random()*30)+'s');
-   particle.style.setProperty('--drift',(-38+Math.random()*76)+'px');
-   particle.style.setProperty('--opacity',kind==='petal'?(0.3+Math.random()*0.35):(0.22+Math.random()*0.35));
-   if(kind==='petal')particle.textContent=['🌸','❀','✿'][index%3];
-   weather.appendChild(particle);
-  };
-  for(let n=0;n<60;n++)makeParticle('petal',n);
-  for(let n=0;n<150;n++)makeParticle('snow',n);
-  for(let n=0;n<120;n++)makeParticle('neon',n);
-  document.body.appendChild(weather);
-  applyEffectSettings();
-  document.addEventListener('visibilitychange',()=>{weather.style.animationPlayState=document.hidden?'paused':'running';weather.querySelectorAll('i').forEach(p=>p.style.animationPlayState=document.hidden?'paused':'running');});
- }
+  // Fixed viewport layer keeps effects visible across every tab, header and navigation.
+  {
+   const weather=document.createElement('div');weather.className='sonee-weather-layer';weather.setAttribute('aria-hidden','true');weatherLayer=weather;
+   const updateWeatherHeight=()=>weather.style.setProperty('--sonee-weather-height',window.innerHeight+'px');
+   updateWeatherHeight();window.addEventListener('resize',updateWeatherHeight,{passive:true});
+   const makeParticle=(kind,index)=>{
+    const particle=document.createElement('i');
+    const effectName=kind==='petal'?'sakura':kind;
+    particle.dataset.particleKind=effectName;
+    particle.className=kind==='petal'?'sonee-falling-petal':kind==='snow'?'sonee-falling-snow':'sonee-neon-dust';
+    particle.style.setProperty('--x',(Math.random()*100)+'%');
+    particle.style.setProperty('--size',kind==='petal'?(10+Math.random()*10)+'px':(2+Math.random()*3)+'px');
+    particle.style.setProperty('--duration',(kind==='petal'?22+Math.random()*15:kind==='snow'?19+Math.random()*16:7+Math.random()*12)+'s');
+    particle.style.setProperty('--delay',(-Math.random()*30)+'s');
+    particle.style.setProperty('--drift',(-38+Math.random()*76)+'px');
+    particle.style.setProperty('--opacity',kind==='petal'?(0.3+Math.random()*0.35):(0.22+Math.random()*0.35));
+    if(kind==='petal')particle.textContent=['🌸','❀','✿'][index%3];
+    weather.appendChild(particle);
+   };
+   for(let n=0;n<60;n++)makeParticle('petal',n);
+   for(let n=0;n<150;n++)makeParticle('snow',n);
+   for(let n=0;n<120;n++)makeParticle('neon',n);
+   document.body.appendChild(weather);
+   applyEffectSettings();
+   document.addEventListener('visibilitychange',()=>{const state=document.hidden?'paused':'running';weather.style.animationPlayState=state;weather.querySelectorAll('i').forEach(p=>p.style.animationPlayState=state);});
+  }
  const openButton=document.getElementById('chooseSiteAnimation');
  if(openButton)openButton.addEventListener('click',()=>{
   document.querySelector('.sonee-animation-modal')?.remove();
