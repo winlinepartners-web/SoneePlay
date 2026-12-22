@@ -908,7 +908,7 @@ html[data-theme="light"] body .catalog-page .catalog-toolbar>.catalog-emoji-clou
 }
 </style>
 <style id="soneeplay-desktop-catalog-grid">
-/* Desktop catalog: four cards per row with the complete 2:3 anime poster visible. */
+/* Desktop catalog: four columns and posters fitted edge-to-edge without cropping. */
 @media (min-width:851px){
   html body .catalog-page .grid{
     grid-template-columns:repeat(4,minmax(0,1fr))!important;
@@ -917,10 +917,20 @@ html[data-theme="light"] body .catalog-page .catalog-toolbar>.catalog-emoji-clou
   html body .catalog-page .poster{
     height:auto!important;
     aspect-ratio:2 / 3!important;
-    background-size:contain!important;
+    background-size:100% 100%!important;
     background-position:center!important;
     background-repeat:no-repeat!important;
     background-color:#101522!important;
+  }
+}
+</style>
+<style id="soneeplay-desktop-header-shift">
+/* Move the notification bell and complete profile control left by exactly 5px on desktop only. */
+@media (min-width:1101px){
+  html body .top>#headerNotifications,
+  html body .top>#accountBtn{
+    position:relative!important;
+    left:-5px!important;
   }
 }
 </style>
