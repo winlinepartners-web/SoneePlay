@@ -1094,7 +1094,7 @@ async function enrichUpcomingHiyoriPosters(items,onUpdate=()=>{}){
  }
 }
 const upcomingVerifiedFallback=[
- ['Spirit Circle','2026-12-27','Премьера',{poster:'https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx219548-VaPHiy1b7U2X.jpg'}],
+ ['Spirit Circle','2026-12-27','Премьера',{poster:'https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx219548-VaPHiy1b7U2X.jpg',synopsis:'Фута Окэя — школьник, способный видеть духов. Его жизнь меняется после встречи с загадочной новенькой Коко Исигами: девушка утверждает, что их связывает вражда из прошлых жизней, и намерена разорвать круг перерождений. Чтобы понять причину этой ненависти и раскрыть тайну собственного прошлого, Фута отправляется в путешествие сквозь разные эпохи — от далёкой древности до будущего.',trailer:'https://www.youtube-nocookie.com/embed/PxtqrgRAHc0'}],
  ['The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend','2026-12-30','Премьера',{poster:'https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx202503-JaapiDgTKFy8.png'}],
  ['Star Gate','2026-12-30','Премьера',{poster:'https://kiku.moe/_next/image?q=75&url=%2Fposters%2Fa6ba7560168f77ef66f87aa655607a6e&w=3840'}],
  ['The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me','2027-01-01','Премьера',{poster:'https://prcdn.freetls.fastly.net/release_image/144861/23/144861-23-c2eab4a0d8bc6b424c317a9020601afd-1910x2700.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950'}],
@@ -1308,6 +1308,8 @@ async function loadUpcoming(reset=false){
    const existing=normalized.find(x=>(x.title||'').toLocaleLowerCase('ru').replace(/[^\p{L}\p{N}]/gu,'')===key);
    if(existing){
     if(item.poster){existing.manualPoster=item.poster;existing.poster=item.poster;existing.posterCandidates=[...new Set([...(item.posterCandidates||[]),item.poster,...(existing.posterCandidates||[])].filter(url=>typeof url==='string'&&/^https?:\/\//i.test(url)))];}
+    if(item.synopsis&&(!existing.synopsis||String(existing.synopsis).includes('В расписании зимнего сезона')))existing.synopsis=item.synopsis;
+    if(item.trailer)existing.trailer=item.trailer;
    }else{fallbackNames.add(key);normalized.push(item);}
   });
   normalized.sort((a,b)=>{
