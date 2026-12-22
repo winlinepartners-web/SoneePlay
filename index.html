@@ -948,7 +948,7 @@ function renderUpcoming(){
  const visible=upcomingItems;
  upcomingGrid.innerHTML=visible.map(item=>{
   const title=item.title||item.title_english||item.title_romaji||'Без названия';
-  const rawPosterCandidates=[...(item.posterCandidates||[]),item.poster,item.images?.webp?.large_image_url,item.images?.jpg?.large_image_url,item.images?.webp?.image_url,item.images?.jpg?.image_url,item.images?.webp?.small_image_url].filter((url,index,all)=>typeof url==='string'&&/^https?:\/\//i.test(url)&&all.indexOf(url)===index);const posterCandidates=rawPosterCandidates.flatMap(url=>[url,'https://wsrv.nl/?url='+encodeURIComponent(url.replace(/^https?:\\/\\//i,''))]);const poster=posterCandidates[0]||'';
+  const rawPosterCandidates=[...(item.posterCandidates||[]),item.poster,item.images?.webp?.large_image_url,item.images?.jpg?.large_image_url,item.images?.webp?.image_url,item.images?.jpg?.image_url,item.images?.webp?.small_image_url].filter((url,index,all)=>typeof url==='string'&&/^https?:\/\//i.test(url)&&all.indexOf(url)===index);const posterCandidates=rawPosterCandidates.flatMap(url=>[url,'https://wsrv.nl/?url='+encodeURIComponent(url.replace(/^https?:\/\//i,''))]);const poster=posterCandidates[0]||'';
   const type=item.type||'Аниме',status=item.status||'Анонсировано';
   const synopsis=item.synopsis||item.description||'Описание пока не добавлено.';
   const link=item.url||item.siteUrl||'https://anilist.co/search/anime';
@@ -1190,7 +1190,7 @@ async function loadUpcoming(reset=false){
   document.getElementById('upcomingEmpty').textContent='Источники временно не отвечают. Нажми «Обновить список» позже.';
  }finally{upcomingBusy=false;}
 }
-async function fetchUpcomingDetailInfo(title){
+async function fetchUpcomingDetailInfo(title,item={}){
  const info={trailer:item.trailer||''};
  try{
   const query='query ($search:String) { Media(search:$search,type:ANIME) { description(asHtml:false) genres format status episodes duration season seasonYear startDate { year month day } studios(isMain:true) { nodes { name } } trailer { id site } } }';
@@ -1225,7 +1225,7 @@ async function openUpcomingDetails(item){
  overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.closest('.upcoming-detail-close'))close();});
  const onKey=e=>{if(e.key==='Escape'&&document.body.contains(overlay)){close();document.removeEventListener('keydown',onKey);}};document.addEventListener('keydown',onKey);
  document.body.appendChild(overlay);document.body.classList.add('modal-open');
- const info=await fetchUpcomingDetailInfo(title);if(!overlay.isConnected)return;
+ const info=await fetchUpcomingDetailInfo(title,item);if(!overlay.isConnected)return;
  const savedSynopsis=item.synopsis||item.description||'';
  const originalDescription=clean(info.description||(savedSynopsis&&!savedSynopsis.includes('В расписании зимнего сезона')?savedSynopsis:'Подробное описание пока не опубликовано. Информация будет дополнена после обновления данных.'));
  overlay.querySelector('.upcoming-detail-copy').textContent='Переводим описание на русский…';
