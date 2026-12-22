@@ -3920,3 +3920,49 @@ body.sonee-animation-neon:not(.sonee-neon-glow) .sonee-weather-layer .sonee-neon
  body.sonee-animation-neon .catalog-page .catalog-emoji-cloud span{animation:none!important}
 }
 </style>
+
+<style id="soneeplay-genre-rainbow-animation">
+/* Full-height rainbow striping and local neon dust inside the scrollable genre viewport. */
+.genre-scroll-shell{position:relative!important;isolation:isolate!important;overflow:hidden!important;border-radius:12px!important}
+.genre-scroll-shell>.catalog-chips{position:relative!important;z-index:1!important;background:transparent!important}
+.genre-scroll-shell:before,.genre-scroll-shell:after{content:"";position:absolute;inset:0;pointer-events:none!important}
+.genre-scroll-shell:before{z-index:0;opacity:0}
+.genre-scroll-shell:after{z-index:0;opacity:0}
+body.sonee-animation-neon .genre-scroll-shell:before{
+ opacity:.68;
+ background:repeating-linear-gradient(112deg,
+ rgba(255,48,112,.34) 0 7px,rgba(255,125,54,.31) 7px 14px,
+ rgba(255,218,65,.29) 14px 21px,rgba(128,235,76,.3) 21px 28px,
+ rgba(43,220,157,.32) 28px 35px,rgba(43,200,239,.34) 35px 42px,
+ rgba(75,130,255,.34) 42px 49px,rgba(166,83,255,.34) 49px 56px,
+ rgba(238,65,202,.34) 56px 63px,transparent 63px 82px);
+ background-size:220% 220%;
+ filter:blur(8px);
+ animation:soneeGenreRainbowFlow 8s linear infinite;
+}
+body.sonee-animation-neon .genre-scroll-shell:after{
+ opacity:.8;
+ background:
+  radial-gradient(circle,rgba(255,255,255,.95) 0 1px,rgba(80,225,255,.65) 2px,transparent 5px) 0 0/47px 43px,
+  radial-gradient(circle,rgba(255,120,225,.9) 0 1px,rgba(255,120,225,.38) 2px,transparent 5px) 17px 13px/61px 57px,
+  radial-gradient(circle,rgba(255,230,130,.9) 0 1px,rgba(255,230,130,.35) 2px,transparent 5px) 29px 7px/73px 67px;
+ animation:soneeGenreDustDrift 7s linear infinite;
+}
+body.sonee-animation-neon .genre-scroll-shell .catalog-chips:before{opacity:0!important}
+body.sonee-animation-neon .genre-scroll-shell .catalog-chips>.chip{
+ text-shadow:0 0 9px rgba(255,255,255,.16);
+}
+@keyframes soneeGenreRainbowFlow{
+ 0%{background-position:0% 0%;filter:blur(8px) hue-rotate(0deg)}
+ 100%{background-position:220% 220%;filter:blur(8px) hue-rotate(22deg)}
+}
+@keyframes soneeGenreDustDrift{
+ 0%{background-position:0 0,17px 13px,29px 7px;transform:translate3d(0,0,0)}
+ 50%{background-position:24px -18px,-8px 31px,52px -22px;transform:translate3d(0,-3px,0)}
+ 100%{background-position:48px -36px,-33px 49px,75px -51px;transform:translate3d(0,0,0)}
+}
+@media(prefers-reduced-motion:reduce){
+ body.sonee-animation-neon .genre-scroll-shell:before,
+ body.sonee-animation-neon .genre-scroll-shell:after{animation:none!important}
+}
+</style>
