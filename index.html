@@ -245,6 +245,24 @@ html[data-theme="light"] .sonee-emoji-atmosphere{opacity:.32!important}
 @keyframes soneePetalFloat{0%,100%{transform:translate3d(0,0,0) rotate(var(--tilt,0deg))}50%{transform:translate3d(5px,-12px,0) rotate(calc(var(--tilt,0deg) + 9deg))}}
 @keyframes soneeStarPulse{0%,100%{opacity:.18;transform:scale(.9) rotate(var(--tilt,0deg))}50%{opacity:.58;transform:scale(1.18) rotate(calc(var(--tilt,0deg) + 12deg))}}
 @keyframes soneeNeonGlow{0%,100%{opacity:.2;text-shadow:0 0 7px #4ceaff;transform:scale(.94) rotate(var(--tilt,0deg))}50%{opacity:.62;text-shadow:0 0 20px #ff58dc,0 0 32px #4ceaff;transform:scale(1.12) rotate(calc(var(--tilt,0deg) - 8deg))}}
+
+/* Player settings panel */
+.player-controls .sonee-volume-control{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;white-space:nowrap}
+.sonee-volume-control input{width:88px;accent-color:var(--accent2)}
+.sonee-player-settings{padding:16px;background:var(--panel);border-top:1px solid var(--line)}
+.sonee-player-settings[hidden],.sonee-player-setting[hidden]{display:none!important}
+.sonee-player-settings-head{display:flex;align-items:baseline;gap:10px;margin-bottom:13px}
+.sonee-player-settings-head b{font-size:15px}.sonee-player-settings-head span,.sonee-player-setting small{color:var(--muted);font-size:11px}
+.sonee-player-settings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.sonee-player-setting{display:flex;flex-direction:column;gap:7px;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--muted);font-size:12px}
+.sonee-player-setting select,.sonee-player-setting input{width:100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px}
+.sonee-quality-note{margin:12px 0 0;color:var(--muted);font-size:11px}
+.sonee-player-settings .sonee-skip-controls{padding:12px 0 0;margin-top:12px;border-top:1px solid var(--line)}
+html[data-theme="light"] .sonee-player-settings{background:#fff;color:#172238;border-color:#dce3ef}
+html[data-theme="light"] .sonee-player-setting{background:#f4f7fb;color:#52627a;border-color:#dce3ef}
+html[data-theme="light"] .sonee-player-setting select,html[data-theme="light"] .sonee-player-setting input{background:#fff;color:#172238;border-color:#cbd6e5}
+@media(max-width:700px){.sonee-player-settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.sonee-player-settings-grid{grid-template-columns:1fr}.player-controls .sonee-volume-control{width:100%}.sonee-volume-control input{flex:1}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <style id="soneeplay-desktop-cyberpunk">
@@ -702,7 +720,30 @@ body::after{
  </div>
  <div class="grid" id="myGrid"></div><div class="empty" id="myEmpty">Здесь пока пусто. Добавляй аниме из каталога.</div>
 </section>
-<section id="player"><div class="section-head"><h2>Аниме-плеер</h2><span class="muted" id="nowPlaying">Выбери тайтл в каталоге</span></div><div class="playerbox"><div style="padding:14px 16px;background:#121624"><b id="selectedTitle">Выбери аниме в каталоге</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="openLibraryPicker" type="button">▣ Перейти в библиотеку</button></div><div id="selectedSynopsis" class="muted" style="font-size:13px;margin-top:5px">Каталог загружается из Kitsu.</div></div><video class="video" id="video" controls playsinline poster=""><source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video><div class="ad-slot" id="episodeAd"><span class="ad-tag">РЕКЛАМНЫЙ БЛОК ВО ВРЕМЯ ПРОСМОТРА</span><b>Здесь будет видеореклама партнёров</b><span>Для реальной вставки роликов подключается рекламная система VAST/VMAP.</span></div><div class="player-controls sonee-skip-controls"><button id="skipIntro" type="button">⏭ Пропустить опенинг</button><button id="skipOutro" type="button">⏭ Пропустить эндинг</button><span class="muted" id="skipStatus">Автопропуск настраивается ниже</span></div><div class="player-controls"><button id="play">▶ / ⏸</button><span class="muted">Озвучка</span><select id="dub"><option>Демо-дорожка</option><option>Оригинал (демо)</option><option>Русская озвучка (пример)</option></select><span class="muted">Субтитры</span><select id="subs"><option>Выключены</option><option>Русские</option><option>English</option></select><button id="fullscreen">⛶ На весь экран</button></div></div><div class="player-controls"><input id="streamUrl" placeholder="Вставь URL своего лицензированного видео (.mp4 / HLS)" style="flex:1;min-width:220px;background:#1a2032;border:1px solid #252d43;color:white;padding:10px;border-radius:9px"><button id="loadStream">Загрузить видео</button></div><p class="muted" style="font-size:13px">Каталог получает карточки, постеры и описания через публичный API Kitsu. , а не серия аниме. Выбор тайтла меняет карточку и название, но не подменяет видео на нелицензионный источник.</p></section>
+<section id="player"><div class="section-head"><h2>Аниме-плеер</h2><span class="muted" id="nowPlaying">Выбери тайтл в каталоге</span></div><div class="playerbox"><div style="padding:14px 16px;background:#121624"><b id="selectedTitle">Выбери аниме в каталоге</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="openLibraryPicker" type="button">▣ Перейти в библиотеку</button></div><div id="selectedSynopsis" class="muted" style="font-size:13px;margin-top:5px">Каталог загружается из Kitsu.</div></div><video class="video" id="video" controls playsinline poster=""><source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video><div class="ad-slot" id="episodeAd"><span class="ad-tag">РЕКЛАМНЫЙ БЛОК ВО ВРЕМЯ ПРОСМОТРА</span><b>Здесь будет видеореклама партнёров</b><span>Для реальной вставки роликов подключается рекламная система VAST/VMAP.</span></div><div class="player-controls">
+ <button id="play" type="button">▶ / ⏸</button>
+ <span class="muted">Озвучка</span><select id="dub"><option>Демо-дорожка</option><option>Оригинал (демо)</option><option>Русская озвучка (пример)</option></select>
+ <span class="muted">Субтитры</span><select id="subs"><option>Выключены</option><option>Русские</option><option>English</option></select>
+ <label class="sonee-volume-control" for="playerVolume">🔊 <span>Звук</span><input id="playerVolume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Громкость"></label>
+ <button id="playerSettingsToggle" type="button" aria-expanded="false" aria-controls="playerSettingsPanel">⚙ Настройки</button>
+ <button id="fullscreen" type="button">⛶ На весь экран</button>
+</div>
+<div class="sonee-player-settings" id="playerSettingsPanel" hidden>
+ <div class="sonee-player-settings-head"><b>Настройки просмотра</b><span>Параметры плеера</span></div>
+ <div class="sonee-player-settings-grid">
+  <label class="sonee-player-setting"><span>Качество</span><select id="qualityMode"><option value="high">Высокое качество</option><option value="economy">Экономия трафика</option><option value="custom">Выбрать своё</option></select></label>
+  <label class="sonee-player-setting" id="customQualityWrap" hidden><span>Разрешение</span><select id="quality"><option value="auto">Автоматически</option><option value="2160p">2160p · 4K</option><option value="1440p">1440p · 2K</option><option value="1080p">1080p · Full HD</option><option value="720p">720p · HD</option><option value="480p">480p</option><option value="360p">360p</option></select></label>
+  <label class="sonee-player-setting"><span>Скорость воспроизведения</span><select id="speed"><option value="1">Обычная · 1×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label>
+  <label class="sonee-player-setting"><span>Размер субтитров</span><select id="subsize"><option value="medium">Средний</option><option value="small">Маленький</option><option value="large">Большой</option></select></label>
+  <label class="sonee-player-setting"><span>Автопереход к следующей серии</span><select id="autonext"><option value="off">Выключен</option><option value="on">Включён</option></select></label>
+  <label class="sonee-player-setting"><span>Автопропуск опенинга</span><select id="autoSkipIntro"><option value="off">Выключен</option><option value="on">Включён</option></select></label>
+  <label class="sonee-player-setting"><span>Длительность опенинга</span><input id="introSeconds" type="number" min="5" max="300" value="90"><small>Секунд от начала серии</small></label>
+  <label class="sonee-player-setting"><span>Автопропуск эндинга</span><select id="autoSkipOutro"><option value="off">Выключен</option><option value="on">Включён</option></select></label>
+  <label class="sonee-player-setting"><span>Длительность эндинга</span><input id="outroSeconds" type="number" min="5" max="300" value="90"><small>Секунд до конца серии</small></label>
+ </div>
+ <p class="sonee-quality-note">Выбор разрешения задаёт предпочтение. Реальное качество можно переключить, только если видеопоток предоставляет несколько вариантов.</p>
+ <div class="player-controls sonee-skip-controls"><button id="skipIntro" type="button">⏭ Пропустить опенинг</button><button id="skipOutro" type="button">⏭ Пропустить эндинг</button><span class="muted" id="skipStatus">Настройки пропуска сохранены</span></div>
+</div></div><div class="player-controls"><input id="streamUrl" placeholder="Вставь URL своего лицензированного видео (.mp4 / HLS)" style="flex:1;min-width:220px;background:#1a2032;border:1px solid #252d43;color:white;padding:10px;border-radius:9px"><button id="loadStream">Загрузить видео</button></div><p class="muted" style="font-size:13px">Каталог получает карточки, постеры и описания через публичный API Kitsu. , а не серия аниме. Выбор тайтла меняет карточку и название, но не подменяет видео на нелицензионный источник.</p></section>
 
 <section id="sonee-hub" class="sonee-hub">
  <div class="section-head"><div><h2>Мир SoneePlay</h2><span class="muted">Открывай новое, собирай достижения и смотри вместе</span></div><span class="profile-pill">COMMUNITY</span></div>
@@ -3044,6 +3085,49 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
   document.addEventListener('keydown',function closeOnEscape(event){if(event.key==='Escape'&&modal.isConnected){modal.remove();document.removeEventListener('keydown',closeOnEscape);}});
   document.body.appendChild(modal);
  });
+})();
+
+
+// Player preferences and expandable settings menu.
+(()=>{
+ const video=document.getElementById('video');
+ const toggle=document.getElementById('playerSettingsToggle');
+ const panel=document.getElementById('playerSettingsPanel');
+ const mode=document.getElementById('qualityMode');
+ const quality=document.getElementById('quality');
+ const custom=document.getElementById('customQualityWrap');
+ if(!video||!toggle||!panel)return;
+ const setPanel=open=>{panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));};
+ toggle.addEventListener('click',()=>setPanel(panel.hidden));
+ const savedMode=localStorage.getItem('sonee_quality_mode')||'high';
+ mode.value=savedMode;
+ const savedQuality=localStorage.getItem('kp_quality');
+ if(savedQuality)quality.value=savedQuality;
+ const showCustom=()=>{custom.hidden=mode.value!=='custom';};
+ const applyPreset=()=>{
+  if(mode.value==='high')quality.value='1080p';
+  if(mode.value==='economy')quality.value='480p';
+  showCustom();
+  if(mode.value!=='custom'){
+   localStorage.setItem('kp_quality',quality.value);
+   quality.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  localStorage.setItem('sonee_quality_mode',mode.value);
+ };
+ mode.addEventListener('change',applyPreset);
+ quality.addEventListener('change',()=>{localStorage.setItem('kp_quality',quality.value);});
+ showCustom();
+ const volume=document.getElementById('playerVolume');
+ const savedVolume=localStorage.getItem('sonee_player_volume');
+ if(savedVolume!==null){video.volume=Math.max(0,Math.min(1,Number(savedVolume)));volume.value=String(video.volume);}
+ volume.addEventListener('input',()=>{video.volume=Number(volume.value);localStorage.setItem('sonee_player_volume',volume.value);});
+ const speed=document.getElementById('speed');
+ const savedSpeed=localStorage.getItem('kp_speed');
+ if(savedSpeed){speed.value=savedSpeed;video.playbackRate=Number(savedSpeed);}
+ speed.addEventListener('change',()=>{video.playbackRate=Number(speed.value);});
+ const closeOutside=event=>{if(!panel.hidden&&!panel.contains(event.target)&&!toggle.contains(event.target))setPanel(false);};
+ document.addEventListener('click',closeOutside);
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')setPanel(false);});
 })();
 </script>
 <!-- SoneePlay Pages deploy refresh -->
