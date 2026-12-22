@@ -25,6 +25,28 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Validate inline JavaScript
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.items=[]; self.current=None
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'script' and not dict(attrs).get('src'):
+                      self.current=[]
+              def handle_data(self, data):
+                  if self.current is not None: self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag == 'script' and self.current is not None:
+                      self.items.append(''.join(self.current)); self.current=None
+          parser=Scripts(); parser.feed(Path('index.html').read_text(encoding='utf-8'))
+          for i, script in enumerate(parser.items):
+              Path(f'/tmp/soneeplay-inline-{i}.js').write_text(script, encoding='utf-8')
+          print(f'Found {len(parser.items)} inline scripts')
+          PY
+          for file in /tmp/soneeplay-inline-*.js; do node --check "$file"; done
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
