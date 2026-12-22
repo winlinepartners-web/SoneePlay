@@ -350,7 +350,7 @@ body::after{
 </style></head>
 <body class="auth-pending">
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><p id="welcomeAuthMessage" role="status" aria-live="polite" style="display:none;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #a75b70;border-radius:12px;background:#261522;color:#ffd4df;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere"></p><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
-<header class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sideMenu"><span></span><span></span><span></span></button><a class="logo" href="#discover" data-page="home" aria-label="SoneePlay — главная страница">Sonee<span>Play</span></a><div class="header-anime-copy"><div class="header-anime-copy-top"><span class="header-anime-tagline">ТВОЙ МИР АНИМЕ</span><span class="header-anime-extra">ОТКРЫВАЙ НОВЫЕ МИРЫ</span></div><span class="header-anime-subline">ТВОЯ АНИМЕ-ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</span><span class="header-anime-welcome">СПАСИБО, ЧТО ВЫБИРАЕТЕ НАС ❤️<br>МЕСТО, ГДЕ ЖИВЁТ МАГИЯ АНИМЕ<br>КАЖДАЯ ИСТОРИЯ — НОВОЕ ПРИКЛЮЧЕНИЕ</span></div><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#upcoming" data-page="upcoming">Скоро</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a></nav><button class="header-notifications" id="headerNotifications" type="button" aria-label="Уведомления" title="Уведомления"><span aria-hidden="true">♧</span><em id="headerNotificationCount" hidden>0</em></button><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть профиль" title="Мой профиль"><span class="header-avatar" id="headerAvatar"><span aria-hidden="true">✦</span></span><span class="header-nickname" id="headerNickname">Аниме-фанат</span></button></header>
+<header class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sideMenu"><span></span><span></span><span></span></button><a class="logo" href="#discover" data-page="home" aria-label="SoneePlay — главная страница">Sonee<span>Play</span></a><div class="header-anime-copy"><div class="header-anime-copy-top"><span class="header-anime-tagline">АНИМЕ В ТВОЁМ РИТМЕ</span><span class="header-anime-extra">ПРЕМЬЕРЫ • ЛЮБИМЫЕ ИСТОРИИ • НОВЫЕ ОТКРЫТИЯ</span></div><span class="header-anime-subline">КАТАЛОГ • ПОДБОРКИ • ПРЕМЬЕРЫ</span><span class="header-anime-welcome">СМОТРИ В СВОЁМ ТЕМПЕ<br>От свежих премьер до историй, к которым хочется вернуться.</span></div><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#upcoming" data-page="upcoming">Скоро</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a></nav><button class="header-notifications" id="headerNotifications" type="button" aria-label="Уведомления" title="Уведомления"><span aria-hidden="true">♧</span><em id="headerNotificationCount" hidden>0</em></button><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть профиль" title="Мой профиль"><span class="header-avatar" id="headerAvatar"><span aria-hidden="true">✦</span></span><span class="header-nickname" id="headerNickname">Аниме-фанат</span></button></header>
 <div class="menu-backdrop" id="menuBackdrop" hidden></div>
 <aside class="side-menu" id="sideMenu" aria-hidden="true">
  <div class="side-menu-head"><div class="side-menu-brand">Sonee<span>Play</span></div><button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button></div>
@@ -2985,5 +2985,74 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 /* Apply the same left-copy offset on phones and desktop; leave the right copy and header geometry untouched. */
 .top>.header-anime-copy>.header-anime-copy-top{
   transform:translate(55px,-13px)!important;
+}
+</style>\n\n
+<style id="soneeplay-header-copy-polish">
+/* Refined header copy: balanced spacing, restrained accent colors, no header resizing. */
+.top>.header-anime-copy>.header-anime-copy-top{
+  transform:none!important;
+}
+@media (min-width:1101px){
+  .top>.header-anime-copy{
+    column-gap:clamp(16px,1.8vw,26px)!important;
+  }
+  .top>.header-anime-copy>.header-anime-copy-top{
+    gap:6px!important;
+    padding-left:2px!important;
+  }
+  .top>.header-anime-copy .header-anime-tagline{
+    color:#f2edff!important;
+    font-family:Manrope,system-ui,sans-serif!important;
+    font-size:clamp(15px,1.25vw,18px)!important;
+    font-weight:900!important;
+    letter-spacing:.65px!important;
+    line-height:1.15!important;
+    text-shadow:0 0 18px #a77bff35!important;
+  }
+  .top>.header-anime-copy .header-anime-extra{
+    color:#9caac5!important;
+    font-size:9px!important;
+    font-weight:750!important;
+    letter-spacing:1.05px!important;
+    line-height:1.35!important;
+  }
+  .top>.header-anime-copy>.header-anime-welcome{
+    border-left:1px solid #8e77d65c!important;
+    padding-left:clamp(12px,1.3vw,20px)!important;
+    color:#b9c4dc!important;
+    font-size:11.5px!important;
+    font-weight:550!important;
+    letter-spacing:.15px!important;
+    line-height:1.5!important;
+  }
+  .top>.header-anime-copy>.header-anime-welcome::first-line{
+    color:#e4dcff!important;
+    font-weight:850!important;
+    letter-spacing:.8px!important;
+  }
+}
+@media (min-width:601px) and (max-width:1100px){
+  .top>.header-anime-copy>.header-anime-copy-top{transform:none!important}
+  .top>.header-anime-copy .header-anime-tagline{font-size:15px!important;letter-spacing:.55px!important}
+  .top>.header-anime-copy .header-anime-extra{font-size:9px!important;letter-spacing:.6px!important}
+  .top>.header-anime-copy>.header-anime-welcome{font-size:10px!important;line-height:1.35!important}
+}
+@media (max-width:600px){
+  .top>.header-anime-copy>.header-anime-copy-top{transform:none!important}
+  .top>.header-anime-copy .header-anime-tagline{
+    color:#eee8ff!important;font-size:clamp(11px,3.2vw,14px)!important;
+    font-weight:900!important;letter-spacing:.55px!important;line-height:1.2!important;
+  }
+  .top>.header-anime-copy .header-anime-extra{
+    color:#9eabc7!important;font-size:clamp(8px,2.25vw,9.5px)!important;
+    font-weight:700!important;letter-spacing:.35px!important;line-height:1.35!important;
+  }
+  .top>.header-anime-copy>.header-anime-subline{
+    color:#a9b5d0!important;font-size:clamp(8px,2.15vw,9px)!important;
+    font-weight:750!important;letter-spacing:.35px!important;line-height:1.45!important;
+    text-align:right!important;border-left:1px solid #8e77d655!important;
+    padding-left:9px!important;
+  }
+  .top>.header-anime-copy>.header-anime-welcome{display:none!important}
 }
 </style>
