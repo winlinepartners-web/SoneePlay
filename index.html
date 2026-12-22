@@ -931,7 +931,7 @@ function syncUpcomingNotifications(items){
 renderNotifications();
 
 // Upcoming anime releases: AniList + Kitsu + Jikan fallback/merge.
-let upcomingItems=[],upcomingPage=1,upcomingHasMore=true,upcomingBusy=false,upcomingLoaded=false;
+let upcomingItems=[],upcomingPage=1,upcomingHasMore=true,upcomingBusy=false,upcomingLoaded=false,upcomingVisibleCount=20;
 const upcomingGrid=document.getElementById('upcomingGrid');
 function upcomingDateLabel(item){
  const raw=item.aired?.from||item.startDate?.full||'';
@@ -945,7 +945,7 @@ function upcomingDateLabel(item){
  return 'Дата уточняется';
 }
 function renderUpcoming(){
- const visible=upcomingItems;
+ const visible=upcomingItems.slice(0,upcomingVisibleCount);
  upcomingGrid.innerHTML=visible.map(item=>{
   const title=item.title||item.title_english||item.title_romaji||'Без названия';
   const rawPosterCandidates=[item.manualPoster,...(item.posterCandidates||[]),item.poster,item.images?.webp?.large_image_url,item.images?.jpg?.large_image_url,item.images?.webp?.image_url,item.images?.jpg?.image_url,item.images?.webp?.small_image_url].filter((url,index,all)=>typeof url==='string'&&/^https?:\/\//i.test(url)&&all.indexOf(url)===index);
@@ -959,9 +959,11 @@ function renderUpcoming(){
   const imageMarkup=poster?`<img src="${escapeHtml(poster)}" alt="${escapeHtml(title)}" loading="eager" decoding="async" referrerpolicy="no-referrer" data-poster-candidates="${escapeHtml(JSON.stringify(posterCandidates))}" data-poster-index="0" onerror="try{const list=JSON.parse(this.dataset.posterCandidates||'[]');const next=Number(this.dataset.posterIndex||0)+1;if(list[next]){this.dataset.posterIndex=String(next);this.src=list[next];return}}catch(e){}this.insertAdjacentHTML('afterend','<span class=&quot;upcoming-poster-placeholder&quot; aria-label=&quot;Обложка недоступна&quot;>✦</span>');this.remove()">`:'<span class="upcoming-poster-placeholder" aria-label="Обложка загружается">✦</span>';
   return '<article class="upcoming-card" role="button" tabindex="0" data-upcoming-item="'+safeItem+'"><div class="upcoming-poster">'+imageMarkup+'<span class="upcoming-date">📅 '+escapeHtml(upcomingDateLabel(item))+'</span></div><div class="upcoming-card-info"><b>'+escapeHtml(title)+'</b><p><span class="upcoming-kind">'+(sequel?'Продолжение':'Премьера')+'</span> · '+escapeHtml(type+' · '+status+' · '+synopsis)+'</p><button class="upcoming-detail-button" type="button">Открыть описание ↗</button></div></article>';
  }).join('');
- document.getElementById('upcomingCount').textContent=visible.length?'Всего найдено '+visible.length+' ожидаемых тайтлов':'Ожидаемые аниме пока не найдены';
- document.getElementById('upcomingEmpty').hidden=visible.length>0;
- document.getElementById('upcomingMore').hidden=true;
+ document.getElementById('upcomingCount').textContent=upcomingItems.length?('Показано '+visible.length+' из '+upcomingItems.length+' ожидаемых тайтлов'):'Ожидаемые аниме пока не найдены';
+ document.getElementById('upcomingEmpty').hidden=upcomingItems.length>0;
+ const moreButton=document.getElementById('upcomingMore');
+ moreButton.hidden=visible.length>=upcomingItems.length;
+ moreButton.textContent='Показать ещё ('+Math.min(20,upcomingItems.length-visible.length)+')';
 }
 async function fetchUpcomingAniList(){
  const pages=await Promise.all([1,2].map(async page=>{
@@ -1086,7 +1088,7 @@ const upcomingVerifiedFallback=[
  ['BLESS','2027-01-08','Премьера'],
  ['Now That We Draw','2027-01-08','Премьера',{poster:'https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx202564-gueNtbyEJWfm.jpg',posters:['https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx202564-gueNtbyEJWfm.jpg']}],
  ['ARCANADEA','2027-01-09','Премьера',{poster:'https://static.animecorner.me/2025/03/1741946625-7c8a33fcd369d2647f31dbf8dfea4d9d.jpg',posters:['https://static.animecorner.me/2025/03/1741946625-7c8a33fcd369d2647f31dbf8dfea4d9d.jpg']}],
- ['Dengeki Daisy','2027-01-09','Премьера',{poster:'https://dengeki-daisy.com/assets/teaser/img/main/kv_chara.png',posters:['https://dengeki-daisy.com/assets/teaser/img/main/kv_chara.png']}],
+ ['Dengeki Daisy','2027-01-09','Премьера',{poster:'https://dengeki-daisy.com/assets/img/visual/thumb_visual01_sp.jpg',posters:['https://dengeki-daisy.com/assets/img/visual/thumb_visual01_sp.jpg']}],
  ['MASHLE: MAGIC AND MUSCLES Season 3','2027-01-09','Продолжение',{poster:'https://a.storyblok.com/f/178900/2908x4096/eab2dca52c/mashle-season3-kv.jpeg/m/filters%3Aquality%2895%29format%28webp%29',posters:['https://a.storyblok.com/f/178900/2908x4096/eab2dca52c/mashle-season3-kv.jpeg/m/filters%3Aquality%2895%29format%28webp%29']}],
  ['One-Punch Man Season 3 Part 2','2027-01-09','Продолжение',{poster:'https://a.storyblok.com/f/178900/1357x1920/5c60ef0d0b/one_punch_man_season3_part2_teaser_art.jpg/m/filters%3Aquality%2895%29format%28webp%29',posters:['https://a.storyblok.com/f/178900/1357x1920/5c60ef0d0b/one_punch_man_season3_part2_teaser_art.jpg/m/filters%3Aquality%2895%29format%28webp%29']}],
  ['Wound & Bandage','2027-01-09','Премьера',{poster:'https://img2.animatetimes.com/2026/07/f1da9d4681ee0c1045d303ae4d0995276a54a0bd436067_75005942_9be0ea25c913e0208401fca35113519e1b85fc56.jpg',posters:['https://img2.animatetimes.com/2026/07/f1da9d4681ee0c1045d303ae4d0995276a54a0bd436067_75005942_9be0ea25c913e0208401fca35113519e1b85fc56.jpg']}],
@@ -1221,10 +1223,11 @@ async function enrichUpcomingFallbackPosters(items,onUpdate=()=>{}){
 }
 async function loadUpcoming(reset=false){
  if(upcomingBusy)return;
- if(reset){upcomingItems=[];upcomingLoaded=false;}
+ if(reset){upcomingItems=[];upcomingLoaded=false;upcomingVisibleCount=20;}
  if(upcomingLoaded&&!reset)return;
  upcomingBusy=true;
  upcomingItems=upcomingVerifiedFallback;
+ upcomingVisibleCount=20;
  renderUpcoming();
  document.getElementById('upcomingCount').textContent='Показываем подтверждённые премьеры · обновляем данные источников…';
  document.getElementById('upcomingEmpty').hidden=true;
@@ -1345,7 +1348,7 @@ async function openUpcomingDetails(item){
 upcomingGrid.addEventListener('click',event=>{const card=event.target.closest('[data-upcoming-item]');if(!card||event.target.closest('a'))return;try{openUpcomingDetails(JSON.parse(decodeURIComponent(card.dataset.upcomingItem)));}catch(error){console.warn('Upcoming details could not open',error);}});
 upcomingGrid.addEventListener('keydown',event=>{if(event.key!=='Enter'&&event.key!==' ')return;const card=event.target.closest('[data-upcoming-item]');if(!card)return;event.preventDefault();try{openUpcomingDetails(JSON.parse(decodeURIComponent(card.dataset.upcomingItem)));}catch(error){console.warn('Upcoming details could not open',error);}});
 document.getElementById('upcomingRefresh').addEventListener('click',()=>loadUpcoming(true));
-document.getElementById('upcomingMore').addEventListener('click',()=>{});
+document.getElementById('upcomingMore').addEventListener('click',()=>{upcomingVisibleCount=Math.min(upcomingVisibleCount+20,upcomingItems.length);renderUpcoming();});
 function showPageNow(page){
  if(document.body.classList.contains('profile-onboarding')&&page!=='profile'){showAccountToast('Сначала оформи профиль','Выбери аватарку и никнейм, затем откроется каталог.');return;}
  const main=document.querySelector('main.wrap');
