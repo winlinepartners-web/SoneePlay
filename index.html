@@ -667,10 +667,9 @@ html[data-theme="light"] .anime-info b{color:#172238!important}
 </style>
 
 <style id="soneeplay-side-menu-above-header">
-/* Keep the opened navigation above the sticky header on every screen size. */
-.menu-backdrop{z-index:99998!important}
-.side-menu{z-index:99999!important;top:0!important;bottom:0!important}
-header.top{z-index:5!important}
+/* Raise only the opened navigation layers; leave the header and page scrolling untouched. */
+body>.menu-backdrop{z-index:2147483646!important}
+body>.side-menu{z-index:2147483647!important}
 </style>
 
 </head>
