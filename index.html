@@ -3562,9 +3562,30 @@ html[data-theme="light"] body .sonee-weather-layer .sonee-falling-snow{
  html body header.top>.header-notifications{grid-column:3!important;grid-row:1!important;position:relative!important;left:auto!important;right:auto!important;justify-self:end!important;width:34px!important;min-width:34px!important;height:34px!important;flex:0 0 34px!important;margin:0!important;padding:0!important;transform:none!important;z-index:3!important}
  html body header.top>.header-notifications:hover{transform:none!important}
  html body header.top>.header-notifications svg{width:20px!important;height:20px!important}
- html body header.top>.profile-entry{grid-column:4!important;grid-row:1!important;justify-self:start!important;width:100%!important;min-width:0!important;max-width:124px!important;margin:0!important;transform:none!important;gap:6px!important}
+ html body header.top>.profile-entry{
+  grid-column:4!important;grid-row:1!important;justify-self:start!important;align-self:center!important;
+  display:flex!important;visibility:visible!important;opacity:1!important;box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;max-width:124px!important;height:42px!important;min-height:42px!important;
+  flex:none!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;
+  margin:0!important;padding:4px 9px 4px 5px!important;overflow:hidden!important;transform:none!important;
+  border:1px solid #35e7ff88!important;border-radius:24px!important;
+  background:linear-gradient(110deg,#132638,#201633)!important;color:#f3fbff!important;
+  box-shadow:0 0 18px #35e7ff18!important;transition:none!important;animation:none!important
+ }
+ html body header.top>.profile-entry .header-avatar{
+  display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;flex:0 0 32px!important;width:32px!important;min-width:32px!important;height:32px!important;
+  border:1px solid #b7ff35aa!important;border-radius:50%!important;background:#18283a!important;color:#b7ff35!important;overflow:hidden!important
+ }
+ html body header.top>.profile-entry .header-avatar img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+ html body header.top>.profile-entry .header-nickname{
+  display:block!important;visibility:visible!important;opacity:1!important;flex:1 1 auto!important;
+  width:auto!important;min-width:0!important;max-width:none!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;white-space:nowrap!important;color:#f3fbff!important;
+  font-family:Manrope,system-ui,sans-serif!important;font-size:11px!important;line-height:1.2!important;font-weight:800!important;text-align:left!important
+ }
  html body header.top>.header-anime-copy{grid-column:2/5!important;grid-row:2!important;width:100%!important;min-width:0!important;margin:0!important;padding:3px 0 0!important;transform:none!important}
  html body header.top>nav{display:none!important}
 }
-@media screen and (max-width:370px){html body header.top{grid-template-columns:26px minmax(0,1fr) 34px minmax(90px,112px)!important;padding-left:8px!important;padding-right:8px!important}html body header.top>.profile-entry{max-width:112px!important}}
+@media screen and (max-width:370px){html body header.top{grid-template-columns:26px minmax(0,1fr) 34px minmax(90px,112px)!important;padding-left:8px!important;padding-right:8px!important}html body header.top>.profile-entry{max-width:112px!important;gap:6px!important;padding-left:4px!important;padding-right:5px!important}html body header.top>.profile-entry .header-avatar{width:29px!important;min-width:29px!important;height:29px!important;flex-basis:29px!important}html body header.top>.profile-entry .header-nickname{font-size:10px!important}}
 </style>
