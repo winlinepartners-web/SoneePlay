@@ -657,11 +657,11 @@ html[data-theme="light"] .hero .eyebrow{color:#176f78!important}
 html[data-theme="light"] .anime-info b{color:#172238!important}
 
 /* Slow, graceful sakura petals and soft snow across the whole page. */
-.sonee-weather-layer{position:fixed;top:var(--sonee-weather-top,72px);right:0;bottom:0;left:0;z-index:4;overflow:hidden;pointer-events:none;contain:strict}
+.sonee-weather-layer{position:absolute;top:0;right:0;left:0;height:var(--sonee-weather-height,100vh);z-index:4;overflow:hidden;pointer-events:none;contain:strict}
 .sonee-falling-petal,.sonee-falling-snow{position:absolute;top:-24px;left:var(--x);pointer-events:none;will-change:transform,opacity;backface-visibility:hidden}
 .sonee-falling-petal{font-family:serif;color:#ffb9d8;font-size:var(--size);opacity:0;animation:soneePetalFall var(--duration) linear var(--delay) infinite}
 .sonee-falling-snow{width:var(--size);height:var(--size);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#dcefff 100%);opacity:0;animation:soneeSnowFall var(--duration) linear var(--delay) infinite}
-@keyframes soneePetalFall{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(0)}8%{opacity:var(--opacity)}100%{opacity:0;transform:translate3d(var(--drift),calc(100vh + 40px),0) rotate(360deg)}}
+@keyframes soneePetalFall{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(0)}8%{opacity:var(--opacity)}100%{opacity:0;transform:translate3d(var(--drift),calc(var(--sonee-weather-height,100vh) + 40px),0) rotate(360deg)}}
 @keyframes soneeSnowFall{0%{opacity:0;transform:translate3d(0,-20px,0)}10%{opacity:var(--opacity)}100%{opacity:0;transform:translate3d(var(--drift),calc(100vh + 40px),0)}}
 @media(prefers-reduced-motion:reduce){.sonee-weather-layer{display:none!important}}
 </style>
@@ -3101,12 +3101,12 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  };
 
  applyAnimation(localStorage.getItem(animationKey)||'sakura');
- // Lightweight weather effects start immediately below the site header.
+ // Weather particles fall from the very top to the bottom of the full document.
  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   const weather=document.createElement('div');weather.className='sonee-weather-layer';weather.setAttribute('aria-hidden','true');
-  const header=document.querySelector('.top');
-  const alignWeather=()=>weather.style.setProperty('--sonee-weather-top',Math.max(0,header?header.getBoundingClientRect().bottom:0)+'px');
-  alignWeather();window.addEventListener('resize',alignWeather,{passive:true});
+  const updateWeatherHeight=()=>weather.style.setProperty('--sonee-weather-height',Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,window.innerHeight)+'px');
+  updateWeatherHeight();window.addEventListener('resize',updateWeatherHeight,{passive:true});
+  if('ResizeObserver' in window){const pageSizeObserver=new ResizeObserver(updateWeatherHeight);pageSizeObserver.observe(document.body);}
   const makeParticle=(kind,index)=>{
    const particle=document.createElement('i');particle.className=kind==='petal'?'sonee-falling-petal':'sonee-falling-snow';
    particle.style.setProperty('--x',(Math.random()*100)+'%');
@@ -3119,7 +3119,7 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
    weather.appendChild(particle);
   };
   for(let n=0;n<10;n++)makeParticle('petal',n);
-  for(let n=0;n<20;n++)makeParticle('snow',n);
+  for(let n=0;n<48;n++)makeParticle('snow',n);
   document.body.appendChild(weather);
   document.addEventListener('visibilitychange',()=>{weather.style.animationPlayState=document.hidden?'paused':'running';weather.querySelectorAll('i').forEach(p=>p.style.animationPlayState=document.hidden?'paused':'running');});
  }
