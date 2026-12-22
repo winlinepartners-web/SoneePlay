@@ -3095,6 +3095,7 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  document.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice)));
  const animationKey='sonee_site_animation';
  const applyAnimation=name=>{
+  if(name==='neon')name='snow';
   document.body.classList.remove('sonee-animation-sakura','sonee-animation-stars','sonee-animation-neon','sonee-animation-snow');
   document.body.classList.add('sonee-animation-'+name);
   localStorage.setItem(animationKey,name);
