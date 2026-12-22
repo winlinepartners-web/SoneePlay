@@ -1811,19 +1811,16 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 .anime-modal{background:rgba(2,5,12,.88);backdrop-filter:blur(14px)}
 .anime-detail{width:min(1040px,100%);padding:0;overflow:hidden;background:#0a101b;border:1px solid #345064;border-radius:24px;box-shadow:0 30px 100px #000d}
 .anime-detail>.detail-close{position:sticky;float:right;top:12px;right:12px;margin:12px -50px -50px 0;background:#08111dcc;border:1px solid #ffffff35;color:#fff;backdrop-filter:blur(10px)}
-.detail-cinematic{position:relative;isolation:isolate;min-height:440px;padding:58px 42px 34px;display:flex;align-items:center;gap:28px;background-position:center;background-size:cover;background-repeat:no-repeat;border-bottom:1px solid #ffffff20}
-.detail-cinematic:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#0a101b 0%,transparent 34%),linear-gradient(90deg,transparent 65%,#08101a55)}
-.detail-cinematic-copy{max-width:720px;position:relative;z-index:1}
-.detail-overline{margin-top:18px;color:#b7ff35;font-size:10px;font-weight:900;letter-spacing:.24em}
-.detail-copy h2,.detail-cinematic h2{font-family:var(--font-display,'Unbounded',sans-serif);font-size:clamp(30px,5vw,54px);line-height:1.12;letter-spacing:-.055em;margin:12px 0 14px;text-shadow:0 5px 30px #000c}
-.detail-cinematic .detail-meta{color:#d5e1ed;font-size:13px}
-.detail-cinematic .detail-description{max-width:690px;color:#edf3fa;font-size:14px;line-height:1.75;text-shadow:0 2px 10px #000}
-.detail-cinematic .detail-tags span{background:#08111dcc;border-color:#ffffff35;color:#e8f4ff;backdrop-filter:blur(8px)}
+.detail-scenes{height:clamp(220px,36vw,350px);grid-template-columns:1.65fr 1fr 1fr;border-radius:0;margin-bottom:24px;background:#101827}
+.detail-scene img{object-fit:cover;object-position:center;image-rendering:auto}
+.detail-scenes:after{inset:55% 0 0;background:linear-gradient(0deg,#080b15e8,transparent)}
+.detail-scenes-label{left:22px;bottom:17px;font-size:10px;letter-spacing:.2em}
+.detail-overview{padding:0 28px}
+.detail-copy h2{font-family:var(--font-display,'Unbounded',sans-serif);font-size:clamp(27px,4.5vw,44px);line-height:1.12;letter-spacing:-.045em;text-shadow:0 5px 30px #0008}
+.detail-overline{margin-top:8px;color:#b7ff35;font-size:10px;font-weight:900;letter-spacing:.2em}
 .detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.detail-cinematic .detail-poster{width:132px;flex:0 0 132px;aspect-ratio:2/3;object-fit:cover;border:1px solid #ffffff55;box-shadow:0 20px 50px #000b;transform:rotate(2deg)}
-.detail-scene-label{position:absolute;right:24px;bottom:16px;color:#d9e5edaa;font-size:9px;font-weight:800;letter-spacing:.2em}
 .detail-episodes{margin:0 28px 28px;padding-top:22px}
-@media(max-width:650px){.anime-detail{border-radius:16px}.detail-cinematic{min-height:0;padding:58px 18px 30px;align-items:flex-end;background-position:center!important}.detail-cinematic-copy{max-width:100%}.detail-cinematic h2{font-size:clamp(27px,8vw,39px)}.detail-cinematic .detail-description{font-size:12px;line-height:1.6;max-height:190px;overflow:auto}.detail-cinematic .detail-poster{width:76px;flex-basis:76px;position:absolute;right:18px;top:58px;opacity:.95}.detail-scene-label{right:14px;bottom:8px;font-size:8px}.detail-episodes{margin:0 14px 18px;padding-top:18px}.anime-detail>.detail-close{z-index:5;position:fixed;float:none;top:12px;right:12px;margin:0}}
+@media(max-width:650px){.anime-detail{border-radius:16px}.detail-scenes{height:205px;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:18px;border-radius:12px}.detail-scene:first-child{grid-column:1/-1;border-radius:11px 11px 0 0}.detail-scene:nth-child(2){border-radius:0 0 0 11px}.detail-scene:last-child{border-radius:0 0 11px 0}.detail-scenes-label{left:13px;bottom:8px;font-size:8px}.detail-overview{grid-template-columns:105px minmax(0,1fr);gap:13px;padding:0 13px}.detail-copy{padding:0 27px 0 0}.detail-copy h2{font-size:20px}.detail-episodes{margin:0 14px 18px;padding-top:18px}.anime-detail>.detail-close{z-index:5;position:fixed;float:none;top:12px;right:12px;margin:0}}
 </style>
 
 <style id="soneeplay-community-feature-suite">
