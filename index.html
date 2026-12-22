@@ -1088,18 +1088,18 @@ function showPageNow(page){
  window.scrollTo({top:0,behavior:'smooth'});
  if(location.hash!=='#'+page)history.replaceState(null,'','#'+page);
 }
-let samuraiTransitionTimer=null,samuraiTransitionToken=0;
+let pageTransitionTimer=null,pageTransitionToken=0;
 function showPage(page){
  const overlay=document.getElementById('authLoading');
  if(!overlay||window.matchMedia('(prefers-reduced-motion: reduce)').matches){showPageNow(page);return;}
- const token=++samuraiTransitionToken;
- clearTimeout(samuraiTransitionTimer);
+ const token=++pageTransitionToken;
+ clearTimeout(pageTransitionTimer);
  showAuthLoading('transition');
- samuraiTransitionTimer=setTimeout(()=>{
-  if(token!==samuraiTransitionToken)return;
+ pageTransitionTimer=setTimeout(()=>{
+  if(token!==pageTransitionToken)return;
   showPageNow(page);
-  samuraiTransitionTimer=setTimeout(()=>{
-   if(token!==samuraiTransitionToken)return;
+  pageTransitionTimer=setTimeout(()=>{
+   if(token!==pageTransitionToken)return;
    hideAuthLoading();
   },220);
  },900);
