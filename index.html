@@ -1262,10 +1262,11 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 .detail-gallery{width:100%;align-self:start;padding:13px}
 .detail-gallery-grid{grid-template-columns:1fr;gap:12px}
 .detail-scene-thumb{aspect-ratio:16/9;background:radial-gradient(ellipse at center,#27334a,#090d17 76%);box-shadow:0 0 22px #7c6bff16}
-.detail-scene-thumb img{object-fit:contain;background:transparent;filter:drop-shadow(0 0 9px #b8a8ff38)}
+.detail-scene-thumb:before{content:"";position:absolute;inset:8%;background:radial-gradient(ellipse,#9c7cff55,transparent 68%);filter:blur(18px);pointer-events:none}.detail-scene-thumb img{position:relative;z-index:1;object-fit:contain;background:transparent;filter:drop-shadow(0 0 9px #b8a8ff38)}
 .anime-card-actions .catalog-details{width:100%;min-height:36px;background:linear-gradient(110deg,#36204f,#172d42);border:1px solid #9b70d866;color:#f5eaff;font-weight:800}
 .anime-card-actions .catalog-details:hover{border-color:#55eaff;box-shadow:0 0 16px #55eaff28}
 @media(max-width:650px){
+.detail-main{order:-1}
 .detail-overview{grid-template-columns:minmax(0,1fr);gap:13px;padding:15px 12px 0}
 .detail-side{display:flex;flex-direction:column;gap:9px}
 .detail-poster{width:min(48%,175px);max-height:none;align-self:center;object-fit:contain}
