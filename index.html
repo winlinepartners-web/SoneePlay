@@ -1072,7 +1072,7 @@ async function loadUpcoming(reset=false){
 }
 document.getElementById('upcomingRefresh').addEventListener('click',()=>loadUpcoming(true));
 document.getElementById('upcomingMore').addEventListener('click',()=>{});
-function showPage(page){
+function showPageNow(page){
  if(document.body.classList.contains('profile-onboarding')&&page!=='profile'){showAccountToast('Сначала оформи профиль','Выбери аватарку и никнейм, затем откроется каталог.');return;}
  const main=document.querySelector('main.wrap');
  const top=document.querySelector('.top');
@@ -1087,6 +1087,26 @@ function showPage(page){
  top.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===page));
  window.scrollTo({top:0,behavior:'smooth'});
  if(location.hash!=='#'+page)history.replaceState(null,'','#'+page);
+}
+let samuraiTransitionTimer=null,samuraiTransitionToken=0;
+function showPage(page){
+ const overlay=document.getElementById('samuraiTransition');
+ if(!overlay||window.matchMedia('(prefers-reduced-motion: reduce)').matches){showPageNow(page);return;}
+ const token=++samuraiTransitionToken;
+ clearTimeout(samuraiTransitionTimer);
+ overlay.classList.remove('active');
+ void overlay.offsetWidth;
+ overlay.classList.add('active');
+ overlay.setAttribute('aria-hidden','false');
+ samuraiTransitionTimer=setTimeout(()=>{
+  if(token!==samuraiTransitionToken)return;
+  showPageNow(page);
+  samuraiTransitionTimer=setTimeout(()=>{
+   if(token!==samuraiTransitionToken)return;
+   overlay.classList.remove('active');
+   overlay.setAttribute('aria-hidden','true');
+  },650);
+ },480);
 }
 function openAuth(){document.body.classList.add('auth-mode');document.getElementById('account').style.display='block';}
 function showAccountToast(title,message){
@@ -1310,6 +1330,60 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
   <h3 class="auth-loading-title" id="authLoadingTitle">Открываем портал SoneePlay</h3>
   <p class="auth-loading-caption" id="authLoadingCaption">Секунду, готовим твою аниме-вселенную…</p>
   <div class="auth-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+ </div>
+</div>
+
+<style id="samurai-transition-style">
+#samuraiTransition{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 46%,rgba(24,35,59,.94),rgba(3,6,13,.98) 68%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s}
+#samuraiTransition.active{opacity:1;visibility:visible}
+.samurai-transition-card{position:relative;width:min(100vw,620px);height:min(78vh,520px);display:grid;place-items:center;overflow:hidden}
+.samurai-transition-card:before{content:"";position:absolute;width:min(66vw,360px);aspect-ratio:1;border:1px solid #7feaff44;border-radius:50%;box-shadow:0 0 0 22px #43dfff0b,0 0 0 48px #43dfff08,0 0 80px #34cfff20;animation:samuraiRing 5s linear infinite}
+.samurai-moon{position:absolute;width:clamp(130px,30vw,210px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5ffff,#a4d9e9 44%,#4e769b 72%,#17243c);box-shadow:0 0 45px #73dfff77,0 0 120px #3daaff33;opacity:.82}
+.samurai-art{position:relative;width:min(76vw,360px);height:min(66vh,330px);z-index:2;filter:drop-shadow(0 15px 22px #000c)}
+.samurai-body{transform-origin:50% 80%;animation:samuraiBreath 1.5s ease-in-out infinite}
+.samurai-sword{transform-origin:252px 177px;transform:rotate(0deg);animation:samuraiDraw .95s cubic-bezier(.2,.8,.2,1) .22s both}
+.samurai-slash{stroke-dasharray:360;stroke-dashoffset:360;animation:samuraiSlash .48s ease-out 1.05s forwards}
+.samurai-glint{opacity:0;animation:samuraiGlint .55s ease-out 1.1s forwards}
+.samurai-caption{position:absolute;bottom:8%;z-index:3;font:800 11px/1.4 ui-monospace,monospace;letter-spacing:4px;color:#bcefff;text-shadow:0 0 18px #38dfff;animation:samuraiCaption .8s ease-out both}
+.samurai-caption:after{content:"";display:block;width:70px;height:1px;margin:10px auto 0;background:linear-gradient(90deg,transparent,#73eaff,transparent)}
+@keyframes samuraiRing{to{transform:rotate(360deg)}}
+@keyframes samuraiBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes samuraiDraw{0%{transform:rotate(0)}45%{transform:rotate(-28deg)}100%{transform:rotate(-72deg)}}
+@keyframes samuraiSlash{to{stroke-dashoffset:0}}
+@keyframes samuraiGlint{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes samuraiCaption{from{opacity:0;transform:translateY(12px);letter-spacing:9px}to{opacity:1;transform:translateY(0);letter-spacing:4px}}
+@media(max-width:520px){.samurai-transition-card{height:70vh}.samurai-art{width:88vw}.samurai-caption{bottom:12%;font-size:10px}}
+@media(prefers-reduced-motion:reduce){#samuraiTransition *,#samuraiTransition:before{animation:none!important;transition:none!important}.samurai-sword{transform:rotate(-72deg)}}
+</style>
+<div id="samuraiTransition" aria-hidden="true">
+ <div class="samurai-transition-card">
+  <div class="samurai-moon"></div>
+  <svg class="samurai-art" viewBox="0 0 360 330" role="presentation" aria-hidden="true">
+   <defs><linearGradient id="samuraiSteel" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#8deaff"/><stop offset="1" stop-color="#477d9c"/></linearGradient><linearGradient id="samuraiCloth" x1="0" x2="1"><stop stop-color="#25334e"/><stop offset="1" stop-color="#080e1c"/></linearGradient></defs>
+   <g class="samurai-body">
+    <path d="M105 292 Q132 225 154 194 L208 194 Q242 230 266 292Z" fill="url(#samuraiCloth)" stroke="#8beaff" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M148 202 L178 166 L218 205 L198 240 L151 238Z" fill="#111a2b" stroke="#a8efff" stroke-width="2"/>
+    <path d="M160 165 Q153 126 183 111 Q217 119 215 158 L199 183 L166 182Z" fill="#101827" stroke="#9eeaff" stroke-width="2"/>
+    <path d="M159 147 Q176 123 214 139 L214 151 Q185 143 160 159Z" fill="#d9f7ff"/>
+    <path d="M151 128 Q174 92 219 121 L225 135 Q185 119 157 151Z" fill="#101827" stroke="#91eaff" stroke-width="2"/>
+    <path d="M164 109 Q188 84 225 111 L215 121 Q188 106 167 128Z" fill="#17243a"/>
+    <path d="M146 193 Q119 207 105 251 L127 263 L166 216Z" fill="#17243a" stroke="#8deaff" stroke-width="2"/>
+    <path d="M212 194 Q236 198 252 177 L270 193 Q247 226 218 226Z" fill="#17243a" stroke="#8deaff" stroke-width="2"/>
+    <path d="M147 230 L212 230 L224 292 L133 292Z" fill="#080e1b" stroke="#8deaff" stroke-opacity=".45"/>
+    <path d="M177 197 L191 197 L201 291 L165 291Z" fill="#8deaff" opacity=".12"/>
+    <path d="M112 292 L265 292" stroke="#9deaff" stroke-width="3" stroke-linecap="round"/>
+   </g>
+   <g class="samurai-sword">
+    <path d="M252 177 L329 27 Q334 18 339 23 L278 184Z" fill="url(#samuraiSteel)" stroke="#e7fbff" stroke-width="2"/>
+    <path d="M252 177 L278 184" stroke="#f6fdff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M245 169 L266 190" stroke="#e8faff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M238 175 L259 196" stroke="#74dff7" stroke-width="3" stroke-linecap="round"/>
+    <path d="M250 181 L231 203" stroke="#c9f5ff" stroke-width="6" stroke-linecap="round"/>
+   </g>
+   <path class="samurai-slash" d="M43 83 Q162 -12 322 78" fill="none" stroke="#9cefff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+   <path class="samurai-glint" d="M320 56 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8Z" fill="#fff"/>
+  </svg>
+  <div class="samurai-caption">SONEEPLAY · ПУТЬ САМУРАЯ</div>
  </div>
 </div>
 
