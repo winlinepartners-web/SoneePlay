@@ -2910,4 +2910,7 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 
 /* Slightly enlarge the welcome copy without changing header geometry. */
 .top>.header-anime-copy>.header-anime-welcome{font-size:8px!important;line-height:1.15!important;}
+
+/* Fine-tune welcome copy position: 5px left, 4px down from current placement. */
+.top>.header-anime-copy>.header-anime-welcome{transform:translate(-5px,-11px)!important;}
 </style>
