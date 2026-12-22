@@ -373,7 +373,7 @@ body::after{
 <section id="discover"><div class="section-head"><h2>Рекомендации по твоей истории</h2><span class="muted">На основе просмотренных тайтлов</span></div><div class="grid" id="historyRecommendations"></div><div class="empty" id="historyRecommendationsEmpty">Открой несколько аниме в каталоге — здесь появятся рекомендации по их жанрам.</div></section>
 <section id="upcoming" class="upcoming-page">
  <div class="upcoming-hero"><div><span class="catalog-eyebrow">SONEEPLAY / RELEASE RADAR</span><h2>Скоро на экранах</h2><p>Аниме, ожидаемые к выходу в ближайшем сезоне. Даты и постеры обновляются из каталога MyAnimeList.</p></div><div class="upcoming-orbit" aria-hidden="true">✦</div></div>
- <div class="upcoming-toolbar"><span class="muted">До 50 ближайших премьер и продолжений</span><button class="chip" id="upcomingRefresh" type="button">↻ Обновить список</button></div>
+ <div class="upcoming-toolbar"><span class="muted">До 41 ближайшей премьеры и продолжения</span><button class="chip" id="upcomingRefresh" type="button">↻ Обновить список</button></div>
  <div class="upcoming-meta"><b id="upcomingCount">Загружаем премьеры…</b><span id="upcomingSeason">Ближайшие релизы</span></div>
  <div class="upcoming-grid" id="upcomingGrid"></div>
  <div class="upcoming-empty" id="upcomingEmpty" hidden>Пока не удалось загрузить список. Попробуй обновить страницу чуть позже.</div>
@@ -1159,7 +1159,7 @@ async function loadUpcoming(reset=false){
    const da=a.startDate?.full||a.aired?.from||'',db=b.startDate?.full||b.aired?.from||'';
    if(da&&db)return da.localeCompare(db);if(da)return -1;if(db)return 1;return 0;
   });
-  upcomingItems=normalized;
+  upcomingItems=normalized.slice(0,41);
   renderUpcoming();
   enrichUpcomingFallbackPosters(upcomingItems,renderUpcoming).then(()=>renderUpcoming()).catch(error=>console.warn('Upcoming descriptions/posters enrichment failed:',error));
   renderUpcoming();
