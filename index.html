@@ -849,7 +849,7 @@ function setAuthMessage(message,type='') { authMessage.textContent=message; auth
 function showAuthLoading(kind,page){
  const overlay=document.getElementById('authLoading');
  const hero=overlay.querySelector('.auth-hero');
- const transitionEmojis={home:'🦊',catalog:'🐉',upcoming:'🚀',notifications:'🦉',library:'📚',player:'🎬',profile:'🐺',settings:'🧙',advertising:'🦁',account:'🐼'};
+ const transitionEmojis={home:'🏠',catalog:'🗂️',upcoming:'🗓️',notifications:'🔔',library:'📚',player:'▶️',profile:'👤',settings:'⚙️',advertising:'📢',account:'🔐'};
  if(hero)hero.textContent=kind==='transition'?(transitionEmojis[page]||'✨'):'🥷';
  document.getElementById('authLoadingTitle').textContent=kind==='signup'?'Создаём твой аккаунт…':kind==='transition'?'Открываем следующий раздел…':'Входим в SoneePlay…';
  document.getElementById('authLoadingCaption').textContent=kind==='signup'?'Настраиваем твою личную аниме-вселенную':kind==='transition'?'Готовим твою аниме-вселенную':'Проверяем данные и загружаем профиль';
