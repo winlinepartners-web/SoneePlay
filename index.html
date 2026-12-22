@@ -723,60 +723,30 @@ header.top,header.top>*{transition:none!important;animation:none!important}
 header.top .sonee-emoji-atmosphere span{position:absolute!important;}
 </style>
 <style id="soneeplay-header-first-paint">
-/* Lock the final header geometry before the browser's first visible paint. */
+/* Critical first-paint geometry: identical to the final touch/mobile header layout. */
 html body header.top{box-sizing:border-box!important;isolation:isolate!important;transition:none!important;animation:none!important}
-html body header.top>.sonee-emoji-atmosphere{
- position:absolute!important;inset:0!important;display:block!important;
- width:100%!important;height:100%!important;overflow:hidden!important;
- pointer-events:none!important;z-index:0!important;transform:none!important;
-}
-html body header.top>.sonee-emoji-atmosphere span{
- position:absolute!important;display:block!important;line-height:1!important;
-}
+html body header.top>.sonee-emoji-atmosphere{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;overflow:hidden!important;pointer-events:none!important;z-index:0!important;transform:none!important}
+html body header.top>.sonee-emoji-atmosphere span{position:absolute!important;display:block!important;line-height:1!important}
 html body header.top>*:not(.sonee-emoji-atmosphere){position:relative;z-index:1}
-html body header.top>.header-anime-copy,
-html body header.top>.header-anime-copy *{
- font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
- transition:none!important;animation:none!important;
-}
-html body header.top>.header-anime-copy{transform:none!important}
-@media(max-width:1100px){
- html body header.top{
-  display:grid!important;
-  grid-template-columns:28px 112px minmax(0,1fr) 48px 136px!important;
-  grid-template-rows:42px auto!important;
-  align-items:center!important;column-gap:9px!important;row-gap:2px!important;
-  height:auto!important;min-height:76px!important;
-  padding:9px 14px 10px!important;flex-wrap:unset!important;
- }
- html body header.top>.menu-toggle{grid-column:1!important;grid-row:1!important}
- html body header.top>.logo{grid-column:2!important;grid-row:1!important}
- html body header.top>.header-anime-copy{
-  grid-column:1/-1!important;grid-row:2!important;
-  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-  grid-template-rows:auto!important;align-items:start!important;
-  width:100%!important;min-width:0!important;min-height:0!important;
-  height:auto!important;margin:3px 0 0!important;padding:6px 2px 0!important;
-  transform:none!important;overflow:hidden!important;
- }
- html body header.top>.header-anime-copy>.header-anime-copy-top{grid-column:1!important;grid-row:1!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important;min-width:0!important}
- html body header.top>.header-anime-copy .header-anime-tagline{font-size:clamp(11px,3.2vw,14px)!important;line-height:1.25!important}
- html body header.top>.header-anime-copy .header-anime-extra{font-size:clamp(8px,2.35vw,10px)!important;line-height:1.3!important}
- html body header.top>.header-anime-copy>.header-anime-subline{grid-column:2!important;grid-row:1!important;display:block!important;align-self:start!important;text-align:right!important;font-size:clamp(8px,2.2vw,9px)!important;line-height:1.3!important}
- html body header.top>.header-anime-copy>.header-anime-welcome{grid-column:2!important;grid-row:2!important;display:block!important;font-size:10px!important;line-height:1.3!important}
+@media (max-width:850px), (pointer:coarse) and (hover:none) and (max-width:1400px){
+ html body header.top{position:sticky!important;top:0!important;z-index:100!important;display:grid!important;grid-template-columns:28px minmax(0,1fr) 34px minmax(90px,124px)!important;grid-template-rows:44px auto!important;align-items:center!important;align-content:start!important;justify-content:stretch!important;column-gap:1px!important;row-gap:4px!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:8px 10px 9px!important;overflow:hidden!important;transform:none!important;transition:none!important;animation:none!important}
+ html body header.top>.menu-toggle{grid-column:1!important;grid-row:1!important;display:flex!important;width:28px!important;min-width:28px!important;height:30px!important;margin:0!important;transform:none!important;justify-self:start!important}
+ html body header.top>.logo{grid-column:2!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-self:start!important;width:auto!important;min-width:0!important;max-width:100%!important;height:44px!important;margin:0!important;padding:0!important;font-family:'Permanent Marker','Trebuchet MS',cursive!important;font-size:25px!important;font-weight:400!important;line-height:1.15!important;letter-spacing:.1px!important;white-space:nowrap!important;color:#fff8ff!important;transform:rotate(-2.2deg)!important;transform-origin:left center!important}
+ html body header.top>.header-notifications{grid-column:3!important;grid-row:1!important;display:grid!important;place-items:center!important;justify-self:end!important;align-self:center!important;width:34px!important;min-width:34px!important;height:34px!important;flex:0 0 34px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;line-height:0!important;transform:none!important;transition:none!important;animation:none!important}
+ html body header.top>.header-notifications>span{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;line-height:0!important}
+ html body header.top>.header-notifications svg{display:block!important;width:20px!important;height:20px!important;margin:0!important}
+ html body header.top>.profile-entry{grid-column:4!important;grid-row:1!important;display:flex!important;justify-self:start!important;align-self:center!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:124px!important;height:40px!important;min-height:40px!important;flex:none!important;gap:6px!important;margin:0!important;padding:3px 7px 3px 0!important;overflow:hidden!important;transform:none!important;transition:none!important;animation:none!important}
+ html body header.top>.profile-entry .header-avatar{display:flex!important;flex:0 0 32px!important;width:32px!important;min-width:32px!important;height:32px!important}
+ html body header.top>.profile-entry .header-nickname{display:block!important;visibility:visible!important;opacity:1!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;font-size:11px!important;line-height:1.2!important}
  html body header.top>nav{display:none!important}
+ html body header.top>.header-anime-copy{grid-column:2/5!important;grid-row:2!important;display:flex!important;position:relative!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:2px!important;width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:3px 0 0!important;overflow:hidden!important;transform:none!important;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;transition:none!important;animation:none!important}
+ html body header.top>.header-anime-copy>.header-anime-copy-top{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:2px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;transform:none!important}
+ html body header.top>.header-anime-copy .header-anime-tagline{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;font-size:12px!important;font-weight:850!important;line-height:1.2!important;letter-spacing:.55px!important;text-align:left!important;white-space:nowrap!important}
+ html body header.top>.header-anime-copy .header-anime-extra{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;font-size:7.5px!important;font-weight:750!important;line-height:1.25!important;letter-spacing:.12px!important;text-align:left!important;white-space:nowrap!important;overflow:visible!important}
+ html body header.top>.header-anime-copy .header-anime-extra:after{content:" • КАТАЛОГ • ПОДБОРКИ"}
+ html body header.top>.header-anime-copy>.header-anime-subline,html body header.top>.header-anime-copy>.header-anime-welcome{display:none!important}
 }
-@media(max-width:600px){
- html body header.top{grid-template-columns:28px 132px minmax(0,1fr) 40px 124px!important;column-gap:6px!important;padding:9px 11px 10px!important}
- html body header.top>.logo{width:132px!important;min-width:132px!important;max-width:132px!important;font-size:29px!important}
- html body header.top>.header-anime-copy{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0 8px!important}
- html body header.top>.header-anime-copy .header-anime-tagline{font-size:15px!important;letter-spacing:.8px!important}
- html body header.top>.header-anime-copy .header-anime-extra{font-size:9px!important}
- html body header.top>.header-anime-copy>.header-anime-welcome{font-size:8px!important}
-}
-@media(min-width:1101px){
- html body header.top>.header-anime-copy{display:none!important}
-}
+@media screen and (max-width:370px){html body header.top{grid-template-columns:26px minmax(0,1fr) 34px minmax(90px,112px)!important;padding-left:8px!important;padding-right:8px!important}html body header.top>.menu-toggle{width:26px!important;min-width:26px!important}html body header.top>.profile-entry{max-width:112px!important;gap:4px!important;padding-right:5px!important}html body header.top>.profile-entry .header-avatar{width:29px!important;min-width:29px!important;height:29px!important;flex-basis:29px!important}html body header.top>.profile-entry .header-nickname{font-size:10px!important}}
 </style>
 </head>
 <body class="auth-pending">
@@ -2617,78 +2587,9 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 }
 </style>
 
-<style id="soneeplay-header-alignment-fix">
-/* Единая линия шапки: бренд, навигация, уведомления и профиль */
-.top{
-  display:flex!important;align-items:center!important;
-  gap:clamp(9px,1.35vw,18px)!important;
-  min-width:0;
-}
-.top>.menu-toggle,.top>.logo,.top>.header-notifications,.top>.profile-entry{align-self:center;flex-shrink:0}
-.top>.logo{display:inline-flex;align-items:center;height:42px;line-height:1;white-space:nowrap;margin:0!important}
-.top>nav{display:flex!important;align-items:center;align-self:center;flex:1 1 auto;min-width:0;margin:0!important;gap:clamp(0px,.35vw,5px)!important}
-.top>nav a{min-height:38px;padding:0 clamp(6px,.8vw,11px);display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
-.top>.header-notifications{
-  position:relative;display:grid;place-items:center;
-  width:38px;height:38px;flex:0 0 38px;margin:0!important;
-  border-radius:12px;font-size:21px;line-height:1;
-}
-.top>.profile-entry{
-  display:flex;align-items:center;justify-content:flex-start;
-  gap:8px;height:42px;min-width:0;max-width:170px;
-  margin:0!important;padding:4px 11px 4px 5px;
-  border-radius:24px;flex:0 1 auto;
-}
-.top>.profile-entry .header-avatar{display:block;width:32px;height:32px;flex:0 0 32px}
-.top>.profile-entry .header-nickname{display:block;max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}
-@media(max-width:1120px){
- .top{gap:9px!important}
- .top>nav a{padding:0 6px;font-size:11px}
- .top>.profile-entry .header-nickname{max-width:78px}
-}
-@media(max-width:850px){
- .top{height:62px!important;gap:10px!important;padding:0 14px!important}
- .top>nav{display:none!important}
- .top>.logo{font-size:21px}
- .top>.header-notifications{margin-left:auto!important;width:36px;height:36px;flex-basis:36px}
- .top>.profile-entry{margin-left:0!important;max-width:150px}
- .top>.profile-entry .header-nickname{max-width:90px}
-}
-@media(max-width:420px){
- .top{gap:8px!important}
- .top>.profile-entry{padding:4px!important;width:40px;height:40px;justify-content:center}
- .top>.profile-entry .header-nickname{display:none!important}
-}
-</style>
 
-<style id="soneeplay-compact-header">
-/* Более компактные логотип и кнопки шапки */
-.top>.logo{
-  font-size:18px!important;
-  letter-spacing:-.8px!important;
-  line-height:1!important;
-  height:34px!important;
-}
-.top>.menu-toggle{
-  width:30px!important;height:30px!important;flex:0 0 30px!important;
-  padding:5px!important;gap:4px!important;
-}
-.top>.menu-toggle span{width:17px!important;height:2px!important}
-.top>.header-notifications{
-  width:32px!important;height:32px!important;flex:0 0 32px!important;
-  border-radius:10px!important;font-size:17px!important;
-}
-.top>.header-notifications em{
-  min-width:16px!important;height:16px!important;
-  right:-5px!important;top:-5px!important;font-size:9px!important;
-}
-@media(max-width:850px){
- .top>.logo{font-size:17px!important}
- .top>.menu-toggle{width:28px!important;height:28px!important;flex-basis:28px!important}
- .top>.menu-toggle span{width:16px!important}
- .top>.header-notifications{width:30px!important;height:30px!important;flex-basis:30px!important;font-size:16px!important}
-}
-</style>
+
+
 
 <style id="soneeplay-notifications-controls-and-header">
 /* Минимальный визуальный зазор между уведомлениями и кнопкой профиля */
@@ -2714,124 +2615,17 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 </style>
 
 
-<style id="soneeplay-notification-avatar-micro-gap">
-/* Визуально придвигаем кнопку уведомлений к аватару, не сдвигая профиль */
-.top>.header-notifications{transform:translateX(15px)!important;z-index:2!important}
-.top>.header-notifications:hover{transform:translate(15px,-2px)!important}
-.top>.profile-entry{position:relative!important;z-index:1!important}
-@media(max-width:850px){
- .top>.header-notifications{transform:translateX(8px)!important}
- .top>.header-notifications:hover{transform:translate(8px,-2px)!important}
-}
-@media(max-width:420px){
- .top>.header-notifications{transform:translateX(6px)!important}
- .top>.header-notifications:hover{transform:translate(6px,-2px)!important}
-}
-</style>
 
 
-<style id="soneeplay-header-final-spacing">
-/* Максимально сближаем уведомления с профилем на всех размерах экрана */
-.top>.header-notifications{transform:translateX(25px)!important;z-index:3!important}
-.top>.header-notifications:hover{transform:translate(25px,-2px)!important}
-.top>.profile-entry{position:relative!important;z-index:2!important}
-/* На широких экранах делаем бренд заметно крупнее и визуально шире */
-@media(min-width:851px){
- .top>.logo{
-  font-size:28px!important;
-  font-weight:850!important;
-  letter-spacing:.15px!important;
-  transform:scaleX(1.12)!important;
-  transform-origin:left center!important;
-  margin-right:8px!important;
- }
-}
-@media(max-width:850px){
- .top>.header-notifications{transform:translateX(17px)!important}
- .top>.header-notifications:hover{transform:translate(17px,-2px)!important}
-}
-@media(max-width:420px){
- .top>.header-notifications{transform:translateX(14px)!important}
- .top>.header-notifications:hover{transform:translate(14px,-2px)!important}
-}
-</style>
-
-<style id="soneeplay-notification-profile-gap-unified">
-/* Сдвигаем кнопку уведомлений вплотную к профилю на ПК и телефонах */
-.top{column-gap:1px!important}
-.top>.header-notifications{
-  margin-left:auto!important;margin-right:0!important;
-  width:34px!important;height:34px!important;flex:0 0 34px!important;
-  transform:translateX(55px)!important;
-  position:relative!important;z-index:5!important;
-}
-.top>.header-notifications:hover{transform:translate(55px,-2px)!important}
-.top>.profile-entry{
-  margin:0!important;padding:0 8px 0 0!important;gap:4px!important;
-  transform:none!important;position:relative!important;z-index:2!important;
-  flex:0 0 auto!important;
-}
-.top>.profile-entry .header-avatar{margin-left:0!important}
-@media(max-width:850px){
-  .top .logo{margin-right:auto!important}
-  .top>.header-notifications{margin-left:0!important;transform:translateX(25px)!important}
-  .top>.header-notifications:hover{transform:translate(25px,-2px)!important}
-  .top>.profile-entry{margin:0!important;padding:0 8px 0 0!important;gap:0!important}
-}
-@media(max-width:600px){
-  .top{column-gap:1px!important}
-  .top>.header-notifications{width:32px!important;height:32px!important;flex-basis:32px!important}
-  .top>.profile-entry{padding:0!important}
-}
-
-/* Короткий слоган занимает свободное место рядом с названием сервиса */
-.header-anime-tagline{
-  display:inline-flex!important;align-items:center;flex:1 1 auto;min-width:0;
-  margin-left:16px;margin-right:16px;
-  color:#c4c9dc;font-size:20px;font-weight:850;
-  letter-spacing:2.4px;white-space:nowrap;text-align:left;
-  text-shadow:0 0 14px #b86fff33;
-}
-@media(max-width:850px){.header-anime-tagline{display:none!important}}
-</style>
-
-<style id="soneeplay-desktop-avatar-visibility">
-/* На ПК сдвигаем весь профиль левее, освобождая место для видимой аватарки */
-@media(min-width:851px){
-  .top>.profile-entry{
-    position:relative!important;
-    z-index:8!important;
-    transform:translateX(-30px)!important;
-    overflow:visible!important;
-  }
-  .top>.profile-entry .header-avatar{
-    position:relative!important;
-    left:0!important;
-    flex:0 0 32px!important;
-    width:32px!important;
-    min-width:32px!important;
-  }
-}
-</style>
 
 
-<style id="soneeplay-desktop-notification-left-of-avatar">
-/* На ПК уведомления стоят слева от аватарки; отменяем прежний сдвиг вправо */
-@media(min-width:851px){
-  .top>.header-notifications{
-    transform:none!important;
-    margin-right:8px!important;
-    position:relative!important;
-    z-index:4!important;
-  }
-  .top>.header-notifications:hover{transform:translateY(-2px)!important}
-  .top>.profile-entry{
-    transform:none!important;
-    position:relative!important;
-    z-index:5!important;
-  }
-}
-</style>
+
+
+
+
+
+
+
 
 <style id="soneeplay-desktop-extra-tagline">
 @media(min-width:851px){
@@ -2865,222 +2659,15 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 </style>
 
 
-<style id="soneeplay-mobile-header-alignment">
-/* Только телефоны: сохраняем ПК-шапку без изменений, выстраиваем подписи аккуратно */
-@media(max-width:600px){
-  .top{
-    height:auto!important;
-    min-height:0!important;
-    flex-wrap:wrap!important;
-    align-content:center!important;
-    row-gap:5px!important;
-    column-gap:8px!important;
-    padding:9px 14px 10px!important;
-  }
-  .top>.header-anime-copy{
-    order:10!important;
-    display:flex!important;
-    flex:0 0 100%!important;
-    width:100%!important;
-    min-width:0!important;
-    flex-direction:column!important;
-    align-items:center!important;
-    justify-content:center!important;
-    gap:5px!important;
-    padding:8px 4px 0!important;
-    margin:2px 0 0!important;
-    border-top:1px solid #a65bba33!important;
-    text-align:center!important;
-  }
-  .top>.header-anime-copy .header-anime-copy-top{
-    display:flex!important;
-    width:100%!important;
-    min-width:0!important;
-    flex-direction:column!important;
-    align-items:center!important;
-    justify-content:center!important;
-    gap:4px!important;
-  }
-  .top>.header-anime-copy .header-anime-tagline{
-    display:block!important;
-    width:100%!important;
-    flex:0 1 auto!important;
-    margin:0!important;
-    padding:0 2px!important;
-    color:#e9dff4!important;
-    font-size:clamp(11px,3.25vw,14px)!important;
-    font-weight:850!important;
-    line-height:1.3!important;
-    letter-spacing:.65px!important;
-    text-align:center!important;
-    white-space:normal!important;
-    overflow-wrap:anywhere!important;
-  }
-  .top>.header-anime-copy .header-anime-extra{
-    display:block!important;
-    width:100%!important;
-    flex:0 1 auto!important;
-    min-width:0!important;
-    margin:0!important;
-    padding:0 3px!important;
-    border:0!important;
-    color:#9da9c4!important;
-    font-size:clamp(8px,2.35vw,10px)!important;
-    font-weight:800!important;
-    line-height:1.35!important;
-    letter-spacing:.8px!important;
-    text-align:center!important;
-    white-space:normal!important;
-    overflow-wrap:anywhere!important;
-  }
-  .top>.header-anime-copy .header-anime-subline{
-    display:block!important;
-    width:100%!important;
-    margin:0!important;
-    padding:0 3px!important;
-    color:#8994b0!important;
-    font-size:clamp(8px,2.2vw,9px)!important;
-    font-weight:700!important;
-    line-height:1.4!important;
-    letter-spacing:.65px!important;
-    text-align:center!important;
-    white-space:normal!important;
-    overflow-wrap:anywhere!important;
-  }
-}
-</style>
 
 
-<style id="soneeplay-mobile-tagline-under-brand">
-/* На телефонах обе строки слогана выровнены строго по левому краю названия SoneePlay */
-@media(max-width:600px){
-  .top>.header-anime-copy{
-    order:10!important;
-    display:flex!important;
-    flex:0 0 calc(100% - 50px)!important;
-    width:calc(100% - 50px)!important;
-    min-width:0!important;
-    margin:0 0 0 50px!important;
-    padding:4px 0 0!important;
-    border:0!important;
-    align-items:flex-start!important;
-    justify-content:flex-start!important;
-    text-align:left!important;
-    gap:3px!important;
-  }
-  .top>.header-anime-copy .header-anime-copy-top{
-    width:100%!important;
-    align-items:flex-start!important;
-    text-align:left!important;
-    gap:2px!important;
-  }
-  .top>.header-anime-copy .header-anime-tagline,
-  .top>.header-anime-copy .header-anime-extra,
-  .top>.header-anime-copy .header-anime-subline{
-    width:100%!important;
-    margin:0!important;
-    padding:0!important;
-    text-align:left!important;
-  }
-  .top>.header-anime-copy .header-anime-tagline{
-    font-size:clamp(11px,3.25vw,14px)!important;
-    line-height:1.25!important;
-  }
-  .top>.header-anime-copy .header-anime-extra{
-    font-size:clamp(8px,2.35vw,10px)!important;
-    line-height:1.3!important;
-  }
-  .top>.header-anime-copy .header-anime-subline{
-    font-size:clamp(8px,2.2vw,9px)!important;
-    line-height:1.35!important;
-  }
-}
-</style>
 
 
-<style id="soneeplay-mobile-header-two-column-tagline">
-@media(max-width:600px){
-  .top>.header-anime-copy{
-    order:10!important;
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-    grid-template-rows:auto!important;
-    flex:0 0 calc(100% - 36px)!important;
-    width:calc(100% - 36px)!important;
-    min-width:0!important;
-    margin:0 0 0 36px!important;
-    padding:5px 0 0!important;
-    gap:3px 10px!important;
-    align-items:start!important;
-    justify-content:stretch!important;
-    border:0!important;
-    text-align:initial!important;
-  }
-  .top>.header-anime-copy .header-anime-copy-top{
-    grid-column:1!important;
-    grid-row:1!important;
-    display:flex!important;
-    flex-direction:column!important;
-    align-items:flex-start!important;
-    justify-content:flex-start!important;
-    width:100%!important;
-    min-width:0!important;
-    gap:3px!important;
-    text-align:left!important;
-  }
-  .top>.header-anime-copy .header-anime-tagline,
-  .top>.header-anime-copy .header-anime-extra{
-    display:block!important;
-    width:100%!important;
-    min-width:0!important;
-    margin:0!important;
-    padding:0!important;
-    text-align:left!important;
-    white-space:normal!important;
-    overflow-wrap:anywhere!important;
-  }
-  .top>.header-anime-copy .header-anime-tagline{
-    font-size:clamp(11px,3.2vw,14px)!important;
-    line-height:1.25!important;
-    letter-spacing:.65px!important;
-  }
-  .top>.header-anime-copy .header-anime-extra{
-    font-size:clamp(8px,2.35vw,10px)!important;
-    line-height:1.3!important;
-    letter-spacing:.7px!important;
-  }
-  .top>.header-anime-copy .header-anime-subline{
-    grid-column:2!important;
-    grid-row:1!important;
-    display:block!important;
-    align-self:start!important;
-    justify-self:stretch!important;
-    width:100%!important;
-    min-width:0!important;
-    margin:0!important;
-    padding:0!important;
-    color:#8994b0!important;
-    font-size:clamp(8px,2.2vw,9px)!important;
-    line-height:1.4!important;
-    letter-spacing:.55px!important;
-    text-align:right!important;
-    white-space:normal!important;
-    overflow-wrap:anywhere!important;
-  }
-}
-</style>
 
-<style id="soneeplay-mobile-header-anchored-columns">
-@media (max-width:850px){
-  .top{display:flex!important;flex-wrap:wrap!important;align-items:center!important;column-gap:8px!important;row-gap:0!important;height:auto!important;min-height:0!important;padding:9px 14px 10px!important}
-  .top>.header-anime-copy{order:10!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:start!important;flex:0 0 100%!important;width:100%!important;min-width:0!important;margin:0!important;padding:9px 0 0!important;gap:0 12px!important;border:0!important}
-  .top>.header-anime-copy .header-anime-copy-top{grid-column:1!important;grid-row:1!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;width:100%!important;min-width:0!important;gap:3px!important;text-align:left!important}
-  .top>.header-anime-copy .header-anime-tagline,.top>.header-anime-copy .header-anime-extra{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;text-align:left!important;white-space:normal!important;overflow-wrap:anywhere!important}
-  .top>.header-anime-copy .header-anime-tagline{font-size:clamp(11px,3.2vw,14px)!important;line-height:1.25!important;letter-spacing:.65px!important}
-  .top>.header-anime-copy .header-anime-extra{font-size:clamp(8px,2.35vw,10px)!important;line-height:1.3!important;letter-spacing:.7px!important}
-  .top>.header-anime-copy .header-anime-subline{grid-column:2!important;grid-row:1!important;display:block!important;align-self:start!important;justify-self:stretch!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;color:#8994b0!important;font-size:clamp(8px,2.2vw,9px)!important;line-height:1.4!important;letter-spacing:.55px!important;text-align:right!important;white-space:normal!important;overflow-wrap:anywhere!important}
-}
-</style>
+
+
+
+
 <style id="soneeplay-cinematic-anime-details">
 .anime-modal{background:rgba(2,5,12,.88);backdrop-filter:blur(14px)}
 .anime-detail{width:min(1040px,100%);padding:0;overflow:hidden;background:#0a101b;border:1px solid #345064;border-radius:24px;box-shadow:0 30px 100px #000d}
@@ -3121,20 +2708,7 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 .hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hub-card{min-width:0;padding:20px;border:1px solid #273e53;border-radius:17px;background:linear-gradient(145deg,#142131,#0e1723);box-shadow:0 12px 28px #0003}.hub-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#b7ff3519;color:#caff65;font-size:20px}.hub-card h3{font:650 17px var(--font-display,'Unbounded',sans-serif);margin:13px 0 7px}.hub-card p{color:#9eafc2;font-size:12px;line-height:1.6;margin:0 0 14px}.hub-inline{display:flex;gap:8px;flex-wrap:wrap}.hub-inline input{flex:1;min-width:120px;background:#09131f;color:#fff;border:1px solid #34495d;border-radius:10px;padding:10px}.hub-inline button{font-size:11px;padding:10px 13px}.hub-room-result,.hub-list,.achievement-line{margin-top:12px;padding:11px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff0e;color:#9eafc2;font-size:11px;line-height:1.5;overflow-wrap:anywhere}.hub-note{display:block;color:#758ba0;font-size:10px;line-height:1.5;margin-top:12px}.achievement-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.achievement-stats div{padding:12px 8px;text-align:center;border-radius:11px;background:#ffffff08}.achievement-stats b{display:block;color:#caff65;font:700 22px var(--font-display,'Unbounded',sans-serif)}.achievement-stats span{display:block;color:#8fa4b7;font-size:9px;margin-top:4px}.update-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff10;font-size:11px}.update-row span{color:#9bb2c5;text-align:right}.sonee-skip-controls{justify-content:flex-start;flex-wrap:wrap}.sonee-skip-controls button{border:1px solid #b7ff3555;background:#b7ff3517;color:#eaffbd;border-radius:9px;padding:9px 12px}.sonee-skip-controls button:active{transform:scale(.97)}#skipStatus{font-size:10px}
 @media(max-width:650px){.hub-grid{grid-template-columns:1fr}.hub-hero{padding:21px 17px}.hub-orbit{right:12px;font-size:70px}.hub-inline button{flex:1}.sonee-hub{border-radius:17px}.hub-card{padding:16px}}
 </style>
-<style id="soneeplay-mobile-header-hard-override">
-/* Android/mobile browsers, including desktop-site viewport mode. */
-@media (max-width:600px), (pointer:coarse) and (hover:none) and (max-width:1400px){
-  .top>.logo{
-    width:148px!important;min-width:148px!important;max-width:148px!important;
-    font-size:32px!important;line-height:1!important;letter-spacing:.2px!important;
-  }
-  .top>.header-notifications{
-    position:relative!important;left:90px!important;right:auto!important;
-    transform:none!important;z-index:20!important;
-  }
-  .top>.header-notifications:hover{transform:translateY(-2px)!important}
-}
-</style>
+
 <script id="soneeplay-feature-suite-runtime">
 (()=> {
  const $=id=>document.getElementById(id);
@@ -3464,8 +3038,7 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
   .welcome-card{width:min(520px,calc(100vw - 32px))!important;max-width:100%!important;padding:22px 18px!important}
   .welcome-actions{grid-template-columns:1fr!important}
   .welcome-art{height:135px!important}
-  .top{height:auto!important;min-height:66px!important;flex-wrap:wrap!important;gap:9px!important;padding:10px 13px!important}
-  .top nav{display:none!important}
+
   .top .search-wrap{order:5!important;flex:1 1 100%!important;width:100%!important;max-width:none!important;margin:8px 0 0!important}
   .wrap{width:100%!important;max-width:100%!important;padding:16px 12px 48px!important}
   .hero{grid-template-columns:1fr!important;min-height:0!important;padding:20px 17px!important;gap:14px!important}
@@ -3483,320 +3056,18 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 }
 </style>
 
-<style id="soneeplay-fixed-header-grid">
-/* Чистая геометрия шапки: бренд крупнее, подписи читаемые, уведомления рядом с профилем. */
-.top{
-  display:grid!important;
-  grid-template-columns:30px 132px minmax(220px,1fr) auto 106px 158px!important;
-  align-items:center!important;
-  column-gap:clamp(8px,1vw,14px)!important;
-  height:76px!important;min-height:76px!important;flex-wrap:unset!important;
-}
-.top>.menu-toggle{grid-column:1;grid-row:1;width:30px!important;min-width:30px!important;height:30px!important;margin:0!important}
-.top>.logo{
-  grid-column:2;grid-row:1;width:132px!important;min-width:132px!important;max-width:132px!important;
-  height:42px!important;display:inline-flex!important;align-items:center!important;
-  font-size:29px!important;font-weight:900!important;letter-spacing:.1px!important;line-height:1!important;
-  white-space:nowrap!important;transform:none!important;margin:0!important;
-}
-.top>.header-anime-copy{
-  grid-column:3;grid-row:1;display:flex!important;flex-direction:column!important;
-  justify-content:center!important;align-self:stretch!important;gap:5px!important;
-  min-width:0!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;
-}
-.top>.header-anime-copy .header-anime-copy-top{display:flex!important;align-items:center!important;gap:16px!important;min-width:0!important}
-.top>.header-anime-copy .header-anime-tagline{
-  display:inline-flex!important;flex:0 0 auto!important;margin:0!important;
-  color:#f1eaff!important;font-size:21px!important;font-weight:900!important;
-  line-height:1.15!important;letter-spacing:1.35px!important;white-space:nowrap!important;
-  text-shadow:0 0 15px #d36bff33!important;
-}
-.top>.header-anime-copy .header-anime-extra{
-  display:inline-flex!important;align-items:center!important;flex:1 1 auto!important;min-width:0!important;
-  margin:0!important;padding-left:15px!important;border-left:1px solid #8c62b966!important;
-  color:#aab8d0!important;font-size:12px!important;font-weight:800!important;
-  line-height:1.25!important;letter-spacing:1.45px!important;white-space:nowrap!important;
-}
-.top>.header-anime-copy .header-anime-subline{
-  display:block!important;margin:0!important;padding:0 0 0 1px!important;
-  color:#8795b2!important;font-size:10px!important;font-weight:750!important;
-  line-height:1.25!important;letter-spacing:1.65px!important;white-space:nowrap!important;
-}
-.top>nav{grid-column:4;grid-row:1;display:flex!important;align-items:center!important;min-width:0!important;margin:0!important;gap:clamp(0px,.35vw,5px)!important}
-.top>nav a{padding:0 clamp(5px,.65vw,9px)!important;white-space:nowrap!important;font-size:12px!important}
-.top>.header-notifications{
-  grid-column:5;grid-row:1;justify-self:end!important;align-self:center!important;
-  width:36px!important;min-width:36px!important;height:36px!important;flex:0 0 36px!important;
-  margin:0!important;transform:none!important;z-index:5!important;
-}
-.top>.header-notifications:hover{transform:translateY(-2px)!important}
-.top>.profile-entry{
-  grid-column:6;grid-row:1;display:flex!important;align-items:center!important;justify-content:flex-start!important;
-  box-sizing:border-box!important;width:158px!important;min-width:158px!important;max-width:158px!important;
-  height:44px!important;min-height:44px!important;flex:none!important;gap:8px!important;
-  margin:0!important;padding:4px 9px 4px 5px!important;overflow:hidden!important;transform:none!important;border-radius:24px!important;
-}
-.top>.profile-entry .header-avatar{display:block!important;flex:0 0 34px!important;width:34px!important;min-width:34px!important;height:34px!important}
-.top>.profile-entry .header-nickname{
-  display:block!important;visibility:visible!important;opacity:1!important;flex:1 1 auto!important;
-  min-width:0!important;max-width:none!important;overflow:hidden!important;text-overflow:ellipsis!important;
-  white-space:nowrap!important;font-size:12px!important;font-weight:800!important;
-}
-@media(max-width:1100px){
-  .top{
-    grid-template-columns:28px 112px minmax(0,1fr) 48px 136px!important;
-    grid-template-rows:42px auto!important;column-gap:9px!important;row-gap:2px!important;
-    height:auto!important;min-height:76px!important;padding:9px 14px 10px!important;
-  }
-  .top>.menu-toggle{grid-column:1;grid-row:1;width:28px!important;min-width:28px!important}
-  .top>.logo{grid-column:2;grid-row:1;width:112px!important;min-width:112px!important;max-width:112px!important;font-size:25px!important}
-  .top>.header-anime-copy{
-    grid-column:1/-1!important;grid-row:2!important;display:flex!important;
-    width:100%!important;min-width:0!important;margin:3px 0 0!important;padding:6px 2px 0!important;
-    align-items:center!important;text-align:center!important;border-top:1px solid #a65bba33!important;
-  }
-  .top>.header-anime-copy .header-anime-copy-top{justify-content:center!important;flex-wrap:wrap!important;gap:5px 12px!important}
-  .top>.header-anime-copy .header-anime-tagline{font-size:16px!important;letter-spacing:1px!important}
-  .top>.header-anime-copy .header-anime-extra{font-size:9px!important;letter-spacing:1px!important;padding-left:9px!important}
-  .top>.header-anime-copy .header-anime-subline{font-size:9px!important;letter-spacing:1.1px!important;white-space:normal!important;text-align:center!important}
-  .top>nav{display:none!important}
-  .top>.header-notifications{grid-column:4;grid-row:1;justify-self:end!important;width:36px!important;height:36px!important}
-  .top>.profile-entry{grid-column:5;grid-row:1;width:136px!important;min-width:136px!important;max-width:136px!important;height:42px!important;min-height:42px!important;padding:3px 7px 3px 4px!important;gap:6px!important}
-  .top>.profile-entry .header-avatar{width:32px!important;min-width:32px!important;height:32px!important;flex-basis:32px!important}
-  .top>.profile-entry .header-nickname{font-size:11px!important}
-}
-@media(max-width:600px){
-  .top{grid-template-columns:28px 132px minmax(0,1fr) 40px 124px!important;column-gap:6px!important;padding:9px 11px 10px!important}
-  .top>.logo{width:132px!important;min-width:132px!important;max-width:132px!important;font-size:29px!important}
-  .top>.header-notifications{width:34px!important;min-width:34px!important;height:34px!important;transform:none!important}
-  .top>.header-notifications:hover{transform:none!important}
-  .top>.profile-entry{width:124px!important;min-width:124px!important;max-width:124px!important}
-  .top>.header-anime-copy{padding-top:5px!important}
-  .top>.header-anime-copy .header-anime-copy-top{align-items:flex-start!important;flex-direction:column!important;gap:2px!important}
-  .top>.header-anime-copy .header-anime-tagline{font-size:15px!important;letter-spacing:.8px!important}
-  .top>.header-anime-copy .header-anime-extra{border:0!important;padding:0!important;font-size:9px!important}
-  .top>.header-anime-copy .header-anime-subline{font-size:8px!important;letter-spacing:.7px!important;text-align:left!important}
-}
-@media(max-width:390px){
-  .top{grid-template-columns:26px 132px minmax(0,1fr) 34px 112px!important;column-gap:4px!important;padding-left:9px!important;padding-right:9px!important}
-  .top>.menu-toggle{width:26px!important;min-width:26px!important}
-  .top>.logo{width:132px!important;min-width:132px!important;max-width:132px!important;font-size:27px!important}
-  .top>.header-notifications{width:30px!important;min-width:30px!important;height:30px!important;transform:none!important}
-  .top>.header-notifications:hover{transform:none!important}
-  .top>.profile-entry{width:112px!important;min-width:112px!important;max-width:112px!important}
-  .top>.profile-entry .header-nickname{font-size:10px!important}
-}
-</style>
-
-<style id="soneeplay-mobile-header-final-override">
-/* Final mobile-only override: placed after every earlier header rule. */
-@media (max-width:600px), (pointer:coarse) and (hover:none) and (max-width:1400px){
-  .top>.logo{width:148px!important;min-width:148px!important;max-width:148px!important;font-size:32px!important;line-height:1!important;letter-spacing:.2px!important}
-  .top>.header-notifications{position:relative!important;left:0!important;right:auto!important;transform:none!important;z-index:30!important}
-  .top>.header-notifications:hover{transform:translateY(-2px)!important}
-}
-
-/* Compact parallel header copy: two side-by-side text blocks, no added header height. */
-.top{
-  position:sticky!important;top:0!important;z-index:50!important;
-  transform:none!important;transition:none!important;animation:none!important;
-}
-@media(max-width:850px){
-  .top{position:sticky!important;top:0!important}
-  .top>.header-anime-copy{
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-    grid-template-rows:auto auto!important;align-items:center!important;
-    column-gap:12px!important;row-gap:1px!important;
-  }
-  .top>.header-anime-copy .header-anime-copy-top{grid-column:1!important;grid-row:1!important;min-width:0!important}
-  .top>.header-anime-copy .header-anime-subline{
-    grid-column:1!important;grid-row:2!important;min-width:0!important;
-    font-size:7px!important;line-height:1.15!important;
-    letter-spacing:.25px!important;text-align:left!important;
-    white-space:normal!important;overflow-wrap:anywhere!important;
-  }
-  .top>.header-anime-copy .header-anime-welcome{
-    grid-column:2!important;grid-row:1/3!important;display:block!important;
-    align-self:center!important;justify-self:stretch!important;width:100%!important;
-    min-width:0!important;max-width:none!important;
-    margin:0!important;padding:0!important;color:#8795b2!important;
-    font-family:Manrope,system-ui,sans-serif!important;
-    font-size:7px!important;font-weight:750!important;
-    line-height:1.2!important;letter-spacing:.2px!important;
-    text-align:right!important;white-space:normal!important;overflow-wrap:anywhere!important;
-  }
-}
-
-@media (max-width:850px){
-  .top>.header-anime-copy{
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-    grid-template-rows:auto!important;
-    column-gap:12px!important;row-gap:0!important;
-    align-items:center!important;
-  }
-  .top>.header-anime-copy>.header-anime-copy-top{
-    grid-column:1!important;grid-row:1!important;
-    min-width:0!important;max-width:100%!important;
-  }
-  .top>.header-anime-copy>.header-anime-subline{
-    grid-column:1!important;grid-row:2!important;
-    min-width:0!important;max-width:100%!important;
-    font-size:7px!important;line-height:1.1!important;
-    letter-spacing:.2px!important;white-space:normal!important;
-    overflow-wrap:anywhere!important;
-  }
-  .top>.header-anime-copy>.header-anime-welcome{
-    grid-column:2!important;grid-row:1/3!important;
-    display:block!important;width:100%!important;max-width:none!important;
-    min-width:0!important;justify-self:stretch!important;align-self:center!important;
-    margin:0!important;padding:0!important;
-    font-size:6px!important;line-height:1.2!important;
-    letter-spacing:.15px!important;text-align:right!important;
-    white-space:normal!important;overflow-wrap:anywhere!important;
-  }
-}
-
-/* Desktop header: brand copy fills the full lane up to notifications. */
-@media (min-width:1101px){
-  /* Main navigation is also available in the hamburger menu; give this lane to the brand copy. */
-  .top>nav{display:none!important}
-  .top>.header-anime-copy{grid-column:3/5!important}
-}
-@media (min-width:851px){
-  .top>.header-anime-copy{
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-    grid-template-rows:auto auto auto!important;
-    align-content:center!important;align-items:center!important;
-    column-gap:clamp(16px,2vw,28px)!important;row-gap:3px!important;
-    height:76px!important;min-height:0!important;max-height:76px!important;
-    min-width:0!important;margin:0!important;padding:0!important;overflow:hidden!important;
-  }
-  .top>.header-anime-copy>.header-anime-copy-top{
-    grid-column:1!important;grid-row:1/3!important;
-    display:flex!important;flex-direction:column!important;
-    align-items:flex-start!important;justify-content:center!important;
-    gap:4px!important;min-width:0!important;max-width:100%!important;
-  }
-  .top>.header-anime-copy .header-anime-tagline{
-    display:block!important;margin:0!important;
-    font-size:23px!important;line-height:1.08!important;
-    letter-spacing:.8px!important;white-space:nowrap!important;
-  }
-  .top>.header-anime-copy .header-anime-extra{
-    display:block!important;margin:0!important;padding:0!important;border:0!important;
-    font-size:12px!important;line-height:1.2!important;
-    letter-spacing:.8px!important;white-space:nowrap!important;
-  }
-  .top>.header-anime-copy>.header-anime-subline{
-    grid-column:1!important;grid-row:3!important;
-    display:block!important;align-self:start!important;justify-self:start!important;
-    margin:0!important;padding:0!important;max-width:100%!important;
-    font-size:10px!important;line-height:1.2!important;
-    letter-spacing:.55px!important;text-align:left!important;
-    white-space:normal!important;overflow-wrap:anywhere!important;
-  }
-  .top>.header-anime-copy>.header-anime-welcome{
-    grid-column:2!important;grid-row:1/4!important;
-    display:block!important;align-self:center!important;justify-self:stretch!important;
-    width:100%!important;min-width:0!important;max-width:none!important;
-    max-height:100%!important;margin:0!important;padding:0!important;
-    transform:none!important;font-size:10.5px!important;line-height:1.3!important;
-    letter-spacing:.25px!important;text-align:left!important;
-    white-space:normal!important;overflow-wrap:anywhere!important;
-  }
-}
-</style>
-
-<style id="soneeplay-desktop-header-copy-final-v3">
-/* Desktop: two text groups share one horizontal line; header dimensions stay fixed. */
-@media (min-width:1101px){
-  .top{
-    display:grid!important;
-    grid-template-columns:30px 132px minmax(0,1fr) 42px 158px!important;
-    grid-template-rows:76px!important;
-    align-items:center!important;column-gap:12px!important;
-    height:76px!important;min-height:76px!important;
-    padding:0 18px!important;overflow:visible!important;
-  }
-  .top>.menu-toggle{grid-column:1!important;grid-row:1!important}
-  .top>.logo{grid-column:2!important;grid-row:1!important}
-  .top>nav{display:none!important}
-  .top>.header-anime-copy{
-    grid-column:3!important;grid-row:1!important;
-    display:grid!important;
-    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
-    grid-template-rows:1fr!important;
-    align-content:center!important;align-items:center!important;
-    column-gap:clamp(18px,2vw,28px)!important;row-gap:0!important;
-    width:100%!important;min-width:0!important;max-width:none!important;
-    height:68px!important;min-height:68px!important;max-height:68px!important;
-    margin:0!important;padding:0 4px!important;
-    overflow:hidden!important;position:relative!important;z-index:60!important;
-    transform:none!important;align-self:center!important;
-  }
-  .top>.header-anime-copy>.header-anime-copy-top{
-    grid-column:1!important;grid-row:1!important;
-    display:flex!important;flex-direction:column!important;
-    align-items:flex-start!important;justify-content:center!important;
-    gap:5px!important;width:100%!important;min-width:0!important;
-  }
-  .top>.header-anime-copy .header-anime-tagline{
-    display:block!important;width:100%!important;margin:0!important;padding:0!important;
-    color:#f1eaff!important;font-size:24px!important;font-weight:900!important;
-    line-height:1.12!important;letter-spacing:1px!important;
-    text-align:left!important;white-space:nowrap!important;
-  }
-  .top>.header-anime-copy .header-anime-extra{
-    display:block!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;
-    color:#aab8d0!important;font-size:14px!important;font-weight:800!important;
-    line-height:1.2!important;letter-spacing:.8px!important;
-    text-align:left!important;white-space:nowrap!important;
-  }
-  .top>.header-anime-copy>.header-anime-subline{display:none!important}
-  .top>.header-anime-copy>.header-anime-welcome{
-    grid-column:2!important;grid-row:1!important;
-    display:block!important;align-self:center!important;justify-self:stretch!important;
-    width:100%!important;min-width:0!important;max-width:none!important;
-    max-height:100%!important;margin:0!important;padding:0!important;
-    color:#c5cce0!important;font-size:13px!important;font-weight:750!important;
-    line-height:1.35!important;letter-spacing:.3px!important;
-    text-align:left!important;white-space:normal!important;overflow-wrap:anywhere!important;
-  }
-  .top>.header-notifications{grid-column:4!important;grid-row:1!important;justify-self:center!important;z-index:70!important;margin:0!important;transform:none!important}
-  .top>.header-notifications:hover{transform:translateY(-2px)!important}
-  .top>.profile-entry{grid-column:5!important;grid-row:1!important;z-index:70!important;transform:none!important}
-}
-</style>
-
-<style id="soneeplay-desktop-header-copy-equal-size">
-/* Keep both desktop copy groups the same readable size without changing header geometry. */
-@media (min-width:1101px){
-  .top>.header-anime-copy .header-anime-tagline,
-  .top>.header-anime-copy .header-anime-extra,
-  .top>.header-anime-copy>.header-anime-welcome{
-    font-size:13px!important;
-  }
-}
-</style>
-
-<style id="soneeplay-desktop-header-copy-vertical-align">
-/* Lift both copy groups to the same visual centerline as the brand, bell and profile. */
-@media (min-width:1101px){
-  .top>.header-anime-copy{
-    transform:translateY(-8px)!important;
-  }
-}
-</style>
 
 
-<style id="soneeplay-left-copy-position-all-devices">
-/* Apply the same left-copy offset on phones and desktop; leave the right copy and header geometry untouched. */
-.top>.header-anime-copy>.header-anime-copy-top{
-  transform:translate(55px,-13px)!important;
-}
-</style>\n\n
+
+
+
+
+
+
+
+
+
+\n\n
 <style id="soneeplay-header-copy-polish">
 /* Refined header copy: balanced spacing, restrained accent colors, no header resizing. */
 .top>.header-anime-copy>.header-anime-copy-top{
@@ -4301,4 +3572,28 @@ html[data-theme="light"] body .sonee-weather-layer .sonee-falling-snow{
  html body header.top>.profile-entry .header-avatar{width:29px!important;min-width:29px!important;height:29px!important;flex-basis:29px!important}
  html body header.top>.profile-entry .header-nickname{font-size:10px!important}
 }
+</style>
+
+<style id="soneeplay-notification-actions-preserved">
+.notifications-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px}
+.notification-dismiss{display:grid;place-items:center;font-size:17px;background:#291b27;border-color:#754052;color:#ff9bb7}
+.notification-dismiss:hover{background:#542438;border-color:#ff668f;color:#fff}
+.notifications-actions .danger{border-color:#a44b63;color:#ff9bb7}
+.notifications-actions .danger:hover{background:#542438;border-color:#ff668f;color:#fff}
+@media(max-width:600px){.notifications-actions{width:100%;justify-content:flex-start}.notifications-actions .chip{font-size:11px;padding:8px 10px}}
+</style>
+<style id="soneeplay-header-stable-final">
+/* One source of truth for mobile/touch header geometry. Bell button is exactly 1px from profile. */
+@media (max-width:850px), (pointer:coarse) and (hover:none) and (max-width:1400px){
+ html body header.top{display:grid!important;grid-template-columns:28px minmax(0,1fr) 34px minmax(90px,124px)!important;grid-template-rows:44px auto!important;column-gap:1px!important;row-gap:4px!important;width:100%!important;height:auto!important;min-height:0!important;padding:8px 10px 9px!important;align-items:center!important;align-content:start!important;justify-content:stretch!important;overflow:hidden!important;transform:none!important;transition:none!important;animation:none!important}
+ html body header.top>.menu-toggle{grid-column:1!important;grid-row:1!important;width:28px!important;min-width:28px!important;margin:0!important;justify-self:start!important;transform:none!important}
+ html body header.top>.logo{grid-column:2!important;grid-row:1!important;width:auto!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important;justify-self:start!important;transform:rotate(-2.2deg)!important}
+ html body header.top>.header-notifications{grid-column:3!important;grid-row:1!important;position:relative!important;left:auto!important;right:auto!important;justify-self:end!important;width:34px!important;min-width:34px!important;height:34px!important;flex:0 0 34px!important;margin:0!important;padding:0!important;transform:none!important;z-index:3!important}
+ html body header.top>.header-notifications:hover{transform:none!important}
+ html body header.top>.header-notifications svg{width:20px!important;height:20px!important}
+ html body header.top>.profile-entry{grid-column:4!important;grid-row:1!important;justify-self:start!important;width:100%!important;min-width:0!important;max-width:124px!important;margin:0!important;transform:none!important;gap:6px!important}
+ html body header.top>.header-anime-copy{grid-column:2/5!important;grid-row:2!important;width:100%!important;min-width:0!important;margin:0!important;padding:3px 0 0!important;transform:none!important}
+ html body header.top>nav{display:none!important}
+}
+@media screen and (max-width:370px){html body header.top{grid-template-columns:26px minmax(0,1fr) 34px minmax(90px,112px)!important;padding-left:8px!important;padding-right:8px!important}html body header.top>.profile-entry{max-width:112px!important}}
 </style>
