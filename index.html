@@ -1420,15 +1420,21 @@ function updateAuthUI(session,eventType='INITIAL_SESSION'){
 function initSupabase(){
  if(!window.supabase?.createClient){setAuthMessage('Не загрузилась библиотека Supabase. Проверь интернет или открой сайт через хостинг, затем обнови страницу.','error');return;}
  try {
+  // Keep Supabase's default PKCE OAuth flow. Forcing "implicit" here breaks
+  // the authorization-code callback returned by Google and leaves the user signed out.
   supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
-   auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storage:window.localStorage}
+   auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}
   });
-  // Subscribe before reading storage so a late getSession() response cannot overwrite
-  // a newer OAuth callback event and send the user back to the Google sign-in screen.
+  // Never call profile/cloud Supabase work directly inside onAuthStateChange:
+  // Supabase holds an auth lock while invoking this callback. Defer UI work until
+  // the callback has returned, otherwise getSession()/cloud sync can deadlock.
   let authEventVersion=0;
   supabaseClient.auth.onAuthStateChange((event,session)=>{
    authEventVersion++;
-   updateAuthUI(session,event);
+   const eventVersion=authEventVersion;
+   setTimeout(()=>{
+    if(eventVersion===authEventVersion)updateAuthUI(session,event);
+   },0);
   });
   const versionAtRead=authEventVersion;
   supabaseClient.auth.getSession().then(({data,error})=>{
