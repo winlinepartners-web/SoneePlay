@@ -978,7 +978,7 @@ html[data-theme="light"] body .catalog-page .catalog-toolbar>.catalog-emoji-clou
  <div class="catalog-intro"><div class="sonee-emoji-atmosphere" aria-hidden="true"><span>🌸</span><span>⚔️</span><span>✨</span><span>🌙</span><span>🦊</span><span>💫</span><span>🐉</span><span>💜</span><span>🎴</span><span>🌌</span><span>⭐</span><span>🪽</span><span>💥</span><span>🌺</span><span>🌀</span><span>🗡️</span><span>🎭</span><span>☄️</span></div><div><span class="catalog-eyebrow">SONEEPLAY / ANIME DATABASE</span><h2>Твоя следующая история начинается здесь</h2><p>Ищи любимые тайтлы, открывай новые миры и собирай личную коллекцию.</p></div></div>
  <div class="catalog-toolbar"><div class="catalog-emoji-cloud" aria-hidden="true"><span>🌸</span><span>🔥</span><span>⚔️</span><span>🌙</span><span>✨</span><span>🦊</span><span>💫</span><span>🐉</span><span>💜</span><span>🎴</span><span>🌌</span><span>⭐</span><span>🪽</span><span>💥</span><span>🌺</span><span>🌀</span><span>🗡️</span><span>🎭</span><span>☄️</span><span>💠</span><span>🐺</span><span>🌠</span><span>🪷</span><span>⚡</span></div><div class="catalog-search-label">ПОИСК ПО КАТАЛОГУ</div><div class="search-wrap catalog-search-wrap"><input class="search" id="search" placeholder="Поиск аниме…" autocomplete="off" aria-label="Поиск аниме"><button class="search-btn" id="searchBtn" type="button" aria-label="Найти аниме"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><div class="search-results" id="searchResults" hidden></div></div></div>
  <div class="catalog-filter-head"><div class="sonee-emoji-atmosphere" aria-hidden="true"><span>🌸</span><span>⚔️</span><span>✨</span><span>🌙</span><span>🦊</span><span>💫</span><span>🐉</span><span>💜</span><span>🎴</span><span>🌌</span><span>⭐</span><span>🪽</span><span>💥</span><span>🌺</span><span>🌀</span><span>🗡️</span><span>🎭</span><span>☄️</span></div><div><b>Исследуй каталог</b><span class="muted" id="count">Загружаем аниме…</span></div><span class="catalog-filter-hint">ФИЛЬТРЫ ПО ЖАНРУ</span></div>
- <div class="chips catalog-chips" id="genreFilters"><button class="chip active" type="button" data-filter="Все">Все тайтлы</button></div>
+ <div class="genre-scroll-shell" id="genreScrollShell"><div class="chips catalog-chips" id="genreFilters"><button class="chip active" type="button" data-filter="Все">Все тайтлы</button></div><div class="genre-scrollbar" id="genreScrollbar" aria-label="Прокрутка списка жанров"><div class="genre-scrollbar-thumb" id="genreScrollbarThumb"></div></div></div>
  <div class="grid" id="grid"></div><div class="empty" id="empty">Ничего не найдено. Попробуй другое название или жанр.</div>
 </section>
 
@@ -1084,6 +1084,44 @@ function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','
 
 async function renderWelcomeWall(){const wall=document.getElementById("welcomeWall");if(!wall)return;const seen=new Set();const posters=[];const addRows=rows=>{(rows||[]).forEach(x=>{const p=x.image?.original?("https://shikimori.io"+x.image.original):(x.image?.preview?("https://shikimori.io"+x.image.preview):"");if(p&&!seen.has(p)){seen.add(p);posters.push(p);}});};addRows(titles.map(x=>({image:{original:x.attributes?.posterImage?.large?.replace("https://shikimori.io",""),preview:x.attributes?.posterImage?.medium?.replace("https://shikimori.io","")}})));wall.innerHTML=posters.map((src,i)=>`<img src="${escapeHtml(src)}" alt="" loading="lazy">`).join("");for(let page=2;page<=20&&posters.length<1000;page++){try{await new Promise(resolve=>setTimeout(resolve,350));const res=await apiFetch(`https://shikimori.io/api/animes?limit=50&page=${page}&order=popularity`,{headers:{Accept:"application/json"}});if(!res.ok)break;const rows=await res.json();if(!rows.length)break;const before=posters.length;addRows(rows);if(posters.length>before){wall.insertAdjacentHTML("beforeend",posters.slice(before).map(src=>`<img src="${escapeHtml(src)}" alt="" loading="lazy">`).join(""));}}catch(e){break;}}wall.dataset.posterCount=String(posters.length);}
 function normalizeGenre(value=''){return String(value).normalize('NFKC').toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[\s-]+/g,' ').trim();}
+function syncGenreScrollbar(){
+ const box=document.getElementById('genreFilters'),track=document.getElementById('genreScrollbar'),thumb=document.getElementById('genreScrollbarThumb');
+ if(!box||!track||!thumb)return;
+ const max=box.scrollHeight-box.clientHeight,trackHeight=track.clientHeight;
+ if(max<=1||trackHeight<=0){track.hidden=true;return;}
+ track.hidden=false;
+ const thumbHeight=Math.max(34,trackHeight*box.clientHeight/box.scrollHeight);
+ const travel=Math.max(0,trackHeight-thumbHeight);
+ thumb.style.height=thumbHeight+'px';
+ thumb.style.transform='translateY('+((box.scrollTop/max)*travel)+'px)';
+}
+(function initGenreScrollbar(){
+ const box=document.getElementById('genreFilters'),track=document.getElementById('genreScrollbar'),thumb=document.getElementById('genreScrollbarThumb');
+ if(!box||!track||!thumb||track.dataset.ready)return;
+ track.dataset.ready='1';
+ let dragging=false,startY=0,startTop=0;
+ const getMetrics=()=>{const max=box.scrollHeight-box.clientHeight,th=track.clientHeight,hh=thumb.offsetHeight;return{max,travel:Math.max(0,th-hh),hh};};
+ const update=()=>syncGenreScrollbar();
+ box.addEventListener('scroll',update,{passive:true});
+ track.addEventListener('pointerdown',e=>{
+  if(track.hidden)return;
+  const m=getMetrics(),rect=track.getBoundingClientRect();
+  if(e.target===thumb){dragging=true;startY=e.clientY;startTop=(box.scrollTop/m.max||0)*m.travel;}
+  else{const pos=Math.max(0,Math.min(m.travel,e.clientY-rect.top-m.hh/2));box.scrollTop=m.travel?pos/m.travel*m.max:0;dragging=true;startY=e.clientY;startTop=pos;}
+  track.setPointerCapture?.(e.pointerId);e.preventDefault();update();
+ });
+ track.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  const m=getMetrics();if(m.max<=0||m.travel<=0)return;
+  const pos=Math.max(0,Math.min(m.travel,startTop+e.clientY-startY));
+  box.scrollTop=pos/m.travel*m.max;
+ });
+ const stop=()=>{dragging=false;};
+ track.addEventListener('pointerup',stop);track.addEventListener('pointercancel',stop);track.addEventListener('lostpointercapture',stop);
+ if('ResizeObserver'in window){const ro=new ResizeObserver(update);ro.observe(box);ro.observe(track);}
+ window.addEventListener('resize',update,{passive:true});
+ requestAnimationFrame(update);
+})();
 function renderGenreFilters(){
  const holder=document.getElementById('genreFilters');if(!holder)return;
  const counts=new Map();
@@ -1091,6 +1129,7 @@ function renderGenreFilters(){
  const all=genreCatalog.length?genreCatalog:[...counts.keys()].map((name,i)=>({id:'',name}));
  holder.innerHTML='<button class="chip '+(filter==='Все'?'active':'')+'" type="button" data-filter="Все">Все тайтлы</button>'+
  all.map(g=>'<button class="chip '+(normalizeGenre(filter)===normalizeGenre(g.name)?'active':'')+'" type="button" data-filter="'+escapeHtml(g.name)+'" data-genre-id="'+escapeHtml(String(g.id||''))+'">'+escapeHtml(g.name)+(counts.has(normalizeGenre(g.name))?' <span class="genre-count">'+counts.get(normalizeGenre(g.name))+'</span>':'')+'</button>').join('');
+ syncGenreScrollbar();
 }
 async function loadGenreCatalog(){
  try{
@@ -3482,6 +3521,21 @@ header.top>.sonee-emoji-atmosphere span{font-size:clamp(20px,2.1vw,29px);opacity
 .catalog-chips>.chip{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.sonee-emoji-atmosphere span{filter:blur(4px)}}
 
+
+/* Genre list: real vertical scrolling plus a draggable custom scrollbar on desktop and touch screens. */
+.genre-scroll-shell{position:relative!important;display:block!important;padding-right:22px!important;margin:0 0 20px!important;min-width:0!important}
+.genre-scroll-shell .catalog-chips{display:flex!important;flex-wrap:wrap!important;align-content:flex-start!important;align-items:center!important;gap:8px!important;max-height:190px!important;height:auto!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-width:none!important;-ms-overflow-style:none!important;padding:8px 2px 12px!important;margin:0!important;touch-action:pan-y!important}
+.genre-scroll-shell .catalog-chips::-webkit-scrollbar{display:none!important;width:0!important}
+.genre-scroll-shell .catalog-chips>.chip{flex:0 0 auto!important;white-space:nowrap!important}
+.genre-scrollbar{position:absolute!important;right:3px!important;top:8px!important;bottom:12px!important;width:12px!important;border:1px solid #45617788!important;border-radius:20px!important;background:linear-gradient(180deg,#13283a,#0a1420)!important;box-shadow:inset 0 0 5px #0008,0 0 8px #35e7ff18!important;touch-action:none!important;user-select:none!important;cursor:pointer!important;z-index:5!important}
+.genre-scrollbar-thumb{position:absolute!important;left:2px!important;top:0!important;width:6px!important;min-height:28px!important;border-radius:20px!important;background:linear-gradient(180deg,#35e7ff,#b7ff35)!important;box-shadow:0 0 9px #35e7ff88,0 0 12px #b7ff3544!important;touch-action:none!important;cursor:grab!important}
+.genre-scrollbar-thumb:active{cursor:grabbing!important}
+.genre-scrollbar[hidden]{display:none!important}
+@media(max-width:760px),(pointer:coarse) and (hover:none){
+ .genre-scroll-shell{padding-right:25px!important}
+ .genre-scrollbar{right:3px!important;width:14px!important;top:7px!important;bottom:11px!important}
+ .genre-scrollbar-thumb{left:3px!important;width:6px!important;min-height:34px!important}
+}
 
 /* Blurred rainbow light-stripes behind catalog copy, genre filters and poster gaps. */
 .catalog-intro{position:relative;isolation:isolate;overflow:hidden}
