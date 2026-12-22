@@ -688,6 +688,18 @@ body>.side-menu{z-index:2147483647!important}
 .sonee-animation-sakura .sonee-weather-layer .sonee-falling-petal,.sonee-animation-snow .sonee-weather-layer .sonee-falling-snow,.sonee-animation-neon .sonee-weather-layer .sonee-neon-dust{display:block}
 .sonee-weather-layer .sonee-falling-petal[hidden]{display:none!important}
 </style>
+
+<style id="soneeplay-animation-tuning">
+.sonee-effect-row{display:grid;grid-template-columns:minmax(150px, .9fr) minmax(150px,1.1fr);align-items:center;gap:10px}
+.sonee-effect-controls{display:grid;gap:5px;padding:7px 9px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)}
+.sonee-effect-controls label{display:grid;grid-template-columns:64px minmax(45px,1fr) 30px;align-items:center;gap:5px;color:var(--muted);font-size:10px;white-space:nowrap}
+.sonee-effect-controls input{width:100%;min-width:0;height:14px;margin:0;accent-color:var(--accent2)}
+.sonee-effect-controls output{font-size:9px;text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
+.sonee-effect-toggle{min-width:0}
+.sonee-effect-toggle span{font-size:12px}
+.sonee-weather-layer [hidden]{display:none!important}
+@media(max-width:420px){.sonee-effect-row{grid-template-columns:minmax(135px,.85fr) minmax(130px,1.15fr);gap:7px}.sonee-effect-controls{padding:6px}.sonee-effect-controls label{grid-template-columns:54px minmax(35px,1fr) 27px;font-size:9px}.sonee-effect-toggle{padding:10px 8px;gap:6px}.sonee-effect-toggle span{font-size:11px}}
+</style>
 </head>
 <body class="auth-pending">
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><p id="welcomeAuthMessage" role="status" aria-live="polite" style="display:none;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #a75b70;border-radius:12px;background:#261522;color:#ffd4df;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere"></p><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
@@ -3122,6 +3134,26 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  try{enabled=JSON.parse(localStorage.getItem(animationKey)||'null');}catch(e){enabled=null;}
  if(!Array.isArray(enabled))enabled=legacy==='snow'?['snow']:legacy==='stars'?['neon']:legacy==='none'?[]:['sakura'];
  const effects=['sakura','neon','snow'];
+ const defaultSettings={sakura:{speed:5,amount:5},neon:{speed:5,amount:5},snow:{speed:5,amount:5}};
+ let effectSettings;
+ try{effectSettings={...defaultSettings,...JSON.parse(localStorage.getItem('sonee_animation_settings')||'{}')};}catch(e){effectSettings=defaultSettings;}
+ effects.forEach(name=>{effectSettings[name]={...defaultSettings[name],...(effectSettings[name]||{})};});
+ let weatherLayer=null;
+ const saveEffectSettings=()=>localStorage.setItem('sonee_animation_settings',JSON.stringify(effectSettings));
+ const applyEffectSettings=()=>{
+  if(!weatherLayer)return;
+  const limits={sakura:60,neon:120,snow:150};
+  const baseDurations={sakura:29,neon:13,snow:27};
+  effects.forEach(name=>{
+   const settings=effectSettings[name],speed=Math.max(1,Math.min(10,Number(settings.speed)||5)),amount=Math.max(1,Math.min(10,Number(settings.amount)||5));
+   const factor=1.8-(speed-1)*0.15;
+   const visible=Math.round(limits[name]*amount/10);
+   weatherLayer.querySelectorAll('[data-particle-kind="'+name+'"]').forEach((particle,index)=>{
+    particle.hidden=index>=visible;
+    particle.style.animationDuration=(baseDurations[name]*factor*(0.78+Math.random()*0.44))+'s';
+   });
+  });
+ };
  const saveAnimations=()=>{
   effects.forEach(name=>document.body.classList.toggle('sonee-animation-'+name,enabled.includes(name)));
   document.body.classList.toggle('sonee-animation-stars',enabled.includes('neon'));
@@ -3131,12 +3163,14 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  saveAnimations();
  // Animated weather and neon dust share one lightweight full-page layer.
  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const weather=document.createElement('div');weather.className='sonee-weather-layer';weather.setAttribute('aria-hidden','true');
+  const weather=document.createElement('div');weather.className='sonee-weather-layer';weather.setAttribute('aria-hidden','true');weatherLayer=weather;
   const updateWeatherHeight=()=>weather.style.setProperty('--sonee-weather-height',Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,window.innerHeight)+'px');
   updateWeatherHeight();window.addEventListener('resize',updateWeatherHeight,{passive:true});
   if('ResizeObserver' in window){const pageSizeObserver=new ResizeObserver(updateWeatherHeight);pageSizeObserver.observe(document.body);}
   const makeParticle=(kind,index)=>{
    const particle=document.createElement('i');
+   const effectName=kind==='petal'?'sakura':kind;
+   particle.dataset.particleKind=effectName;
    particle.className=kind==='petal'?'sonee-falling-petal':kind==='snow'?'sonee-falling-snow':'sonee-neon-dust';
    particle.style.setProperty('--x',(Math.random()*100)+'%');
    particle.style.setProperty('--size',kind==='petal'?(10+Math.random()*10)+'px':kind==='snow'?(2+Math.random()*3)+'px':(2+Math.random()*3)+'px');
@@ -3151,20 +3185,24 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
   for(let n=0;n<72;n++)makeParticle('snow',n);
   for(let n=0;n<55;n++)makeParticle('neon',n);
   document.body.appendChild(weather);
-  const syncParticles=()=>weather.querySelectorAll('.sonee-falling-petal').forEach(p=>p.hidden=!enabled.includes('sakura'));
-  syncParticles();
+  applyEffectSettings();
   document.addEventListener('visibilitychange',()=>{weather.style.animationPlayState=document.hidden?'paused':'running';weather.querySelectorAll('i').forEach(p=>p.style.animationPlayState=document.hidden?'paused':'running');});
  }
  const openButton=document.getElementById('chooseSiteAnimation');
  if(openButton)openButton.addEventListener('click',()=>{
   document.querySelector('.sonee-animation-modal')?.remove();
   const modal=document.createElement('div');modal.className='sonee-animation-modal';
-  modal.innerHTML='<div class="sonee-animation-dialog" role="dialog" aria-modal="true" aria-labelledby="soneeAnimationTitle"><h3 id="soneeAnimationTitle">Анимация сайта</h3><p>Включай несколько эффектов одновременно или отключи все.</p><div class="sonee-animation-options"><label class="sonee-effect-toggle"><span>🌸 Сакура и лепестки</span><input type="checkbox" data-effect="sakura"><i aria-hidden="true"></i></label><label class="sonee-effect-toggle"><span>✨ Неоновая пыль</span><input type="checkbox" data-effect="neon"><i aria-hidden="true"></i></label><label class="sonee-effect-toggle"><span>❄️ Снег</span><input type="checkbox" data-effect="snow"><i aria-hidden="true"></i></label></div><button class="sonee-animation-close" type="button">Готово</button></div>';
-  const updateToggles=()=>modal.querySelectorAll('[data-effect]').forEach(input=>{input.checked=enabled.includes(input.dataset.effect);input.closest('.sonee-effect-toggle').classList.toggle('active',input.checked);});
+  modal.innerHTML='<div class="sonee-animation-dialog" role="dialog" aria-modal="true" aria-labelledby="soneeAnimationTitle"><h3 id="soneeAnimationTitle">Анимация сайта</h3><p>Настрой скорость и количество каждого эффекта отдельно.</p><div class="sonee-animation-options">'+effects.map(name=>{const labels={sakura:'🌸 Сакура и лепестки',neon:'✨ Неоновая пыль',snow:'❄️ Снег'};return '<div class="sonee-effect-row"><div class="sonee-effect-controls"><label>Скорость <input type="range" min="1" max="10" value="'+effectSettings[name].speed+'" data-setting="speed" data-effect="'+name+'"><output>'+effectSettings[name].speed+'/10</output></label><label>Количество <input type="range" min="1" max="10" value="'+effectSettings[name].amount+'" data-setting="amount" data-effect="'+name+'"><output>'+effectSettings[name].amount+'/10</output></label></div><label class="sonee-effect-toggle"><span>'+labels[name]+'</span><input type="checkbox" data-effect="'+name+'" data-toggle="true"><i aria-hidden="true"></i></label></div>';}).join('')+'</div><button class="sonee-animation-close" type="button">Готово</button></div>';
+  const updateToggles=()=>modal.querySelectorAll('[data-toggle="true"]').forEach(input=>{input.checked=enabled.includes(input.dataset.effect);input.closest('.sonee-effect-toggle').classList.toggle('active',input.checked);});
   updateToggles();
-  modal.querySelectorAll('[data-effect]').forEach(input=>input.addEventListener('change',()=>{
+  modal.querySelectorAll('[data-toggle="true"]').forEach(input=>input.addEventListener('change',()=>{
    enabled=input.checked?[...enabled,input.dataset.effect]:enabled.filter(name=>name!==input.dataset.effect);
    saveAnimations();updateToggles();
+  }));
+  modal.querySelectorAll('[data-setting]').forEach(input=>input.addEventListener('input',()=>{
+   effectSettings[input.dataset.effect][input.dataset.setting]=Number(input.value);
+   input.parentElement.querySelector('output').textContent=input.value+'/10';
+   saveEffectSettings();applyEffectSettings();
   }));
   modal.addEventListener('click',event=>{if(event.target===modal||event.target.closest('.sonee-animation-close'))modal.remove();});
   document.addEventListener('keydown',function closeOnEscape(event){if(event.key==='Escape'&&modal.isConnected){modal.remove();document.removeEventListener('keydown',closeOnEscape);}});
