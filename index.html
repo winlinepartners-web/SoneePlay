@@ -1388,6 +1388,7 @@ function showAccountToast(title,message){
 }
 function getPageFromHash(){const key=(location.hash||'').replace(/^#/,'').split('?')[0];const allowed=['home','catalog','upcoming','notifications','library','player','profile','settings','advertising','account'];if(key==='discover')return 'home';if(key==='myspace')return 'library';return allowed.includes(key)?key:null;}
 function updateAuthUI(session,eventType='INITIAL_SESSION'){
+ hideAuthLoading();
  const signed=!!session;
  window.soneeNotificationUserId=signed?session.user.id:'guest';
  const createdAt=signed?Date.parse(session.user.created_at||''):NaN;
@@ -1580,12 +1581,30 @@ document.getElementById('saveProfileBtn').onclick=async()=>{
  if(profileState.user){document.body.classList.remove('profile-onboarding');document.querySelector('#profile .section-head h2').textContent='Мой профиль';document.querySelector('#profile .section-head .muted').textContent='Твоя персональная страница SoneePlay';document.getElementById('saveProfileBtn').textContent='Сохранить профиль';showAccountToast('Профиль готов!','Аватарка и никнейм сохранены. Переходим в каталог аниме.');setTimeout(()=>showPage('catalog'),1100);}
 };
 async function signInWithGoogle(){
- if(!supabaseClient){setAuthMessage('Подключение к Supabase не готово. Обнови страницу и попробуй снова.','error');return;}
+ if(!supabaseClient){hideAuthLoading();setAuthMessage('Подключение к Supabase не готово. Обнови страницу и попробуй снова.','error');return;}
  showAuthLoading('signin');
+ let redirectStarted=false;
+ const stuckTimer=setTimeout(()=>{
+  if(!redirectStarted){
+   hideAuthLoading();
+   setAuthMessage('Google не открылся. Проверь интернет и разрешение на переходы/всплывающие окна, затем попробуй ещё раз.','error');
+  }
+ },12000);
  try{
-  const {error}=await supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://winlinepartners-web.github.io/SoneePlay/'}});
-  if(error){hideAuthLoading();setAuthMessage('Не удалось начать вход через Google: '+error.message,'error');}
- }catch(err){hideAuthLoading();setAuthMessage('Ошибка входа через Google: '+(err.message||String(err)),'error');}
+  const {data,error}=await supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://winlinepartners-web.github.io/SoneePlay/'}});
+  if(error){clearTimeout(stuckTimer);hideAuthLoading();setAuthMessage('Не удалось начать вход через Google: '+error.message,'error');return;}
+  if(data?.url){
+   redirectStarted=true;
+   window.location.assign(data.url);
+  }else{
+   clearTimeout(stuckTimer);
+   hideAuthLoading();
+   setAuthMessage('Google не вернул ссылку для входа. Попробуй ещё раз.','error');
+  }
+ }catch(err){
+  clearTimeout(stuckTimer);hideAuthLoading();
+  setAuthMessage('Ошибка входа через Google: '+(err.message||String(err)),'error');
+ }
 }
 const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=await supabaseClient.auth.signOut();if(error)throw error;document.body.classList.remove('auth-mode');updateAuthUI(null);setAuthMessage('Ты вышел из аккаунта.');profileNotice('Ты вышел из аккаунта.','success');}catch(err){setAuthMessage('Не удалось выйти: '+err.message,'error');profileNotice('Не удалось выйти: '+err.message,'error');}};
  document.getElementById('signOut').onclick=signOutFromAccount;
