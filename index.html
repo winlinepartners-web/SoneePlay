@@ -1089,7 +1089,9 @@ animeModal.addEventListener('click',e=>{if(e.target===animeModal)closeAnimeModal
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!animeModal.hidden)closeAnimeModal();});
 grid.addEventListener('click',e=>{
  const laterButton=e.target.closest('[data-later-id]');if(laterButton){e.stopPropagation();const laterItem=currentItems.find(x=>String(x.id)===laterButton.dataset.laterId)||titles.find(x=>String(x.id)===laterButton.dataset.laterId);if(laterItem){addToList('later',laterItem);laterButton.textContent='✓ Сохранено';laterButton.disabled=true;}return;}
- const card=e.target.closest('.anime');if(!card)return;
+ const detailsButton=e.target.closest('.catalog-details');if(!detailsButton)return;
+ e.preventDefault();e.stopPropagation();
+ const card=detailsButton.closest('.anime');if(!card)return;
  const item=currentItems.find(x=>x.id===card.dataset.id)||titles.find(x=>x.id===card.dataset.id);
  if(item){const a=item.attributes||item;addNotification('activity','Ты открыл аниме: '+(a.canonicalTitle||a.titles?.en||'Аниме'),'Карточка тайтла добавлена в историю активности.','opened-'+item.id+'-'+new Date().toISOString().slice(0,10));}
  openAnimeDetails(item);
