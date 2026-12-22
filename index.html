@@ -3236,22 +3236,26 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
     </div>`;
 
   const doneButton=modal.querySelector('.sonee-animation-close');
-  // Force the Save button's appearance directly on the actual animation-settings dialog.
+  // Work with a private draft: nothing changes on the page until Save is pressed.
+  let draftEnabled=[...enabled];
+  let draftSettings=JSON.parse(JSON.stringify(effectSettings));
+  let draftNeonGlow=neonGlow;
   doneButton.textContent='Сохранить';
   for(const [property,value] of Object.entries({background:'#20b978','background-color':'#20b978','background-image':'none',color:'#ffffff',border:'1px solid #20b978','border-radius':'999px','box-shadow':'0 0 18px #20b97888','font-weight':'800'}))doneButton.style.setProperty(property,value,'important');
   const markChanged=()=>{doneButton.classList.add('changed');for(const [property,value] of Object.entries({background:'#20b978','background-color':'#20b978','background-image':'none',color:'#ffffff',border:'1px solid #20b978','box-shadow':'0 0 18px #20b97888'}))doneButton.style.setProperty(property,value,'important');};
-  modal.querySelector('[data-glow-toggle]')?.addEventListener('click',event=>{
-   neonGlow=!neonGlow;saveNeonGlow();
-   event.currentTarget.setAttribute('aria-pressed',String(neonGlow));
-   event.currentTarget.textContent='✨ Свечение: '+(neonGlow?'Включено':'Выключено');
-   markChanged();
-  });
-  const updateToggles=()=>modal.querySelectorAll('[data-toggle="true"]').forEach(input=>{input.checked=enabled.includes(input.dataset.effect);input.closest('.sonee-effect-toggle').classList.toggle('active',input.checked);});
+  const updateToggles=()=>modal.querySelectorAll('[data-toggle="true"]').forEach(input=>{input.checked=draftEnabled.includes(input.dataset.effect);input.closest('.sonee-effect-toggle').classList.toggle('active',input.checked);});
   updateToggles();
   modal.querySelectorAll('[data-toggle="true"]').forEach(input=>input.addEventListener('change',()=>{
-   enabled=input.checked?Array.from(new Set([...enabled,input.dataset.effect])):enabled.filter(name=>name!==input.dataset.effect);
-   saveAnimations();updateToggles();applyEffectSettings();markChanged();
+   draftEnabled=input.checked?Array.from(new Set([...draftEnabled,input.dataset.effect])):draftEnabled.filter(name=>name!==input.dataset.effect);
+   updateToggles();markChanged();
   }));
+  const glowButton=modal.querySelector('[data-glow-toggle]');
+  glowButton?.addEventListener('click',()=>{
+   draftNeonGlow=!draftNeonGlow;
+   glowButton.setAttribute('aria-pressed',String(draftNeonGlow));
+   glowButton.textContent='✨ Свечение: '+(draftNeonGlow?'Включено':'Выключено');
+   markChanged();
+  });
   modal.querySelectorAll('[data-gear]').forEach(button=>button.addEventListener('click',()=>{
    const panel=modal.querySelector('[data-settings-panel="'+button.dataset.gear+'"]');
    const willOpen=panel.hidden;
@@ -3266,16 +3270,26 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
    const max=key==='speed'?10:particleLimits[effect];
    const step=key==='amount'?5:1;
    const next=Math.max(key==='amount'?5:1,Math.min(max,Math.round(Number(value)/step)*step));
-   effectSettings[effect][key]=next;input.value=String(next);
+   draftSettings[effect][key]=next;input.value=String(next);
    output.textContent=key==='speed'?next+'/10':next+'/'+max;
-   saveEffectSettings();applyEffectSettings();markChanged();
+   markChanged();
   };
   modal.querySelectorAll('input[data-setting]').forEach(input=>input.addEventListener('input',()=>updateSettingControl(input.dataset.effect,input.dataset.setting,input.value)));
   modal.querySelectorAll('button[data-step]').forEach(button=>button.addEventListener('click',()=>{
    const effect=button.dataset.effect,key=button.dataset.setting;
-   updateSettingControl(effect,key,effectSettings[effect][key]+Number(button.dataset.step));
+   updateSettingControl(effect,key,draftSettings[effect][key]+Number(button.dataset.step));
   }));
-  modal.addEventListener('click',event=>{if(event.target===modal||event.target.closest('.sonee-animation-close'))modal.remove();});
+  doneButton.addEventListener('click',()=>{
+   enabled=draftEnabled;
+   effectSettings=draftSettings;
+   neonGlow=draftNeonGlow;
+   saveNeonGlow();
+   saveEffectSettings();
+   saveAnimations();
+   applyEffectSettings();
+   modal.remove();
+  });
+  modal.addEventListener('click',event=>{if(event.target===modal)modal.remove();});
   document.addEventListener('keydown',function closeOnEscape(event){if(event.key==='Escape'&&modal.isConnected){modal.remove();document.removeEventListener('keydown',closeOnEscape);}});
   document.body.appendChild(modal);
  });
