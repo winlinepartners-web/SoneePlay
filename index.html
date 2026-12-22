@@ -672,6 +672,21 @@ body>.menu-backdrop{z-index:2147483646!important}
 body>.side-menu{z-index:2147483647!important}
 </style>
 
+
+<style id="soneeplay-animation-switches">
+.sonee-effect-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font-size:14px;cursor:pointer;text-align:left}
+.sonee-effect-toggle input{position:absolute;opacity:0;pointer-events:none}
+.sonee-effect-toggle i{position:relative;flex:0 0 42px;width:42px;height:24px;border-radius:20px;background:#687386;transition:background .2s}
+.sonee-effect-toggle i:after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.sonee-effect-toggle.active i{background:#20b978}
+.sonee-effect-toggle.active i:after{transform:translateX(18px)}
+.sonee-effect-toggle input:focus-visible+i{outline:2px solid var(--accent2);outline-offset:3px}
+.sonee-animation-options{display:grid;gap:9px}
+.sonee-animation-neon .sonee-weather-layer .sonee-neon-dust{filter:drop-shadow(0 0 5px #36eaff) drop-shadow(0 0 9px #ff28c8);background:#9cfaff;box-shadow:0 0 8px #36eaff,0 0 14px #ff28c8}
+.sonee-neon-dust{position:absolute;top:-20px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;opacity:0;animation:soneeSnowFall var(--duration) linear var(--delay) infinite}
+.sonee-animation-sakura .sonee-weather-layer .sonee-falling-petal{display:block}
+.sonee-weather-layer .sonee-falling-petal[hidden]{display:none!important}
+</style>
 </head>
 <body class="auth-pending">
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><p id="welcomeAuthMessage" role="status" aria-live="polite" style="display:none;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #a75b70;border-radius:12px;background:#261522;color:#ffd4df;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere"></p><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
@@ -3100,26 +3115,31 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  };
  applyTheme(localStorage.getItem('sonee_site_theme')||'dark');
  document.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice)));
- const animationKey='sonee_site_animation';
- const applyAnimation=name=>{
-  if(name==='neon')name='snow';
-  document.body.classList.remove('sonee-animation-sakura','sonee-animation-stars','sonee-animation-neon','sonee-animation-snow');
-  document.body.classList.add('sonee-animation-'+name);
-  localStorage.setItem(animationKey,name);
+ const animationKey='sonee_site_animations';
+ const legacy=localStorage.getItem('sonee_site_animation');
+ let enabled;
+ try{enabled=JSON.parse(localStorage.getItem(animationKey)||'null');}catch(e){enabled=null;}
+ if(!Array.isArray(enabled))enabled=legacy==='snow'?['snow']:legacy==='stars'?['neon']:legacy==='none'?[]:['sakura'];
+ const effects=['sakura','neon','snow'];
+ const saveAnimations=()=>{
+  effects.forEach(name=>document.body.classList.toggle('sonee-animation-'+name,enabled.includes(name)));
+  document.body.classList.toggle('sonee-animation-stars',enabled.includes('neon'));
+  localStorage.setItem(animationKey,JSON.stringify(enabled));
+  localStorage.setItem('sonee_site_animation',enabled[0]||'none');
  };
-
- applyAnimation(localStorage.getItem(animationKey)||'sakura');
- // Weather particles fall from the very top to the bottom of the full document.
+ saveAnimations();
+ // Animated weather and neon dust share one lightweight full-page layer.
  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   const weather=document.createElement('div');weather.className='sonee-weather-layer';weather.setAttribute('aria-hidden','true');
   const updateWeatherHeight=()=>weather.style.setProperty('--sonee-weather-height',Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,window.innerHeight)+'px');
   updateWeatherHeight();window.addEventListener('resize',updateWeatherHeight,{passive:true});
   if('ResizeObserver' in window){const pageSizeObserver=new ResizeObserver(updateWeatherHeight);pageSizeObserver.observe(document.body);}
   const makeParticle=(kind,index)=>{
-   const particle=document.createElement('i');particle.className=kind==='petal'?'sonee-falling-petal':'sonee-falling-snow';
+   const particle=document.createElement('i');
+   particle.className=kind==='petal'?'sonee-falling-petal':kind==='snow'?'sonee-falling-snow':'sonee-neon-dust';
    particle.style.setProperty('--x',(Math.random()*100)+'%');
-   particle.style.setProperty('--size',kind==='petal'?(10+Math.random()*10)+'px':(2+Math.random()*3)+'px');
-   particle.style.setProperty('--duration',(kind==='petal'?22+Math.random()*15:19+Math.random()*16)+'s');
+   particle.style.setProperty('--size',kind==='petal'?(10+Math.random()*10)+'px':kind==='snow'?(2+Math.random()*3)+'px':(2+Math.random()*3)+'px');
+   particle.style.setProperty('--duration',(kind==='petal'?22+Math.random()*15:kind==='snow'?19+Math.random()*16:7+Math.random()*12)+'s');
    particle.style.setProperty('--delay',(-Math.random()*30)+'s');
    particle.style.setProperty('--drift',(-38+Math.random()*76)+'px');
    particle.style.setProperty('--opacity',kind==='petal'?(0.3+Math.random()*0.35):(0.22+Math.random()*0.35));
@@ -3128,16 +3148,23 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
   };
   for(let n=0;n<18;n++)makeParticle('petal',n);
   for(let n=0;n<72;n++)makeParticle('snow',n);
+  for(let n=0;n<55;n++)makeParticle('neon',n);
   document.body.appendChild(weather);
+  const syncParticles=()=>weather.querySelectorAll('.sonee-falling-petal').forEach(p=>p.hidden=!enabled.includes('sakura'));
+  syncParticles();
   document.addEventListener('visibilitychange',()=>{weather.style.animationPlayState=document.hidden?'paused':'running';weather.querySelectorAll('i').forEach(p=>p.style.animationPlayState=document.hidden?'paused':'running');});
  }
  const openButton=document.getElementById('chooseSiteAnimation');
  if(openButton)openButton.addEventListener('click',()=>{
   document.querySelector('.sonee-animation-modal')?.remove();
-  const current=localStorage.getItem(animationKey)||'sakura';
   const modal=document.createElement('div');modal.className='sonee-animation-modal';
-  modal.innerHTML='<div class="sonee-animation-dialog" role="dialog" aria-modal="true" aria-labelledby="soneeAnimationTitle"><h3 id="soneeAnimationTitle">Анимация сайта</h3><p>Выбери визуальную атмосферу.</p><div class="sonee-animation-options"><button type="button" data-animation="sakura">🌸 Сакура и лепестки</button><button type="button" data-animation="stars">✨ Звёздная пыль</button><button type="button" data-animation="snow">❄️ Снег</button></div><button class="sonee-animation-close" type="button">Готово</button></div>';
-  modal.querySelectorAll('[data-animation]').forEach(button=>{button.classList.toggle('active',button.dataset.animation===current);button.addEventListener('click',()=>{applyAnimation(button.dataset.animation);modal.querySelectorAll('[data-animation]').forEach(item=>item.classList.toggle('active',item===button));});});
+  modal.innerHTML='<div class="sonee-animation-dialog" role="dialog" aria-modal="true" aria-labelledby="soneeAnimationTitle"><h3 id="soneeAnimationTitle">Анимация сайта</h3><p>Включай несколько эффектов одновременно или отключи все.</p><div class="sonee-animation-options"><label class="sonee-effect-toggle"><span>🌸 Сакура и лепестки</span><input type="checkbox" data-effect="sakura"><i aria-hidden="true"></i></label><label class="sonee-effect-toggle"><span>✨ Неоновая пыль</span><input type="checkbox" data-effect="neon"><i aria-hidden="true"></i></label><label class="sonee-effect-toggle"><span>❄️ Снег</span><input type="checkbox" data-effect="snow"><i aria-hidden="true"></i></label></div><button class="sonee-animation-close" type="button">Готово</button></div>';
+  const updateToggles=()=>modal.querySelectorAll('[data-effect]').forEach(input=>{input.checked=enabled.includes(input.dataset.effect);input.closest('.sonee-effect-toggle').classList.toggle('active',input.checked);});
+  updateToggles();
+  modal.querySelectorAll('[data-effect]').forEach(input=>input.addEventListener('change',()=>{
+   enabled=input.checked?[...enabled,input.dataset.effect]:enabled.filter(name=>name!==input.dataset.effect);
+   saveAnimations();updateToggles();
+  }));
   modal.addEventListener('click',event=>{if(event.target===modal||event.target.closest('.sonee-animation-close'))modal.remove();});
   document.addEventListener('keydown',function closeOnEscape(event){if(event.key==='Escape'&&modal.isConnected){modal.remove();document.removeEventListener('keydown',closeOnEscape);}});
   document.body.appendChild(modal);
