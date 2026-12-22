@@ -4169,8 +4169,8 @@ html[data-theme="light"] body .sonee-weather-layer .sonee-falling-snow{
  background:radial-gradient(circle at 35% 30%,#333 0,#000 100%)!important;
 }
 
-/* Stable mobile header: fixed top row, restored left-side copy, no delayed reflow. */
-@media screen and (max-width:850px){
+/* Stable mobile header: apply to narrow viewports AND touch devices using desktop-site viewport widths. */
+@media screen and (max-width:850px), (pointer:coarse) and (hover:none) and (max-width:1400px){
  html body header.top{
   position:sticky!important;top:0!important;z-index:100!important;
   display:grid!important;
