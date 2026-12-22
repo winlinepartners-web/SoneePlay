@@ -640,6 +640,73 @@ document.getElementById('speed').onchange=e=>v.playbackRate=Number(e.target.valu
 let activeList='collection';
 const readLists=()=>{try{const data=JSON.parse(localStorage.getItem('kp_lists')||'{"collection":[],"later":[],"history":[]}');data.collection=Array.isArray(data.collection)?data.collection:[];data.later=Array.isArray(data.later)?data.later:[];data.history=Array.isArray(data.history)?data.history:[];if(Array.isArray(data.favorites)&&data.favorites.length){const ids=new Set(data.collection.map(x=>String(x.id)));data.collection=[...data.favorites.filter(x=>!ids.has(String(x.id))),...data.collection].slice(0,300);delete data.favorites;localStorage.setItem('kp_lists',JSON.stringify(data));}return data;}catch{return {collection:[],later:[],history:[]}}};
 const saveLists=x=>localStorage.setItem('kp_lists',JSON.stringify(x));
+
+// Cloud library sync. Local storage remains the offline cache; Supabase is the
+// source of truth after this browser has completed its first sync for an account.
+const cloudListsMarker=uid=>'sonee_lists_cloud_initialized_'+uid;
+const cloudListTypes=['collection','later','history'];
+function cloudRowsForList(userId,listType,items){
+ return (items||[]).filter(item=>item&&item.id!==undefined&&item.id!==null).map(item=>({
+  user_id:userId,list_type:listType,anime_id:String(item.id),anime_data:item,updated_at:new Date().toISOString()
+ }));
+}
+async function syncAnimeListsFromCloud(userId){
+ if(!supabaseClient||!userId)return;
+ if(window.soneeListsSyncPromise&&window.soneeListsSyncUserId===userId)return window.soneeListsSyncPromise;
+ const task=(async()=>{
+  const {data:remoteRows,error:readError}=await supabaseClient.from('user_anime_lists')
+   .select('list_type,anime_id,anime_data').eq('user_id',userId);
+  if(readError)throw readError;
+  const local=readLists(),hasLocal=cloudListTypes.some(type=>local[type].length>0);
+  const initialized=localStorage.getItem(cloudListsMarker(userId))==='1';
+  if(!initialized&&hasLocal){
+   const upload=cloudListTypes.flatMap(type=>cloudRowsForList(userId,type,local[type]));
+   if(upload.length){
+    const {error:uploadError}=await supabaseClient.from('user_anime_lists')
+     .upsert(upload,{onConflict:'user_id,list_type,anime_id'});
+    if(uploadError)throw uploadError;
+   }
+   const {data:mergedRows,error:mergeError}=await supabaseClient.from('user_anime_lists')
+    .select('list_type,anime_id,anime_data').eq('user_id',userId);
+   if(mergeError)throw mergeError;
+   remoteRows.splice(0,remoteRows.length,...(mergedRows||[]));
+  }
+  const result={collection:[],later:[],history:[]};
+  (remoteRows||[]).forEach(row=>{
+   if(cloudListTypes.includes(row.list_type)&&row.anime_data&&typeof row.anime_data==='object')
+    result[row.list_type].push(row.anime_data);
+  });
+  cloudListTypes.forEach(type=>result[type].sort((a,b)=>String(a.id).localeCompare(String(b.id))));
+  saveLists(result);
+  localStorage.setItem(cloudListsMarker(userId),'1');
+  renderMyList();renderHistoryRecommendations();
+  if(typeof updateStats==='function')updateStats();
+ })();
+ window.soneeListsSyncUserId=userId;
+ window.soneeListsSyncPromise=task;
+ try{await task;}finally{
+  if(window.soneeListsSyncPromise===task){window.soneeListsSyncPromise=null;window.soneeListsSyncUserId=null;}
+ }
+}
+async function persistAnimeListItem(listType,item){
+ const user=supabaseClient?.auth?.getUser? (await supabaseClient.auth.getUser()).data?.user:null;
+ if(!user||!item)return;
+ if(window.soneeListsSyncPromise)await window.soneeListsSyncPromise;
+ const row=cloudRowsForList(user.id,listType,[item])[0];if(!row)return;
+ const {error}=await supabaseClient.from('user_anime_lists').upsert(row,{onConflict:'user_id,list_type,anime_id'});
+ if(error)throw error;
+}
+async function deleteAnimeListItem(listType,animeId){
+ const user=supabaseClient?.auth?.getUser? (await supabaseClient.auth.getUser()).data?.user:null;
+ if(!user)return;
+ const {error}=await supabaseClient.from('user_anime_lists').delete().eq('user_id',user.id)
+  .eq('list_type',listType).eq('anime_id',String(animeId));
+ if(error)throw error;
+}
+function reportCloudListError(error){
+ console.error('SoneePlay cloud library sync:',error);
+ if(typeof setAuthMessage==='function')setAuthMessage('Не удалось синхронизировать библиотеку с облаком. Локальная копия сохранена; попробуем снова при следующем входе.','error');
+}
 function listCard(item){const a=item.attributes||item;const name=a.canonicalTitle||a.titles?.en||a.name||'Аниме';const poster=a.posterImage?.medium||'';return `<article class="anime"><div class="poster" style="background:#171c2b ${poster?`url('${escapeHtml(poster)}') center/cover no-repeat`:''}">${poster?'':'🎬'}</div><div class="anime-info"><b>${escapeHtml(name)}</b><span>${escapeHtml(a.startDate?.slice(0,4)||'')}</span></div><div style="padding:0 12px 12px"><button class="chip removeItem" data-id="${escapeHtml(item.id)}">Убрать</button></div></article>`}
 function renderMyList(){const data=readLists();const arr=data[activeList]||[];document.getElementById('myGrid').innerHTML=arr.map(listCard).join('');document.getElementById('myEmpty').style.display=arr.length?'none':'block';}
 function renderHistoryRecommendations(){
@@ -652,10 +719,10 @@ function renderHistoryRecommendations(){
  host.innerHTML=scored.map(({item})=>{const a=item.attributes||{},name=a.canonicalTitle||a.titles?.en||'Аниме',poster=a.posterImage?.large||a.posterImage?.medium||'',genres=(item.genres||[]).slice(0,2).join(' · '),year=a.startDate?.slice(0,4)||'Год неизвестен',score=Number(a.score||0),rating=score>0?'★ '+score.toFixed(2):'Оценка не указана';return '<article class="anime history-recommendation" data-id="'+escapeHtml(item.id)+'"><div class="poster" style="background:#171c2b '+(poster?"url('"+escapeHtml(poster)+"') center/cover no-repeat":'')+'">'+(poster?'':'🎬')+'</div><div class="anime-info"><b>'+escapeHtml(name)+'</b><span>'+escapeHtml(year)+' · '+escapeHtml(genres||'Похоже на просмотренное тобой')+'</span><span class="anime-rating">'+escapeHtml(rating)+'</span><span class="history-match">✦ Подобрано по твоей истории</span></div></article>'}).join('');
  empty.style.display=scored.length?'none':'block';if(!scored.length)empty.textContent='Пока не нашли похожие тайтлы. Добавь ещё несколько аниме в историю просмотра.';
 }
-function addToList(key,item){if(!item)return;const d=readLists();d[key]=d[key]||[];d[key]=[item,...d[key].filter(x=>x.id!==item.id)].slice(0,300);saveLists(d);renderMyList();if(key==='history')renderHistoryRecommendations();}
+function addToList(key,item){if(!item)return;const d=readLists();d[key]=d[key]||[];d[key]=[item,...d[key].filter(x=>String(x.id)!==String(item.id))].slice(0,300);saveLists(d);renderMyList();if(key==='history')renderHistoryRecommendations();if(cloudListTypes.includes(key))persistAnimeListItem(key,item).catch(reportCloudListError);}
 document.querySelectorAll('[data-list]').forEach(b=>b.addEventListener('click',()=>{document.querySelector('[data-list].active')?.classList.remove('active');b.classList.add('active');activeList=b.dataset.list;renderMyList()}));
 document.getElementById('historyRecommendations').addEventListener('click',e=>{const card=e.target.closest('.history-recommendation');if(!card)return;const item=titles.find(x=>String(x.id)===card.dataset.id);if(item)openAnimeDetails(item);});
-document.getElementById('myGrid').addEventListener('click',e=>{const b=e.target.closest('.removeItem');if(!b)return;const d=readLists();d[activeList]=(d[activeList]||[]).filter(x=>x.id!==b.dataset.id);saveLists(d);renderMyList()});
+document.getElementById('myGrid').addEventListener('click',e=>{const b=e.target.closest('.removeItem');if(!b)return;const d=readLists();d[activeList]=(d[activeList]||[]).filter(x=>String(x.id)!==String(b.dataset.id));saveLists(d);renderMyList();if(cloudListTypes.includes(activeList))deleteAnimeListItem(activeList,b.dataset.id).catch(reportCloudListError);});
 document.getElementById('libraryBtn').onclick=()=>addToList('collection',selected);
 document.getElementById('laterBtn').onclick=()=>addToList('later',selected);
 
@@ -918,6 +985,7 @@ function updateAuthUI(session,eventType='INITIAL_SESSION'){
  document.getElementById('userStatus').textContent=signed?'Твоя личная библиотека':'Гостевой режим';
  if(signed){
   document.body.classList.add('app-authenticated');document.body.classList.remove('auth-mode');loadProfile(session.user);
+  syncAnimeListsFromCloud(session.user.id).catch(reportCloudListError);
   const savedMeta=session.user.user_metadata||{},savedLocal=(()=>{try{return JSON.parse(localStorage.getItem('sonee_profile_'+session.user.id)||'{}')}catch{return {}}})();
   const profileReady=savedMeta.profile_setup_complete===true||savedLocal.setupComplete===true;
   if(!profileReady){document.body.classList.add('profile-onboarding');document.querySelector('#profile .section-head h2').textContent='Создай свой профиль';document.querySelector('#profile .section-head .muted').textContent='Выбери аватарку и никнейм — это займёт минуту';document.getElementById('saveProfileBtn').textContent='Создать профиль';showPage('profile');profileNotice('Добро пожаловать! Выбери аватарку, придумай никнейм и нажми «Создать профиль».','success');}
