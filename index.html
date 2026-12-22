@@ -478,12 +478,37 @@ body::after{
 </style>
 
 <style id="soneeplay-rating-poster-spacing">
-/* Place the rating directly below the poster in the left column on desktop and mobile. */
-.detail-overview{row-gap:2px!important}
-.detail-side{gap:0!important}
-.detail-poster{grid-column:1!important;grid-row:1!important}
-.detail-rating-card{grid-column:1!important;grid-row:2!important;align-self:start!important;width:100%!important;box-sizing:border-box!important;margin:0!important;transform:none!important}
-.detail-copy{grid-column:2!important;grid-row:1 / span 2!important}
+/* Explicit two-column detail grid: poster, then Shikimori rating exactly 2px below. */
+.detail-overview{
+  display:grid!important;
+  grid-template-columns:180px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+  column-gap:24px!important;
+  row-gap:2px!important;
+  align-items:start!important;
+}
+.detail-overview>.detail-side{display:contents!important}
+.detail-overview .detail-poster{
+  grid-column:1!important;grid-row:1!important;
+  display:block!important;width:100%!important;max-width:180px!important;
+  margin:0!important;align-self:start!important;
+}
+.detail-overview .detail-rating-card{
+  grid-column:1!important;grid-row:2!important;
+  display:flex!important;width:100%!important;box-sizing:border-box!important;
+  margin:0!important;align-self:start!important;transform:none!important;
+}
+.detail-overview .detail-copy{
+  grid-column:2!important;grid-row:1 / span 2!important;
+  min-width:0!important;
+}
+@media(max-width:650px){
+  .detail-overview{
+    grid-template-columns:104px minmax(0,1fr)!important;
+    column-gap:10px!important;row-gap:2px!important;
+  }
+  .detail-overview .detail-poster{width:104px!important;max-width:104px!important}
+}
 </style>
 </head>
 <body class="auth-pending">
