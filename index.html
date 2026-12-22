@@ -315,6 +315,27 @@ body::after{
 .player-picker-empty{padding:18px;text-align:center;color:#b8a9c9;font-size:12px}
 @media(max-width:520px){.player-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.player-picker-card img,.player-picker-poster{height:125px}}
 </style>
+<style id="soneeplay-upcoming-detail-and-poster-fix">
+.upcoming-card{cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.upcoming-card:hover{transform:translateY(-3px);border-color:#36eaff;box-shadow:0 12px 30px #0006}
+.upcoming-card:focus-visible{outline:2px solid #36eaff;outline-offset:3px}
+.upcoming-card-info .upcoming-detail-button{margin-top:10px;padding:0;background:transparent;color:#35e7ff;font-size:12px;font-weight:800;text-align:left}
+.upcoming-poster.poster-failed{color:#b7ff35}
+.upcoming-detail-overlay{position:fixed;z-index:1200;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#02040bed;backdrop-filter:blur(14px);overflow-y:auto}
+.upcoming-detail-panel{position:relative;width:min(680px,100%);max-height:90vh;overflow:auto;padding:clamp(22px,5vw,38px);border:1px solid #a75bd066;border-radius:22px;background:radial-gradient(ellipse at 90% 0%,#ff28c826,transparent 40%),radial-gradient(ellipse at 0% 100%,#36eaff1c,transparent 42%),linear-gradient(145deg,#211631,#0c1728 70%);box-shadow:0 25px 90px #000c}
+.upcoming-detail-close{position:absolute;right:14px;top:12px;width:38px;height:38px;border:1px solid #ffffff30;border-radius:11px;background:#ffffff10;color:white;font-size:24px}
+.upcoming-detail-kicker{color:#8ff4ff;font-size:10px;font-weight:900;letter-spacing:.2em}
+.upcoming-detail-kind{display:inline-block;margin-top:22px;padding:6px 10px;border:1px solid #ff28c866;border-radius:20px;background:#ff28c81a;color:#ffd8f5;font-size:11px;font-weight:800}
+.upcoming-detail-panel h2{margin:13px 42px 16px 0;font-size:clamp(22px,4vw,34px);line-height:1.2}
+.upcoming-detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 17px}
+.upcoming-detail-meta span,.upcoming-detail-genres{padding:8px 10px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff0a;color:#c8d8e9;font-size:11px}
+.upcoming-detail-genres{display:inline-block;margin-bottom:16px;color:#baf6ff}
+.upcoming-detail-description{padding:18px;border:1px solid #a75bd04d;border-left:3px solid #ff28c8;border-radius:14px;background:linear-gradient(115deg,#0e1930dd,#33174199);color:#f1eafa}
+.upcoming-detail-description b{color:#aeefff;font-size:10px;letter-spacing:.16em}
+.upcoming-detail-description p{margin:10px 0 0;line-height:1.8;white-space:pre-line}
+.upcoming-detail-source{display:inline-block;margin-top:18px;color:#35e7ff;font-size:12px;font-weight:800;text-decoration:none}
+@media(max-width:600px){.upcoming-detail-overlay{padding:8px;align-items:flex-end}.upcoming-detail-panel{max-height:88vh;border-radius:18px;padding:22px 17px}.upcoming-detail-description{padding:14px;font-size:13px}.upcoming-detail-meta span{font-size:10px}}
+</style>
 </head>
 <body>
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
@@ -923,7 +944,8 @@ function renderUpcoming(){
   const synopsis=item.synopsis||item.description||'Описание пока не добавлено.';
   const link=item.url||item.siteUrl||'https://anilist.co/search/anime';
   const sequel=/2nd season|3rd season|4th season|season [2-9]|part [2-9]|second season|third season|cour [2-9]|続編/i.test([title,item.title_english||'',synopsis].join(' '));
-  return '<article class="upcoming-card"><div class="upcoming-poster">'+(poster?'<img src="'+escapeHtml(poster)+'" alt="'+escapeHtml(title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'+ '':'✦')+'<span class="upcoming-date">📅 '+escapeHtml(upcomingDateLabel(item))+'</span></div><div class="upcoming-card-info"><b>'+escapeHtml(title)+'</b><p><span class="upcoming-kind">'+(sequel?'Продолжение':'Премьера')+'</span> · '+escapeHtml(type+' · '+status+' · '+synopsis)+'</p><a href="'+escapeHtml(link)+'" target="_blank" rel="noopener noreferrer">Подробнее ↗</a></div></article>';
+  const safeItem=encodeURIComponent(JSON.stringify(item));
+  return '<article class="upcoming-card" role="button" tabindex="0" data-upcoming-item="'+safeItem+'"><div class="upcoming-poster">'+(poster?'<img src="'+escapeHtml(poster)+'" alt="'+escapeHtml(title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'poster-failed\');this.parentElement.insertAdjacentText(\'afterbegin\',\'✦\')">'+ '':'✦')+'<span class="upcoming-date">📅 '+escapeHtml(upcomingDateLabel(item))+'</span></div><div class="upcoming-card-info"><b>'+escapeHtml(title)+'</b><p><span class="upcoming-kind">'+(sequel?'Продолжение':'Премьера')+'</span> · '+escapeHtml(type+' · '+status+' · '+synopsis)+'</p><button class="upcoming-detail-button" type="button">Открыть описание ↗</button></div></article>';
  }).join('');
  document.getElementById('upcomingCount').textContent=visible.length?'Показано '+visible.length+' из 50 ожидаемых тайтлов':'Ожидаемые аниме пока не найдены';
  document.getElementById('upcomingEmpty').hidden=visible.length>0;
@@ -1003,32 +1025,40 @@ const upcomingVerifiedFallback=[
 ].map((x,i)=>({source:'Crunchyroll Winter 2027 schedule',sourceId:'cr-fallback-'+i,mal_id:'cr-fallback-'+i,title:x[0],title_english:x[0],type:'TV',status:'Анонсировано',synopsis:'В расписании зимнего сезона 2027. Дата премьеры может измениться.',startDate:{full:x[1]},year:2027,season:'winter',siteUrl:'https://www.crunchyroll.com/news/seasonal-lineup/2026/12/15/winter-2027-anime-crunchyroll',fallbackKind:x[2]}));
 async function enrichUpcomingFallbackPosters(items){
  const missing=(items||[]).filter(item=>!item.poster&&!item.images?.webp?.large_image_url&&!item.images?.jpg?.large_image_url);
- if(!missing.length)return;
- const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim();
+ const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
  const score=(left,right)=>{
-  const a=new Set(normalize(left).split(/\s+/).filter(x=>x.length>2));
-  const b=new Set(normalize(right).split(/\s+/).filter(x=>x.length>2));
+  const a=new Set(normalize(left).split(/\\s+/).filter(x=>x.length>2));
+  const b=new Set(normalize(right).split(/\\s+/).filter(x=>x.length>2));
   if(!a.size||!b.size)return 0;
   let common=0;a.forEach(word=>{if(b.has(word))common++;});
   return common/Math.max(a.size,b.size);
  };
- for(let offset=0;offset<missing.length;offset+=10){
-  const batch=missing.slice(offset,offset+10);
+ // First try AniList in small GraphQL batches.
+ for(let offset=0;offset<missing.length;offset+=8){
+  const batch=missing.slice(offset,offset+8);
   const fields=batch.map((item,index)=>'m'+index+': Media(search: '+JSON.stringify(item.title)+', type: ANIME) { title { english romaji } coverImage { extraLarge large } }').join(' ');
-  const query='query { '+fields+' }';
   try{
-   const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query}),signal:AbortSignal.timeout(14000)});
-   if(!response.ok)throw new Error('AniList posters HTTP '+response.status);
-   const json=await response.json();
-   if(json.errors?.length)throw new Error('AniList poster lookup failed');
-   batch.forEach((item,index)=>{
-    const media=json.data?.['m'+index];if(!media)return;
-    const titles=[media.title?.english,media.title?.romaji].filter(Boolean);
-    if(!titles.some(candidate=>score(item.title,candidate)>=0.48))return;
-    item.poster=media.coverImage?.extraLarge||media.coverImage?.large||'';
-    if(item.poster)item.posterSource='AniList';
-   });
-  }catch(error){console.warn('Upcoming poster batch failed:',error);}
+   const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:'query { '+fields+' }'}),signal:AbortSignal.timeout(12000)});
+   if(!response.ok)throw new Error('AniList HTTP '+response.status);
+   const json=await response.json();if(json.errors?.length)throw new Error('AniList GraphQL error');
+   batch.forEach((item,index)=>{const media=json.data?.['m'+index];if(!media)return;const names=[media.title?.english,media.title?.romaji].filter(Boolean);if(names.some(name=>score(item.title,name)>=0.42)){item.poster=media.coverImage?.extraLarge||media.coverImage?.large||'';if(item.poster)item.posterSource='AniList';}});
+  }catch(error){console.warn('AniList poster batch failed:',error);}
+ }
+ // Use Jikan as an independent image source for anything still missing.
+ const stillMissing=missing.filter(item=>!item.poster);
+ for(const item of stillMissing){
+  try{
+   await new Promise(resolve=>setTimeout(resolve,380));
+   const response=await fetch('https://api.jikan.moe/v4/anime?q='+encodeURIComponent(item.title)+'&limit=5&sfw',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(10000)});
+   if(!response.ok)throw new Error('Jikan HTTP '+response.status);
+   const json=await response.json(),matches=json.data||[];
+   const best=matches.map(candidate=>({candidate,score:Math.max(score(item.title,candidate.title),score(item.title,candidate.title_english||''))})).sort((a,b)=>b.score-a.score)[0];
+   if(best&&best.score>=0.34){
+    const candidate=best.candidate;
+    item.poster=candidate.images?.webp?.large_image_url||candidate.images?.jpg?.large_image_url||'';
+    if(item.poster){item.posterSource='MyAnimeList';item.siteUrl=item.siteUrl||candidate.url;}
+   }
+  }catch(error){console.warn('Jikan poster lookup failed for '+item.title,error);}
  }
 }
 async function loadUpcoming(reset=false){
@@ -1092,6 +1122,17 @@ async function loadUpcoming(reset=false){
   document.getElementById('upcomingEmpty').textContent='Источники временно не отвечают. Нажми «Обновить список» позже.';
  }finally{upcomingBusy=false;}
 }
+function openUpcomingDetails(item){
+ if(!item)return;
+ const title=item.title||item.title_english||'Аниме';
+ const synopsis=String(item.synopsis||item.description||'Подробное описание пока не опубликовано. Информация будет дополнена после обновления данных от источников.').replace(/<[^>]*>/g,' ').trim();
+ const genres=Array.isArray(item.genres)?item.genres.map(g=>typeof g==='string'?g:g.name||g.title).filter(Boolean).join(' · '):'';
+ const date=upcomingDateLabel(item),kind=item.fallbackKind||(/season [2-9]|part [2-9]|2nd season|3rd season/i.test(title)?'Продолжение':'Премьера');
+ const overlay=document.createElement('div');overlay.className='upcoming-detail-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.innerHTML='<div class="upcoming-detail-panel"><button class="upcoming-detail-close" type="button" aria-label="Закрыть">×</button><span class="upcoming-detail-kicker">SONEEPLAY / RELEASE INFO</span><div class="upcoming-detail-kind">'+escapeHtml(kind)+'</div><h2>'+escapeHtml(title)+'</h2><div class="upcoming-detail-meta"><span>📅 '+escapeHtml(date)+'</span><span>'+escapeHtml(item.type||'Аниме')+'</span><span>'+escapeHtml(item.status||'Анонсировано')+'</span></div>'+(genres?'<div class="upcoming-detail-genres">'+escapeHtml(genres)+'</div>':'')+'<div class="upcoming-detail-description"><b>ОБ АНИМЕ</b><p>'+escapeHtml(synopsis)+'</p></div><a class="upcoming-detail-source" href="'+escapeHtml(item.url||item.siteUrl||'https://anilist.co/search/anime')+'" target="_blank" rel="noopener noreferrer">Источник и подробности ↗</a></div>';
+ const close=()=>{overlay.remove();document.body.classList.remove('modal-open');};overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.closest('.upcoming-detail-close'))close();});document.addEventListener('keydown',function onKey(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',onKey);}});document.body.appendChild(overlay);document.body.classList.add('modal-open');
+}
+upcomingGrid.addEventListener('click',event=>{const card=event.target.closest('[data-upcoming-item]');if(!card||event.target.closest('a'))return;try{openUpcomingDetails(JSON.parse(decodeURIComponent(card.dataset.upcomingItem)));}catch(error){console.warn('Upcoming details could not open',error);}});
+upcomingGrid.addEventListener('keydown',event=>{if(event.key!=='Enter'&&event.key!==' ')return;const card=event.target.closest('[data-upcoming-item]');if(!card)return;event.preventDefault();try{openUpcomingDetails(JSON.parse(decodeURIComponent(card.dataset.upcomingItem)));}catch(error){console.warn('Upcoming details could not open',error);}});
 document.getElementById('upcomingRefresh').addEventListener('click',()=>loadUpcoming(true));
 document.getElementById('upcomingMore').addEventListener('click',()=>{});
 function showPageNow(page){
