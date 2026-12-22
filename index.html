@@ -949,10 +949,7 @@ function renderUpcoming(){
  upcomingGrid.innerHTML=visible.map(item=>{
   const title=item.title||item.title_english||item.title_romaji||'Без названия';
   const rawPosterCandidates=[...(item.posterCandidates||[]),item.poster,item.images?.webp?.large_image_url,item.images?.jpg?.large_image_url,item.images?.webp?.image_url,item.images?.jpg?.image_url,item.images?.webp?.small_image_url].filter((url,index,all)=>typeof url==='string'&&/^https?:\/\//i.test(url)&&all.indexOf(url)===index);
-  const posterCandidates=rawPosterCandidates.flatMap(url=>{
-   const clean=url.replace(/^https?:\/\//i,'');
-   return [url,'https://wsrv.nl/?url='+encodeURIComponent(clean),'https://images.weserv.nl/?url='+encodeURIComponent(clean),'https://wsrv.nl/?url='+encodeURIComponent(clean)+'&output=jpg'];
-  });
+  const posterCandidates=rawPosterCandidates;
   const poster=posterCandidates[0]||'';
   const type=item.type||'Аниме',status=item.status||'Анонсировано';
   const synopsis=item.synopsis||item.description||'Описание пока не добавлено.';
@@ -975,6 +972,41 @@ async function fetchUpcomingAniList(){
   return json.data?.Page?.media||[];
  }));
  return pages.flat().map(x=>({source:'AniList',sourceId:'anilist-'+x.id,mal_id:'anilist-'+x.id,title:x.title?.english||x.title?.romaji||x.title?.native||'Без названия',title_english:x.title?.english||'',type:x.format||'Аниме',status:x.status||'Анонсировано',synopsis:(x.description||'').replace(/<[^>]*>/g,' '),poster:x.coverImage?.extraLarge||x.coverImage?.large||'',posterCandidates:[x.coverImage?.extraLarge,x.coverImage?.large,x.bannerImage].filter(Boolean),genres:x.genres||[],trailer:x.trailer?.site==='youtube'?'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(x.trailer.id):'',startDate:x.startDate,year:x.startDate?.year||x.seasonYear,season:x.season?.toLowerCase()||'',siteUrl:x.siteUrl||'https://anilist.co'}));
+}
+async function enrichUpcomingShikimoriPosters(items,onUpdate=()=>{}){
+ const missing=(items||[]).filter(item=>!item.poster&&!(item.posterCandidates||[]).length);
+ const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const score=(a,b)=>{
+  const left=normalize(a),right=normalize(b);
+  if(!left||!right)return 0;
+  if(left===right)return 1;
+  if(left.includes(right)||right.includes(left))return 0.82;
+  const aa=new Set(left.split(/\\s+/).filter(x=>x.length>2)),bb=new Set(right.split(/\\s+/).filter(x=>x.length>2));
+  if(!aa.size||!bb.size)return 0;
+  let common=0;aa.forEach(x=>{if(bb.has(x))common++;});
+  return common/Math.max(aa.size,bb.size);
+ };
+ for(let offset=0;offset<missing.length;offset+=4){
+  const batch=missing.slice(offset,offset+4);
+  await Promise.allSettled(batch.map(async item=>{
+   try{
+    const response=await fetch('https://shikimori.io/api/animes?search='+encodeURIComponent(item.title)+'&limit=5&order=popularity',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(8000)});
+    if(!response.ok)throw new Error('Shikimori HTTP '+response.status);
+    const rows=await response.json();
+    const best=(rows||[]).map(row=>({row,score:Math.max(score(item.title,row.name),score(item.title,row.russian))})).sort((a,b)=>b.score-a.score)[0];
+    if(best&&best.score>=0.22){
+     const image=best.row.image||{};
+     const urls=[image.original,image.preview,image.x96,image.x48].filter(Boolean).map(path=>/^https?:\\/\\//i.test(path)?path:'https://shikimori.io'+path);
+     if(urls.length){
+      item.posterCandidates=[...new Set([...(item.posterCandidates||[]),...urls])];
+      item.poster=item.poster||urls[0];
+      item.posterSource='Shikimori';
+     }
+    }
+   }catch(error){console.warn('Shikimori poster lookup failed for '+item.title,error);}
+  }));
+  onUpdate();
+ }
 }
 async function fetchUpcomingKitsu(){
  const url='https://kitsu.io/api/edge/anime?filter%5Bstatus%5D=upcoming&page%5Blimit%5D=50&sort=startDate';
@@ -1175,6 +1207,7 @@ async function loadUpcoming(reset=false){
   });
   upcomingItems=normalized.slice(0,41);
   renderUpcoming();
+  enrichUpcomingShikimoriPosters(upcomingItems,renderUpcoming).then(()=>renderUpcoming()).catch(error=>console.warn('Shikimori poster enrichment failed:',error));
   enrichUpcomingFallbackPosters(upcomingItems,renderUpcoming).then(()=>renderUpcoming()).catch(error=>console.warn('Upcoming descriptions/posters enrichment failed:',error));
   renderUpcoming();
   upcomingHasMore=false;upcomingPage=1;upcomingLoaded=upcomingItems.length>0;
