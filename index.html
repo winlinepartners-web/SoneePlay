@@ -478,9 +478,10 @@ body::after{
 </style>
 
 <style id="soneeplay-rating-poster-spacing">
-/* Keep the rating card exactly 2px below the poster on every screen size. */
-.detail-rating-card{margin-top:-9px!important}
-@media(max-width:650px){.detail-rating-card{margin-top:-6px!important}}
+/* Place the Shikimori rating directly above the poster with a 2px gap. */
+.detail-side{gap:0!important}
+.detail-rating-card{order:-1;margin:0 0 2px!important}
+.detail-poster{order:0}
 </style>
 </head>
 <body class="auth-pending">
