@@ -4442,3 +4442,22 @@ body.sonee-animation-neon .genre-scroll-shell .catalog-chips:before{content:none
  body.sonee-animation-neon .genre-scroll-shell .catalog-chips{animation:none!important}
 }
 </style>
+
+
+<style id="soneeplay-rainbow-ultra-slow">
+/* Keep the rainbow atmosphere moving almost imperceptibly to reduce visual churn. */
+body.sonee-animation-neon .catalog-page,
+body.sonee-animation-neon .catalog-intro:after,
+body.sonee-animation-neon .catalog-chips:before,
+body.sonee-animation-neon .catalog-page .grid:before,
+body.sonee-animation-neon .genre-scroll-shell:before,
+body.sonee-animation-neon .genre-scroll-shell:after,
+body.sonee-animation-neon .genre-scroll-shell .catalog-chips{
+ animation-duration:300s!important;
+ animation-timing-function:linear!important;
+}
+/* Avoid animating expensive filter changes on the rainbow stripe layer. */
+body.sonee-animation-neon .genre-scroll-shell:before{
+ filter:blur(8px)!important;
+}
+</style>
