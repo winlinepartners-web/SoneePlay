@@ -337,7 +337,7 @@ body::after{
  <div class="side-menu-footer">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</div>
 </aside>
 <main class="wrap">
-<section class="hero"><div><div class="eyebrow">Твоя аниме-вселенная</div><h1>Истории, которые<br>хочется смотреть.</h1><p>Удобный каталог, персональные настройки просмотра и единый плеер. Выбирай тайтл, сезон и дорожку — продолжай с того места, где остановился.</p><button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Открыть каталог</button><button class="secondary" onclick="document.querySelector('#player').scrollIntoView({behavior:'smooth'})">Перейти к плееру</button></div></section>
+<section class="hero"><div><div class="eyebrow">Твоя аниме-вселенная</div><h1>Истории, которые<br>хочется смотреть.</h1><p>Удобный каталог, персональные настройки просмотра и единый плеер. Выбирай тайтл, сезон и дорожку — продолжай с того места, где остановился.</p><button class="primary" type="button" onclick="showPage('catalog')">Перейти в каталог</button><button class="secondary" type="button" onclick="showPage('player')">Перейти в плеер</button></div></section>
 
 <div class="ad-banner" id="topAd"><div><div class="ad-tag">РЕКЛАМНОЕ МЕСТО · БАННЕР 970×100</div><strong>Место для партнёрской рекламы SoneePlay</strong><p>Здесь будет размещаться рекламная кампания или предложение партнёра.</p></div><a class="ad-cta" href="#advertising">Подробнее</a></div>
 <section id="discover"><div class="section-head"><h2>Рекомендации по твоей истории</h2><span class="muted">На основе просмотренных тайтлов</span></div><div class="grid" id="historyRecommendations"></div><div class="empty" id="historyRecommendationsEmpty">Открой несколько аниме в каталоге — здесь появятся рекомендации по их жанрам.</div></section>
