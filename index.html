@@ -336,7 +336,16 @@ body::after{
 .upcoming-detail-source{display:inline-block;margin-top:18px;color:#35e7ff;font-size:12px;font-weight:800;text-decoration:none}
 @media(max-width:600px){.upcoming-detail-overlay{padding:8px;align-items:flex-end}.upcoming-detail-panel{max-height:88vh;border-radius:18px;padding:22px 17px}.upcoming-detail-description{padding:14px;font-size:13px}.upcoming-detail-meta span{font-size:10px}}
 </style>
-</head>
+<style id="soneeplay-upcoming-trailer-style">
+.upcoming-detail-source{display:none!important}
+.upcoming-detail-facts{display:grid;gap:7px;margin-top:15px}
+.upcoming-detail-facts div{padding:9px 11px;border:1px solid #ffffff16;border-radius:9px;background:#ffffff08;color:#c9d9eb;font-size:12px;line-height:1.5}
+.upcoming-detail-trailer{margin-top:20px}
+.upcoming-detail-trailer h3{margin:0 0 11px;color:#9deeff;font-size:11px;letter-spacing:.17em}
+.upcoming-trailer-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid #35e7ff55;border-radius:14px;background:#050910}
+.upcoming-trailer-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.upcoming-trailer-unavailable{padding:15px;border:1px dashed #50627a;border-radius:12px;color:#9eafc4;font-size:12px;line-height:1.6}
+</style></head>
 <body>
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
 <header class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sideMenu"><span></span><span></span><span></span></button><a class="logo" href="#discover" data-page="home" aria-label="SoneePlay — главная страница">Sonee<span>Play</span></a><div class="header-anime-copy"><div class="header-anime-copy-top"><span class="header-anime-tagline">ТВОЙ МИР АНИМЕ</span><span class="header-anime-extra">ОТКРЫВАЙ НОВЫЕ МИРЫ</span></div><span class="header-anime-subline">ТВОЯ АНИМЕ-ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</span></div><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#upcoming" data-page="upcoming">Скоро</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a></nav><button class="header-notifications" id="headerNotifications" type="button" aria-label="Уведомления" title="Уведомления"><span aria-hidden="true">♧</span><em id="headerNotificationCount" hidden>0</em></button><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть профиль" title="Мой профиль"><span class="header-avatar" id="headerAvatar"><span aria-hidden="true">✦</span></span><span class="header-nickname" id="headerNickname">Аниме-фанат</span></button></header>
@@ -1122,14 +1131,37 @@ async function loadUpcoming(reset=false){
   document.getElementById('upcomingEmpty').textContent='Источники временно не отвечают. Нажми «Обновить список» позже.';
  }finally{upcomingBusy=false;}
 }
-function openUpcomingDetails(item){
+async function fetchUpcomingDetailInfo(title){
+ const info={};
+ try{
+  const query='query ($search:String) { Media(search:$search,type:ANIME) { description(asHtml:false) genres format status episodes duration season seasonYear startDate { year month day } studios(isMain:true) { nodes { name } } trailer { id site } } }';
+  const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query,variables:{search:title}}),signal:AbortSignal.timeout(10000)});
+  if(response.ok){const json=await response.json();const media=json.data?.Media;if(media){Object.assign(info,{description:media.description,genres:media.genres,format:media.format,status:media.status,episodes:media.episodes,duration:media.duration,season:media.season,seasonYear:media.seasonYear,studios:media.studios?.nodes?.map(x=>x.name),trailer:media.trailer?.site==='youtube'?'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(media.trailer.id):''});}}
+ }catch(error){console.warn('Upcoming details AniList lookup failed:',error);}
+ if(!info.trailer){
+  try{const response=await fetch('https://api.jikan.moe/v4/anime?q='+encodeURIComponent(title)+'&limit=5&sfw',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(9000)});if(response.ok){const json=await response.json();const match=(json.data||[]).find(x=>String(x.title||'').toLowerCase()===title.toLowerCase()||String(x.title_english||'').toLowerCase()===title.toLowerCase())||(json.data||[])[0];if(match?.trailer?.youtube_id)info.trailer='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(match.trailer.youtube_id);if(!info.description&&match?.synopsis)info.description=match.synopsis;if(!info.episodes&&match?.episodes)info.episodes=match.episodes;if(!info.studios?.length&&match?.studios?.length)info.studios=match.studios.map(x=>x.name);}}
+  catch(error){console.warn('Upcoming details trailer lookup failed:',error);}
+ }
+ return info;
+}
+async function openUpcomingDetails(item){
  if(!item)return;
  const title=item.title||item.title_english||'Аниме';
- const synopsis=String(item.synopsis||item.description||'Подробное описание пока не опубликовано. Информация будет дополнена после обновления данных от источников.').replace(/<[^>]*>/g,' ').trim();
- const genres=Array.isArray(item.genres)?item.genres.map(g=>typeof g==='string'?g:g.name||g.title).filter(Boolean).join(' · '):'';
+ const clean=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
  const date=upcomingDateLabel(item),kind=item.fallbackKind||(/season [2-9]|part [2-9]|2nd season|3rd season/i.test(title)?'Продолжение':'Премьера');
- const overlay=document.createElement('div');overlay.className='upcoming-detail-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.innerHTML='<div class="upcoming-detail-panel"><button class="upcoming-detail-close" type="button" aria-label="Закрыть">×</button><span class="upcoming-detail-kicker">SONEEPLAY / RELEASE INFO</span><div class="upcoming-detail-kind">'+escapeHtml(kind)+'</div><h2>'+escapeHtml(title)+'</h2><div class="upcoming-detail-meta"><span>📅 '+escapeHtml(date)+'</span><span>'+escapeHtml(item.type||'Аниме')+'</span><span>'+escapeHtml(item.status||'Анонсировано')+'</span></div>'+(genres?'<div class="upcoming-detail-genres">'+escapeHtml(genres)+'</div>':'')+'<div class="upcoming-detail-description"><b>ОБ АНИМЕ</b><p>'+escapeHtml(synopsis)+'</p></div><a class="upcoming-detail-source" href="'+escapeHtml(item.url||item.siteUrl||'https://anilist.co/search/anime')+'" target="_blank" rel="noopener noreferrer">Источник и подробности ↗</a></div>';
- const close=()=>{overlay.remove();document.body.classList.remove('modal-open');};overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.closest('.upcoming-detail-close'))close();});document.addEventListener('keydown',function onKey(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',onKey);}});document.body.appendChild(overlay);document.body.classList.add('modal-open');
+ const overlay=document.createElement('div');overlay.className='upcoming-detail-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
+ overlay.innerHTML='<div class="upcoming-detail-panel"><button class="upcoming-detail-close" type="button" aria-label="Закрыть">×</button><span class="upcoming-detail-kicker">SONEEPLAY / RELEASE INFO</span><div class="upcoming-detail-kind">'+escapeHtml(kind)+'</div><h2>'+escapeHtml(title)+'</h2><div class="upcoming-detail-meta"><span>📅 '+escapeHtml(date)+'</span><span>'+escapeHtml(item.type||'Аниме')+'</span><span>'+escapeHtml(item.status||'Анонсировано')+'</span></div><div class="upcoming-detail-description"><b>ИНФОРМАЦИЯ ОБ АНИМЕ</b><p class="upcoming-detail-copy">Загружаем описание, жанры и информацию о производстве…</p><div class="upcoming-detail-facts"></div></div><section class="upcoming-detail-trailer"><h3>ТРЕЙЛЕР</h3><div class="upcoming-trailer-content">Проверяем, доступен ли официальный трейлер…</div></section></div>';
+ const close=()=>{overlay.querySelector('iframe')?.setAttribute('src','about:blank');overlay.remove();document.body.classList.remove('modal-open');};
+ overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.closest('.upcoming-detail-close'))close();});
+ const onKey=e=>{if(e.key==='Escape'&&document.body.contains(overlay)){close();document.removeEventListener('keydown',onKey);}};document.addEventListener('keydown',onKey);
+ document.body.appendChild(overlay);document.body.classList.add('modal-open');
+ const info=await fetchUpcomingDetailInfo(title);if(!overlay.isConnected)return;
+ const description=clean(info.description||item.synopsis||item.description||'Подробное описание пока не опубликовано. Информация будет дополнена после обновления данных.');
+ overlay.querySelector('.upcoming-detail-copy').textContent=description;
+ const genres=Array.isArray(info.genres||item.genres)?(info.genres||item.genres).map(g=>typeof g==='string'?g:g.name||g.title).filter(Boolean).join(' · '):'';
+ const facts=[genres?'Жанры: '+genres:'',info.format||item.type?'Формат: '+(info.format||item.type):'',info.episodes?'Эпизоды: '+info.episodes:'',info.duration?'Длительность: '+info.duration+' мин.':'',info.seasonYear?'Год: '+info.seasonYear:'',info.season?'Сезон: '+info.season:'',info.studios?.length?'Студия: '+info.studios.join(', '):'',info.status?'Статус: '+info.status:''].filter(Boolean);
+ overlay.querySelector('.upcoming-detail-facts').innerHTML=facts.map(x=>'<div>'+escapeHtml(x)+'</div>').join('');
+ overlay.querySelector('.upcoming-trailer-content').innerHTML=info.trailer?'<div class="upcoming-trailer-frame"><iframe src="'+escapeHtml(info.trailer)+'" title="Трейлер '+escapeHtml(title)+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>':'<p class="upcoming-trailer-unavailable">Официальный трейлер пока не найден. Проверим его снова при следующем обновлении каталога.</p>';
 }
 upcomingGrid.addEventListener('click',event=>{const card=event.target.closest('[data-upcoming-item]');if(!card||event.target.closest('a'))return;try{openUpcomingDetails(JSON.parse(decodeURIComponent(card.dataset.upcomingItem)));}catch(error){console.warn('Upcoming details could not open',error);}});
 upcomingGrid.addEventListener('keydown',event=>{if(event.key!=='Enter'&&event.key!==' ')return;const card=event.target.closest('[data-upcoming-item]');if(!card)return;event.preventDefault();try{openUpcomingDetails(JSON.parse(decodeURIComponent(card.dataset.upcomingItem)));}catch(error){console.warn('Upcoming details could not open',error);}});
