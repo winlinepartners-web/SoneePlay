@@ -360,15 +360,7 @@ body::after{
 @media(max-width:850px){.top{gap:12px}.top .logo{margin-right:auto}.top #accountBtn{margin-left:0}.notifications-hero{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.top{height:66px;padding:0 12px}.profile-entry{gap:7px;padding:4px 10px 4px 4px;height:42px}.header-avatar{width:32px;height:32px;flex-basis:32px}.header-nickname{max-width:92px;font-size:12px}.catalog-toolbar{align-items:flex-start;flex-direction:column}.catalog-search-wrap{width:100%;max-width:none}.notifications-hero{padding:20px}}
 </style>
-<style id="soneeplay-header-compact-fix">
-.top #accountBtn{box-sizing:border-box!important;width:auto!important;min-width:0!important;max-width:158px!important;height:44px!important;min-height:44px!important;flex:0 1 158px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;overflow:hidden!important;padding:4px 10px 4px 4px!important;border-radius:24px!important;margin-left:auto!important}
-.top #accountBtn .header-avatar{width:34px!important;height:34px!important;min-width:34px!important;flex:0 0 34px!important;border-radius:50%!important}
-.top #accountBtn .header-nickname{display:block!important;max-width:94px!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:11px!important;line-height:1.1!important;text-align:left!important}
-.top .logo{display:flex;align-items:center;text-decoration:none!important;flex:0 0 auto;white-space:nowrap;cursor:pointer}
-.top .logo:hover{filter:brightness(1.15)}
-@media(max-width:850px){.top #accountBtn{max-width:148px!important;flex-basis:148px!important}}
-@media(max-width:520px){.top #accountBtn{width:auto!important;max-width:132px!important;min-width:0!important;height:40px!important;min-height:40px!important;flex:0 1 132px!important;margin-left:auto!important;padding:3px 8px 3px 3px!important;gap:6px!important}.top #accountBtn .header-avatar{width:32px!important;height:32px!important;min-width:32px!important;flex-basis:32px!important}.top #accountBtn .header-nickname{max-width:82px!important;font-size:10px!important}}
-</style>
+
 <style id="soneeplay-player-anime-picker">
 .player-anime-picker{margin:0 0 14px;padding:15px;border:1px solid #713b86;border-radius:16px;background:radial-gradient(ellipse at 90% 0%,#54204b66,transparent 45%),linear-gradient(135deg,#171329,#101d2c);box-shadow:0 12px 32px #0005}
 .player-picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
@@ -2591,28 +2583,7 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 
 
 
-<style id="soneeplay-notifications-controls-and-header">
-/* Минимальный визуальный зазор между уведомлениями и кнопкой профиля */
-.top>.header-notifications{margin-left:auto!important;margin-right:-18px!important}
-.top>.profile-entry{margin-left:0!important}
-@media(max-width:850px){.top>.header-notifications{margin-right:-14px!important}}
-@media(max-width:420px){.top>.header-notifications{margin-right:-12px!important}}
 
-/* Прижимаем уведомления к аватару; свободное место остаётся слева под будущие кнопки */
-.top>.header-notifications{margin-left:auto!important;margin-right:-10px!important;position:relative!important;z-index:1}
-.top>.profile-entry{position:relative!important;z-index:0}
-@media(max-width:850px){.top>.header-notifications{margin-left:auto!important;margin-right:-6px!important}}
-
-.top>.logo{font-size:23px!important;letter-spacing:-.45px!important}
-.top>.header-notifications{margin-left:auto!important;width:34px!important;height:34px!important;flex-basis:34px!important}
-@media(max-width:850px){.top>.logo{font-size:21px!important}.top>.header-notifications{margin-left:auto!important;width:32px!important;height:32px!important;flex-basis:32px!important}}
-.notifications-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px}
-.notification-dismiss{display:grid;place-items:center;font-size:17px;background:#291b27;border-color:#754052;color:#ff9bb7}
-.notification-dismiss:hover{background:#542438;border-color:#ff668f;color:#fff}
-.notifications-actions .danger{border-color:#a44b63;color:#ff9bb7}
-.notifications-actions .danger:hover{background:#542438;border-color:#ff668f;color:#fff}
-@media(max-width:600px){.notifications-actions{width:100%;justify-content:flex-start}.notifications-actions .chip{font-size:11px;padding:8px 10px}}
-</style>
 
 
 
