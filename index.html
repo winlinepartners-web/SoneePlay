@@ -2981,11 +2981,9 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 </style>
 
 
-<style id="soneeplay-desktop-left-copy-position">
-/* Move only the left text group right and slightly upward; keep the right copy and header geometry unchanged. */
-@media (min-width:1101px){
-  .top>.header-anime-copy>.header-anime-copy-top{
-    transform:translate(20px,-8px)!important;
-  }
+<style id="soneeplay-left-copy-position-all-devices">
+/* Apply the same left-copy offset on phones and desktop; leave the right copy and header geometry untouched. */
+.top>.header-anime-copy>.header-anime-copy-top{
+  transform:translate(20px,-8px)!important;
 }
 </style>
