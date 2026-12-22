@@ -623,7 +623,7 @@ animeModal.id='animeModal';animeModal.className='anime-modal';animeModal.hidden=
 animeModal.setAttribute('role','dialog');animeModal.setAttribute('aria-modal','true');animeModal.setAttribute('aria-labelledby','detailTitle');
 document.body.appendChild(animeModal);
 function closeAnimeModal(){animeModal.hidden=true;document.body.classList.remove('modal-open');}
-function plainDescription(value=''){const box=document.createElement('div');box.innerHTML=String(value);return (box.textContent||box.innerText||'').replace(/\\s+/g,' ').trim();}
+function plainDescription(value=''){const box=document.createElement('div');box.innerHTML=String(value);return (box.textContent||box.innerText||'').replace(/\s+/g,' ').trim();}
 async function loadAnimeScreenshots(animeId){
  const hosts=['https://shikimori.io','https://shikimori.one'];
  for(const host of hosts){
@@ -1043,10 +1043,10 @@ async function upcomingRequestJson(url,options={},timeoutMs=7500){
 }
 async function enrichUpcomingFallbackPosters(items){
  const missing=(items||[]).filter(item=>!item.poster&&!item.images?.webp?.large_image_url&&!item.images?.jpg?.large_image_url);
- const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
  const score=(left,right)=>{
-  const a=new Set(normalize(left).split(/\\s+/).filter(x=>x.length>2));
-  const b=new Set(normalize(right).split(/\\s+/).filter(x=>x.length>2));
+  const a=new Set(normalize(left).split(/\s+/).filter(x=>x.length>2));
+  const b=new Set(normalize(right).split(/\s+/).filter(x=>x.length>2));
   if(!a.size||!b.size)return 0;
   let common=0;a.forEach(word=>{if(b.has(word))common++;});
   return common/Math.max(a.size,b.size);
@@ -1180,7 +1180,7 @@ async function fetchUpcomingDetailInfo(title){
 async function openUpcomingDetails(item){
  if(!item)return;
  const title=item.title||item.title_english||'Аниме';
- const clean=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
+ const clean=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
  const date=upcomingDateLabel(item),kind=item.fallbackKind||(/season [2-9]|part [2-9]|2nd season|3rd season/i.test(title)?'Продолжение':'Премьера');
  const overlay=document.createElement('div');overlay.className='upcoming-detail-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
  overlay.innerHTML='<div class="upcoming-detail-panel"><button class="upcoming-detail-close" type="button" aria-label="Закрыть">×</button><span class="upcoming-detail-kicker">SONEEPLAY / RELEASE INFO</span><div class="upcoming-detail-kind">'+escapeHtml(kind)+'</div><h2>'+escapeHtml(title)+'</h2><div class="upcoming-detail-meta"><span>📅 '+escapeHtml(date)+'</span><span>'+escapeHtml(item.type||'Аниме')+'</span><span>'+escapeHtml(item.status||'Анонсировано')+'</span></div><div class="upcoming-detail-description"><b>ИНФОРМАЦИЯ ОБ АНИМЕ</b><p class="upcoming-detail-copy">Загружаем описание, жанры и информацию о производстве…</p><div class="upcoming-detail-facts"></div></div><section class="upcoming-detail-trailer"><h3>ТРЕЙЛЕР</h3><div class="upcoming-trailer-content">Проверяем, доступен ли официальный трейлер…</div></section></div>';
