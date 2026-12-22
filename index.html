@@ -3587,10 +3587,17 @@ header.top>.sonee-emoji-atmosphere span{font-size:clamp(20px,2.1vw,29px);opacity
 .catalog-toolbar .search{background:rgba(7,13,25,.88);backdrop-filter:blur(7px)}
 
 
-/* Library and watch-later buttons reflect saved state and can be toggled off. */
+/* Library button: cyan when adding, deeper blue when already in the library. */
+.detail-actions .detail-add-library{
+ background:#39c9ee!important;background-image:linear-gradient(135deg,#65ddf7,#20afd9)!important;
+ color:#073348!important;border:1px solid #83eaff!important;
+ box-shadow:0 3px 13px #20afd955!important;
+}
+.detail-actions .detail-add-library:hover{filter:brightness(1.08)}
 .detail-actions .detail-add-library.is-in-library{
- background:#248b57!important;background-image:linear-gradient(135deg,#36b875,#167344)!important;
- color:#fff!important;border-color:#48c985!important;
+ background:#1769d2!important;background-image:linear-gradient(135deg,#348af0,#1254b5)!important;
+ color:#fff!important;border-color:#65a8ff!important;
+ box-shadow:0 4px 15px #1769d255!important;
 }
 .detail-actions .detail-add-later{
  color:#fff!important;
