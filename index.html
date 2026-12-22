@@ -3966,3 +3966,56 @@ body.sonee-animation-neon .genre-scroll-shell .catalog-chips>.chip{
  body.sonee-animation-neon .genre-scroll-shell:after{animation:none!important}
 }
 </style>
+
+
+<style id="soneeplay-rainbow-scroll-continuity">
+/* Keep the same moving rainbow atmosphere visible throughout the complete catalog. */
+body.sonee-animation-neon .catalog-page{
+ background-image:
+  linear-gradient(145deg,rgba(13,21,34,.90),rgba(9,15,25,.90)),
+  repeating-linear-gradient(112deg,
+   rgba(255,55,100,.16) 0 7px,rgba(255,105,60,.15) 7px 14px,
+   rgba(255,165,55,.14) 14px 21px,rgba(255,225,65,.13) 21px 28px,
+   rgba(170,240,65,.13) 28px 35px,rgba(70,225,115,.14) 35px 42px,
+   rgba(35,220,175,.15) 42px 49px,rgba(45,205,235,.16) 49px 56px,
+   rgba(55,155,255,.16) 56px 63px,rgba(100,105,255,.16) 63px 70px,
+   rgba(155,85,255,.16) 70px 77px,rgba(225,75,220,.16) 77px 84px,
+   transparent 84px 104px)!important;
+ background-size:100% 100%,220% 220%!important;
+ background-position:0 0,0 0!important;
+ animation:soneeCatalogFullHeightRainbow 12s linear infinite!important;
+}
+/* The scroll container itself owns the animated background, so it travels with the genres. */
+body.sonee-animation-neon .genre-scroll-shell .catalog-chips{
+ background-color:rgba(9,13,25,.18)!important;
+ background-image:
+  repeating-linear-gradient(112deg,
+   rgba(255,48,112,.27) 0 7px,rgba(255,125,54,.25) 7px 14px,
+   rgba(255,218,65,.23) 14px 21px,rgba(128,235,76,.24) 21px 28px,
+   rgba(43,220,157,.25) 28px 35px,rgba(43,200,239,.27) 35px 42px,
+   rgba(75,130,255,.27) 42px 49px,rgba(166,83,255,.27) 49px 56px,
+   rgba(238,65,202,.27) 56px 63px,transparent 63px 82px),
+  radial-gradient(circle,rgba(255,255,255,.95) 0 1px,rgba(80,225,255,.55) 2px,transparent 5px),
+  radial-gradient(circle,rgba(255,120,225,.9) 0 1px,rgba(255,120,225,.34) 2px,transparent 5px),
+  radial-gradient(circle,rgba(255,230,130,.9) 0 1px,rgba(255,230,130,.3) 2px,transparent 5px)!important;
+ background-size:220% 220%,47px 43px,61px 57px,73px 67px!important;
+ background-position:0 0,0 0,17px 13px,29px 7px!important;
+ background-attachment:local,local,local,local!important;
+ animation:soneeGenreScrollRainbow 9s linear infinite!important;
+}
+/* Keep the legacy decorative emoji strip hidden; the real animated layers above replace it. */
+body.sonee-animation-neon .genre-scroll-shell .catalog-chips:before{content:none!important;display:none!important}
+@keyframes soneeCatalogFullHeightRainbow{
+ from{background-position:0 0,0 0}
+ to{background-position:0 0,220% 220%}
+}
+@keyframes soneeGenreScrollRainbow{
+ 0%{background-position:0 0,0 0,17px 13px,29px 7px}
+ 50%{background-position:110% 110%,24px -18px,-8px 31px,52px -22px}
+ 100%{background-position:220% 220%,48px -36px,-33px 49px,75px -51px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.sonee-animation-neon .catalog-page,
+ body.sonee-animation-neon .genre-scroll-shell .catalog-chips{animation:none!important}
+}
+</style>
