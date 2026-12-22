@@ -1092,11 +1092,13 @@ async function enrichUpcomingFallbackPosters(items){
  }
  // Jikan has a strict rate limit: process two searches at a time and retry 429 responses.
  const stillMissing=missing.filter(item=>!item.poster||!item.synopsis||String(item.synopsis).includes('В расписании зимнего сезона'));
- for(let offset=0;offset<stillMissing.length;offset+=2){
-  const batch=stillMissing.slice(offset,offset+2);
+ for(let offset=0;offset<stillMissing.length;offset++){
+  const batch=stillMissing.slice(offset,offset+1);
   await Promise.allSettled(batch.map(async item=>{
    try{
-    const json=await upcomingRequestJson('https://api.jikan.moe/v4/anime?q='+encodeURIComponent(item.title)+'&limit=5&sfw',{headers:{Accept:'application/json'}},6500);
+    let json;
+    try{json=await upcomingRequestJson('https://api.jikan.moe/v4/anime?q='+encodeURIComponent(item.title)+'&limit=5&sfw',{headers:{Accept:'application/json'}},8000);}
+    catch(firstError){if(!String(firstError.message||'').includes('429'))throw firstError;await new Promise(resolve=>setTimeout(resolve,1600));json=await upcomingRequestJson('https://api.jikan.moe/v4/anime?q='+encodeURIComponent(item.title)+'&limit=5&sfw',{headers:{Accept:'application/json'}},8000);}
     const matches=json.data||[];
     const best=matches.map(candidate=>({candidate,score:Math.max(score(item.title,candidate.title),score(item.title,candidate.title_english||''))})).sort((a,b)=>b.score-a.score)[0];
     if(best&&best.score>=0.34){
@@ -1108,7 +1110,7 @@ async function enrichUpcomingFallbackPosters(items){
     }
    }catch(error){console.warn('Jikan poster lookup failed for '+item.title,error);}
   }));
-  if(offset+2<stillMissing.length)await new Promise(resolve=>setTimeout(resolve,500));
+  if(offset+1<stillMissing.length)await new Promise(resolve=>setTimeout(resolve,420));
  }
 }
 async function loadUpcoming(reset=false){
