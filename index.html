@@ -1001,7 +1001,7 @@ async function enrichUpcomingFallbackPosters(items){
   if(json.errors?.length)throw new Error('AniList poster lookup failed');
   const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim();
   const score=(left,right)=>{
-   const a=new Set(normalize(left).split(/\\s+/).filter(x=>x.length>2));
+   const a=new Set(normalize(left).split(/\s+/).filter(x=>x.length>2));
    const b=new Set(normalize(right).split(/\\s+/).filter(x=>x.length>2));
    if(!a.size||!b.size)return 0;
    let common=0;a.forEach(word=>{if(b.has(word))common++;});
