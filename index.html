@@ -3237,7 +3237,10 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
     </div>`;
 
   const doneButton=modal.querySelector('.sonee-animation-close');
-  const markChanged=()=>{doneButton.classList.add('changed');doneButton.style.setProperty('background','#20b978','important');doneButton.style.setProperty('border-color','#20b978','important');doneButton.style.setProperty('color','#ffffff','important');doneButton.style.setProperty('box-shadow','0 0 18px #20b97888','important');};
+  // Force the Save button's appearance directly on the actual animation-settings dialog.
+  doneButton.textContent='Сохранить';
+  for(const [property,value] of Object.entries({background:'#20b978','background-color':'#20b978','background-image':'none',color:'#ffffff',border:'1px solid #20b978','border-radius':'999px','box-shadow':'0 0 18px #20b97888','font-weight':'800'}))doneButton.style.setProperty(property,value,'important');
+  const markChanged=()=>{doneButton.classList.add('changed');for(const [property,value] of Object.entries({background:'#20b978','background-color':'#20b978','background-image':'none',color:'#ffffff',border:'1px solid #20b978','box-shadow':'0 0 18px #20b97888'}))doneButton.style.setProperty(property,value,'important');};
   modal.querySelector('[data-glow-toggle]')?.addEventListener('click',event=>{
    neonGlow=!neonGlow;saveNeonGlow();
    event.currentTarget.setAttribute('aria-pressed',String(neonGlow));
