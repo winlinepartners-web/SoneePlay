@@ -1436,14 +1436,9 @@ function initSupabase(){
     if(eventVersion===authEventVersion)updateAuthUI(session,event);
    },0);
   });
-  const versionAtRead=authEventVersion;
-  supabaseClient.auth.getSession().then(({data,error})=>{
-   if(versionAtRead!==authEventVersion)return;
-   if(error) setAuthMessage('Не удалось проверить сессию: '+error.message,'error');
-   updateAuthUI(data?.session||null,'INITIAL_SESSION');
-  }).catch(err=>{
-   if(versionAtRead===authEventVersion)setAuthMessage('Ошибка подключения к Supabase: '+(err.message||err),'error');
-  });
+  // Supabase emits INITIAL_SESSION after it has restored persisted storage and
+  // processed any OAuth callback. Do not race that event with a separate getSession()
+  // call: two independent UI updates can briefly show the welcome gate over a valid session.
  } catch(err) { setAuthMessage('Ошибка инициализации Supabase: '+(err.message||err),'error'); }
 }
 initSupabase();
@@ -2452,6 +2447,10 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 <style id="soneeplay-touch-responsive-guard">
 /* Keep Android phones in the mobile layout even if the browser requests desktop-site sizing. */
 @media (max-width:1400px), (pointer:coarse) and (hover:none){
+  .welcome-screen{min-height:100vh!important;min-height:100svh!important;padding:16px!important}
+  .welcome-card{width:min(520px,calc(100vw - 32px))!important;max-width:100%!important;padding:22px 18px!important}
+  .welcome-actions{grid-template-columns:1fr!important}
+  .welcome-art{height:135px!important}
   .top{height:auto!important;min-height:66px!important;flex-wrap:wrap!important;gap:9px!important;padding:10px 13px!important}
   .top nav{display:none!important}
   .top .search-wrap{order:5!important;flex:1 1 100%!important;width:100%!important;max-width:none!important;margin:8px 0 0!important}
