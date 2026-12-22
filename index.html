@@ -624,7 +624,7 @@ async function openAnimeDetails(item){
   const safePoster=poster|| (detail.image?.original?'https://shikimori.io'+detail.image.original:'');
   const sceneImages=(screenshots||[]).filter(x=>x&&(x.original||x.preview)).slice(0,3);
   const sceneCards=sceneImages.map((shot,index)=>'<button class="detail-scene-thumb" type="button" data-full="'+escapeHtml(shot.original||shot.preview)+'" aria-label="Посмотреть кадр '+(index+1)+'"><img src="'+escapeHtml(shot.preview||shot.original)+'" data-preview="'+escapeHtml(shot.original||shot.preview)+'" alt="'+escapeHtml((detail.russian||name)+' — сцена '+(index+1))+'" loading="lazy" referrerpolicy="no-referrer"><span>⌕</span></button>').join('');
-  animeModal.innerHTML=`<div class="anime-detail"><button class="detail-close" type="button" aria-label="Закрыть">✕</button><section class="detail-overview"><aside class="detail-side">${safePoster?`<img class="detail-poster" src="${escapeHtml(safePoster)}" alt="${escapeHtml(detail.russian||name)}" loading="eager">`:''}<div class="detail-rating-card"><span>ОЦЕНКА SHIKIMORI</span><strong>★ ${escapeHtml(score)}</strong></div><div class="detail-copy"><span class="detail-kicker">SONEEPLAY ORIGINAL · ИСТОРИЯ АНИМЕ</span><div class="detail-overline">МИР, В КОТОРЫЙ ХОЧЕТСЯ ВЕРНУТЬСЯ</div><h2 id="detailTitle">${escapeHtml(detail.russian||name)}</h2><p class="detail-meta">${escapeHtml(year)} · ${escapeHtml(detail.kind||'Аниме')} · ★ ${escapeHtml(score)} · ${escapeHtml(String(episodeCount))} серий</p><p class="detail-description">${escapeHtml(description||'Описание пока отсутствует.')}</p><div class="detail-tags">${genres.slice(0,8).map(g=>'<span>'+escapeHtml(g)+'</span>').join('')}</div><div class="detail-actions"><button class="primary detail-add-library" type="button">＋ В мою библиотеку</button><button class="secondary detail-add-later" type="button">◷ Смотреть позже</button><button class="secondary detail-add-favorite" type="button">♥ В избранное</button><button class="secondary detail-watch" type="button">Смотреть аниме</button></div></div></aside><div class="detail-main"><div class="detail-gallery"><div class="detail-gallery-title">КАДРЫ ИЗ АНИМЕ</div><div class="detail-gallery-grid">${sceneCards||'<div class="detail-gallery-empty">Кадры пока недоступны</div>'}</div></div></div></section><div class="detail-episodes"><div class="detail-section-head"><h3>Серии</h3><label>Сезон <select id="detailSeason"><option value="all">Все серии</option><option value="1">Сезон 1</option></select></label></div><div class="detail-track-row"><label>Озвучка <select id="detailDub"><option>Русская (если доступна у источника)</option><option>Оригинал</option></select></label><label>Субтитры <select id="detailSubs"><option>Выключены</option><option>Русские (если доступны)</option><option>English (если доступны)</option></select></label></div><p class="detail-note">Выбор озвучки и субтитров здесь пока информационный. Доступные дорожки зависят от подключённого лицензированного виде источника.</p><div class="episode-list">${episodes.length?episodes.map(ep=>`<button class="episode-item" type="button" data-episode="${escapeHtml(ep.id)}"><b>${escapeHtml(ep.episode||ep.episode_num||'—')}</b><span>${escapeHtml(ep.name||ep.name_english||'Серия')}</span><small>${ep.aired_at?escapeHtml(String(ep.aired_at).slice(0,10)):'Серия'}</small></button>`).join(''):'<div class="detail-empty">Список серий пока не предоставлен каталогом. Можно выбрать аниме и добавить свой лицензированный виде источник в плеере.</div>'}</div><p class="detail-count">${escapeHtml(String(episodeCount))} серий по данным каталога</p></div></div>`;
+  animeModal.innerHTML=`<div class="anime-detail"><button class="detail-close" type="button" aria-label="Закрыть">✕</button><div class="detail-banner">${(backdrop||safePoster)?`<img src="${escapeHtml(backdrop||safePoster)}" alt="" loading="eager">`:''}<div class="detail-banner-shade"></div><div class="detail-banner-caption"><span>SONEEPLAY · ANIME WORLD</span><h2>${escapeHtml(detail.russian||name)}</h2><p>${escapeHtml(year)} · ${escapeHtml(detail.kind||'Аниме')} · ${escapeHtml(String(episodeCount))} серий</p></div></div><div class="detail-gallery detail-gallery-top"><div class="detail-gallery-title">КАДРЫ ИЗ АНИМЕ</div><div class="detail-gallery-grid">${sceneCards||'<div class="detail-gallery-empty">Кадры пока недоступны</div>'}</div></div><section class="detail-overview"><aside class="detail-side">${safePoster?`<img class="detail-poster" src="${escapeHtml(safePoster)}" alt="${escapeHtml(detail.russian||name)}" loading="eager">`:''}<div class="detail-rating-card"><span>ОЦЕНКА SHIKIMORI</span><strong>★ ${escapeHtml(score)}</strong></div></aside><div class="detail-copy"><span class="detail-kicker">SONEEPLAY ORIGINAL · ИСТОРИЯ АНИМЕ</span><div class="detail-overline">МИР, В КОТОРЫЙ ХОЧЕТСЯ ВЕРНУТЬСЯ</div><h2 id="detailTitle">${escapeHtml(detail.russian||name)}</h2><p class="detail-meta">${escapeHtml(year)} · ${escapeHtml(detail.kind||'Аниме')} · ★ ${escapeHtml(score)} · ${escapeHtml(String(episodeCount))} серий</p><p class="detail-description">${escapeHtml(description||'Описание пока отсутствует.')}</p><button class="detail-description-toggle" type="button" aria-expanded="false">Читать полностью <span>⌄</span></button><div class="detail-tags">${genres.slice(0,8).map(g=>'<span>'+escapeHtml(g)+'</span>').join('')}</div></div></section><div class="detail-actions detail-actions-bottom"><button class="primary detail-watch" type="button">▶ Смотреть</button><button class="secondary detail-add-library" type="button">＋ В мою библиотеку</button><button class="secondary detail-add-later" type="button">◷ Смотреть позже</button><button class="secondary detail-add-favorite" type="button">♥ В избранное</button></div>`<div class="detail-episodes"><div class="detail-section-head"><h3>Серии</h3><label>Сезон <select id="detailSeason"><option value="all">Все серии</option><option value="1">Сезон 1</option></select></label></div><div class="detail-track-row"><label>Озвучка <select id="detailDub"><option>Русская (если доступна у источника)</option><option>Оригинал</option></select></label><label>Субтитры <select id="detailSubs"><option>Выключены</option><option>Русские (если доступны)</option><option>English (если доступны)</option></select></label></div><p class="detail-note">Выбор озвучки и субтитров здесь пока информационный. Доступные дорожки зависят от подключённого лицензированного виде источника.</p><div class="episode-list">${episodes.length?episodes.map(ep=>`<button class="episode-item" type="button" data-episode="${escapeHtml(ep.id)}"><b>${escapeHtml(ep.episode||ep.episode_num||'—')}</b><span>${escapeHtml(ep.name||ep.name_english||'Серия')}</span><small>${ep.aired_at?escapeHtml(String(ep.aired_at).slice(0,10)):'Серия'}</small></button>`).join(''):'<div class="detail-empty">Список серий пока не предоставлен каталогом. Можно выбрать аниме и добавить свой лицензированный виде источник в плеере.</div>'}</div><p class="detail-count">${escapeHtml(String(episodeCount))} серий по данным каталога</p></div></div>`;
   animeModal.querySelectorAll('.detail-scene-thumb img').forEach(img=>{
    img.dataset.fallback=img.dataset.preview||'';
    img.addEventListener('error',()=>{
@@ -639,6 +639,16 @@ async function openAnimeDetails(item){
    viewer.append(photo,hint);viewer.addEventListener('click',()=>viewer.remove());animeModal.querySelector('.anime-detail').appendChild(viewer);
   }));
   animeModal.querySelector('.detail-close').onclick=closeAnimeModal;
+  const descriptionEl=animeModal.querySelector('.detail-description');
+  const descriptionToggle=animeModal.querySelector('.detail-description-toggle');
+  if(descriptionEl&&descriptionToggle){
+   descriptionToggle.hidden=descriptionEl.textContent.length<180;
+   descriptionToggle.onclick=()=>{
+    const expanded=descriptionEl.classList.toggle('is-expanded');
+    descriptionToggle.setAttribute('aria-expanded',String(expanded));
+    descriptionToggle.innerHTML=expanded?'Свернуть <span>⌃</span>':'Читать полностью <span>⌄</span>';
+   };
+  }
   animeModal.querySelector('.detail-add-library').onclick=()=>{addToList('collection',item);animeModal.querySelector('.detail-add-library').textContent='✓ В библиотеке';};
   animeModal.querySelector('.detail-add-later').onclick=()=>{addToList('later',item);animeModal.querySelector('.detail-add-later').textContent='✓ В списке «Смотреть позже»';};
   animeModal.querySelector('.detail-add-favorite').onclick=()=>{addToList('favorites',item);animeModal.querySelector('.detail-add-favorite').textContent='✓ В избранном';};
@@ -1970,3 +1980,54 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 })();
 </script>
 <!-- SoneePlay Pages deploy refresh -->
+
+<style id="soneeplay-detail-layout-v2">
+.anime-detail{width:min(1080px,100%);max-height:94vh;overflow-y:auto}
+.detail-banner{height:clamp(190px,29vw,330px);position:relative;overflow:hidden;background:linear-gradient(120deg,#241537,#10283a)}
+.detail-banner>img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 35%;filter:saturate(1.08)}
+.detail-banner-shade{position:absolute;inset:0;background:linear-gradient(0deg,#080d18 0%,rgba(8,13,24,.35) 55%,rgba(8,13,24,.12)),linear-gradient(90deg,rgba(8,13,24,.55),transparent 85%)}
+.detail-banner-caption{position:absolute;left:clamp(18px,4vw,42px);right:20px;bottom:22px;z-index:2}
+.detail-banner-caption>span{font-size:9px;letter-spacing:.22em;font-weight:900;color:#9cf5ff}
+.detail-banner-caption h2{font:800 clamp(22px,4vw,38px)/1.15 var(--font-display,'Unbounded',sans-serif);margin:8px 0;text-shadow:0 3px 18px #000}
+.detail-banner-caption p{margin:0;color:#e1d8ed;font-size:12px}
+.detail-gallery-top{margin:15px 24px 0;padding:12px 14px}
+.detail-gallery-top .detail-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.detail-gallery-top .detail-scene-thumb{aspect-ratio:16/9}
+.detail-overview{display:grid;grid-template-columns:minmax(150px,205px) minmax(0,1fr);gap:22px;padding:22px 26px 0;align-items:start}
+.detail-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.detail-poster{width:100%;aspect-ratio:2/3;object-fit:cover}
+.detail-rating-card{flex-direction:column;align-items:center;text-align:center;gap:3px;padding:10px}
+.detail-rating-card span{font-size:9px}
+.detail-copy{min-width:0}
+.detail-copy h2{margin:7px 0 10px}
+.detail-description{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.detail-description.is-expanded{display:block;overflow:visible}
+.detail-description-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:-5px;padding:7px 11px;border:1px solid #a75bd066;border-radius:9px;background:#a75bd01b;color:#e9d8ff;font-size:11px;font-weight:800}
+.detail-description-toggle[hidden]{display:none}
+.detail-tags{margin-top:14px}
+.detail-actions-bottom{margin:20px 26px 25px;padding-top:16px;border-top:1px solid #ffffff1c;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.detail-actions-bottom button{min-width:0;min-height:42px;margin:0;border-radius:11px;font-size:12px}
+.detail-episodes{margin-top:0}
+@media(max-width:650px){
+ .anime-detail{max-height:96vh;border-radius:15px}
+ .detail-banner{height:190px}
+ .detail-banner-caption{left:15px;bottom:15px}
+ .detail-banner-caption h2{font-size:21px}
+ .detail-gallery-top{margin:10px 10px 0;padding:8px}
+ .detail-gallery-top .detail-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .detail-gallery-top .detail-scene-thumb{aspect-ratio:16/10}
+ .detail-overview{grid-template-columns:104px minmax(0,1fr);gap:11px;padding:14px 11px 0}
+ .detail-side{gap:7px}
+ .detail-poster{width:100%;aspect-ratio:2/3;object-fit:cover}
+ .detail-rating-card{padding:7px 4px}
+ .detail-rating-card span{font-size:6px;letter-spacing:.04em}
+ .detail-rating-card strong{font-size:15px}
+ .detail-copy{padding:13px 11px!important}
+ .detail-copy h2{font-size:17px;line-height:1.25}
+ .detail-description{font-size:11px;line-height:1.55;padding:10px!important;margin:9px 0 10px;-webkit-line-clamp:4}
+ .detail-description-toggle{font-size:10px;padding:6px 8px}
+ .detail-actions-bottom{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:15px 11px 18px;padding-top:12px}
+ .detail-actions-bottom button{font-size:10px;padding:8px 5px}
+ .detail-episodes{margin:0 11px 18px}
+}
+</style>
