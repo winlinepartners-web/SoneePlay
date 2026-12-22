@@ -1034,7 +1034,7 @@ const upcomingVerifiedFallback=[
  ['Golden Kamuy Final Season: Runaway Train Arc','','Продолжение'],
  ['Hirayasumi','','Премьера'],
  ['Historie','','Премьера']
-].map((x,i)=>({source:'Crunchyroll Winter 2027 schedule',sourceId:'cr-fallback-'+i,mal_id:'cr-fallback-'+i,title:x[0],title_english:x[0],type:'TV',status:'Анонсировано',synopsis:'В расписании зимнего сезона 2027. Дата премьеры может измениться.',startDate:{full:x[1]},year:2027,season:'winter',siteUrl:'https://www.crunchyroll.com/news/seasonal-lineup/2026/12/15/winter-2027-anime-crunchyroll',fallbackKind:x[2]}));
+].slice(0,41).map((x,i)=>({source:'Crunchyroll Winter 2027 schedule',sourceId:'cr-fallback-'+i,mal_id:'cr-fallback-'+i,title:x[0],title_english:x[0],type:'TV',status:'Анонсировано',synopsis:'В расписании зимнего сезона 2027. Дата премьеры может измениться.',startDate:{full:x[1]},year:2027,season:'winter',siteUrl:'https://www.crunchyroll.com/news/seasonal-lineup/2026/12/15/winter-2027-anime-crunchyroll',fallbackKind:x[2]}));
 async function upcomingRequestJson(url,options={},timeoutMs=7500){
  const controller=new AbortController();
  const timer=setTimeout(()=>controller.abort(),timeoutMs);
@@ -1060,7 +1060,7 @@ async function translateUpcomingDescription(value){
  }catch(error){console.warn('Upcoming description translation failed:',error);}
  return source;
 }
-async function enrichUpcomingFallbackPosters(items){
+async function enrichUpcomingFallbackPosters(items,onUpdate=()=>{}){
  const missing=(items||[]).filter(item=>(!item.poster&&!item.images?.webp?.large_image_url&&!item.images?.jpg?.large_image_url)||!item.synopsis||String(item.synopsis).includes('В расписании зимнего сезона'));
  const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
  const score=(left,right)=>{
@@ -1089,6 +1089,7 @@ async function enrichUpcomingFallbackPosters(items){
     }
    });
   }catch(error){console.warn('AniList poster batch failed:',error);}
+  onUpdate();
  }
  // Jikan has a strict rate limit: process two searches at a time and retry 429 responses.
  const stillMissing=missing.filter(item=>!item.poster||!item.synopsis||String(item.synopsis).includes('В расписании зимнего сезона'));
@@ -1108,6 +1109,7 @@ async function enrichUpcomingFallbackPosters(items){
      if(candidate.synopsis&&(!item.synopsis||String(item.synopsis).includes('В расписании зимнего сезона')))item.synopsis=candidate.synopsis;
      if(candidate.genres?.length)item.genres=candidate.genres.map(g=>g.name);
     }
+    onUpdate();
    }catch(error){console.warn('Jikan poster lookup failed for '+item.title,error);}
   }));
   if(offset+1<stillMissing.length)await new Promise(resolve=>setTimeout(resolve,420));
@@ -1159,7 +1161,7 @@ async function loadUpcoming(reset=false){
   });
   upcomingItems=normalized;
   renderUpcoming();
-  enrichUpcomingFallbackPosters(upcomingItems).then(()=>renderUpcoming()).catch(error=>console.warn('Upcoming descriptions/posters enrichment failed:',error));
+  enrichUpcomingFallbackPosters(upcomingItems,renderUpcoming).then(()=>renderUpcoming()).catch(error=>console.warn('Upcoming descriptions/posters enrichment failed:',error));
   renderUpcoming();
   upcomingHasMore=false;upcomingPage=1;upcomingLoaded=upcomingItems.length>0;
   const used=successful.map(x=>labels[tasks.indexOf(x)]||'Источник');
