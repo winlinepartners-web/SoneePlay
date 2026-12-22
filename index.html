@@ -1266,7 +1266,10 @@ async function loadUpcoming(reset=false){
    const da=a.startDate?.full||a.aired?.from||'',db=b.startDate?.full||b.aired?.from||'';
    if(da&&db)return da.localeCompare(db);if(da)return -1;if(db)return 1;return 0;
   });
-  const pinnedPosters=normalized.filter(item=>item.manualPoster);\n  const otherItems=normalized.filter(item=>!item.manualPoster);\n  upcomingItems=[...pinnedPosters,...otherItems].slice(0,41);\n  upcomingItems.sort((a,b)=>{const da=a.startDate?.full||a.aired?.from||'',db=b.startDate?.full||b.aired?.from||'';if(da&&db)return da.localeCompare(db);if(da)return -1;if(db)return 1;return 0;});
+  const pinnedPosters=normalized.filter(item=>item.manualPoster);
+  const otherItems=normalized.filter(item=>!item.manualPoster);
+  upcomingItems=[...pinnedPosters,...otherItems].slice(0,41);
+  upcomingItems.sort((a,b)=>{const da=a.startDate?.full||a.aired?.from||'',db=b.startDate?.full||b.aired?.from||'';if(da&&db)return da.localeCompare(db);if(da)return -1;if(db)return 1;return 0;});
   renderUpcoming();
   enrichUpcomingShikimoriPosters(upcomingItems,renderUpcoming).then(()=>renderUpcoming()).catch(error=>console.warn('Shikimori poster enrichment failed:',error));
   enrichUpcomingAniListFallbackPosters(upcomingItems,renderUpcoming).then(()=>renderUpcoming()).catch(error=>console.warn('AniList fallback poster enrichment failed:',error));
