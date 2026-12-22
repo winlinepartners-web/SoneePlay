@@ -810,7 +810,7 @@ document.getElementById('myGrid').addEventListener('click',e=>{const b=e.target.
 
 document.getElementById('openLibraryPicker').onclick=()=>showPage('library');
 document.getElementById('myGrid').addEventListener('click',e=>{
- const remove=e.target.closest('.removeItem');if(remove){const d=readLists();d[activeList]=(d[activeList]||[]).filter(x=>String(x.id)!==String(remove.dataset.id));saveLists(d);renderMyList();if(cloudListTypes.includes(activeList))deleteAnimeListItem(activeList,remove.dataset.id).catch(reportCloudListError);return;}
+ if(e.target.closest('.removeItem'))return;
  const card=e.target.closest('[data-library-id]');if(!card)return;
  const item=(readLists()[activeList]||[]).find(x=>String(x.id)===String(card.dataset.libraryId));
  if(!item)return;
