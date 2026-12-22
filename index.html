@@ -2884,9 +2884,9 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 .anime-detail{max-height:none;overflow:visible;margin:auto}
 .detail-overview{grid-template-columns:180px minmax(0,1fr);align-items:start}
 .detail-side{display:contents}
-.detail-poster{grid-column:1;grid-row:1 / span 2;max-width:180px}
-.detail-rating-card{grid-column:1;grid-row:3}
-.detail-copy{grid-column:2;grid-row:1 / span 3;padding:0 36px 0 0}
+.detail-poster{grid-column:1;grid-row:1;max-width:180px}
+.detail-rating-card{grid-column:1;grid-row:2;align-self:start}
+.detail-copy{grid-column:2;grid-row:1 / span 2;padding:0 36px 0 0}
 .detail-description{display:block;max-height:none;overflow:visible}
 .detail-description summary{cursor:pointer;list-style:none;color:#cdb7ff;font-weight:800;padding:10px 12px;border:1px solid #ffffff22;border-radius:10px;background:#ffffff0b}
 .detail-description summary::-webkit-details-marker{display:none}
