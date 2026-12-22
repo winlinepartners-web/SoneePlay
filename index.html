@@ -934,6 +934,81 @@ html[data-theme="light"] body .catalog-page .catalog-toolbar>.catalog-emoji-clou
   }
 }
 </style>
+
+<style id="soneeplay-catalog-rainbow-scroll-final">
+/* The catalog owns one continuous full-height rainbow layer; it never depends on the title row. */
+.catalog-page{position:relative!important;isolation:isolate!important}
+body.sonee-animation-neon .catalog-page{
+ background-image:
+  linear-gradient(145deg,rgba(13,21,34,.88),rgba(9,15,25,.88)),
+  repeating-linear-gradient(112deg,
+   rgba(255,55,100,.17) 0 7px,rgba(255,105,60,.16) 7px 14px,
+   rgba(255,165,55,.15) 14px 21px,rgba(255,225,65,.14) 21px 28px,
+   rgba(170,240,65,.14) 28px 35px,rgba(70,225,115,.15) 35px 42px,
+   rgba(35,220,175,.16) 42px 49px,rgba(45,205,235,.17) 49px 56px,
+   rgba(55,155,255,.17) 56px 63px,rgba(100,105,255,.17) 63px 70px,
+   rgba(155,85,255,.17) 70px 77px,rgba(225,75,220,.17) 77px 84px,
+   transparent 84px 104px)!important;
+ background-size:100% 100%,240px 240px!important;
+ background-repeat:no-repeat,repeat!important;
+ animation:soneeCatalogSectionFlow 14s linear infinite!important;
+}
+/* Keep the animated layers pinned to the genre viewport, not inside its scrolling content. */
+.genre-scroll-shell{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+.genre-scroll-shell:before,.genre-scroll-shell:after{
+ content:""!important;display:block!important;position:absolute!important;
+ inset:0!important;pointer-events:none!important;border-radius:inherit!important;
+}
+.genre-scroll-shell:before{z-index:0!important;opacity:0!important}
+.genre-scroll-shell:after{z-index:0!important;opacity:0!important}
+body.sonee-animation-neon .genre-scroll-shell:before{
+ opacity:.78!important;
+ background:repeating-linear-gradient(112deg,
+  rgba(255,48,112,.34) 0 7px,rgba(255,125,54,.32) 7px 14px,
+  rgba(255,218,65,.30) 14px 21px,rgba(128,235,76,.31) 21px 28px,
+  rgba(43,220,157,.32) 28px 35px,rgba(43,200,239,.34) 35px 42px,
+  rgba(75,130,255,.34) 42px 49px,rgba(166,83,255,.34) 49px 56px,
+  rgba(238,65,202,.34) 56px 63px,transparent 63px 82px)!important;
+ background-size:220px 220px!important;
+ animation:soneeGenreViewportRainbow 8s linear infinite!important;
+ filter:blur(5px)!important;
+}
+body.sonee-animation-neon .genre-scroll-shell:after{
+ opacity:.82!important;
+ background:
+  radial-gradient(circle,rgba(255,255,255,.95) 0 1px,rgba(80,225,255,.65) 2px,transparent 5px) 0 0/47px 43px,
+  radial-gradient(circle,rgba(255,120,225,.9) 0 1px,rgba(255,120,225,.38) 2px,transparent 5px) 17px 13px/61px 57px,
+  radial-gradient(circle,rgba(255,230,130,.9) 0 1px,rgba(255,230,130,.35) 2px,transparent 5px) 29px 7px/73px 67px!important;
+ animation:soneeGenreViewportDust 7s linear infinite!important;
+}
+/* Transparent scroll content exposes the fixed viewport layers instead of scrolling its own background away. */
+.genre-scroll-shell>.catalog-chips{
+ position:relative!important;z-index:1!important;
+ background:transparent!important;background-image:none!important;
+ background-color:transparent!important;background-attachment:initial!important;
+}
+.genre-scroll-shell>.catalog-chips:before{content:none!important;display:none!important}
+.genre-scroll-shell>.catalog-chips>.chip{position:relative!important;z-index:2!important}
+.genre-scrollbar{z-index:5!important}
+@keyframes soneeCatalogSectionFlow{
+ from{background-position:0 0,0 0}
+ to{background-position:0 0,240px 240px}
+}
+@keyframes soneeGenreViewportRainbow{
+ from{background-position:0 0}
+ to{background-position:220px 220px}
+}
+@keyframes soneeGenreViewportDust{
+ from{background-position:0 0,17px 13px,29px 7px}
+ to{background-position:48px -36px,-33px 49px,75px -51px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.sonee-animation-neon .catalog-page,
+ body.sonee-animation-neon .genre-scroll-shell:before,
+ body.sonee-animation-neon .genre-scroll-shell:after{animation:none!important}
+}
+</style>
+
 </head>
 <body class="auth-pending">
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><p id="welcomeAuthMessage" role="status" aria-live="polite" style="display:none;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #a75b70;border-radius:12px;background:#261522;color:#ffd4df;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere"></p><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
