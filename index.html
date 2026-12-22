@@ -1416,7 +1416,7 @@ function initSupabase(){
  if(!window.supabase?.createClient){setAuthMessage('Не загрузилась библиотека Supabase. Проверь интернет или открой сайт через хостинг, затем обнови страницу.','error');return;}
  try {
   supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
-   auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storage:window.localStorage,storageKey:'soneeplay-auth-v1'}
+   auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storage:window.localStorage}
   });
   // Subscribe before reading storage so a late getSession() response cannot overwrite
   // a newer OAuth callback event and send the user back to the Google sign-in screen.
