@@ -1360,9 +1360,9 @@ function showPageNow(page){
  if(location.hash!=='#'+page)history.replaceState(null,'','#'+page);
 }
 let pageTransitionTimer=null,pageTransitionToken=0;
-function showPage(page){
+function showPage(page,skipTransition=false){
  const overlay=document.getElementById('authLoading');
- if(!overlay||window.matchMedia('(prefers-reduced-motion: reduce)').matches){showPageNow(page);return;}
+ if(skipTransition||!overlay||window.matchMedia('(prefers-reduced-motion: reduce)').matches){clearTimeout(pageTransitionTimer);pageTransitionToken++;hideAuthLoading();showPageNow(page);return;}
  const token=++pageTransitionToken;
  clearTimeout(pageTransitionTimer);
  showAuthLoading('transition',page);
@@ -1401,8 +1401,8 @@ function updateAuthUI(session,eventType='INITIAL_SESSION'){
   syncAnimeListsFromCloud(session.user.id).catch(reportCloudListError);
   const savedMeta=session.user.user_metadata||{},savedLocal=(()=>{try{return JSON.parse(localStorage.getItem('sonee_profile_'+session.user.id)||'{}')}catch{return {}}})();
   const profileReady=savedMeta.profile_setup_complete===true||savedLocal.setupComplete===true;
-  if(!profileReady){document.body.classList.add('profile-onboarding');document.querySelector('#profile .section-head h2').textContent='Создай свой профиль';document.querySelector('#profile .section-head .muted').textContent='Выбери аватарку и никнейм — это займёт минуту';document.getElementById('saveProfileBtn').textContent='Создать профиль';showPage('profile',false);profileNotice('Добро пожаловать! Выбери аватарку, придумай никнейм и нажми «Создать профиль».','success');}
-  else{document.body.classList.remove('profile-onboarding');document.querySelector('#profile .section-head h2').textContent='Мой профиль';document.querySelector('#profile .section-head .muted').textContent='Твоя персональная страница SoneePlay';document.getElementById('saveProfileBtn').textContent='Сохранить профиль';showPage(eventType==='INITIAL_SESSION'?(getPageFromHash()||'catalog'):'catalog',false);}
+  if(!profileReady){document.body.classList.add('profile-onboarding');document.querySelector('#profile .section-head h2').textContent='Создай свой профиль';document.querySelector('#profile .section-head .muted').textContent='Выбери аватарку и никнейм — это займёт минуту';document.getElementById('saveProfileBtn').textContent='Создать профиль';showPage('profile',eventType==='INITIAL_SESSION');profileNotice('Добро пожаловать! Выбери аватарку, придумай никнейм и нажми «Создать профиль».','success');}
+  else{document.body.classList.remove('profile-onboarding');document.querySelector('#profile .section-head h2').textContent='Мой профиль';document.querySelector('#profile .section-head .muted').textContent='Твоя персональная страница SoneePlay';document.getElementById('saveProfileBtn').textContent='Сохранить профиль';showPage(eventType==='INITIAL_SESSION'?(getPageFromHash()||'catalog'):'catalog',eventType==='INITIAL_SESSION');}
  }else{loadProfile(null);document.body.classList.remove('app-authenticated','profile-onboarding');if(document.body.classList.contains('auth-mode')){}else document.getElementById('welcomeScreen').hidden=false;}
 }
 function initSupabase(){
