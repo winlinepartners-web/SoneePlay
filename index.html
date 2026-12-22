@@ -1588,3 +1588,50 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
   }
 }
 </style>
+
+
+<style id="soneeplay-mobile-tagline-under-brand">
+/* На телефонах обе строки слогана выровнены строго по левому краю названия SoneePlay */
+@media(max-width:600px){
+  .top>.header-anime-copy{
+    order:10!important;
+    display:flex!important;
+    flex:0 0 calc(100% - 50px)!important;
+    width:calc(100% - 50px)!important;
+    min-width:0!important;
+    margin:0 0 0 50px!important;
+    padding:4px 0 0!important;
+    border:0!important;
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    text-align:left!important;
+    gap:3px!important;
+  }
+  .top>.header-anime-copy .header-anime-copy-top{
+    width:100%!important;
+    align-items:flex-start!important;
+    text-align:left!important;
+    gap:2px!important;
+  }
+  .top>.header-anime-copy .header-anime-tagline,
+  .top>.header-anime-copy .header-anime-extra,
+  .top>.header-anime-copy .header-anime-subline{
+    width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    text-align:left!important;
+  }
+  .top>.header-anime-copy .header-anime-tagline{
+    font-size:clamp(11px,3.25vw,14px)!important;
+    line-height:1.25!important;
+  }
+  .top>.header-anime-copy .header-anime-extra{
+    font-size:clamp(8px,2.35vw,10px)!important;
+    line-height:1.3!important;
+  }
+  .top>.header-anime-copy .header-anime-subline{
+    font-size:clamp(8px,2.2vw,9px)!important;
+    line-height:1.35!important;
+  }
+}
+</style>
