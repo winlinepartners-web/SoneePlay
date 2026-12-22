@@ -478,10 +478,12 @@ body::after{
 </style>
 
 <style id="soneeplay-rating-poster-spacing">
-/* Keep the rating above every poster; shift it 8px up and 1px left. */
+/* Place the rating directly below the poster in the left column on desktop and mobile. */
+.detail-overview{row-gap:2px!important}
 .detail-side{gap:0!important}
-.detail-rating-card{order:-1;margin:0 0 2px!important;transform:translate(-1px,-8px)}
-.detail-poster{order:0}
+.detail-poster{grid-column:1!important;grid-row:1!important}
+.detail-rating-card{grid-column:1!important;grid-row:2!important;align-self:start!important;width:100%!important;box-sizing:border-box!important;margin:0!important;transform:none!important}
+.detail-copy{grid-column:2!important;grid-row:1 / span 2!important}
 </style>
 </head>
 <body class="auth-pending">
