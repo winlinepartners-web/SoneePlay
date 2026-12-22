@@ -3157,7 +3157,7 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
   effects.forEach(name=>{const old=Number(effectSettings[name].amount);if(old>=1&&old<=10)effectSettings[name].amount=Math.max(1,Math.round(particleLimits[name]*old/10));});
   localStorage.setItem('sonee_animation_settings_v2','1');
  }
- effects.forEach(name=>{effectSettings[name].speed=Math.max(1,Math.min(10,Number(effectSettings[name].speed)||5));effectSettings[name].amount=Math.max(1,Math.min(particleLimits[name],Number(effectSettings[name].amount)||defaultSettings[name].amount));});
+ effects.forEach(name=>{effectSettings[name].speed=Math.max(1,Math.min(10,Number(effectSettings[name].speed)||5));effectSettings[name].amount=Math.max(5,Math.min(particleLimits[name],Math.round((Number(effectSettings[name].amount)||defaultSettings[name].amount)/5)*5));});
  let weatherLayer=null;
  const saveEffectSettings=()=>localStorage.setItem('sonee_animation_settings',JSON.stringify(effectSettings));
  const applyEffectSettings=()=>{
