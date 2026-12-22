@@ -1036,12 +1036,12 @@ async function enrichUpcomingFallbackPosters(items){
  // First try AniList in small GraphQL batches.
  for(let offset=0;offset<missing.length;offset+=8){
   const batch=missing.slice(offset,offset+8);
-  const fields=batch.map((item,index)=>'m'+index+': Media(search: '+JSON.stringify(item.title)+', type: ANIME) { title { english romaji } coverImage { extraLarge large } }').join(' ');
+  const fields=batch.map((item,index)=>'m'+index+': Media(search: '+JSON.stringify(item.title)+', type: ANIME) { title { english romaji } coverImage { extraLarge large } description(asHtml: false) genres format status startDate { year month day } }').join(' ');
   try{
    const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:'query { '+fields+' }'}),signal:AbortSignal.timeout(12000)});
    if(!response.ok)throw new Error('AniList HTTP '+response.status);
    const json=await response.json();if(json.errors?.length)throw new Error('AniList GraphQL error');
-   batch.forEach((item,index)=>{const media=json.data?.['m'+index];if(!media)return;const names=[media.title?.english,media.title?.romaji].filter(Boolean);if(names.some(name=>score(item.title,name)>=0.42)){item.poster=media.coverImage?.extraLarge||media.coverImage?.large||'';if(item.poster)item.posterSource='AniList';}});
+   batch.forEach((item,index)=>{const media=json.data?.['m'+index];if(!media)return;const names=[media.title?.english,media.title?.romaji].filter(Boolean);if(names.some(name=>score(item.title,name)>=0.42)){item.poster=item.poster||media.coverImage?.extraLarge||media.coverImage?.large||'';if(item.poster)item.posterSource=item.posterSource||'AniList';if(media.description)item.synopsis=media.description;if(media.genres?.length)item.genres=media.genres;if(media.format)item.type=media.format;if(media.status)item.status=media.status;if(media.startDate?.year){item.startDate={...media.startDate,full:media.startDate.year+'-'+String(media.startDate.month||1).padStart(2,'0')+'-'+String(media.startDate.day||1).padStart(2,'0')};item.year=media.startDate.year;}}});
   }catch(error){console.warn('AniList poster batch failed:',error);}
  }
  // Use Jikan as an independent image source for anything still missing.
@@ -1056,7 +1056,7 @@ async function enrichUpcomingFallbackPosters(items){
    if(best&&best.score>=0.34){
     const candidate=best.candidate;
     item.poster=candidate.images?.webp?.large_image_url||candidate.images?.jpg?.large_image_url||'';
-    if(item.poster){item.posterSource='MyAnimeList';item.siteUrl=item.siteUrl||candidate.url;}
+    if(item.poster){item.posterSource='MyAnimeList';item.siteUrl=item.siteUrl||candidate.url;}if(candidate.synopsis&&!item.synopsis?.includes('В расписании зимнего сезона'))item.synopsis=candidate.synopsis;if(candidate.genres?.length)item.genres=candidate.genres.map(g=>g.name);
    }
   }catch(error){console.warn('Jikan poster lookup failed for '+item.title,error);}
  }
