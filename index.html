@@ -665,6 +665,14 @@ html[data-theme="light"] .anime-info b{color:#172238!important}
 @keyframes soneeSnowFall{0%{opacity:0;transform:translate3d(0,-20px,0)}10%{opacity:var(--opacity)}100%{opacity:0;transform:translate3d(var(--drift),calc(100vh + 40px),0)}}
 @media(prefers-reduced-motion:reduce){.sonee-weather-layer{display:none!important}}
 </style>
+
+<style id="soneeplay-side-menu-above-header">
+/* Keep the opened navigation above the sticky header on every screen size. */
+.menu-backdrop{z-index:99998!important}
+.side-menu{z-index:99999!important;top:0!important;bottom:0!important}
+header.top{z-index:5!important}
+</style>
+
 </head>
 <body class="auth-pending">
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><p id="welcomeAuthMessage" role="status" aria-live="polite" style="display:none;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #a75b70;border-radius:12px;background:#261522;color:#ffd4df;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere"></p><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
