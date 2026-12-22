@@ -1415,12 +1415,24 @@ function updateAuthUI(session,eventType='INITIAL_SESSION'){
 function initSupabase(){
  if(!window.supabase?.createClient){setAuthMessage('Не загрузилась библиотека Supabase. Проверь интернет или открой сайт через хостинг, затем обнови страницу.','error');return;}
  try {
-  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
+   auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storage:window.localStorage,storageKey:'soneeplay-auth-v1'}
+  });
+  // Subscribe before reading storage so a late getSession() response cannot overwrite
+  // a newer OAuth callback event and send the user back to the Google sign-in screen.
+  let authEventVersion=0;
+  supabaseClient.auth.onAuthStateChange((event,session)=>{
+   authEventVersion++;
+   updateAuthUI(session,event);
+  });
+  const versionAtRead=authEventVersion;
   supabaseClient.auth.getSession().then(({data,error})=>{
+   if(versionAtRead!==authEventVersion)return;
    if(error) setAuthMessage('Не удалось проверить сессию: '+error.message,'error');
-   updateAuthUI(data?.session||null);
-  }).catch(err=>setAuthMessage('Ошибка подключения к Supabase: '+(err.message||err),'error'));
-  supabaseClient.auth.onAuthStateChange((event,session)=>updateAuthUI(session,event));
+   updateAuthUI(data?.session||null,'INITIAL_SESSION');
+  }).catch(err=>{
+   if(versionAtRead===authEventVersion)setAuthMessage('Ошибка подключения к Supabase: '+(err.message||err),'error');
+  });
  } catch(err) { setAuthMessage('Ошибка инициализации Supabase: '+(err.message||err),'error'); }
 }
 initSupabase();
@@ -2428,7 +2440,7 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 
 <style id="soneeplay-touch-responsive-guard">
 /* Keep Android phones in the mobile layout even if the browser requests desktop-site sizing. */
-@media (pointer:coarse) and (max-width:1400px){
+@media (max-width:1400px){
   .top{height:auto!important;min-height:66px!important;flex-wrap:wrap!important;gap:9px!important;padding:10px 13px!important}
   .top nav{display:none!important}
   .top .search-wrap{order:5!important;flex:1 1 100%!important;width:100%!important;max-width:none!important;margin:8px 0 0!important}
