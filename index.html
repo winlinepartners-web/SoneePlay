@@ -2425,3 +2425,25 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  .detail-watch-bottom{width:100%}
 }
 </style>
+
+<style id="soneeplay-touch-responsive-guard">
+/* Keep Android phones in the mobile layout even if the browser requests desktop-site sizing. */
+@media (pointer:coarse) and (max-width:1400px){
+  .top{height:auto!important;min-height:66px!important;flex-wrap:wrap!important;gap:9px!important;padding:10px 13px!important}
+  .top nav{display:none!important}
+  .top .search-wrap{order:5!important;flex:1 1 100%!important;width:100%!important;max-width:none!important;margin:8px 0 0!important}
+  .wrap{width:100%!important;max-width:100%!important;padding:16px 12px 48px!important}
+  .hero{grid-template-columns:1fr!important;min-height:0!important;padding:20px 17px!important;gap:14px!important}
+  .hero h1{font-size:clamp(30px,9vw,38px)!important}
+  .hero-art{height:205px!important;min-height:205px!important}
+  .catalog-page{margin-top:24px!important;padding:17px 13px!important;border-radius:20px!important}
+  .catalog-page .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+  .catalog-page .poster{height:clamp(145px,48vw,205px)!important}
+  .catalog-page .anime-info{padding:10px!important}
+  .catalog-page .anime-info b{font-size:12px!important}
+  .profile-layout{grid-template-columns:1fr!important}
+  .settings{grid-template-columns:1fr!important}
+  .detail-overview{grid-template-columns:105px minmax(0,1fr)!important;gap:13px!important}
+  .episode-list{grid-template-columns:1fr!important}
+}
+</style>
