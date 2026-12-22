@@ -1113,6 +1113,120 @@ body.sonee-animation-sakura .catalog-toolbar .catalog-emoji-cloud span:nth-child
 }
 </style>
 
+
+<style id="soneeplay-catalog-slow-neon-dust-genre-emoji">
+/* Slow the catalog's rainbow motion without changing the header animation. */
+body.sonee-animation-neon .catalog-page{
+ animation-duration:42s!important;
+}
+body.sonee-animation-neon .catalog-intro:after,
+body.sonee-animation-neon .catalog-chips:before,
+body.sonee-animation-neon .catalog-page .grid:before{
+ animation-duration:32s!important;
+}
+body.sonee-animation-neon .catalog-filter-head b,
+body.sonee-animation-neon .catalog-search-label{
+ animation-duration:38s!important;
+}
+body.sonee-animation-neon .catalog-intro h2{
+ animation-duration:42s!important;
+}
+
+/* Add a separate layer of softly glowing neon dust behind the catalog search. */
+.catalog-toolbar{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important;
+}
+.catalog-toolbar:after{
+ content:""!important;
+ position:absolute!important;
+ inset:-12px!important;
+ z-index:0!important;
+ pointer-events:none!important;
+ opacity:0!important;
+ background:
+  radial-gradient(circle,rgba(255,255,255,.95) 0 1px,rgba(80,225,255,.78) 2px,transparent 5px) 0 0/43px 39px,
+  radial-gradient(circle,rgba(255,120,225,.9) 0 1px,rgba(255,120,225,.42) 2px,transparent 5px) 13px 17px/59px 53px,
+  radial-gradient(circle,rgba(255,230,130,.9) 0 1px,rgba(255,230,130,.38) 2px,transparent 5px) 27px 9px/71px 67px;
+}
+body.sonee-animation-neon .catalog-toolbar:after{
+ opacity:.72!important;
+ animation:soneeCatalogSearchDust 18s linear infinite!important;
+}
+.catalog-toolbar>.catalog-emoji-cloud{
+ z-index:1!important;
+}
+.catalog-toolbar>.catalog-search-label,
+.catalog-toolbar>.search-wrap{
+ position:relative!important;
+ z-index:2!important;
+}
+@keyframes soneeCatalogSearchDust{
+ 0%{background-position:0 0,13px 17px,27px 9px;transform:translate3d(0,0,0)}
+ 50%{background-position:22px -18px,-9px 29px,46px -21px;transform:translate3d(0,-2px,0)}
+ 100%{background-position:44px -36px,-31px 41px,65px -51px;transform:translate3d(0,0,0)}
+}
+
+/* Genres: remove every rainbow layer and leave the genre labels clean.
+   Replace the old rainbow with a slow-moving, blurred emoji atmosphere. */
+.genre-scroll-shell:before{
+ content:"🌸　⚔️　✨　🌙　🦊　💫　🐉　💜　🎴　🌌　⭐　🪽　💥　🌺　🌀　🎭　☄️"!important;
+ display:block!important;
+ position:absolute!important;
+ inset:0!important;
+ z-index:0!important;
+ overflow:hidden!important;
+ pointer-events:none!important;
+ white-space:nowrap!important;
+ font-size:clamp(22px,3vw,32px)!important;
+ line-height:1.5!important;
+ letter-spacing:5px!important;
+ color:rgba(190,210,255,.42)!important;
+ opacity:.24!important;
+ filter:blur(4px)!important;
+ background:none!important;
+ animation:soneeGenreEmojiAtmosphere 36s ease-in-out infinite!important;
+}
+.genre-scroll-shell:after{
+ content:none!important;
+ display:none!important;
+ animation:none!important;
+ background:none!important;
+}
+.genre-scroll-shell>.catalog-chips{
+ background:transparent!important;
+ background-image:none!important;
+ background-color:transparent!important;
+ background-attachment:initial!important;
+}
+.genre-scroll-shell>.catalog-chips:before{
+ content:none!important;
+ display:none!important;
+}
+.genre-scroll-shell>.catalog-chips>.chip{
+ text-shadow:none!important;
+}
+@keyframes soneeGenreEmojiAtmosphere{
+ 0%,100%{transform:translate3d(-1.5%,0,0) scale(1);opacity:.19}
+ 50%{transform:translate3d(1.5%,-5px,0) scale(1.025);opacity:.31}
+}
+/* Keep the genre scrollbar neutral too: no rainbow remains in the genre switcher. */
+body.sonee-animation-neon .genre-scrollbar{
+ background:linear-gradient(180deg,#15283a,#0c1725)!important;
+ border-color:#45617788!important;
+ box-shadow:inset 0 0 5px #0008,0 0 8px #35e7ff18!important;
+}
+body.sonee-animation-neon .genre-scrollbar-thumb{
+ background:linear-gradient(180deg,#8ca9c4,#526d88)!important;
+ box-shadow:0 0 6px #4ceaff33!important;
+}
+@media(prefers-reduced-motion:reduce){
+ body.sonee-animation-neon .catalog-toolbar:after,
+ .genre-scroll-shell:before{animation:none!important}
+}
+</style>
+
 </head>
 <body class="auth-pending">
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><p id="welcomeAuthMessage" role="status" aria-live="polite" style="display:none;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #a75b70;border-radius:12px;background:#261522;color:#ffd4df;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere"></p><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
