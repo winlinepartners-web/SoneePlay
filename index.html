@@ -495,8 +495,9 @@ body::after{
 }
 .detail-overview .detail-rating-card{
   grid-column:1!important;grid-row:2!important;
-  display:flex!important;width:100%!important;box-sizing:border-box!important;
-  margin:0!important;align-self:start!important;transform:none!important;
+  display:flex!important;width:calc(100% - 1px)!important;box-sizing:border-box!important;
+  margin:0!important;align-self:start!important;
+  position:relative!important;left:-1px!important;top:-7px!important;
 }
 .detail-overview .detail-copy{
   grid-column:2!important;grid-row:1 / span 2!important;
