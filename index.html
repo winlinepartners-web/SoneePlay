@@ -1044,6 +1044,22 @@ async function upcomingRequestJson(url,options={},timeoutMs=7500){
   return await response.json();
  }finally{clearTimeout(timer);}
 }
+const upcomingTranslationCache=new Map();
+async function translateUpcomingDescription(value){
+ const source=String(value||'').trim();
+ if(!source)return '';
+ if(/[А-Яа-яЁё]/.test(source))return source;
+ if(upcomingTranslationCache.has(source))return upcomingTranslationCache.get(source);
+ try{
+  const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ru&dt=t&q='+encodeURIComponent(source.slice(0,4500));
+  const response=await fetch(url,{signal:AbortSignal.timeout(9000)});
+  if(!response.ok)throw new Error('Translation HTTP '+response.status);
+  const data=await response.json();
+  const translated=(data[0]||[]).map(part=>part?.[0]||'').join('').trim();
+  if(translated){upcomingTranslationCache.set(source,translated);return translated;}
+ }catch(error){console.warn('Upcoming description translation failed:',error);}
+ return source;
+}
 async function enrichUpcomingFallbackPosters(items){
  const missing=(items||[]).filter(item=>(!item.poster&&!item.images?.webp?.large_image_url&&!item.images?.jpg?.large_image_url)||!item.synopsis||String(item.synopsis).includes('В расписании зимнего сезона'));
  const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -1195,7 +1211,10 @@ async function openUpcomingDetails(item){
  document.body.appendChild(overlay);document.body.classList.add('modal-open');
  const info=await fetchUpcomingDetailInfo(title);if(!overlay.isConnected)return;
  const savedSynopsis=item.synopsis||item.description||'';
- const description=clean(info.description||(savedSynopsis&&!savedSynopsis.includes('В расписании зимнего сезона')?savedSynopsis:'Подробное описание пока не опубликовано. Информация будет дополнена после обновления данных.'));
+ const originalDescription=clean(info.description||(savedSynopsis&&!savedSynopsis.includes('В расписании зимнего сезона')?savedSynopsis:'Подробное описание пока не опубликовано. Информация будет дополнена после обновления данных.'));
+ overlay.querySelector('.upcoming-detail-copy').textContent='Переводим описание на русский…';
+ const description=await translateUpcomingDescription(originalDescription);
+ if(!overlay.isConnected)return;
  overlay.querySelector('.upcoming-detail-copy').textContent=description;
  const genres=Array.isArray(info.genres||item.genres)?(info.genres||item.genres).map(g=>typeof g==='string'?g:g.name||g.title).filter(Boolean).join(' · '):'';
  const facts=[genres?'Жанры: '+genres:'',info.format||item.type?'Формат: '+(info.format||item.type):'',info.episodes?'Эпизоды: '+info.episodes:'',info.duration?'Длительность: '+info.duration+' мин.':'',info.seasonYear?'Год: '+info.seasonYear:'',info.season?'Сезон: '+info.season:'',info.studios?.length?'Студия: '+info.studios.join(', '):'',info.status?'Статус: '+info.status:''].filter(Boolean);
