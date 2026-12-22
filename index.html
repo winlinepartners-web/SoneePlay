@@ -3181,9 +3181,9 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
    if(kind==='petal')particle.textContent=['🌸','❀','✿'][index%3];
    weather.appendChild(particle);
   };
-  for(let n=0;n<18;n++)makeParticle('petal',n);
-  for(let n=0;n<72;n++)makeParticle('snow',n);
-  for(let n=0;n<55;n++)makeParticle('neon',n);
+  for(let n=0;n<60;n++)makeParticle('petal',n);
+  for(let n=0;n<150;n++)makeParticle('snow',n);
+  for(let n=0;n<120;n++)makeParticle('neon',n);
   document.body.appendChild(weather);
   applyEffectSettings();
   document.addEventListener('visibilitychange',()=>{weather.style.animationPlayState=document.hidden?'paused':'running';weather.querySelectorAll('i').forEach(p=>p.style.animationPlayState=document.hidden?'paused':'running');});
