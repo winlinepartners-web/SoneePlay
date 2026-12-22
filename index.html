@@ -3215,7 +3215,27 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  if(openButton)openButton.addEventListener('click',()=>{
   document.querySelector('.sonee-animation-modal')?.remove();
   const modal=document.createElement('div');modal.className='sonee-animation-modal';
-  modal.innerHTML='<div class="sonee-animation-dialog" role="dialog" aria-modal="true" aria-labelledby="soneeAnimationTitle"><h3 id="soneeAnimationTitle">Анимация сайта</h3><p>Можно включить все три эффекта одновременно. Для настройки нажми ⚙ рядом с нужным эффектом.</p><div class="sonee-animation-options">'+effects.map(name=>{const labels={sakura:'🌸 Сакура и лепестки',neon:'✨ Неоновая пыль',snow:'❄️ Снег'};return '<div class="sonee-effect-row"><button class="sonee-effect-gear" type="button" data-gear="'+name+'" aria-label="Настройки: '+labels[name]+'" title="Настройки эффекта">⚙</button><label class="sonee-effect-toggle"><span>'+labels[name]+'</span><input type="checkbox" data-effect="'+name+'" data-toggle="true"><i aria-hidden="true"></i></label><div class="sonee-effect-controls" data-settings-panel="'+name+'" hidden><label>Скорость <input type="range" min="1" max="10" step="1" value="'+effectSettings[name].speed+'" data-setting="speed" data-effect="'+name+'"><button type="button" data-step="-1" data-setting="speed" data-effect="'+name+'" aria-label="Уменьшить скорость">−</button><button type="button" data-step="1" data-setting="speed" data-effect="'+name+'" aria-label="Увеличить скорость">+</button><output>'+effectSettings[name].speed+'/10</output></label>'+(name==='neon'?'<button type="button" class="sonee-glow-toggle" data-glow-toggle aria-pressed="'+neonGlow+'">✨ Свечение: '+(neonGlow?'Включено':'Выключено')+'</button>':'<label>Количество <input type="range" min="5" max="'+particleLimits[name]+'" step="5" value="'+effectSettings[name].amount+'" data-setting="amount" data-effect="'+name+'"><button type="button" data-step="-5" data-setting="amount" data-effect="'+name+'" aria-label="Уменьшить количество">−</button><button type="button" data-step="5" data-setting="amount" data-effect="'+name+'" aria-label="Увеличить количество">+</button><output>'+effectSettings[name].amount+'/'+particleLimits[name]+'</output></label>')</div></div>';}).join('')+'</div><button class="sonee-animation-close" type="button">Сохранить</button></div>';
+   modal.innerHTML=`
+    <div class="sonee-animation-dialog" role="dialog" aria-modal="true" aria-labelledby="soneeAnimationTitle">
+     <h3 id="soneeAnimationTitle">Анимация сайта</h3>
+     <p>Можно включить все три эффекта одновременно. Для настройки нажми ⚙ рядом с нужным эффектом.</p>
+     <div class="sonee-animation-options">${effects.map(name=>{
+      const labels={sakura:'🌸 Сакура и лепестки',neon:'✨ Неоновая пыль',snow:'❄️ Снег'};
+      const amountControl=name==='neon'
+       ? `<button type="button" class="sonee-glow-toggle" data-glow-toggle aria-pressed="${neonGlow}">✨ Свечение: ${neonGlow?'Включено':'Выключено'}</button>`
+       : `<label>Количество <input type="range" min="5" max="${particleLimits[name]}" step="5" value="${effectSettings[name].amount}" data-setting="amount" data-effect="${name}"><button type="button" data-step="-5" data-setting="amount" data-effect="${name}" aria-label="Уменьшить количество">−</button><button type="button" data-step="5" data-setting="amount" data-effect="${name}" aria-label="Увеличить количество">+</button><output>${effectSettings[name].amount}/${particleLimits[name]}</output></label>`;
+      return `<div class="sonee-effect-row">
+       <button class="sonee-effect-gear" type="button" data-gear="${name}" aria-label="Настройки: ${labels[name]}" title="Настройки эффекта">⚙</button>
+       <label class="sonee-effect-toggle"><span>${labels[name]}</span><input type="checkbox" data-effect="${name}" data-toggle="true"><i aria-hidden="true"></i></label>
+       <div class="sonee-effect-controls" data-settings-panel="${name}" hidden>
+        <label>Скорость <input type="range" min="1" max="10" step="1" value="${effectSettings[name].speed}" data-setting="speed" data-effect="${name}"><button type="button" data-step="-1" data-setting="speed" data-effect="${name}" aria-label="Уменьшить скорость">−</button><button type="button" data-step="1" data-setting="speed" data-effect="${name}" aria-label="Увеличить скорость">+</button><output>${effectSettings[name].speed}/10</output></label>
+        ${amountControl}
+       </div>
+      </div>`;
+     }).join('')}</div>
+     <button class="sonee-animation-close" type="button">Сохранить</button>
+    </div>`;
+
   const doneButton=modal.querySelector('.sonee-animation-close');
   const markChanged=()=>{doneButton.classList.add('changed');doneButton.style.setProperty('background','#20b978','important');doneButton.style.setProperty('border-color','#20b978','important');doneButton.style.setProperty('color','#ffffff','important');doneButton.style.setProperty('box-shadow','0 0 18px #20b97888','important');};
   modal.querySelector('[data-glow-toggle]')?.addEventListener('click',event=>{
