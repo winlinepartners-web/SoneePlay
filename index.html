@@ -908,12 +908,20 @@ html[data-theme="light"] body .catalog-page .catalog-toolbar>.catalog-emoji-clou
 }
 </style>
 <style id="soneeplay-desktop-catalog-grid">
-/* Desktop catalog: larger poster cards, like the mobile card style. */
-@media (min-width:851px) and (max-width:1099px){
-  html body .catalog-page .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
-}
-@media (min-width:1100px){
-  html body .catalog-page .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important}
+/* Desktop catalog: four cards per row with the complete 2:3 anime poster visible. */
+@media (min-width:851px){
+  html body .catalog-page .grid{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:20px!important;
+  }
+  html body .catalog-page .poster{
+    height:auto!important;
+    aspect-ratio:2 / 3!important;
+    background-size:contain!important;
+    background-position:center!important;
+    background-repeat:no-repeat!important;
+    background-color:#101522!important;
+  }
 }
 </style>
 </head>
