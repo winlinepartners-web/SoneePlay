@@ -1074,10 +1074,10 @@ async function enrichUpcomingFallbackPosters(items){
    });
   }catch(error){console.warn('AniList poster batch failed:',error);}
  }
- // Jikan fallback in small parallel groups, so 50 missing images cannot block the page for minutes.
+ // Jikan has a strict rate limit: process two searches at a time and retry 429 responses.
  const stillMissing=missing.filter(item=>!item.poster||!item.synopsis||String(item.synopsis).includes('В расписании зимнего сезона'));
- for(let offset=0;offset<stillMissing.length;offset+=5){
-  const batch=stillMissing.slice(offset,offset+5);
+ for(let offset=0;offset<stillMissing.length;offset+=2){
+  const batch=stillMissing.slice(offset,offset+2);
   await Promise.allSettled(batch.map(async item=>{
    try{
     const json=await upcomingRequestJson('https://api.jikan.moe/v4/anime?q='+encodeURIComponent(item.title)+'&limit=5&sfw',{headers:{Accept:'application/json'}},6500);
@@ -1092,6 +1092,7 @@ async function enrichUpcomingFallbackPosters(items){
     }
    }catch(error){console.warn('Jikan poster lookup failed for '+item.title,error);}
   }));
+  if(offset+2<stillMissing.length)await new Promise(resolve=>setTimeout(resolve,500));
  }
 }
 async function loadUpcoming(reset=false){
