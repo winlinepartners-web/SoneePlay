@@ -1226,6 +1226,7 @@ async function enrichUpcomingFallbackPosters(items,onUpdate=()=>{}){
      const extraPosters=[media.coverImage?.extraLarge,media.coverImage?.large,media.bannerImage].filter(Boolean);
      if(extraPosters.length){item.posterCandidates=[...new Set([...(item.posterCandidates||[]),...extraPosters])];item.poster=item.poster||extraPosters[0];item.posterSource=item.posterSource||'AniList';}
      if(media.description&&(!item.synopsis||String(item.synopsis).includes('В расписании зимнего сезона')))item.synopsis=media.description;
+     item.detailInfo={...(item.detailInfo||{}),description:media.description||item.synopsis||'',genres:media.genres||item.genres||[],format:media.format||item.type||'',status:media.status||item.status||'',episodes:media.episodes||null,duration:media.duration||null,season:media.season||null,seasonYear:media.seasonYear||null,studios:media.studios?.nodes?.map(x=>x.name)||[],trailer:media.trailer?.site==='youtube'?'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(media.trailer.id):(item.trailer||'')};
      if(media.trailer?.site==='youtube')item.trailer=item.trailer||'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(media.trailer.id);
      if(media.genres?.length)item.genres=media.genres;
      if(media.format)item.type=media.format;
@@ -1251,6 +1252,7 @@ async function enrichUpcomingFallbackPosters(items,onUpdate=()=>{}){
      const extraPosters=[candidate.images?.webp?.large_image_url,candidate.images?.jpg?.large_image_url,candidate.images?.webp?.image_url,candidate.images?.jpg?.image_url,candidate.images?.webp?.small_image_url].filter(Boolean);
      if(extraPosters.length){item.posterCandidates=[...new Set([...(item.posterCandidates||[]),...extraPosters])];item.poster=item.poster||extraPosters[0];item.posterSource=item.posterSource||'MyAnimeList';item.siteUrl=item.siteUrl||candidate.url;}
      if(candidate.synopsis&&(!item.synopsis||String(item.synopsis).includes('В расписании зимнего сезона')))item.synopsis=candidate.synopsis;
+     item.detailInfo={...(item.detailInfo||{}),description:item.detailInfo?.description||candidate.synopsis||item.synopsis||'',genres:item.detailInfo?.genres?.length?item.detailInfo.genres:(candidate.genres||[]).map(g=>g.name),episodes:item.detailInfo?.episodes||candidate.episodes||null,studios:item.detailInfo?.studios?.length?item.detailInfo.studios:(candidate.studios||[]).map(x=>x.name),trailer:item.detailInfo?.trailer||item.trailer||(candidate.trailer?.youtube_id?'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(candidate.trailer.youtube_id):'')};
      if(candidate.trailer?.youtube_id)item.trailer=item.trailer||'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(candidate.trailer.youtube_id);
      if(candidate.genres?.length)item.genres=candidate.genres.map(g=>g.name);
     }
@@ -1262,7 +1264,7 @@ async function enrichUpcomingFallbackPosters(items,onUpdate=()=>{}){
  // Translate available synopses into Russian in small batches, keeping cards responsive.
  const translatable=(items||[]).filter(item=>item.synopsis&&!/[А-Яа-яЁё]/.test(String(item.synopsis)));
  for(let offset=0;offset<translatable.length;offset+=4){
-  await Promise.allSettled(translatable.slice(offset,offset+4).map(async item=>{const translated=await translateUpcomingDescription(item.synopsis);if(translated)item.synopsis=translated;}));
+  await Promise.allSettled(translatable.slice(offset,offset+4).map(async item=>{const translated=await translateUpcomingDescription(item.synopsis);if(translated){item.synopsis=translated;if(item.detailInfo)item.detailInfo.description=translated;}}));
   onUpdate();
  }
 }
@@ -1377,17 +1379,15 @@ async function openUpcomingDetails(item){
  const clean=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
  const date=upcomingDateLabel(item),kind=item.fallbackKind||(/season [2-9]|part [2-9]|2nd season|3rd season/i.test(title)?'Продолжение':'Премьера');
  const overlay=document.createElement('div');overlay.className='upcoming-detail-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
- overlay.innerHTML='<div class="upcoming-detail-panel"><button class="upcoming-detail-close" type="button" aria-label="Закрыть">×</button><span class="upcoming-detail-kicker">SONEEPLAY / RELEASE INFO</span><div class="upcoming-detail-kind">'+escapeHtml(kind)+'</div><h2>'+escapeHtml(displayTitle)+'</h2><div class="upcoming-detail-meta"><span>📅 '+escapeHtml(date)+'</span><span>'+escapeHtml(item.type||'Аниме')+'</span><span>'+escapeHtml(item.status||'Анонсировано')+'</span></div><div class="upcoming-detail-description"><b>ИНФОРМАЦИЯ ОБ АНИМЕ</b><p class="upcoming-detail-copy">Загружаем описание, жанры и информацию о производстве…</p><div class="upcoming-detail-facts"></div></div><section class="upcoming-detail-trailer"><h3>ТРЕЙЛЕР</h3><div class="upcoming-trailer-content">Проверяем, доступен ли официальный трейлер…</div></section></div>';
+ overlay.innerHTML='<div class="upcoming-detail-panel"><button class="upcoming-detail-close" type="button" aria-label="Закрыть">×</button><span class="upcoming-detail-kicker">SONEEPLAY / RELEASE INFO</span><div class="upcoming-detail-kind">'+escapeHtml(kind)+'</div><h2>'+escapeHtml(displayTitle)+'</h2><div class="upcoming-detail-meta"><span>📅 '+escapeHtml(date)+'</span><span>'+escapeHtml(item.type||'Аниме')+'</span><span>'+escapeHtml(item.status||'Анонсировано')+'</span></div><div class="upcoming-detail-description"><b>ИНФОРМАЦИЯ ОБ АНИМЕ</b><p class="upcoming-detail-copy">Описание подготовлено.</p><div class="upcoming-detail-facts"></div></div><section class="upcoming-detail-trailer"><h3>ТРЕЙЛЕР</h3><div class="upcoming-trailer-content">Трейлер проверен.</div></section></div>';
  const close=()=>{overlay.querySelector('iframe')?.setAttribute('src','about:blank');overlay.remove();document.body.classList.remove('modal-open');};
  overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.closest('.upcoming-detail-close'))close();});
  const onKey=e=>{if(e.key==='Escape'&&document.body.contains(overlay)){close();document.removeEventListener('keydown',onKey);}};document.addEventListener('keydown',onKey);
  document.body.appendChild(overlay);document.body.classList.add('modal-open');
- const info=await fetchUpcomingDetailInfo(title,item);if(!overlay.isConnected)return;
+ const info=item.detailInfo||{description:item.synopsis||item.description||'',genres:item.genres||[],format:item.type||'',status:item.status||'',trailer:item.trailer||''};
  const savedSynopsis=item.synopsis||item.description||'';
  const originalDescription=clean(info.description||(savedSynopsis&&!savedSynopsis.includes('В расписании зимнего сезона')?savedSynopsis:'Подробное описание пока не опубликовано. Информация будет дополнена после обновления данных.'));
- overlay.querySelector('.upcoming-detail-copy').textContent='Переводим описание на русский…';
- const description=await translateUpcomingDescription(originalDescription);
- if(!overlay.isConnected)return;
+ const description=originalDescription;
  overlay.querySelector('.upcoming-detail-copy').textContent=description;
  const genres=Array.isArray(info.genres||item.genres)?(info.genres||item.genres).map(g=>typeof g==='string'?g:g.name||g.title).filter(Boolean).join(' · '):'';
  const facts=[genres?'Жанры: '+genres:'',info.format||item.type?'Формат: '+(info.format||item.type):'',info.episodes?'Эпизоды: '+info.episodes:'',info.duration?'Длительность: '+info.duration+' мин.':'',info.seasonYear?'Год: '+info.seasonYear:'',info.season?'Сезон: '+info.season:'',info.studios?.length?'Студия: '+info.studios.join(', '):'',info.status?'Статус: '+info.status:''].filter(Boolean);
