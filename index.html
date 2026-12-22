@@ -948,13 +948,13 @@ function renderUpcoming(){
  const visible=upcomingItems;
  upcomingGrid.innerHTML=visible.map(item=>{
   const title=item.title||item.title_english||item.title_romaji||'Без названия';
-  const posterCandidates=[item.images?.webp?.large_image_url,item.images?.jpg?.large_image_url,item.images?.webp?.image_url,item.images?.jpg?.image_url,item.images?.webp?.small_image_url,item.poster].filter((url,index,all)=>typeof url==='string'&&/^https?:\/\//i.test(url)&&all.indexOf(url)===index);const poster=posterCandidates[0]||'';
+  const posterCandidates=[...(item.posterCandidates||[]),item.poster,item.images?.webp?.large_image_url,item.images?.jpg?.large_image_url,item.images?.webp?.image_url,item.images?.jpg?.image_url,item.images?.webp?.small_image_url].filter((url,index,all)=>typeof url==='string'&&/^https?:\/\//i.test(url)&&all.indexOf(url)===index);const poster=posterCandidates[0]||'';
   const type=item.type||'Аниме',status=item.status||'Анонсировано';
   const synopsis=item.synopsis||item.description||'Описание пока не добавлено.';
   const link=item.url||item.siteUrl||'https://anilist.co/search/anime';
   const sequel=/2nd season|3rd season|4th season|season [2-9]|part [2-9]|second season|third season|cour [2-9]|続編/i.test([title,item.title_english||'',synopsis].join(' '));
   const safeItem=encodeURIComponent(JSON.stringify(item));
-  return '<article class="upcoming-card" role="button" tabindex="0" data-upcoming-item="'+safeItem+'"><div class="upcoming-poster">'+(poster?'<img src="'+escapeHtml(poster)+'" alt="'+escapeHtml(title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-poster-candidates="'+escapeHtml(JSON.stringify(posterCandidates))+'" onerror="try{const list=JSON.parse(this.dataset.posterCandidates||'[]');const next=Number(this.dataset.posterIndex||0)+1;this.dataset.posterIndex=String(next);if(list[next]){this.src=list[next];return}}catch(e){}this.style.display='none';this.parentElement.classList.add('poster-failed');this.parentElement.insertAdjacentText('afterbegin','✦')">'+ '':'✦')+'<span class="upcoming-date">📅 '+escapeHtml(upcomingDateLabel(item))+'</span></div><div class="upcoming-card-info"><b>'+escapeHtml(title)+'</b><p><span class="upcoming-kind">'+(sequel?'Продолжение':'Премьера')+'</span> · '+escapeHtml(type+' · '+status+' · '+synopsis)+'</p><button class="upcoming-detail-button" type="button">Открыть описание ↗</button></div></article>';
+  return '<article class="upcoming-card" role="button" tabindex="0" data-upcoming-item="'+safeItem+'"><div class="upcoming-poster">'+(poster?'<img src="'+escapeHtml(poster)+'" alt="'+escapeHtml(title)+'" loading="lazy" decoding="async" data-poster-candidates="'+escapeHtml(JSON.stringify(posterCandidates))+'" onerror="try{const list=JSON.parse(this.dataset.posterCandidates||\'[]\');const next=Number(this.dataset.posterIndex||0)+1;this.dataset.posterIndex=String(next);if(list[next]){this.src=list[next];return}}catch(e){}this.style.display=\'none\';this.parentElement.classList.add(\'poster-failed\');this.parentElement.insertAdjacentText(\'afterbegin\',\'✦\')">'+ '':'✦')+'<span class="upcoming-date">📅 '+escapeHtml(upcomingDateLabel(item))+'</span></div><div class="upcoming-card-info"><b>'+escapeHtml(title)+'</b><p><span class="upcoming-kind">'+(sequel?'Продолжение':'Премьера')+'</span> · '+escapeHtml(type+' · '+status+' · '+synopsis)+'</p><button class="upcoming-detail-button" type="button">Открыть описание ↗</button></div></article>';
  }).join('');
  document.getElementById('upcomingCount').textContent=visible.length?'Всего найдено '+visible.length+' ожидаемых тайтлов':'Ожидаемые аниме пока не найдены';
  document.getElementById('upcomingEmpty').hidden=visible.length>0;
@@ -1080,8 +1080,8 @@ async function enrichUpcomingFallbackPosters(items){
     const media=json.data?.['m'+index];if(!media)return;
     const names=[media.title?.english,media.title?.romaji].filter(Boolean);
     if(names.some(name=>score(item.title,name)>=0.42)){
-     item.poster=item.poster||media.coverImage?.extraLarge||media.coverImage?.large||'';
-     if(item.poster)item.posterSource='AniList';
+     const extraPoster=media.coverImage?.extraLarge||media.coverImage?.large||'';
+     if(extraPoster){item.posterCandidates=[...new Set([...(item.posterCandidates||[]),extraPoster])];item.poster=item.poster||extraPoster;item.posterSource=item.posterSource||'AniList';}
      if(media.description)item.synopsis=media.description;
      if(media.genres?.length)item.genres=media.genres;
      if(media.format)item.type=media.format;
@@ -1103,8 +1103,8 @@ async function enrichUpcomingFallbackPosters(items){
     const best=matches.map(candidate=>({candidate,score:Math.max(score(item.title,candidate.title),score(item.title,candidate.title_english||''))})).sort((a,b)=>b.score-a.score)[0];
     if(best&&best.score>=0.34){
      const candidate=best.candidate;
-     item.poster=candidate.images?.webp?.large_image_url||candidate.images?.jpg?.large_image_url||'';
-     if(item.poster){item.posterSource='MyAnimeList';item.siteUrl=item.siteUrl||candidate.url;}
+     const extraPoster=candidate.images?.webp?.large_image_url||candidate.images?.jpg?.large_image_url||'';
+     if(extraPoster){item.posterCandidates=[...new Set([...(item.posterCandidates||[]),extraPoster])];item.poster=item.poster||extraPoster;item.posterSource=item.posterSource||'MyAnimeList';item.siteUrl=item.siteUrl||candidate.url;}
      if(candidate.synopsis&&(!item.synopsis||String(item.synopsis).includes('В расписании зимнего сезона')))item.synopsis=candidate.synopsis;
      if(candidate.genres?.length)item.genres=candidate.genres.map(g=>g.name);
     }
@@ -1134,10 +1134,14 @@ async function loadUpcoming(reset=false){
    if(!key)return;
    const existingIndex=merged.findIndex(existing=>normalizeUpcomingTitle(existing.title_english||existing.title||existing.title_romaji)===key);
    if(existingIndex>=0){
-    if(!merged[existingIndex].poster&&item.poster)merged[existingIndex].poster=item.poster;
+    const existing=merged[existingIndex];
+    existing.posterCandidates=[...new Set([...(existing.posterCandidates||[]),...(item.posterCandidates||[]),item.poster].filter(url=>typeof url==='string'&&/^https?:\/\//i.test(url)))];
+    if(!existing.poster&&item.poster)existing.poster=item.poster;
     return;
    }
-   if(seen.has(key))return;seen.add(key);merged.push(item);
+   if(seen.has(key))return;seen.add(key);
+   item.posterCandidates=[...new Set([...(item.posterCandidates||[]),item.poster].filter(url=>typeof url==='string'&&/^https?:\/\//i.test(url)))];
+   merged.push(item);
   }));
   const normalized=merged.map(item=>({...item,title:item.title||item.title_english||'Без названия'}));
   normalized.sort((a,b)=>{
