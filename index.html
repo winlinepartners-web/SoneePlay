@@ -800,6 +800,98 @@ html body header.top>#accountBtn.profile-entry>#headerNickname.header-nickname{
 }
 </style>
 
+
+<style id="soneeplay-catalog-emoji-position-lock">
+/* Keep decorative catalog emojis absolutely positioned from the very first paint.
+   The header has its own layout rules; catalog layers must never participate in flex/grid flow. */
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere,
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere,
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;z-index:0!important;
+ overflow:hidden!important;pointer-events:none!important;user-select:none!important;
+}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span,
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span,
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span{
+ position:absolute!important;display:block!important;float:none!important;
+ width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;
+ margin:0!important;padding:0!important;line-height:1!important;
+ white-space:nowrap!important;flex:none!important;transform:rotate(var(--tilt,0deg))!important;
+}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(1),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(1),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(1){left:3%!important;top:12%!important;--tilt:-17deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(2),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(2),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(2){left:13%!important;top:60%!important;--tilt:14deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(3),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(3),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(3){left:24%!important;top:8%!important;--tilt:-9deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(4),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(4),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(4){left:36%!important;top:58%!important;--tilt:18deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(5),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(5),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(5){left:48%!important;top:9%!important;--tilt:-13deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(6),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(6),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(6){left:60%!important;top:58%!important;--tilt:12deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(7),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(7),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(7){left:72%!important;top:8%!important;--tilt:-18deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(8),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(8),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(8){left:84%!important;top:55%!important;--tilt:10deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(9),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(9),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(9){left:94%!important;top:12%!important;--tilt:-8deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(10),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(10),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(10){left:7%!important;top:76%!important;--tilt:16deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(11),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(11),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(11){left:19%!important;top:28%!important;--tilt:-12deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(12),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(12),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(12){left:31%!important;top:78%!important;--tilt:8deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(13),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(13),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(13){left:43%!important;top:27%!important;--tilt:-20deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(14),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(14),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(14){left:55%!important;top:78%!important;--tilt:13deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(15),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(15),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(15){left:67%!important;top:27%!important;--tilt:-11deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(16),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(16),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(16){left:79%!important;top:78%!important;--tilt:17deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(17),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(17),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(17){left:90%!important;top:30%!important;--tilt:-15deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(18),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(18),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(18){left:2%!important;top:45%!important;--tilt:11deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(19),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(19),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(19){left:39%!important;top:83%!important;--tilt:-7deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(20),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(20),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(20){left:63%!important;top:4%!important;--tilt:15deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(21),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(21),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(21){left:76%!important;top:42%!important;--tilt:-12deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(22),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(22),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(22){left:28%!important;top:43%!important;--tilt:9deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(23),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(23),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(23){left:52%!important;top:42%!important;--tilt:-16deg}
+html body .catalog-page .catalog-intro>.sonee-emoji-atmosphere>span:nth-child(24),
+html body .catalog-page .catalog-filter-head>.sonee-emoji-atmosphere>span:nth-child(24),
+html body .catalog-page .catalog-toolbar>.catalog-emoji-cloud>span:nth-child(24){left:88%!important;top:82%!important;--tilt:12deg}
+</style>
 </head>
 <body class="auth-pending">
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><p id="welcomeAuthMessage" role="status" aria-live="polite" style="display:none;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #a75b70;border-radius:12px;background:#261522;color:#ffd4df;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere"></p><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
