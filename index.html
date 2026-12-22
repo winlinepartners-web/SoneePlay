@@ -655,7 +655,7 @@ async function syncAnimeListsFromCloud(userId){
  if(window.soneeListsSyncPromise&&window.soneeListsSyncUserId===userId)return window.soneeListsSyncPromise;
  const task=(async()=>{
   const {data:remoteRows,error:readError}=await supabaseClient.from('user_anime_lists')
-   .select('list_type,anime_id,anime_data').eq('user_id',userId);
+   .select('list_type,anime_id,anime_data,updated_at').eq('user_id',userId).order('updated_at',{ascending:false});
   if(readError)throw readError;
   const local=readLists(),hasLocal=cloudListTypes.some(type=>local[type].length>0);
   const initialized=localStorage.getItem(cloudListsMarker(userId))==='1';
@@ -667,7 +667,7 @@ async function syncAnimeListsFromCloud(userId){
     if(uploadError)throw uploadError;
    }
    const {data:mergedRows,error:mergeError}=await supabaseClient.from('user_anime_lists')
-    .select('list_type,anime_id,anime_data').eq('user_id',userId);
+    .select('list_type,anime_id,anime_data,updated_at').eq('user_id',userId).order('updated_at',{ascending:false});
    if(mergeError)throw mergeError;
    remoteRows.splice(0,remoteRows.length,...(mergedRows||[]));
   }
@@ -676,7 +676,6 @@ async function syncAnimeListsFromCloud(userId){
    if(cloudListTypes.includes(row.list_type)&&row.anime_data&&typeof row.anime_data==='object')
     result[row.list_type].push(row.anime_data);
   });
-  cloudListTypes.forEach(type=>result[type].sort((a,b)=>String(a.id).localeCompare(String(b.id))));
   saveLists(result);
   localStorage.setItem(cloudListsMarker(userId),'1');
   renderMyList();renderHistoryRecommendations();
@@ -699,6 +698,7 @@ async function persistAnimeListItem(listType,item){
 async function deleteAnimeListItem(listType,animeId){
  const user=supabaseClient?.auth?.getUser? (await supabaseClient.auth.getUser()).data?.user:null;
  if(!user)return;
+ if(window.soneeListsSyncPromise)await window.soneeListsSyncPromise;
  const {error}=await supabaseClient.from('user_anime_lists').delete().eq('user_id',user.id)
   .eq('list_type',listType).eq('anime_id',String(animeId));
  if(error)throw error;
