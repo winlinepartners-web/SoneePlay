@@ -211,7 +211,7 @@ body,button,input,select{font-family:var(--font-ui)}
 .sonee-animation-dialog{width:min(440px,100%);padding:22px;border:1px solid #496079;border-radius:20px;background:#111a2a;color:#f4f6ff;box-shadow:0 24px 80px #0009}
 .sonee-animation-dialog h3{margin:0 0 5px;font-size:20px}.sonee-animation-dialog p{margin:0 0 16px;color:#aebbd0;font-size:13px}
 .sonee-animation-options{display:grid;gap:9px}.sonee-animation-options button{padding:13px 15px;text-align:left;border:1px solid #34465e;border-radius:12px;background:#19263a;color:#f4f6ff;font-weight:750}
-.sonee-animation-options button.active{border-color:#5ce1d0;background:#173a46}.sonee-animation-close{display:block;margin:14px 0 0 auto;padding:9px 14px;border-radius:10px;background:#34445a;color:#fff}
+.sonee-animation-options button.active{border-color:#5ce1d0;background:#173a46}.sonee-animation-close{display:block;margin:14px 0 0 auto;padding:9px 14px;border-radius:10px;background:#34445a;color:#fff}.sonee-animation-close.changed{background:#20b978!important;color:#fff!important;border-color:#20b978!important}.sonee-glow-toggle{width:100%;padding:10px 12px!important;text-align:center!important;border:1px solid #34465e!important;border-radius:10px!important;background:#19263a!important;color:#f4f6ff!important;font-size:12px!important}.sonee-glow-toggle[aria-pressed="true"]{background:#174b3b!important;border-color:#20b978!important;color:#baffd9!important}
 html[data-theme="light"] body{background:#f3f6fc!important;color:#172238!important}
 html[data-theme="light"] .top{background:#ffffffed!important;border-color:#dce3ef!important}
 html[data-theme="light"] .top nav a{color:#52627a!important}
@@ -682,7 +682,7 @@ body>.side-menu{z-index:2147483647!important}
 .sonee-effect-toggle.active i:after{transform:translateX(18px)}
 .sonee-effect-toggle input:focus-visible+i{outline:2px solid var(--accent2);outline-offset:3px}
 .sonee-animation-options{display:grid;gap:9px}
-.sonee-animation-neon .sonee-weather-layer .sonee-neon-dust{filter:drop-shadow(0 0 5px #36eaff) drop-shadow(0 0 9px #ff28c8);background:#9cfaff;box-shadow:0 0 8px #36eaff,0 0 14px #ff28c8}
+.sonee-animation-neon.sonee-neon-glow .sonee-weather-layer .sonee-neon-dust{filter:drop-shadow(0 0 5px #36eaff) drop-shadow(0 0 9px #ff28c8);background:#9cfaff;box-shadow:0 0 8px #36eaff,0 0 14px #ff28c8}
 .sonee-neon-dust{position:absolute;top:-20px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;opacity:0;animation:soneeSnowFall var(--duration) linear var(--delay) infinite}
 .sonee-weather-layer .sonee-falling-petal,.sonee-weather-layer .sonee-falling-snow,.sonee-weather-layer .sonee-neon-dust{display:none}
 .sonee-animation-sakura .sonee-weather-layer .sonee-falling-petal,.sonee-animation-snow .sonee-weather-layer .sonee-falling-snow,.sonee-animation-neon .sonee-weather-layer .sonee-neon-dust{display:block}
@@ -3159,6 +3159,9 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  }
  effects.forEach(name=>{effectSettings[name].speed=Math.max(1,Math.min(10,Number(effectSettings[name].speed)||5));effectSettings[name].amount=Math.max(5,Math.min(particleLimits[name],Math.round((Number(effectSettings[name].amount)||defaultSettings[name].amount)/5)*5));});
  let weatherLayer=null;
+ let neonGlow=localStorage.getItem('sonee_neon_glow')!=='false';
+ const saveNeonGlow=()=>{localStorage.setItem('sonee_neon_glow',String(neonGlow));document.body.classList.toggle('sonee-neon-glow',neonGlow);};
+ saveNeonGlow();
  const saveEffectSettings=()=>localStorage.setItem('sonee_animation_settings',JSON.stringify(effectSettings));
  const applyEffectSettings=()=>{
   if(!weatherLayer)return;
@@ -3212,12 +3215,20 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  if(openButton)openButton.addEventListener('click',()=>{
   document.querySelector('.sonee-animation-modal')?.remove();
   const modal=document.createElement('div');modal.className='sonee-animation-modal';
-  modal.innerHTML='<div class="sonee-animation-dialog" role="dialog" aria-modal="true" aria-labelledby="soneeAnimationTitle"><h3 id="soneeAnimationTitle">Анимация сайта</h3><p>Можно включить все три эффекта одновременно. Для настройки нажми ⚙ рядом с нужным эффектом.</p><div class="sonee-animation-options">'+effects.map(name=>{const labels={sakura:'🌸 Сакура и лепестки',neon:'✨ Неоновая пыль',snow:'❄️ Снег'};return '<div class="sonee-effect-row"><button class="sonee-effect-gear" type="button" data-gear="'+name+'" aria-label="Настройки: '+labels[name]+'" title="Настройки эффекта">⚙</button><label class="sonee-effect-toggle"><span>'+labels[name]+'</span><input type="checkbox" data-effect="'+name+'" data-toggle="true"><i aria-hidden="true"></i></label><div class="sonee-effect-controls" data-settings-panel="'+name+'" hidden><label>Скорость <input type="range" min="1" max="10" step="1" value="'+effectSettings[name].speed+'" data-setting="speed" data-effect="'+name+'"><button type="button" data-step="-1" data-setting="speed" data-effect="'+name+'" aria-label="Уменьшить скорость">−</button><button type="button" data-step="1" data-setting="speed" data-effect="'+name+'" aria-label="Увеличить скорость">+</button><output>'+effectSettings[name].speed+'/10</output></label><label>Количество <input type="range" min="5" max="'+particleLimits[name]+'" step="5" value="'+effectSettings[name].amount+'" data-setting="amount" data-effect="'+name+'"><button type="button" data-step="-5" data-setting="amount" data-effect="'+name+'" aria-label="Уменьшить количество">−</button><button type="button" data-step="5" data-setting="amount" data-effect="'+name+'" aria-label="Увеличить количество">+</button><output>'+effectSettings[name].amount+'/'+particleLimits[name]+'</output></label></div></div>';}).join('')+'</div><button class="sonee-animation-close" type="button">Готово</button></div>';
+  modal.innerHTML='<div class="sonee-animation-dialog" role="dialog" aria-modal="true" aria-labelledby="soneeAnimationTitle"><h3 id="soneeAnimationTitle">Анимация сайта</h3><p>Можно включить все три эффекта одновременно. Для настройки нажми ⚙ рядом с нужным эффектом.</p><div class="sonee-animation-options">'+effects.map(name=>{const labels={sakura:'🌸 Сакура и лепестки',neon:'✨ Неоновая пыль',snow:'❄️ Снег'};return '<div class="sonee-effect-row"><button class="sonee-effect-gear" type="button" data-gear="'+name+'" aria-label="Настройки: '+labels[name]+'" title="Настройки эффекта">⚙</button><label class="sonee-effect-toggle"><span>'+labels[name]+'</span><input type="checkbox" data-effect="'+name+'" data-toggle="true"><i aria-hidden="true"></i></label><div class="sonee-effect-controls" data-settings-panel="'+name+'" hidden><label>Скорость <input type="range" min="1" max="10" step="1" value="'+effectSettings[name].speed+'" data-setting="speed" data-effect="'+name+'"><button type="button" data-step="-1" data-setting="speed" data-effect="'+name+'" aria-label="Уменьшить скорость">−</button><button type="button" data-step="1" data-setting="speed" data-effect="'+name+'" aria-label="Увеличить скорость">+</button><output>'+effectSettings[name].speed+'/10</output></label>(name==='neon'?'<button type="button" class="sonee-glow-toggle" data-glow-toggle aria-pressed="'+neonGlow+'">✨ Свечение: '+(neonGlow?'Включено':'Выключено')+'</button>':'<label>Количество <input type="range" min="5" max="'+particleLimits[name]+'" step="5" value="'+effectSettings[name].amount+'" data-setting="amount" data-effect="'+name+'"><button type="button" data-step="-5" data-setting="amount" data-effect="'+name+'" aria-label="Уменьшить количество">−</button><button type="button" data-step="5" data-setting="amount" data-effect="'+name+'" aria-label="Увеличить количество">+</button><output>'+effectSettings[name].amount+'/'+particleLimits[name]+'</output></label>')</div></div>';}).join('')+'</div><button class="sonee-animation-close" type="button">Готово</button></div>';
+  const doneButton=modal.querySelector('.sonee-animation-close');
+  const markChanged=()=>doneButton.classList.add('changed');
+  modal.querySelector('[data-glow-toggle]')?.addEventListener('click',event=>{
+   neonGlow=!neonGlow;saveNeonGlow();
+   event.currentTarget.setAttribute('aria-pressed',String(neonGlow));
+   event.currentTarget.textContent='✨ Свечение: '+(neonGlow?'Включено':'Выключено');
+   markChanged();
+  });
   const updateToggles=()=>modal.querySelectorAll('[data-toggle="true"]').forEach(input=>{input.checked=enabled.includes(input.dataset.effect);input.closest('.sonee-effect-toggle').classList.toggle('active',input.checked);});
   updateToggles();
   modal.querySelectorAll('[data-toggle="true"]').forEach(input=>input.addEventListener('change',()=>{
    enabled=input.checked?Array.from(new Set([...enabled,input.dataset.effect])):enabled.filter(name=>name!==input.dataset.effect);
-   saveAnimations();updateToggles();applyEffectSettings();
+   saveAnimations();updateToggles();applyEffectSettings();markChanged();
   }));
   modal.querySelectorAll('[data-gear]').forEach(button=>button.addEventListener('click',()=>{
    const panel=modal.querySelector('[data-settings-panel="'+button.dataset.gear+'"]');
@@ -3235,7 +3246,7 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
    const next=Math.max(key==='amount'?5:1,Math.min(max,Math.round(Number(value)/step)*step));
    effectSettings[effect][key]=next;input.value=String(next);
    output.textContent=key==='speed'?next+'/10':next+'/'+max;
-   saveEffectSettings();applyEffectSettings();
+   saveEffectSettings();applyEffectSettings();markChanged();
   };
   modal.querySelectorAll('input[data-setting]').forEach(input=>input.addEventListener('input',()=>updateSettingControl(input.dataset.effect,input.dataset.setting,input.value)));
   modal.querySelectorAll('button[data-step]').forEach(button=>button.addEventListener('click',()=>{
