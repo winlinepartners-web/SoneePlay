@@ -1446,31 +1446,55 @@ function initSupabase(){
  const releaseBootGate=()=>{document.body.classList.remove('auth-pending');const welcome=document.getElementById('welcomeScreen');if(welcome)welcome.hidden=false;};
  if(!window.supabase?.createClient){releaseBootGate();setAuthMessage('Не загрузилась библиотека Supabase. Проверь интернет или открой сайт через хостинг, затем обнови страницу.','error');return;}
  try {
-  // Keep Supabase's default PKCE OAuth flow. Forcing "implicit" here breaks
-  // the authorization-code callback returned by Google and leaves the user signed out.
+  // Keep Supabase's default PKCE OAuth flow and its persistent localStorage session.
   supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
    auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}
   });
-  // Never call profile/cloud Supabase work directly inside onAuthStateChange:
-  // Supabase holds an auth lock while invoking this callback. Defer UI work until
-  // the callback has returned, otherwise getSession()/cloud sync can deadlock.
   let authEventVersion=0;
+  let initialAuthEventReceived=false;
+  let initialRestoreStarted=false;
+  // A delayed INITIAL_SESSION must not expose the login screen before the saved
+  // session has been checked. Re-read storage once, outside the auth callback.
+  const reconcileInitialSession=async()=>{
+   if(initialRestoreStarted)return;
+   initialRestoreStarted=true;
+   try{
+    const {data,error}=await supabaseClient.auth.getSession();
+    if(error)throw error;
+    if(data?.session)releaseGoogleOAuthLock();
+    updateAuthUI(data?.session||null,'INITIAL_SESSION');
+   }catch(err){
+    releaseBootGate();
+    setAuthMessage('Не удалось восстановить сохранённый вход. Проверь соединение и обнови страницу. ('+(err.message||String(err))+')','error');
+   }
+  };
+  // Keep callback work outside Supabase's auth lock.
   supabaseClient.auth.onAuthStateChange((event,session)=>{
    authEventVersion++;
    const eventVersion=authEventVersion;
-   // A successful callback restores the session before INITIAL_SESSION is emitted.
-   // Release the cross-tab OAuth guard only after Supabase has finished initialization.
-   if(event==='INITIAL_SESSION'&&(session||new URLSearchParams(location.search).has('error')||new URLSearchParams(location.search).has('code')))releaseGoogleOAuthLock();
+   if(event==='INITIAL_SESSION'){
+    initialAuthEventReceived=true;
+    if(session)releaseGoogleOAuthLock();
+    setTimeout(()=>{
+     if(eventVersion!==authEventVersion)return;
+     if(session)updateAuthUI(session,event);
+     else reconcileInitialSession();
+    },0);
+    return;
+   }
    if(event==='SIGNED_IN')releaseGoogleOAuthLock();
    setTimeout(()=>{
     if(eventVersion===authEventVersion)updateAuthUI(session,event);
    },0);
   });
-  // INITIAL_SESSION is the single source of truth for first render; no competing
-  // getSession() call is allowed to overwrite a newer auth event.
-  // Fail open to the guest login UI if the SDK never emits its initial event.
-  setTimeout(()=>{if(document.body.classList.contains('auth-pending'))releaseBootGate();},12000);
- } catch(err) { releaseBootGate();setAuthMessage('Ошибка инициализации Supabase: '+(err.message||err),'error'); }
+  // If the SDK is slow to emit INITIAL_SESSION, verify persisted storage first.
+  setTimeout(()=>{
+   if(!initialAuthEventReceived)reconcileInitialSession();
+  },12000);
+ } catch(err) {
+  releaseBootGate();
+  setAuthMessage('Ошибка инициализации Supabase: '+(err.message||err),'error');
+ }
 }
 initSupabase();
 
