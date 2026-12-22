@@ -1047,9 +1047,16 @@ async function loadUpcoming(reset=false){
   const failed=tasks.map((x,i)=>x.status==='rejected'?labels[i]+': '+(x.reason?.message||'ошибка'):null).filter(Boolean);
   await enrichUpcomingFallbackPosters(upcomingVerifiedFallback);
   const merged=[],seen=new Set();
+  const normalizeUpcomingTitle=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'').trim();
   successful.forEach(result=>result.value.forEach(item=>{
-   const key=String(item.mal_id||item.sourceId||item.title||'').toLowerCase();
-   if(!key||seen.has(key))return;seen.add(key);merged.push(item);
+   const key=normalizeUpcomingTitle(item.title_english||item.title||item.title_romaji);
+   if(!key)return;
+   const existingIndex=merged.findIndex(existing=>normalizeUpcomingTitle(existing.title_english||existing.title||existing.title_romaji)===key);
+   if(existingIndex>=0){
+    if(!merged[existingIndex].poster&&item.poster)merged[existingIndex].poster=item.poster;
+    return;
+   }
+   if(seen.has(key))return;seen.add(key);merged.push(item);
   }));
   const normalized=merged.map(item=>({...item,title:item.title||item.title_english||'Без названия'}));
   normalized.sort((a,b)=>{
