@@ -905,8 +905,8 @@ let upcomingItems=[],upcomingPage=1,upcomingHasMore=true,upcomingBusy=false,upco
 const upcomingGrid=document.getElementById('upcomingGrid');
 function upcomingDateLabel(item){
  const raw=item.aired?.from||item.startDate?.full||'';
- if(raw){
-  const d=new Date(raw);
+ if(/^\d{4}-\d{2}-\d{2}$/.test(raw)){
+  const d=new Date(raw+'T12:00:00');
   if(!Number.isNaN(d.getTime()))return new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'}).format(d);
  }
  const year=item.year||item.startDate?.year,season=item.season;
@@ -990,34 +990,46 @@ const upcomingVerifiedFallback=[
  ['Red Riding Hood: A Detective Story','2027-01-11','Премьера'],
  ['The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2','2027-01-13','Продолжение'],
  ['Spice and Wolf: MERCHANT MEETS THE WISE WOLF Season 2','2027-01-13','Продолжение'],
- ['Lord of Mysteries Season 2','2027-01','Продолжение']
+ ['Lord of Mysteries Season 2','2027-01','Продолжение'],
+ ['A Pen, Handcuffs, and a Common-Law Marriage','','Премьера'],
+ ['Akane-banashi Season 2','','Продолжение'],
+ ['Aoharu Once More','','Премьера'],
+ ['BanG Dream! MyGO!!!!! // Ave Mujica','','Продолжение'],
+ ['Bride of the Barrier Master','','Премьера'],
+ ['Disney Twisted-Wonderland: The Animation – Episode of Savanaclaw','','Продолжение'],
+ ['Golden Kamuy Final Season: Runaway Train Arc','','Продолжение'],
+ ['Hirayasumi','','Премьера'],
+ ['Historie','','Премьера']
 ].map((x,i)=>({source:'Crunchyroll Winter 2027 schedule',sourceId:'cr-fallback-'+i,mal_id:'cr-fallback-'+i,title:x[0],title_english:x[0],type:'TV',status:'Анонсировано',synopsis:'В расписании зимнего сезона 2027. Дата премьеры может измениться.',startDate:{full:x[1]},year:2027,season:'winter',siteUrl:'https://www.crunchyroll.com/news/seasonal-lineup/2026/12/15/winter-2027-anime-crunchyroll',fallbackKind:x[2]}));
 async function enrichUpcomingFallbackPosters(items){
  const missing=(items||[]).filter(item=>!item.poster&&!item.images?.webp?.large_image_url&&!item.images?.jpg?.large_image_url);
  if(!missing.length)return;
- const fields=missing.map((item,index)=>'m'+index+': Media(search: '+JSON.stringify(item.title)+', type: ANIME) { title { english romaji } coverImage { extraLarge large } }').join(' ');
- const query='query { '+fields+' }';
- try{
-  const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query}),signal:AbortSignal.timeout(18000)});
-  if(!response.ok)throw new Error('AniList posters HTTP '+response.status);
-  const json=await response.json();
-  if(json.errors?.length)throw new Error('AniList poster lookup failed');
-  const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim();
-  const score=(left,right)=>{
-   const a=new Set(normalize(left).split(/\s+/).filter(x=>x.length>2));
-   const b=new Set(normalize(right).split(/\s+/).filter(x=>x.length>2));
-   if(!a.size||!b.size)return 0;
-   let common=0;a.forEach(word=>{if(b.has(word))common++;});
-   return common/Math.max(a.size,b.size);
-  };
-  missing.forEach((item,index)=>{
-   const media=json.data?.['m'+index];if(!media)return;
-   const titles=[media.title?.english,media.title?.romaji].filter(Boolean);
-   if(!titles.some(candidate=>score(item.title,candidate)>=0.48))return;
-   item.poster=media.coverImage?.extraLarge||media.coverImage?.large||'';
-   if(item.poster)item.posterSource='AniList';
-  });
- }catch(error){console.warn('Upcoming poster enrichment failed:',error);}
+ const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim();
+ const score=(left,right)=>{
+  const a=new Set(normalize(left).split(/\s+/).filter(x=>x.length>2));
+  const b=new Set(normalize(right).split(/\s+/).filter(x=>x.length>2));
+  if(!a.size||!b.size)return 0;
+  let common=0;a.forEach(word=>{if(b.has(word))common++;});
+  return common/Math.max(a.size,b.size);
+ };
+ for(let offset=0;offset<missing.length;offset+=10){
+  const batch=missing.slice(offset,offset+10);
+  const fields=batch.map((item,index)=>'m'+index+': Media(search: '+JSON.stringify(item.title)+', type: ANIME) { title { english romaji } coverImage { extraLarge large } }').join(' ');
+  const query='query { '+fields+' }';
+  try{
+   const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query}),signal:AbortSignal.timeout(14000)});
+   if(!response.ok)throw new Error('AniList posters HTTP '+response.status);
+   const json=await response.json();
+   if(json.errors?.length)throw new Error('AniList poster lookup failed');
+   batch.forEach((item,index)=>{
+    const media=json.data?.['m'+index];if(!media)return;
+    const titles=[media.title?.english,media.title?.romaji].filter(Boolean);
+    if(!titles.some(candidate=>score(item.title,candidate)>=0.48))return;
+    item.poster=media.coverImage?.extraLarge||media.coverImage?.large||'';
+    if(item.poster)item.posterSource='AniList';
+   });
+  }catch(error){console.warn('Upcoming poster batch failed:',error);}
+ }
 }
 async function loadUpcoming(reset=false){
  if(upcomingBusy)return;
