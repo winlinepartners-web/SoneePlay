@@ -1059,7 +1059,7 @@ async function enrichUpcomingHiyoriPosters(items,onUpdate=()=>{}){
  }
 }
 const upcomingVerifiedFallback=[
- ['Spirit Circle','2026-12-27','Премьера'],
+ ['Spirit Circle','2026-12-27','Премьера',{poster:'https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx219548-TJDkwN6I2ahO.png'}],
  ['The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend','2026-12-30','Премьера'],
  ['Star Gate','2026-12-30','Премьера'],
  ['The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me','2027-01-01','Премьера'],
@@ -1236,7 +1236,11 @@ async function loadUpcoming(reset=false){
   const fallbackNames=new Set(normalized.map(x=>(x.title||'').toLocaleLowerCase('ru').replace(/[^\p{L}\p{N}]/gu,'')));
   upcomingVerifiedFallback.forEach(item=>{
    const key=item.title.toLocaleLowerCase('ru').replace(/[^\p{L}\p{N}]/gu,'');
-   if(!fallbackNames.has(key)){fallbackNames.add(key);normalized.push(item);}
+   const existing=normalized.find(x=>(x.title||'').toLocaleLowerCase('ru').replace(/[^\p{L}\p{N}]/gu,'')===key);
+   if(existing){
+    if(!existing.poster&&item.poster)existing.poster=item.poster;
+    if(item.poster)existing.posterCandidates=[...new Set([...(existing.posterCandidates||[]),item.poster].filter(url=>typeof url==='string'&&/^https?:\/\//i.test(url)))];
+   }else{fallbackNames.add(key);normalized.push(item);}
   });
   normalized.sort((a,b)=>{
    const da=a.startDate?.full||a.aired?.from||'',db=b.startDate?.full||b.aired?.from||'';
