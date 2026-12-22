@@ -599,6 +599,24 @@ async function loadAnimeScreenshots(animeId){
  }
  return [];
 }
+async function prioritizeWideSceneShots(shots){
+ const valid=(shots||[]).filter(x=>x&&(x.original||x.preview));
+ const measured=await Promise.all(valid.map(shot=>new Promise(resolve=>{
+  const url=shot.preview||shot.original;
+  const probe=new Image();
+  let settled=false;
+  const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);resolve(value);};
+  const timer=setTimeout(()=>finish({...shot,ratio:0}),2200);
+  probe.onload=()=>finish({...shot,ratio:probe.naturalHeight?probe.naturalWidth/probe.naturalHeight:0});
+  probe.onerror=()=>finish({...shot,ratio:0});
+  probe.src=url;
+ })));
+ const wide=measured.filter(x=>x.ratio>=1.2).sort((a,b)=>{
+  const score=x=>1-Math.min(Math.abs(x.ratio-1.78),1);
+  return score(b)-score(a);
+ });
+ return (wide.length?wide:measured).slice(0,10);
+}
 async function openAnimeDetails(item){
  if(!item)return;
  const a=item.attributes||{},name=a.canonicalTitle||a.titles?.en||'Аниме';
@@ -614,7 +632,8 @@ async function openAnimeDetails(item){
   if(!detailRes.ok)throw new Error('Не удалось загрузить описание ('+detailRes.status+')');
   const detail=await detailRes.json();
   const episodes=episodesRes.ok?await episodesRes.json():[];
-  const backdrop=screenshots.find(x=>x&&x.original)?.original||screenshots.find(x=>x&&x.preview)?.preview||'';
+  const sceneImages=await prioritizeWideSceneShots(screenshots);
+  const backdrop=sceneImages[0]?.original||sceneImages[0]?.preview||screenshots.find(x=>x&&x.original)?.original||screenshots.find(x=>x&&x.preview)?.preview||'';
   if(animeModal.hidden)return;
   const description=plainDescription(detail.description||a.synopsis||'Описание пока отсутствует.');
   const genres=(detail.genres||item.genres||[]).map(g=>typeof g==='string'?g:(g.russian||g.name)).filter(Boolean);
@@ -622,7 +641,6 @@ async function openAnimeDetails(item){
   const score=detail.score&&detail.score!=='0.00'?detail.score:'Нет оценки';
   const episodeCount=detail.episodes||episodes.length||'Неизвестно';
   const safePoster=poster|| (detail.image?.original?'https://shikimori.io'+detail.image.original:'');
-  const sceneImages=(screenshots||[]).filter(x=>x&&(x.original||x.preview)).slice(0,10);
   const sceneCards=sceneImages.map((shot,index)=>'<button class="detail-scene-thumb" type="button" data-full="'+escapeHtml(shot.original||shot.preview)+'" aria-label="Посмотреть кадр '+(index+1)+'"><img src="'+escapeHtml(shot.preview||shot.original)+'" data-preview="'+escapeHtml(shot.original||shot.preview)+'" alt="'+escapeHtml((detail.russian||name)+' — сцена '+(index+1))+'" loading="lazy" referrerpolicy="no-referrer"><span>⌕</span></button>').join('');
   animeModal.innerHTML=`<div class="anime-detail"><button class="detail-close" type="button" aria-label="Закрыть">✕</button><div class="detail-banner">${backdrop?`<img src="${escapeHtml(backdrop)}" alt="" loading="eager">`:safePoster?`<img src="${escapeHtml(safePoster)}" alt="" loading="eager">`:``}<div class="detail-banner-shade"></div><div class="detail-banner-caption"><span>SONEEPLAY · ANIME WORLD</span><h2>${escapeHtml(detail.russian||name)}</h2></div></div><section class="detail-overview"><aside class="detail-side">${safePoster?`<img class="detail-poster" src="${escapeHtml(safePoster)}" alt="${escapeHtml(detail.russian||name)}" loading="eager">`:''}<div class="detail-rating-card"><span>ОЦЕНКА SHIKIMORI</span><strong>★ ${escapeHtml(score)}</strong></div><div class="detail-copy"><span class="detail-kicker">SONEEPLAY ORIGINAL · ИСТОРИЯ АНИМЕ</span><div class="detail-overline">МИР, В КОТОРЫЙ ХОЧЕТСЯ ВЕРНУТЬСЯ</div><h2 id="detailTitle">${escapeHtml(detail.russian||name)}</h2><p class="detail-meta">${escapeHtml(year)} · ${escapeHtml(detail.kind||'Аниме')} · ★ ${escapeHtml(score)} · ${escapeHtml(String(episodeCount))} серий</p><details class="detail-description"><summary>Читать полное описание</summary><p>${escapeHtml(description||'Описание пока отсутствует.')}</p></details><div class="detail-tags">${genres.slice(0,8).map(g=>'<span>'+escapeHtml(g)+'</span>').join('')}</div><div class="detail-actions"><button class="primary detail-add-library" type="button">＋ В мою библиотеку</button><button class="secondary detail-add-later" type="button">◷ Смотреть позже</button><button class="secondary detail-add-favorite" type="button">♥ В избранное</button><button class="secondary detail-watch" type="button">Смотреть аниме</button></div></div></aside></section><div class="detail-gallery"><div class="detail-gallery-title">КАДРЫ ИЗ АНИМЕ · ЛИСТАЙ В СТОРОНУ</div><div class="detail-gallery-grid">${sceneCards||'<div class="detail-gallery-empty">Кадры пока недоступны</div>'}</div></div><div class="detail-episodes"><div class="detail-section-head"><h3>Серии</h3><label>Сезон <select id="detailSeason"><option value="all">Все серии</option><option value="1">Сезон 1</option></select></label></div><div class="detail-track-row"><label>Озвучка <select id="detailDub"><option>Русская (если доступна у источника)</option><option>Оригинал</option></select></label><label>Субтитры <select id="detailSubs"><option>Выключены</option><option>Русские (если доступны)</option><option>English (если доступны)</option></select></label></div><div class="detail-audio-info"><b>ОЗВУЧКА И СУБТИТРЫ</b><p>Русская озвучка и другие аудиодорожки доступны в зависимости от выбранного виде источника. Точный список дорожек появится после подключения источника в плеере.</p></div><p class="detail-note">Настройки ниже пока информационные: фактическая доступность зависит от виде источника.</p><div class="episode-list">${episodes.length?episodes.map(ep=>`<button class="episode-item" type="button" data-episode="${escapeHtml(ep.id)}"><b>${escapeHtml(ep.episode||ep.episode_num||'—')}</b><span>${escapeHtml(ep.name||ep.name_english||'Серия')}</span><small>${ep.aired_at?escapeHtml(String(ep.aired_at).slice(0,10)):'Серия'}</small></button>`).join(''):'<div class="detail-empty">Список серий пока не предоставлен каталогом. Можно выбрать аниме и добавить свой лицензированный виде источник в плеере.</div>'}</div><p class="detail-count">${escapeHtml(String(episodeCount))} серий по данным каталога</p></div><div class="detail-bottom-watch"><span>Готов к просмотру?</span><button class="primary detail-watch-bottom" type="button">▶ Смотреть аниме</button></div></div>`;
   animeModal.querySelectorAll('.detail-scene-thumb img').forEach(img=>{
