@@ -508,16 +508,50 @@ body::after{
 }
 </style>
 <style id="soneeplay-detail-final-adjustments">
-/* Slightly narrower description card, shifted right; rating sits 1px below poster. */
-.detail-overview{row-gap:1px!important}
-.detail-overview .detail-rating-card{
-  grid-column:1!important;grid-row:2!important;
-  width:100%!important;margin:0!important;position:static!important;
+/* Structural fix: poster and rating are one grid column; description is its sibling. */
+.detail-overview{
+  display:grid!important;
+  grid-template-columns:180px minmax(0,1fr)!important;
+  column-gap:24px!important;
+  row-gap:0!important;
+  align-items:start!important;
 }
-.detail-overview .detail-copy{
+.detail-overview>.detail-poster-column{
+  display:flex!important;
+  flex-direction:column!important;
+  grid-column:1!important;
+  grid-row:1!important;
+  align-self:start!important;
+  width:100%!important;
+  min-width:0!important;
+  gap:1px!important;
+}
+.detail-overview .detail-poster{
+  display:block!important;
+  width:100%!important;
+  max-width:180px!important;
+  margin:0!important;
+}
+.detail-overview .detail-rating-card{
+  display:flex!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  position:static!important;
+}
+.detail-overview>.detail-copy{
+  grid-column:2!important;
+  grid-row:1!important;
   width:calc(100% - 8px)!important;
   margin-left:8px!important;
   box-sizing:border-box!important;
+}
+@media(max-width:650px){
+  .detail-overview{
+    grid-template-columns:104px minmax(0,1fr)!important;
+    column-gap:10px!important;
+  }
+  .detail-overview .detail-poster{width:104px!important;max-width:104px!important}
 }
 </style>
 </head>
@@ -907,7 +941,7 @@ async function openAnimeDetails(item){
   const episodeCount=detail.episodes||episodes.length||'Неизвестно';
   const safePoster=poster|| (detail.image?.original?'https://shikimori.io'+detail.image.original:'');
   const sceneCards=sceneImages.map((shot,index)=>'<button class="detail-scene-thumb" type="button" data-full="'+escapeHtml(shot.original||shot.preview)+'" aria-label="Посмотреть кадр '+(index+1)+'"><img src="'+escapeHtml(shot.preview||shot.original)+'" data-preview="'+escapeHtml(shot.original||shot.preview)+'" alt="'+escapeHtml((detail.russian||name)+' — сцена '+(index+1))+'" loading="lazy" referrerpolicy="origin"><span>⌕</span></button>').join('');
-  animeModal.innerHTML=`<div class="anime-detail"><button class="detail-close" type="button" aria-label="Закрыть">✕</button><div class="detail-banner">${backdrop?`<img src="${escapeHtml(backdrop)}" alt="" loading="eager">`:safePoster?`<img src="${escapeHtml(safePoster)}" alt="" loading="eager">`:``}<div class="detail-banner-shade"></div><div class="detail-banner-caption"><span>SONEEPLAY · ANIME WORLD</span><h2>${escapeHtml(detail.russian||name)}</h2></div></div><section class="detail-overview"><aside class="detail-side">${safePoster?`<img class="detail-poster" src="${escapeHtml(safePoster)}" alt="${escapeHtml(detail.russian||name)}" loading="eager">`:''}<div class="detail-rating-card"><span>ОЦЕНКА SHIKIMORI</span><strong>★ ${escapeHtml(score)}</strong></div><div class="detail-copy"><span class="detail-kicker">SONEEPLAY ORIGINAL · ИСТОРИЯ АНИМЕ</span><div class="detail-overline">МИР, В КОТОРЫЙ ХОЧЕТСЯ ВЕРНУТЬСЯ</div><h2 id="detailTitle">${escapeHtml(detail.russian||name)}</h2><p class="detail-meta">${escapeHtml(year)} · ${escapeHtml(detail.kind||'Аниме')} · ★ ${escapeHtml(score)} · ${escapeHtml(String(episodeCount))} серий</p><details class="detail-description"><summary>Читать полное описание</summary><p>${escapeHtml(description||'Описание пока отсутствует.')}</p></details><div class="detail-tags">${genres.slice(0,8).map(g=>'<span>'+escapeHtml(g)+'</span>').join('')}</div><div class="detail-actions"><button class="secondary detail-watch" type="button">Смотреть аниме</button><button class="primary detail-add-library" type="button">＋ В мою библиотеку</button><button class="secondary detail-add-later" type="button">◷ Смотреть позже</button><button class="detail-trailer-button" type="button">▶ Смотреть трейлер</button><button class="detail-add-favorite" type="button" aria-pressed="false">♡ Добавить в избранное</button></div></div></aside></section><div class="detail-gallery"><div class="detail-gallery-title">КАДРЫ ИЗ АНИМЕ · ЛИСТАЙ В СТОРОНУ</div><div class="detail-gallery-controls"><button class="detail-gallery-arrow detail-gallery-prev" type="button" aria-label="Предыдущие кадры">‹</button><div class="detail-gallery-grid">${sceneCards||'<div class="detail-gallery-empty">Кадры пока недоступны</div>'}</div><button class="detail-gallery-arrow detail-gallery-next" type="button" aria-label="Следующие кадры">›</button></div></div><div class="detail-episodes"><div class="detail-section-head"><h3>Серии</h3><label>Сезон <select id="detailSeason"><option value="all">Все серии</option><option value="1">Сезон 1</option></select></label></div><div class="detail-track-row"><label>Озвучка <select id="detailDub"><option>Русская (если доступна у источника)</option><option>Оригинал</option></select></label><label>Субтитры <select id="detailSubs"><option>Выключены</option><option>Русские (если доступны)</option><option>English (если доступны)</option></select></label></div><div class="detail-audio-info"><b>ОЗВУЧКА И СУБТИТРЫ</b><p>Русская озвучка и другие аудиодорожки доступны в зависимости от выбранного виде источника. Точный список дорожек появится после подключения источника в плеере.</p></div><p class="detail-note">Настройки ниже пока информационные: фактическая доступность зависит от виде источника.</p><div class="episode-list">${episodes.length?episodes.map(ep=>`<button class="episode-item" type="button" data-episode="${escapeHtml(ep.id)}"><b>${escapeHtml(ep.episode||ep.episode_num||'—')}</b><span>${escapeHtml(ep.name||ep.name_english||'Серия')}</span><small>${ep.aired_at?escapeHtml(String(ep.aired_at).slice(0,10)):'Серия'}</small></button>`).join(''):'<div class="detail-empty">Список серий пока не предоставлен каталогом. Можно выбрать аниме и добавить свой лицензированный виде источник в плеере.</div>'}</div><p class="detail-count">${escapeHtml(String(episodeCount))} серий по данным каталога</p></div><div class="detail-bottom-watch"><span>Готов к просмотру?</span><button class="primary detail-watch-bottom" type="button">▶ Смотреть аниме</button></div></div>`;
+  animeModal.innerHTML=`<div class="anime-detail"><button class="detail-close" type="button" aria-label="Закрыть">✕</button><div class="detail-banner">${backdrop?`<img src="${escapeHtml(backdrop)}" alt="" loading="eager">`:safePoster?`<img src="${escapeHtml(safePoster)}" alt="" loading="eager">`:``}<div class="detail-banner-shade"></div><div class="detail-banner-caption"><span>SONEEPLAY · ANIME WORLD</span><h2>${escapeHtml(detail.russian||name)}</h2></div></div><section class="detail-overview"><aside class="detail-poster-column">${safePoster?`<img class="detail-poster" src="${escapeHtml(safePoster)}" alt="${escapeHtml(detail.russian||name)}" loading="eager">`:''}<div class="detail-rating-card"><span>ОЦЕНКА SHIKIMORI</span><strong>★ ${escapeHtml(score)}</strong></div></aside><div class="detail-copy">${safePoster?`<img class="detail-poster" src="${escapeHtml(safePoster)}" alt="${escapeHtml(detail.russian||name)}" loading="eager">`:''}<span class="detail-kicker">SONEEPLAY ORIGINAL · ИСТОРИЯ АНИМЕ</span><div class="detail-overline">МИР, В КОТОРЫЙ ХОЧЕТСЯ ВЕРНУТЬСЯ</div><h2 id="detailTitle">${escapeHtml(detail.russian||name)}</h2><p class="detail-meta">${escapeHtml(year)} · ${escapeHtml(detail.kind||'Аниме')} · ★ ${escapeHtml(score)} · ${escapeHtml(String(episodeCount))} серий</p><details class="detail-description"><summary>Читать полное описание</summary><p>${escapeHtml(description||'Описание пока отсутствует.')}</p></details><div class="detail-tags">${genres.slice(0,8).map(g=>'<span>'+escapeHtml(g)+'</span>').join('')}</div><div class="detail-actions"><button class="secondary detail-watch" type="button">Смотреть аниме</button><button class="primary detail-add-library" type="button">＋ В мою библиотеку</button><button class="secondary detail-add-later" type="button">◷ Смотреть позже</button><button class="detail-trailer-button" type="button">▶ Смотреть трейлер</button><button class="detail-add-favorite" type="button" aria-pressed="false">♡ Добавить в избранное</button></div></div></section><div class="detail-gallery"><div class="detail-gallery-title">КАДРЫ ИЗ АНИМЕ · ЛИСТАЙ В СТОРОНУ</div><div class="detail-gallery-controls"><button class="detail-gallery-arrow detail-gallery-prev" type="button" aria-label="Предыдущие кадры">‹</button><div class="detail-gallery-grid">${sceneCards||'<div class="detail-gallery-empty">Кадры пока недоступны</div>'}</div><button class="detail-gallery-arrow detail-gallery-next" type="button" aria-label="Следующие кадры">›</button></div></div><div class="detail-episodes"><div class="detail-section-head"><h3>Серии</h3><label>Сезон <select id="detailSeason"><option value="all">Все серии</option><option value="1">Сезон 1</option></select></label></div><div class="detail-track-row"><label>Озвучка <select id="detailDub"><option>Русская (если доступна у источника)</option><option>Оригинал</option></select></label><label>Субтитры <select id="detailSubs"><option>Выключены</option><option>Русские (если доступны)</option><option>English (если доступны)</option></select></label></div><div class="detail-audio-info"><b>ОЗВУЧКА И СУБТИТРЫ</b><p>Русская озвучка и другие аудиодорожки доступны в зависимости от выбранного виде источника. Точный список дорожек появится после подключения источника в плеере.</p></div><p class="detail-note">Настройки ниже пока информационные: фактическая доступность зависит от виде источника.</p><div class="episode-list">${episodes.length?episodes.map(ep=>`<button class="episode-item" type="button" data-episode="${escapeHtml(ep.id)}"><b>${escapeHtml(ep.episode||ep.episode_num||'—')}</b><span>${escapeHtml(ep.name||ep.name_english||'Серия')}</span><small>${ep.aired_at?escapeHtml(String(ep.aired_at).slice(0,10)):'Серия'}</small></button>`).join(''):'<div class="detail-empty">Список серий пока не предоставлен каталогом. Можно выбрать аниме и добавить свой лицензированный виде источник в плеере.</div>'}</div><p class="detail-count">${escapeHtml(String(episodeCount))} серий по данным каталога</p></div><div class="detail-bottom-watch"><span>Готов к просмотру?</span><button class="primary detail-watch-bottom" type="button">▶ Смотреть аниме</button></div></div>`;
   animeModal.querySelectorAll('.detail-scene-thumb img').forEach(img=>{
    img.dataset.fallback=img.dataset.preview||'';
    img.addEventListener('error',()=>{
