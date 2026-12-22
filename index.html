@@ -700,6 +700,17 @@ body>.side-menu{z-index:2147483647!important}
 .sonee-weather-layer [hidden]{display:none!important}
 @media(max-width:420px){.sonee-effect-row{grid-template-columns:minmax(135px,.85fr) minmax(130px,1.15fr);gap:7px}.sonee-effect-controls{padding:6px}.sonee-effect-controls label{grid-template-columns:54px minmax(35px,1fr) 27px;font-size:9px}.sonee-effect-toggle{padding:10px 8px;gap:6px}.sonee-effect-toggle span{font-size:11px}}
 </style>
+<style id="soneeplay-animation-gear-settings">
+.sonee-effect-row{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;align-items:center}
+.sonee-effect-gear{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--muted);font-size:19px;display:grid;place-items:center}
+.sonee-effect-gear.active,.sonee-effect-gear:hover{color:var(--accent2);border-color:var(--accent2);background:#162b3a}
+.sonee-effect-toggle{min-height:42px}
+.sonee-effect-row .sonee-effect-controls{grid-column:2;display:grid;gap:7px;padding:10px 12px}
+.sonee-effect-row .sonee-effect-controls[hidden]{display:none!important}
+.sonee-effect-row .sonee-effect-controls label{display:grid;grid-template-columns:72px minmax(55px,1fr) 34px;align-items:center;gap:7px;font-size:11px}
+.sonee-effect-row .sonee-effect-controls input{width:100%;min-width:0;accent-color:var(--accent2)}
+@media(max-width:420px){.sonee-effect-row{grid-template-columns:36px minmax(0,1fr);gap:7px}.sonee-effect-gear{width:36px;height:38px}.sonee-effect-toggle{padding:10px 9px}.sonee-effect-toggle span{font-size:12px}}
+</style>
 </head>
 <body class="auth-pending">
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><p id="welcomeAuthMessage" role="status" aria-live="polite" style="display:none;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #a75b70;border-radius:12px;background:#261522;color:#ffd4df;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere"></p><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
@@ -3192,12 +3203,20 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  if(openButton)openButton.addEventListener('click',()=>{
   document.querySelector('.sonee-animation-modal')?.remove();
   const modal=document.createElement('div');modal.className='sonee-animation-modal';
-  modal.innerHTML='<div class="sonee-animation-dialog" role="dialog" aria-modal="true" aria-labelledby="soneeAnimationTitle"><h3 id="soneeAnimationTitle">Анимация сайта</h3><p>Настрой скорость и количество каждого эффекта отдельно.</p><div class="sonee-animation-options">'+effects.map(name=>{const labels={sakura:'🌸 Сакура и лепестки',neon:'✨ Неоновая пыль',snow:'❄️ Снег'};return '<div class="sonee-effect-row"><div class="sonee-effect-controls"><label>Скорость <input type="range" min="1" max="10" value="'+effectSettings[name].speed+'" data-setting="speed" data-effect="'+name+'"><output>'+effectSettings[name].speed+'/10</output></label><label>Количество <input type="range" min="1" max="10" value="'+effectSettings[name].amount+'" data-setting="amount" data-effect="'+name+'"><output>'+effectSettings[name].amount+'/10</output></label></div><label class="sonee-effect-toggle"><span>'+labels[name]+'</span><input type="checkbox" data-effect="'+name+'" data-toggle="true"><i aria-hidden="true"></i></label></div>';}).join('')+'</div><button class="sonee-animation-close" type="button">Готово</button></div>';
+  modal.innerHTML='<div class="sonee-animation-dialog" role="dialog" aria-modal="true" aria-labelledby="soneeAnimationTitle"><h3 id="soneeAnimationTitle">Анимация сайта</h3><p>Можно включить все три эффекта одновременно. Для настройки нажми ⚙ рядом с нужным эффектом.</p><div class="sonee-animation-options">'+effects.map(name=>{const labels={sakura:'🌸 Сакура и лепестки',neon:'✨ Неоновая пыль',snow:'❄️ Снег'};return '<div class="sonee-effect-row"><button class="sonee-effect-gear" type="button" data-gear="'+name+'" aria-label="Настройки: '+labels[name]+'" title="Настройки эффекта">⚙</button><label class="sonee-effect-toggle"><span>'+labels[name]+'</span><input type="checkbox" data-effect="'+name+'" data-toggle="true"><i aria-hidden="true"></i></label><div class="sonee-effect-controls" data-settings-panel="'+name+'" hidden><label>Скорость <input type="range" min="1" max="10" value="'+effectSettings[name].speed+'" data-setting="speed" data-effect="'+name+'"><output>'+effectSettings[name].speed+'/10</output></label><label>Количество <input type="range" min="1" max="10" value="'+effectSettings[name].amount+'" data-setting="amount" data-effect="'+name+'"><output>'+effectSettings[name].amount+'/10</output></label></div></div>';}).join('')+'</div><button class="sonee-animation-close" type="button">Готово</button></div>';
   const updateToggles=()=>modal.querySelectorAll('[data-toggle="true"]').forEach(input=>{input.checked=enabled.includes(input.dataset.effect);input.closest('.sonee-effect-toggle').classList.toggle('active',input.checked);});
   updateToggles();
   modal.querySelectorAll('[data-toggle="true"]').forEach(input=>input.addEventListener('change',()=>{
-   enabled=input.checked?[...enabled,input.dataset.effect]:enabled.filter(name=>name!==input.dataset.effect);
-   saveAnimations();updateToggles();
+   enabled=input.checked?Array.from(new Set([...enabled,input.dataset.effect])):enabled.filter(name=>name!==input.dataset.effect);
+   saveAnimations();updateToggles();applyEffectSettings();
+  }));
+  modal.querySelectorAll('[data-gear]').forEach(button=>button.addEventListener('click',()=>{
+   const panel=modal.querySelector('[data-settings-panel="'+button.dataset.gear+'"]');
+   const willOpen=panel.hidden;
+   modal.querySelectorAll('[data-settings-panel]').forEach(item=>item.hidden=true);
+   modal.querySelectorAll('[data-gear]').forEach(item=>item.classList.remove('active'));
+   panel.hidden=!willOpen;
+   button.classList.toggle('active',willOpen);
   }));
   modal.querySelectorAll('[data-setting]').forEach(input=>input.addEventListener('input',()=>{
    effectSettings[input.dataset.effect][input.dataset.setting]=Number(input.value);
