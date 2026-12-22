@@ -874,6 +874,28 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSideMenu();});
 const SUPABASE_URL='https://bnnxcdwwoeqlvyhcwldr.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_AQc0Ub1j4SeLxpxOPuvWSw_F3i630Nj';
 let supabaseClient=null;
+// A PKCE OAuth flow must be single-flight: Supabase stores one OAuth state/verifier
+// per browser, so parallel attempts (including another tab) can overwrite each other.
+let googleOAuthInFlight=false;
+const googleOAuthLockKey='soneeplay_google_oauth_pending_v1';
+const googleOAuthTabId=(window.crypto?.randomUUID?.()||('tab-'+Date.now()+'-'+Math.random().toString(36).slice(2)));
+function releaseGoogleOAuthLock(){
+ try{
+  const pending=JSON.parse(localStorage.getItem(googleOAuthLockKey)||'null');
+  if(!pending||pending.owner===googleOAuthTabId||Date.now()>=Number(pending.expiresAt||0))localStorage.removeItem(googleOAuthLockKey);
+ }catch{}
+}
+function acquireGoogleOAuthLock(){
+ try{
+  const now=Date.now();
+  const pending=JSON.parse(localStorage.getItem(googleOAuthLockKey)||'null');
+  if(pending&&pending.owner!==googleOAuthTabId&&Number(pending.expiresAt)>now)return false;
+  const lock={owner:googleOAuthTabId,expiresAt:now+120000};
+  localStorage.setItem(googleOAuthLockKey,JSON.stringify(lock));
+  const confirmed=JSON.parse(localStorage.getItem(googleOAuthLockKey)||'null');
+  return confirmed?.owner===googleOAuthTabId;
+ }catch{return true;}
+}
 const authMessage=document.getElementById('authMessage');
 function setAuthMessage(message,type='') { authMessage.textContent=message; authMessage.className='auth-status'+(type?' '+type:''); }
 function showAuthLoading(kind,page){
@@ -1432,13 +1454,16 @@ function initSupabase(){
   supabaseClient.auth.onAuthStateChange((event,session)=>{
    authEventVersion++;
    const eventVersion=authEventVersion;
+   // A successful callback restores the session before INITIAL_SESSION is emitted.
+   // Release the cross-tab OAuth guard only after Supabase has finished initialization.
+   if(event==='INITIAL_SESSION'&&(session||new URLSearchParams(location.search).has('error')||new URLSearchParams(location.search).has('code')))releaseGoogleOAuthLock();
+   if(event==='SIGNED_IN')releaseGoogleOAuthLock();
    setTimeout(()=>{
     if(eventVersion===authEventVersion)updateAuthUI(session,event);
    },0);
   });
-  // Supabase emits INITIAL_SESSION after it has restored persisted storage and
-  // processed any OAuth callback. Do not race that event with a separate getSession()
-  // call: two independent UI updates can briefly show the welcome gate over a valid session.
+  // INITIAL_SESSION is the single source of truth for first render; no competing
+  // getSession() call is allowed to overwrite a newer auth event.
  } catch(err) { setAuthMessage('Ошибка инициализации Supabase: '+(err.message||err),'error'); }
 }
 initSupabase();
@@ -1603,27 +1628,46 @@ document.getElementById('saveProfileBtn').onclick=async()=>{
 };
 async function signInWithGoogle(){
  if(!supabaseClient){hideAuthLoading();setAuthMessage('Подключение к Supabase не готово. Обнови страницу и попробуй снова.','error');return;}
+ // Guard synchronously before the first await: fast double taps cannot create two flows.
+ if(googleOAuthInFlight){setAuthMessage('Вход через Google уже выполняется. Подожди возврата на сайт.');return;}
+ googleOAuthInFlight=true;
+ if(!acquireGoogleOAuthLock()){
+  googleOAuthInFlight=false;
+  setAuthMessage('Вход через Google уже запущен в другой вкладке. Дождись его завершения и обнови эту страницу.');
+  return;
+ }
+ const buttons=[document.getElementById('welcomeGoogle'),document.getElementById('accountGoogle')].filter(Boolean);
+ buttons.forEach(button=>{button.disabled=true;button.setAttribute('aria-busy','true');});
+ const resetAttempt=()=>{
+  googleOAuthInFlight=false;
+  buttons.forEach(button=>{button.disabled=false;button.removeAttribute('aria-busy');});
+  releaseGoogleOAuthLock();
+ };
  showAuthLoading('signin');
- let redirectStarted=false;
- const stuckTimer=setTimeout(()=>{
-  if(!redirectStarted){
-   hideAuthLoading();
-   setAuthMessage('Google не открылся. Проверь интернет и разрешение на переходы/всплывающие окна, затем попробуй ещё раз.','error');
-  }
- },12000);
  try{
-  const {data,error}=await supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://winlinepartners-web.github.io/SoneePlay/'}});
-  if(error){clearTimeout(stuckTimer);hideAuthLoading();setAuthMessage('Не удалось начать вход через Google: '+error.message,'error');return;}
-  if(data?.url){
-   redirectStarted=true;
-   window.location.assign(data.url);
-  }else{
-   clearTimeout(stuckTimer);
-   hideAuthLoading();
-   setAuthMessage('Google не вернул ссылку для входа. Попробуй ещё раз.','error');
+  // If a valid session already exists, restore the app instead of starting another
+  // OAuth transaction that could invalidate the PKCE state in another tab.
+  const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(sessionData?.session){
+   resetAttempt();
+   updateAuthUI(sessionData.session,'INITIAL_SESSION');
+   return;
   }
+  const {data,error}=await supabaseClient.auth.signInWithOAuth({
+   provider:'google',
+   options:{redirectTo:'https://winlinepartners-web.github.io/SoneePlay/'}
+  });
+  if(error)throw error;
+  if(data?.url){
+   // Keep the lock while navigating away. The returning INITIAL_SESSION event releases it.
+   window.location.assign(data.url);
+   return;
+  }
+  throw new Error('Google не вернул ссылку для входа.');
  }catch(err){
-  clearTimeout(stuckTimer);hideAuthLoading();
+  resetAttempt();
+  hideAuthLoading();
   setAuthMessage('Ошибка входа через Google: '+(err.message||String(err)),'error');
  }
 }
