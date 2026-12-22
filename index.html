@@ -922,7 +922,7 @@ function renderUpcoming(){
   const sequel=/2nd season|3rd season|4th season|season [2-9]|part [2-9]|second season|third season|cour [2-9]|続編/i.test([title,item.title_english||'',synopsis].join(' '));
   return '<article class="upcoming-card"><div class="upcoming-poster">'+(poster?'<img src="'+escapeHtml(poster)+'" alt="'+escapeHtml(title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'+ '':'✦')+'<span class="upcoming-date">📅 '+escapeHtml(upcomingDateLabel(item))+'</span></div><div class="upcoming-card-info"><b>'+escapeHtml(title)+'</b><p><span class="upcoming-kind">'+(sequel?'Продолжение':'Премьера')+'</span> · '+escapeHtml(type+' · '+status+' · '+synopsis)+'</p><a href="'+escapeHtml(link)+'" target="_blank" rel="noopener noreferrer">Подробнее ↗</a></div></article>';
  }).join('');
- document.getElementById('upcomingCount').textContent=visible.length?'Показано '+visible.length+' из '+visible.length+' ожидаемых тайтлов':'Ожидаемые аниме пока не найдены';
+ document.getElementById('upcomingCount').textContent=visible.length?'Показано '+visible.length+' из 50 ожидаемых тайтлов':'Ожидаемые аниме пока не найдены';
  document.getElementById('upcomingEmpty').hidden=visible.length>0;
  document.getElementById('upcomingMore').hidden=true;
 }
@@ -1002,7 +1002,7 @@ async function enrichUpcomingFallbackPosters(items){
   const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim();
   const score=(left,right)=>{
    const a=new Set(normalize(left).split(/\s+/).filter(x=>x.length>2));
-   const b=new Set(normalize(right).split(/\\s+/).filter(x=>x.length>2));
+   const b=new Set(normalize(right).split(/\s+/).filter(x=>x.length>2));
    if(!a.size||!b.size)return 0;
    let common=0;a.forEach(word=>{if(b.has(word))common++;});
    return common/Math.max(a.size,b.size);
@@ -1041,9 +1041,9 @@ async function loadUpcoming(reset=false){
    const da=a.startDate?.full||a.aired?.from||'',db=b.startDate?.full||b.aired?.from||'';
    if(da&&db)return da.localeCompare(db);if(da)return -1;if(db)return 1;return 0;
   });
-  const fallbackNames=new Set(normalized.map(x=>(x.title||'').toLocaleLowerCase('ru').replace(/[^\\p{L}\\p{N}]/gu,'')));
+  const fallbackNames=new Set(normalized.map(x=>(x.title||'').toLocaleLowerCase('ru').replace(/[^\p{L}\p{N}]/gu,'')));
   upcomingVerifiedFallback.forEach(item=>{
-   const key=item.title.toLocaleLowerCase('ru').replace(/[^\\p{L}\\p{N}]/gu,'');
+   const key=item.title.toLocaleLowerCase('ru').replace(/[^\p{L}\p{N}]/gu,'');
    if(!fallbackNames.has(key)){fallbackNames.add(key);normalized.push(item);}
   });
   normalized.sort((a,b)=>{
