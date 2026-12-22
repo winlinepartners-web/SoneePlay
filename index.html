@@ -980,7 +980,7 @@ function upcomingDateLabel(item){
 function renderUpcoming(){
  const visible=upcomingItems.slice(0,upcomingVisibleCount);
  upcomingGrid.innerHTML=visible.map(item=>{
-  const title=item.title||item.title_english||item.title_romaji||'Без названия';
+  const title=item.titleRussian||item.title||item.title_english||item.title_romaji||'Без названия';
   const rawPosterCandidates=[item.manualPoster,...(item.posterCandidates||[]),item.poster,item.images?.webp?.large_image_url,item.images?.jpg?.large_image_url,item.images?.webp?.image_url,item.images?.jpg?.image_url,item.images?.webp?.small_image_url].filter((url,index,all)=>typeof url==='string'&&/^https?:\/\//i.test(url)&&all.indexOf(url)===index);
   const posterCandidates=rawPosterCandidates;
   const poster=posterCandidates[0]||'';
@@ -1170,6 +1170,18 @@ async function translateUpcomingDescription(value){
  }catch(error){console.warn('Upcoming description translation failed:',error);}
  return source;
 }
+async function enrichUpcomingTitles(items,onUpdate=()=>{}){
+ const pending=(items||[]).filter(item=>!item.titleRussian);
+ for(let offset=0;offset<pending.length;offset+=5){
+  await Promise.allSettled(pending.slice(offset,offset+5).map(async item=>{
+   const original=item.title||item.title_english||item.title_romaji||'';
+   if(!original)return;
+   const translated=await translateUpcomingDescription(original);
+   if(translated)item.titleRussian=translated;
+  }));
+  onUpdate();
+ }
+}
 async function enrichUpcomingAniListFallbackPosters(items,onUpdate=()=>{}){
  const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
  const score=(a,b)=>{const left=normalize(a),right=normalize(b);if(!left||!right)return 0;if(left===right)return 1;if(left.includes(right)||right.includes(left))return 0.86;const aa=new Set(left.split(/\s+/).filter(x=>x.length>2)),bb=new Set(right.split(/\s+/).filter(x=>x.length>2));if(!aa.size||!bb.size)return 0;let common=0;aa.forEach(x=>{if(bb.has(x))common++;});return common/Math.max(aa.size,bb.size);};
@@ -1307,6 +1319,7 @@ async function loadUpcoming(reset=false){
   upcomingItems=[...pinnedPosters,...otherItems].slice(0,41);
   upcomingItems.sort((a,b)=>{const da=a.startDate?.full||a.aired?.from||'',db=b.startDate?.full||b.aired?.from||'';if(da&&db)return da.localeCompare(db);if(da)return -1;if(db)return 1;return 0;});
   renderUpcoming();
+  enrichUpcomingTitles(upcomingItems,renderUpcoming).then(()=>renderUpcoming()).catch(error=>console.warn('Upcoming title translation failed:',error));
   enrichUpcomingShikimoriPosters(upcomingItems,renderUpcoming).then(()=>renderUpcoming()).catch(error=>console.warn('Shikimori poster enrichment failed:',error));
   enrichUpcomingAniListFallbackPosters(upcomingItems,renderUpcoming).then(()=>renderUpcoming()).catch(error=>console.warn('AniList fallback poster enrichment failed:',error));
   enrichUpcomingHiyoriPosters(upcomingItems,renderUpcoming).then(()=>renderUpcoming()).catch(error=>console.warn('Hiyori poster enrichment failed:',error));
@@ -1358,10 +1371,11 @@ async function fetchUpcomingDetailInfo(title,item={}){
 async function openUpcomingDetails(item){
  if(!item)return;
  const title=item.title||item.title_english||'Аниме';
+ const displayTitle=item.titleRussian||title;
  const clean=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
  const date=upcomingDateLabel(item),kind=item.fallbackKind||(/season [2-9]|part [2-9]|2nd season|3rd season/i.test(title)?'Продолжение':'Премьера');
  const overlay=document.createElement('div');overlay.className='upcoming-detail-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
- overlay.innerHTML='<div class="upcoming-detail-panel"><button class="upcoming-detail-close" type="button" aria-label="Закрыть">×</button><span class="upcoming-detail-kicker">SONEEPLAY / RELEASE INFO</span><div class="upcoming-detail-kind">'+escapeHtml(kind)+'</div><h2>'+escapeHtml(title)+'</h2><div class="upcoming-detail-meta"><span>📅 '+escapeHtml(date)+'</span><span>'+escapeHtml(item.type||'Аниме')+'</span><span>'+escapeHtml(item.status||'Анонсировано')+'</span></div><div class="upcoming-detail-description"><b>ИНФОРМАЦИЯ ОБ АНИМЕ</b><p class="upcoming-detail-copy">Загружаем описание, жанры и информацию о производстве…</p><div class="upcoming-detail-facts"></div></div><section class="upcoming-detail-trailer"><h3>ТРЕЙЛЕР</h3><div class="upcoming-trailer-content">Проверяем, доступен ли официальный трейлер…</div></section></div>';
+ overlay.innerHTML='<div class="upcoming-detail-panel"><button class="upcoming-detail-close" type="button" aria-label="Закрыть">×</button><span class="upcoming-detail-kicker">SONEEPLAY / RELEASE INFO</span><div class="upcoming-detail-kind">'+escapeHtml(kind)+'</div><h2>'+escapeHtml(displayTitle)+'</h2><div class="upcoming-detail-meta"><span>📅 '+escapeHtml(date)+'</span><span>'+escapeHtml(item.type||'Аниме')+'</span><span>'+escapeHtml(item.status||'Анонсировано')+'</span></div><div class="upcoming-detail-description"><b>ИНФОРМАЦИЯ ОБ АНИМЕ</b><p class="upcoming-detail-copy">Загружаем описание, жанры и информацию о производстве…</p><div class="upcoming-detail-facts"></div></div><section class="upcoming-detail-trailer"><h3>ТРЕЙЛЕР</h3><div class="upcoming-trailer-content">Проверяем, доступен ли официальный трейлер…</div></section></div>';
  const close=()=>{overlay.querySelector('iframe')?.setAttribute('src','about:blank');overlay.remove();document.body.classList.remove('modal-open');};
  overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.closest('.upcoming-detail-close'))close();});
  const onKey=e=>{if(e.key==='Escape'&&document.body.contains(overlay)){close();document.removeEventListener('keydown',onKey);}};document.addEventListener('keydown',onKey);
