@@ -2980,7 +2980,7 @@ async function loadAnimeAvatarImages(){
   checks.forEach(x=>{if(!x.ok)delete avatarImages[x.id];});
  }
  // Remove only entries confirmed by a successful AniList lookup but lacking any working portrait.
- const unavailable=avatarCatalog.filter(ch=>lookupConfirmed.has(ch.id)&&!avatarImages[ch.id]);
+ const unavailable=avatarCatalog.filter(ch=>!avatarImages[ch.id]);
  unavailable.forEach(ch=>{const index=avatarCatalog.findIndex(item=>item.id===ch.id);if(index>=0)avatarCatalog.splice(index,1);});
  if(!avatarCatalog.some(ch=>ch.id===profileState.avatar)){
   profileState.avatar=avatarCatalog.some(ch=>ch.id==='gojo')?'gojo':(avatarCatalog[0]?.id||'');
