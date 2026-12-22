@@ -887,19 +887,22 @@ function releaseGoogleOAuthLock(){
   if(!pending||pending.owner===googleOAuthTabId||Date.now()>=Number(pending.expiresAt||0))localStorage.removeItem(googleOAuthLockKey);
  }catch{}
 }
-function acquireGoogleOAuthLock(){
+async function acquireGoogleOAuthLock(){
  try{
   const now=Date.now();
   const pending=JSON.parse(localStorage.getItem(googleOAuthLockKey)||'null');
   if(pending&&pending.owner!==googleOAuthTabId&&Number(pending.expiresAt)>now)return false;
   const lock={owner:googleOAuthTabId,expiresAt:now+120000};
   localStorage.setItem(googleOAuthLockKey,JSON.stringify(lock));
+  // localStorage has no atomic compare-and-set: let competing tabs publish their
+  // lock, then verify ownership before starting the single PKCE transaction.
+  await new Promise(resolve=>setTimeout(resolve,100));
   const confirmed=JSON.parse(localStorage.getItem(googleOAuthLockKey)||'null');
-  return confirmed?.owner===googleOAuthTabId;
+  return confirmed?.owner===googleOAuthTabId&&Number(confirmed.expiresAt)>Date.now();
  }catch{return true;}
 }
 const authMessage=document.getElementById('authMessage');
-function setAuthMessage(message,type='') { authMessage.textContent=message; authMessage.className='auth-status'+(type?' '+type:''); const welcomeMessage=document.getElementById('welcomeAuthMessage'); if(welcomeMessage){welcomeMessage.textContent=message;welcomeMessage.style.display=message?'block':'none';welcomeMessage.style.borderColor=type==='error'?'#a75b70':'#347a68';welcomeMessage.style.color=type==='error'?'#ffd4df':'#b5f5df';} }
+function setAuthMessage(message,type='') { if(authMessage){authMessage.textContent=message;authMessage.className='auth-status'+(type?' '+type:'');} const welcomeMessage=document.getElementById('welcomeAuthMessage'); if(welcomeMessage){welcomeMessage.textContent=message;welcomeMessage.style.display=message?'block':'none';welcomeMessage.style.borderColor=type==='error'?'#a75b70':'#347a68';welcomeMessage.style.color=type==='error'?'#ffd4df':'#b5f5df';} }
 function showAuthLoading(kind,page){
  const overlay=document.getElementById('authLoading');
  const hero=overlay.querySelector('.auth-hero');
@@ -1418,6 +1421,13 @@ function updateAuthUI(session,eventType='INITIAL_SESSION'){
  document.body.classList.remove('auth-pending');
  hideAuthLoading();
  const signed=!!session;
+ if(!signed&&(eventType==='INITIAL_SESSION'||eventType==='SIGNED_OUT')&&typeof window.soneeGetAuthStorageDiagnostics==='function'){
+  const d=window.soneeGetAuthStorageDiagnostics();
+  const storage=d.storageWritable?'доступно для записи':'недоступно для записи';
+  const record=d.recordPresent?(d.recordValid?'найдена':'повреждена'):'не найдена';
+  const tokens=d.hasAccessToken&&d.hasRefreshToken?'токены присутствуют':d.hasAccessToken?'есть access token, нет refresh token':d.hasRefreshToken?'есть refresh token, нет access token':'токены отсутствуют';
+  setAuthMessage('Диагностика сохранения входа: хранилище '+storage+'; запись сессии '+record+'; '+tokens+'.','error');
+ }
  // The welcome screen sits outside <main>, so page navigation alone never hides it.
  // Explicitly switch it with the verified Supabase session to avoid showing Google
  // sign-in again after a successful OAuth redirect.
@@ -1451,7 +1461,6 @@ function initSupabase(){
    auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}
   });
   let authEventVersion=0;
-  let initialAuthEventReceived=false;
   let initialRestoreStarted=false;
   // Read only non-secret session metadata so a missing persisted session can be
   // diagnosed on the user's device without exposing access or refresh tokens.
@@ -1475,6 +1484,9 @@ function initSupabase(){
    }catch{}
    return {storageWritable,recordPresent,recordValid,hasRefreshToken,hasAccessToken};
   };
+  // Make storage inspection available to every auth-state path, not only the
+  // INITIAL_SESSION reconciliation branch.
+  window.soneeGetAuthStorageDiagnostics=inspectAuthStorage;
   // A delayed INITIAL_SESSION must not expose the login screen before the saved
   // session has been checked. Re-read storage once, outside the auth callback.
   const reconcileInitialSession=async()=>{
@@ -1502,13 +1514,10 @@ function initSupabase(){
    authEventVersion++;
    const eventVersion=authEventVersion;
    if(event==='INITIAL_SESSION'){
-    initialAuthEventReceived=true;
     if(session)releaseGoogleOAuthLock();
-    setTimeout(()=>{
-     if(eventVersion!==authEventVersion)return;
-     if(session)updateAuthUI(session,event);
-     else reconcileInitialSession();
-    },0);
+    // Always reconcile from the SDK's current state. A later auth event must not
+    // cancel this callback and leave the app on the login screen without restoring.
+    setTimeout(()=>reconcileInitialSession(),0);
     return;
    }
    if(event==='SIGNED_IN')releaseGoogleOAuthLock();
@@ -1518,7 +1527,7 @@ function initSupabase(){
   });
   // If the SDK is slow to emit INITIAL_SESSION, verify persisted storage first.
   setTimeout(()=>{
-   if(!initialAuthEventReceived)reconcileInitialSession();
+   if(!initialRestoreStarted)reconcileInitialSession();
   },12000);
  } catch(err) {
   releaseBootGate();
@@ -1690,7 +1699,7 @@ async function signInWithGoogle(){
  // Guard synchronously before the first await: fast double taps cannot create two flows.
  if(googleOAuthInFlight){setAuthMessage('Вход через Google уже выполняется. Подожди возврата на сайт.');return;}
  googleOAuthInFlight=true;
- if(!acquireGoogleOAuthLock()){
+ if(!await acquireGoogleOAuthLock()){
   googleOAuthInFlight=false;
   setAuthMessage('Вход через Google уже запущен в другой вкладке. Дождись его завершения и обнови эту страницу.');
   return;
