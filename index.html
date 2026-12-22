@@ -3076,3 +3076,23 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
   }
 }
 </style>
+
+
+<style id="soneeplay-header-welcome-center-fill">
+/* Enlarge the welcome message and center it within the available right-hand header lane. */
+@media (min-width:1101px){
+  .top>.header-anime-copy>.header-anime-welcome{
+    display:block!important;
+    text-align:center!important;
+    padding-left:clamp(12px,1.3vw,20px)!important;
+    padding-right:clamp(8px,1vw,14px)!important;
+    font-size:12.5px!important;
+    line-height:1.45!important;
+  }
+  .top>.header-anime-copy>.header-anime-welcome .header-anime-welcome-title{
+    font-size:clamp(18px,1.55vw,22px)!important;
+    line-height:1.2!important;
+    letter-spacing:.55px!important;
+    margin-bottom:6px!important;
+  }
+}
