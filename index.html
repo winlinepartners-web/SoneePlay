@@ -1369,9 +1369,13 @@ async function loadUpcoming(reset=false){
    const da=a.startDate?.full||a.aired?.from||'',db=b.startDate?.full||b.aired?.from||'';
    if(da&&db)return da.localeCompare(db);if(da)return -1;if(db)return 1;return 0;
   });
-  const pinnedPosters=normalized.filter(item=>item.manualPoster);
-  const otherItems=normalized.filter(item=>!item.manualPoster);
-  upcomingItems=[...pinnedPosters,...otherItems].slice(0,41);
+  // Keep the exact curated set of 41 titles; external feeds may contain hundreds of other releases.
+  upcomingItems=upcomingVerifiedFallback.map(fallback=>{
+   const key=normalizeUpcomingTitle(fallback.title);
+   const existing=normalized.find(item=>normalizeUpcomingTitle(item.title_english||item.title||item.title_romaji)===key);
+   if(!existing)return fallback;
+   return {...existing,...fallback,poster:fallback.manualPoster||fallback.poster||existing.poster||'',posterCandidates:[...new Set([...(fallback.posterCandidates||[]),...(existing.posterCandidates||[])].filter(url=>typeof url==='string'&&/^https?:\\/\\//i.test(url)))],synopsis:fallback.synopsis||existing.synopsis||'',trailer:fallback.trailer||existing.trailer||'',detailInfo:fallback.detailInfo||existing.detailInfo||null};
+  });
   upcomingItems.sort((a,b)=>{const da=a.startDate?.full||a.aired?.from||'',db=b.startDate?.full||b.aired?.from||'';if(da&&db)return da.localeCompare(db);if(da)return -1;if(db)return 1;return 0;});
   renderUpcoming();
   enrichUpcomingTitles(upcomingItems,renderUpcoming).then(()=>renderUpcoming()).catch(error=>console.warn('Upcoming title translation failed:',error));
