@@ -2451,7 +2451,7 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 
 <style id="soneeplay-touch-responsive-guard">
 /* Keep Android phones in the mobile layout even if the browser requests desktop-site sizing. */
-@media (max-width:1400px){
+@media (max-width:1400px), (pointer:coarse) and (hover:none){
   .top{height:auto!important;min-height:66px!important;flex-wrap:wrap!important;gap:9px!important;padding:10px 13px!important}
   .top nav{display:none!important}
   .top .search-wrap{order:5!important;flex:1 1 100%!important;width:100%!important;max-width:none!important;margin:8px 0 0!important}
