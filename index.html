@@ -639,6 +639,32 @@ body::after{
   .detail-overview .detail-poster{width:104px!important;max-width:104px!important}
 }
 </style>
+<style id="soneeplay-light-readable-weather">
+/* Light theme: readable dark typography on every pale surface. */
+html[data-theme="light"] body,
+html[data-theme="light"] body :is(h1,h2,h3,h4,h5,h6,p,span,b,strong,label,small,li,a,summary,div,section,article){
+  color:#172238;
+}
+html[data-theme="light"] body :is(.muted,.anime-info span,.footer,.ad-banner p,.setting label,.sonee-player-setting,.sonee-player-settings-head span,.sonee-quality-note){
+  color:#52627a!important;
+}
+html[data-theme="light"] body :is(button,.primary,.secondary,.chip.active,.ad-cta){
+  color:#172238;
+}
+html[data-theme="light"] .top nav a{color:#34465f!important}
+html[data-theme="light"] .top .logo span{color:#147ca8!important}
+html[data-theme="light"] .hero .eyebrow{color:#176f78!important}
+html[data-theme="light"] .anime-info b{color:#172238!important}
+
+/* Slow, graceful sakura petals and soft snow across the whole page. */
+.sonee-weather-layer{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none;contain:strict}
+.sonee-falling-petal,.sonee-falling-snow{position:absolute;top:-12vh;left:var(--x);pointer-events:none;will-change:transform}
+.sonee-falling-petal{font-family:serif;color:#ffb9d8;font-size:var(--size);opacity:0;text-shadow:0 1px 9px #f58bb766;animation:soneePetalFall var(--duration) linear var(--delay) infinite}
+.sonee-falling-snow{width:var(--size);height:var(--size);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#eaf7ff 48%,#b8d8f5 100%);opacity:0;filter:drop-shadow(0 0 5px #d9efff99);animation:soneeSnowFall var(--duration) linear var(--delay) infinite}
+@keyframes soneePetalFall{0%{opacity:0;transform:translate3d(0,-8vh,0) rotate(0)}8%{opacity:var(--opacity)}50%{transform:translate3d(var(--drift),52vh,0) rotate(250deg)}92%{opacity:var(--opacity)}100%{opacity:0;transform:translate3d(calc(var(--drift)*-.7),112vh,0) rotate(620deg)}}
+@keyframes soneeSnowFall{0%{opacity:0;transform:translate3d(0,-8vh,0)}10%{opacity:var(--opacity)}50%{transform:translate3d(var(--drift),52vh,0)}92%{opacity:var(--opacity)}100%{opacity:0;transform:translate3d(calc(var(--drift)*-.6),112vh,0)}}
+@media(prefers-reduced-motion:reduce){.sonee-weather-layer{display:none!important}}
+</style>
 </head>
 <body class="auth-pending">
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><p id="welcomeAuthMessage" role="status" aria-live="polite" style="display:none;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #a75b70;border-radius:12px;background:#261522;color:#ffd4df;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere"></p><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
@@ -3073,7 +3099,24 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
   document.body.classList.add('sonee-animation-'+name);
   localStorage.setItem(animationKey,name);
  };
+
  applyAnimation(localStorage.getItem(animationKey)||'sakura');
+ // Persistent ambient weather: delicate falling sakura and slow, soft snow.
+ const weather=document.createElement('div');weather.className='sonee-weather-layer';weather.setAttribute('aria-hidden','true');
+ const makeParticle=(kind,index)=>{
+  const particle=document.createElement('i');particle.className=kind==='petal'?'sonee-falling-petal':'sonee-falling-snow';
+  particle.style.setProperty('--x',(Math.random()*100)+'%');
+  particle.style.setProperty('--size',kind==='petal'?(10+Math.random()*13)+'px':(2+Math.random()*4)+'px');
+  particle.style.setProperty('--duration',(kind==='petal'?17+Math.random()*19:13+Math.random()*20)+'s');
+  particle.style.setProperty('--delay',(-Math.random()*34)+'s');
+  particle.style.setProperty('--drift',(-65+Math.random()*130)+'px');
+  particle.style.setProperty('--opacity',kind==='petal'?(0.35+Math.random()*0.42):(0.25+Math.random()*0.48));
+  if(kind==='petal')particle.textContent=['🌸','❀','✿'][index%3];
+  weather.appendChild(particle);
+ };
+ for(let n=0;n<22;n++)makeParticle('petal',n);
+ for(let n=0;n<48;n++)makeParticle('snow',n);
+ document.body.appendChild(weather);
  const openButton=document.getElementById('chooseSiteAnimation');
  if(openButton)openButton.addEventListener('click',()=>{
   document.querySelector('.sonee-animation-modal')?.remove();
