@@ -347,7 +347,110 @@ body::after{
 .upcoming-trailer-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid #35e7ff55;border-radius:14px;background:#050910}
 .upcoming-trailer-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .upcoming-trailer-unavailable{padding:15px;border:1px dashed #50627a;border-radius:12px;color:#9eafc4;font-size:12px;line-height:1.6}
-</style></head>
+</style>
+
+<style id="soneeplay-anilist-desktop-header">
+/* AniList-inspired desktop navigation only. Mobile/tablet header rules remain untouched. */
+@media (min-width:1101px){
+  .top{
+    display:flex!important;
+    align-items:center!important;
+    gap:clamp(16px,2vw,30px)!important;
+    width:100%!important;
+    height:64px!important;
+    min-height:64px!important;
+    max-height:64px!important;
+    padding:0 clamp(22px,4vw,64px)!important;
+    overflow:visible!important;
+    background:#0a1625!important;
+    border-bottom:1px solid rgba(128,160,202,.13)!important;
+    box-shadow:0 3px 16px rgba(0,0,0,.22)!important;
+    backdrop-filter:none!important;
+  }
+  .top>.menu-toggle{display:none!important}
+  .top>.logo{
+    display:flex!important;align-items:center!important;
+    flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;
+    height:auto!important;margin:0 18px 0 0!important;padding:0!important;
+    transform:none!important;transform-origin:center!important;
+    color:#e9edf3!important;
+    font-family:Manrope,system-ui,sans-serif!important;
+    font-size:23px!important;font-weight:900!important;
+    letter-spacing:-1.1px!important;line-height:1!important;
+    text-shadow:none!important;
+  }
+  .top>.logo span{
+    color:#80a0ca!important;text-shadow:none!important;
+    transform:none!important;font-weight:900!important;
+  }
+  .top>.header-anime-copy{display:none!important}
+  .top>nav{
+    display:flex!important;align-items:center!important;align-self:stretch!important;
+    flex:1 1 auto!important;min-width:0!important;width:auto!important;
+    gap:clamp(3px,.55vw,9px)!important;margin:0!important;padding:0!important;
+    overflow:visible!important;
+  }
+  .top>nav a{
+    position:relative!important;display:inline-flex!important;align-items:center!important;
+    justify-content:center!important;align-self:stretch!important;
+    min-height:0!important;height:100%!important;padding:0 clamp(8px,.85vw,14px)!important;
+    border:0!important;border-radius:0!important;background:transparent!important;
+    color:#aebbd0!important;font:600 13px/1 Manrope,system-ui,sans-serif!important;
+    letter-spacing:0!important;white-space:nowrap!important;text-shadow:none!important;
+    box-shadow:none!important;transition:color .16s ease!important;
+  }
+  .top>nav a:after{
+    content:""!important;position:absolute!important;left:12px!important;right:12px!important;
+    bottom:0!important;height:3px!important;border-radius:3px 3px 0 0!important;
+    background:#80a0ca!important;box-shadow:none!important;
+    opacity:0!important;transform:none!important;transition:opacity .16s ease!important;
+  }
+  .top>nav a:hover,.top>nav a.active{
+    color:#e9edf3!important;background:transparent!important;
+    border:0!important;box-shadow:none!important;text-shadow:none!important;
+  }
+  .top>nav a:hover:after,.top>nav a.active:after{opacity:1!important}
+  .top>.header-notifications{
+    display:grid!important;place-items:center!important;flex:0 0 38px!important;
+    width:38px!important;height:38px!important;margin:0 2px 0 8px!important;
+    padding:0!important;border:0!important;border-radius:50%!important;
+    background:transparent!important;color:#aebbd0!important;
+    box-shadow:none!important;font-size:21px!important;
+    transform:none!important;
+  }
+  .top>.header-notifications:hover{
+    color:#e9edf3!important;background:rgba(128,160,202,.12)!important;
+    border:0!important;box-shadow:none!important;transform:none!important;
+  }
+  .top>.header-notifications em{border-color:#0a1625!important}
+  .top>.profile-entry{
+    display:flex!important;align-items:center!important;justify-content:flex-start!important;
+    flex:0 1 auto!important;width:auto!important;min-width:0!important;
+    max-width:190px!important;height:42px!important;min-height:42px!important;
+    margin:0!important;padding:4px 11px 4px 5px!important;gap:9px!important;
+    overflow:hidden!important;border:1px solid rgba(128,160,202,.2)!important;
+    border-radius:24px!important;background:rgba(255,255,255,.045)!important;
+    color:#e9edf3!important;box-shadow:none!important;transform:none!important;
+  }
+  .top>.profile-entry:hover{
+    border-color:rgba(128,160,202,.55)!important;
+    background:rgba(128,160,202,.1)!important;box-shadow:none!important;
+  }
+  .top>.profile-entry .header-avatar{
+    display:block!important;flex:0 0 32px!important;width:32px!important;
+    min-width:32px!important;height:32px!important;border-radius:50%!important;
+    overflow:hidden!important;border:1px solid rgba(128,160,202,.45)!important;
+  }
+  .top>.profile-entry .header-nickname{
+    display:block!important;flex:0 1 auto!important;min-width:0!important;
+    max-width:112px!important;overflow:hidden!important;text-overflow:ellipsis!important;
+    white-space:nowrap!important;color:#e9edf3!important;
+    font:600 12px/1.2 Manrope,system-ui,sans-serif!important;text-shadow:none!important;
+  }
+}
+</style>
+
+</head>
 <body class="auth-pending">
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><p id="welcomeAuthMessage" role="status" aria-live="polite" style="display:none;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #a75b70;border-radius:12px;background:#261522;color:#ffd4df;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere"></p><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
 <header class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sideMenu"><span></span><span></span><span></span></button><a class="logo" href="#discover" data-page="home" aria-label="SoneePlay — главная страница">Sonee<span>Play</span></a><div class="header-anime-copy"><div class="header-anime-copy-top"><span class="header-anime-tagline">АНИМЕ В ТВОЁМ РИТМЕ</span><span class="header-anime-extra">ПРЕМЬЕРЫ • ЛЮБИМЫЕ ИСТОРИИ • НОВЫЕ ОТКРЫТИЯ</span></div><span class="header-anime-subline">КАТАЛОГ • ПОДБОРКИ • ПРЕМЬЕРЫ</span><span class="header-anime-welcome"><span class="header-anime-welcome-title">СМОТРИ В СВОЁМ ТЕМПЕ</span><br>От свежих премьер до историй, к которым хочется возвращаться.</span></div><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#upcoming" data-page="upcoming">Скоро</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a></nav><button class="header-notifications" id="headerNotifications" type="button" aria-label="Уведомления" title="Уведомления"><span aria-hidden="true">♧</span><em id="headerNotificationCount" hidden>0</em></button><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть профиль" title="Мой профиль"><span class="header-avatar" id="headerAvatar"><span aria-hidden="true">✦</span></span><span class="header-nickname" id="headerNickname">Аниме-фанат</span></button></header>
