@@ -667,10 +667,10 @@ html[data-theme="light"] .anime-info b{color:#172238!important}
 </style>
 
 <style id="soneeplay-side-menu-above-header">
-/* The menu is a body-level sibling: keep it above the header's stacking layer. */
-body>header.top{z-index:0!important;isolation:auto!important}
-body>.menu-backdrop{position:fixed!important;z-index:2147483646!important;inset:0!important}
-body>.side-menu{position:fixed!important;z-index:2147483647!important;top:0!important;bottom:0!important}
+/* Keep the opened navigation above the sticky header on every screen size. */
+.menu-backdrop{z-index:99998!important}
+.side-menu{z-index:99999!important;top:0!important;bottom:0!important}
+header.top{z-index:5!important}
 </style>
 
 </head>
