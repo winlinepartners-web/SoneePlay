@@ -350,102 +350,121 @@ body::after{
 </style>
 
 <style id="soneeplay-anilist-desktop-header">
-/* AniList-inspired desktop navigation only. Mobile/tablet header rules remain untouched. */
+/* AniList-inspired visual treatment only. Keep the existing desktop header layout and controls. */
 @media (min-width:1101px){
   .top{
-    display:flex!important;
-    align-items:center!important;
-    gap:clamp(16px,2vw,30px)!important;
-    width:100%!important;
-    height:64px!important;
-    min-height:64px!important;
-    max-height:64px!important;
-    padding:0 clamp(22px,4vw,64px)!important;
-    overflow:visible!important;
+    display:grid!important;
+    grid-template-columns:30px 132px minmax(0,1fr) 42px 158px!important;
+    grid-template-rows:76px!important;
+    align-items:center!important;column-gap:12px!important;
+    height:76px!important;min-height:76px!important;max-height:76px!important;
+    padding:0 18px!important;overflow:visible!important;
     background:#0a1625!important;
-    border-bottom:1px solid rgba(128,160,202,.13)!important;
-    box-shadow:0 3px 16px rgba(0,0,0,.22)!important;
-    backdrop-filter:none!important;
+    border-bottom:1px solid rgba(128,160,202,.16)!important;
+    box-shadow:0 3px 18px rgba(0,0,0,.24)!important;
+    backdrop-filter:blur(12px)!important;
   }
-  .top>.menu-toggle{display:none!important}
+  .top>.menu-toggle{
+    display:flex!important;grid-column:1!important;grid-row:1!important;
+    width:30px!important;height:30px!important;flex:0 0 30px!important;
+    border:0!important;border-radius:8px!important;background:transparent!important;
+  }
+  .top>.menu-toggle:hover{background:rgba(255,255,255,.07)!important;box-shadow:none!important}
+  .top>.menu-toggle span{background:#b8c5d9!important}
   .top>.logo{
+    grid-column:2!important;grid-row:1!important;
     display:flex!important;align-items:center!important;
-    flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;
-    height:auto!important;margin:0 18px 0 0!important;padding:0!important;
-    transform:none!important;transform-origin:center!important;
-    color:#e9edf3!important;
+    width:132px!important;min-width:132px!important;max-width:132px!important;
+    height:auto!important;margin:0!important;padding:0!important;
+    transform:none!important;color:#e9edf3!important;
     font-family:Manrope,system-ui,sans-serif!important;
-    font-size:23px!important;font-weight:900!important;
-    letter-spacing:-1.1px!important;line-height:1!important;
-    text-shadow:none!important;
+    font-size:27px!important;font-weight:900!important;
+    letter-spacing:-1px!important;line-height:1!important;text-shadow:none!important;
   }
-  .top>.logo span{
-    color:#80a0ca!important;text-shadow:none!important;
-    transform:none!important;font-weight:900!important;
+  .top>.logo span{color:#80a0ca!important;text-shadow:none!important;transform:none!important}
+  .top>.header-anime-copy{
+    grid-column:3!important;grid-row:1!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+    grid-template-rows:1fr!important;
+    align-content:center!important;align-items:center!important;
+    column-gap:clamp(18px,2vw,28px)!important;row-gap:0!important;
+    width:100%!important;min-width:0!important;max-width:none!important;
+    height:68px!important;min-height:68px!important;max-height:68px!important;
+    margin:0!important;padding:0 4px!important;overflow:hidden!important;
+    position:relative!important;z-index:2!important;transform:none!important;
   }
-  .top>.header-anime-copy{display:none!important}
-  .top>nav{
-    display:flex!important;align-items:center!important;align-self:stretch!important;
-    flex:1 1 auto!important;min-width:0!important;width:auto!important;
-    gap:clamp(3px,.55vw,9px)!important;margin:0!important;padding:0!important;
-    overflow:visible!important;
-  }
-  .top>nav a{
-    position:relative!important;display:inline-flex!important;align-items:center!important;
-    justify-content:center!important;align-self:stretch!important;
-    min-height:0!important;height:100%!important;padding:0 clamp(8px,.85vw,14px)!important;
-    border:0!important;border-radius:0!important;background:transparent!important;
-    color:#aebbd0!important;font:600 13px/1 Manrope,system-ui,sans-serif!important;
-    letter-spacing:0!important;white-space:nowrap!important;text-shadow:none!important;
-    box-shadow:none!important;transition:color .16s ease!important;
-  }
-  .top>nav a:after{
-    content:""!important;position:absolute!important;left:12px!important;right:12px!important;
-    bottom:0!important;height:3px!important;border-radius:3px 3px 0 0!important;
-    background:#80a0ca!important;box-shadow:none!important;
-    opacity:0!important;transform:none!important;transition:opacity .16s ease!important;
-  }
-  .top>nav a:hover,.top>nav a.active{
-    color:#e9edf3!important;background:transparent!important;
-    border:0!important;box-shadow:none!important;text-shadow:none!important;
-  }
-  .top>nav a:hover:after,.top>nav a.active:after{opacity:1!important}
-  .top>.header-notifications{
-    display:grid!important;place-items:center!important;flex:0 0 38px!important;
-    width:38px!important;height:38px!important;margin:0 2px 0 8px!important;
-    padding:0!important;border:0!important;border-radius:50%!important;
-    background:transparent!important;color:#aebbd0!important;
-    box-shadow:none!important;font-size:21px!important;
+  .top>.header-anime-copy>.header-anime-copy-top{
+    grid-column:1!important;grid-row:1!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:flex-start!important;justify-content:center!important;
+    gap:5px!important;width:100%!important;min-width:0!important;
     transform:none!important;
   }
+  .top>.header-anime-copy .header-anime-tagline{
+    display:block!important;width:100%!important;margin:0!important;padding:0!important;
+    color:#e9edf3!important;font-size:clamp(15px,1.25vw,18px)!important;
+    font-weight:900!important;line-height:1.12!important;letter-spacing:.65px!important;
+    text-align:left!important;white-space:nowrap!important;text-shadow:none!important;
+  }
+  .top>.header-anime-copy .header-anime-extra{
+    display:block!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;
+    color:#9eacc2!important;font-size:9px!important;font-weight:750!important;
+    line-height:1.3!important;letter-spacing:.6px!important;text-align:left!important;
+    white-space:nowrap!important;
+  }
+  .top>.header-anime-copy>.header-anime-subline{display:none!important}
+  .top>.header-anime-copy>.header-anime-welcome{
+    grid-column:2!important;grid-row:1!important;
+    display:block!important;align-self:center!important;justify-self:stretch!important;
+    width:100%!important;min-width:0!important;max-width:none!important;
+    max-height:100%!important;margin:0!important;padding:0 0 0 clamp(12px,1.3vw,20px)!important;
+    border-left:1px solid rgba(128,160,202,.35)!important;
+    color:#b8c5d9!important;font-size:12px!important;font-weight:550!important;
+    line-height:1.4!important;letter-spacing:.15px!important;text-align:left!important;
+    white-space:normal!important;overflow-wrap:anywhere!important;
+  }
+  .top>.header-anime-copy>.header-anime-welcome .header-anime-welcome-title{
+    color:#e9edf3!important;font-size:clamp(15px,1.25vw,18px)!important;
+    font-weight:900!important;text-shadow:none!important;
+  }
+  .top>nav{display:none!important}
+  .top>.header-notifications{
+    grid-column:4!important;grid-row:1!important;justify-self:center!important;
+    display:grid!important;place-items:center!important;z-index:5!important;
+    width:38px!important;height:38px!important;min-width:38px!important;
+    margin:0!important;padding:0!important;transform:none!important;
+    border:0!important;border-radius:50%!important;background:transparent!important;
+    color:#b8c5d9!important;box-shadow:none!important;font-size:21px!important;
+  }
   .top>.header-notifications:hover{
-    color:#e9edf3!important;background:rgba(128,160,202,.12)!important;
-    border:0!important;box-shadow:none!important;transform:none!important;
+    transform:translateY(-1px)!important;background:rgba(128,160,202,.12)!important;
+    color:#fff!important;box-shadow:none!important;
   }
   .top>.header-notifications em{border-color:#0a1625!important}
   .top>.profile-entry{
+    grid-column:5!important;grid-row:1!important;z-index:5!important;
     display:flex!important;align-items:center!important;justify-content:flex-start!important;
-    flex:0 1 auto!important;width:auto!important;min-width:0!important;
-    max-width:190px!important;height:42px!important;min-height:42px!important;
-    margin:0!important;padding:4px 11px 4px 5px!important;gap:9px!important;
-    overflow:hidden!important;border:1px solid rgba(128,160,202,.2)!important;
-    border-radius:24px!important;background:rgba(255,255,255,.045)!important;
-    color:#e9edf3!important;box-shadow:none!important;transform:none!important;
+    box-sizing:border-box!important;width:158px!important;min-width:158px!important;
+    max-width:158px!important;height:44px!important;min-height:44px!important;
+    margin:0!important;padding:4px 9px 4px 5px!important;gap:8px!important;
+    overflow:hidden!important;transform:none!important;border-radius:24px!important;
+    border:1px solid rgba(128,160,202,.25)!important;
+    background:rgba(255,255,255,.045)!important;color:#e9edf3!important;box-shadow:none!important;
   }
   .top>.profile-entry:hover{
-    border-color:rgba(128,160,202,.55)!important;
+    border-color:rgba(128,160,202,.6)!important;
     background:rgba(128,160,202,.1)!important;box-shadow:none!important;
   }
   .top>.profile-entry .header-avatar{
-    display:block!important;flex:0 0 32px!important;width:32px!important;
-    min-width:32px!important;height:32px!important;border-radius:50%!important;
-    overflow:hidden!important;border:1px solid rgba(128,160,202,.45)!important;
+    display:block!important;flex:0 0 34px!important;width:34px!important;
+    min-width:34px!important;height:34px!important;border-radius:50%!important;overflow:hidden!important;
   }
   .top>.profile-entry .header-nickname{
-    display:block!important;flex:0 1 auto!important;min-width:0!important;
-    max-width:112px!important;overflow:hidden!important;text-overflow:ellipsis!important;
-    white-space:nowrap!important;color:#e9edf3!important;
-    font:600 12px/1.2 Manrope,system-ui,sans-serif!important;text-shadow:none!important;
+    display:block!important;visibility:visible!important;opacity:1!important;
+    flex:1 1 auto!important;min-width:0!important;max-width:none!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+    color:#e9edf3!important;font-size:12px!important;font-weight:750!important;text-shadow:none!important;
   }
 }
 </style>
