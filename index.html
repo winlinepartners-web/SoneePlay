@@ -1135,6 +1135,27 @@ async function translateUpcomingDescription(value){
  }catch(error){console.warn('Upcoming description translation failed:',error);}
  return source;
 }
+async function enrichUpcomingAniListFallbackPosters(items,onUpdate=()=>{}){
+ const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const score=(a,b)=>{const left=normalize(a),right=normalize(b);if(!left||!right)return 0;if(left===right)return 1;if(left.includes(right)||right.includes(left))return 0.86;const aa=new Set(left.split(/\\s+/).filter(x=>x.length>2)),bb=new Set(right.split(/\\s+/).filter(x=>x.length>2));if(!aa.size||!bb.size)return 0;let common=0;aa.forEach(x=>{if(bb.has(x))common++;});return common/Math.max(aa.size,bb.size);};
+ for(const fallback of upcomingVerifiedFallback.slice(0,41)){
+  const item=(items||[]).find(x=>score(fallback[0],x.title_english||x.title||x.title_romaji)>=0.72||score(fallback[0],x.title||x.title_english||x.title_romaji)>=0.72);
+  if(!item||item.poster)continue;
+  try{
+   const query='query ($search:String) { Media(search:$search,type:ANIME,isAdult:false) { title { english romaji native } coverImage { extraLarge large } } }';
+   const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query,variables:{search:fallback[0]}}),signal:AbortSignal.timeout(9000)});
+   if(!response.ok)throw new Error('AniList HTTP '+response.status);
+   const json=await response.json();
+   const rows=(json.data?.Media?[json.data.Media]:[]).map(row=>({row,match:Math.max(score(fallback[0],row.title?.english),score(fallback[0],row.title?.romaji),score(fallback[0],row.title?.native))})).sort((a,b)=>b.match-a.match);
+   const best=rows[0];
+   if(!best||best.match<0.68)continue;
+   const urls=[best.row.coverImage?.extraLarge,best.row.coverImage?.large].filter(url=>typeof url==='string'&&/^https?:\\/\\//i.test(url));
+   if(!urls.length)continue;
+   item.poster=urls[0];item.posterCandidates=[...new Set([...(item.posterCandidates||[]),...urls])];item.posterSource='AniList';
+   onUpdate();
+  }catch(error){console.warn('AniList fallback poster lookup failed for '+fallback[0],error);}
+ }
+}
 async function enrichUpcomingFallbackPosters(items,onUpdate=()=>{}){
  const missing=(items||[]).filter(item=>(!item.poster&&!item.images?.webp?.large_image_url&&!item.images?.jpg?.large_image_url)||!item.synopsis||!item.trailer||String(item.synopsis).includes('В расписании зимнего сезона'));
  const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -1249,6 +1270,7 @@ async function loadUpcoming(reset=false){
   upcomingItems=normalized.slice(0,41);
   renderUpcoming();
   enrichUpcomingShikimoriPosters(upcomingItems,renderUpcoming).then(()=>renderUpcoming()).catch(error=>console.warn('Shikimori poster enrichment failed:',error));
+  enrichUpcomingAniListFallbackPosters(upcomingItems,renderUpcoming).then(()=>renderUpcoming()).catch(error=>console.warn('AniList fallback poster enrichment failed:',error));
   enrichUpcomingHiyoriPosters(upcomingItems,renderUpcoming).then(()=>renderUpcoming()).catch(error=>console.warn('Hiyori poster enrichment failed:',error));
   enrichUpcomingFallbackPosters(upcomingItems,renderUpcoming).then(()=>renderUpcoming()).catch(error=>console.warn('Upcoming descriptions/posters enrichment failed:',error));
   renderUpcoming();
