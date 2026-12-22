@@ -1171,8 +1171,10 @@ async function loadUpcoming(reset=false){
  document.getElementById('upcomingCount').textContent='Показываем подтверждённые премьеры · обновляем данные источников…';
  document.getElementById('upcomingEmpty').hidden=true;
  try{
-  const tasks=await Promise.allSettled([fetchUpcomingAniList(),fetchUpcomingKitsu(),fetchUpcomingJikan()]);
-  const labels=['AniList','Kitsu','MyAnimeList'];
+  // Kitsu is the primary poster provider: its public API returns direct media.kitsu.io image URLs.
+  // AniList and Jikan remain fallbacks for titles or posters missing from Kitsu.
+  const tasks=await Promise.allSettled([fetchUpcomingKitsu(),fetchUpcomingAniList(),fetchUpcomingJikan()]);
+  const labels=['Kitsu','AniList','MyAnimeList'];
   const successful=tasks.filter(x=>x.status==='fulfilled');
   const failed=tasks.map((x,i)=>x.status==='rejected'?labels[i]+': '+(x.reason?.message||'ошибка'):null).filter(Boolean);
   const merged=[],seen=new Set();
@@ -1207,7 +1209,6 @@ async function loadUpcoming(reset=false){
   });
   upcomingItems=normalized.slice(0,41);
   renderUpcoming();
-  enrichUpcomingShikimoriPosters(upcomingItems,renderUpcoming).then(()=>renderUpcoming()).catch(error=>console.warn('Shikimori poster enrichment failed:',error));
   enrichUpcomingFallbackPosters(upcomingItems,renderUpcoming).then(()=>renderUpcoming()).catch(error=>console.warn('Upcoming descriptions/posters enrichment failed:',error));
   renderUpcoming();
   upcomingHasMore=false;upcomingPage=1;upcomingLoaded=upcomingItems.length>0;
