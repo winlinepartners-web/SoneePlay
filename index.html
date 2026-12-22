@@ -989,6 +989,33 @@ const upcomingVerifiedFallback=[
  ['Spice and Wolf: MERCHANT MEETS THE WISE WOLF Season 2','2027-01-13','Продолжение'],
  ['Lord of Mysteries Season 2','2027-01','Продолжение']
 ].map((x,i)=>({source:'Crunchyroll Winter 2027 schedule',sourceId:'cr-fallback-'+i,mal_id:'cr-fallback-'+i,title:x[0],title_english:x[0],type:'TV',status:'Анонсировано',synopsis:'В расписании зимнего сезона 2027. Дата премьеры может измениться.',startDate:{full:x[1]},year:2027,season:'winter',siteUrl:'https://www.crunchyroll.com/news/seasonal-lineup/2026/12/15/winter-2027-anime-crunchyroll',fallbackKind:x[2]}));
+async function enrichUpcomingFallbackPosters(items){
+ const missing=(items||[]).filter(item=>!item.poster&&!item.images?.webp?.large_image_url&&!item.images?.jpg?.large_image_url);
+ if(!missing.length)return;
+ const fields=missing.map((item,index)=>'m'+index+': Media(search: '+JSON.stringify(item.title)+', type: ANIME) { title { english romaji } coverImage { extraLarge large } }').join(' ');
+ const query='query { '+fields+' }';
+ try{
+  const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query}),signal:AbortSignal.timeout(18000)});
+  if(!response.ok)throw new Error('AniList posters HTTP '+response.status);
+  const json=await response.json();
+  if(json.errors?.length)throw new Error('AniList poster lookup failed');
+  const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim();
+  const score=(left,right)=>{
+   const a=new Set(normalize(left).split(/\\s+/).filter(x=>x.length>2));
+   const b=new Set(normalize(right).split(/\\s+/).filter(x=>x.length>2));
+   if(!a.size||!b.size)return 0;
+   let common=0;a.forEach(word=>{if(b.has(word))common++;});
+   return common/Math.max(a.size,b.size);
+  };
+  missing.forEach((item,index)=>{
+   const media=json.data?.['m'+index];if(!media)return;
+   const titles=[media.title?.english,media.title?.romaji].filter(Boolean);
+   if(!titles.some(candidate=>score(item.title,candidate)>=0.48))return;
+   item.poster=media.coverImage?.extraLarge||media.coverImage?.large||'';
+   if(item.poster)item.posterSource='AniList';
+  });
+ }catch(error){console.warn('Upcoming poster enrichment failed:',error);}
+}
 async function loadUpcoming(reset=false){
  if(upcomingBusy)return;
  if(reset){upcomingItems=[];upcomingLoaded=false;}
@@ -999,10 +1026,11 @@ async function loadUpcoming(reset=false){
  document.getElementById('upcomingCount').textContent='Показываем подтверждённые премьеры · обновляем данные источников…';
  document.getElementById('upcomingEmpty').hidden=true;
  try{
-  const tasks=await Promise.allSettled([fetchUpcomingAniList(),fetchUpcomingKitsu(),fetchUpcomingJikan()]);
-  const labels=['AniList','Kitsu','MyAnimeList'];
+  const tasks=await Promise.allSettled([fetchUpcomingAniList(),fetchUpcomingKitsu()]);
+  const labels=['AniList','Kitsu'];
   const successful=tasks.filter(x=>x.status==='fulfilled');
   const failed=tasks.map((x,i)=>x.status==='rejected'?labels[i]+': '+(x.reason?.message||'ошибка'):null).filter(Boolean);
+  await enrichUpcomingFallbackPosters(upcomingVerifiedFallback);
   const merged=[],seen=new Set();
   successful.forEach(result=>result.value.forEach(item=>{
    const key=String(item.mal_id||item.sourceId||item.title||'').toLowerCase();
