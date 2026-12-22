@@ -1025,10 +1025,10 @@ const upcomingVerifiedFallback=[
 ].map((x,i)=>({source:'Crunchyroll Winter 2027 schedule',sourceId:'cr-fallback-'+i,mal_id:'cr-fallback-'+i,title:x[0],title_english:x[0],type:'TV',status:'Анонсировано',synopsis:'В расписании зимнего сезона 2027. Дата премьеры может измениться.',startDate:{full:x[1]},year:2027,season:'winter',siteUrl:'https://www.crunchyroll.com/news/seasonal-lineup/2026/12/15/winter-2027-anime-crunchyroll',fallbackKind:x[2]}));
 async function enrichUpcomingFallbackPosters(items){
  const missing=(items||[]).filter(item=>!item.poster&&!item.images?.webp?.large_image_url&&!item.images?.jpg?.large_image_url);
- const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const normalize=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
  const score=(left,right)=>{
-  const a=new Set(normalize(left).split(/\\s+/).filter(x=>x.length>2));
-  const b=new Set(normalize(right).split(/\\s+/).filter(x=>x.length>2));
+  const a=new Set(normalize(left).split(/\s+/).filter(x=>x.length>2));
+  const b=new Set(normalize(right).split(/\s+/).filter(x=>x.length>2));
   if(!a.size||!b.size)return 0;
   let common=0;a.forEach(word=>{if(b.has(word))common++;});
   return common/Math.max(a.size,b.size);
@@ -1076,7 +1076,7 @@ async function loadUpcoming(reset=false){
   const successful=tasks.filter(x=>x.status==='fulfilled');
   const failed=tasks.map((x,i)=>x.status==='rejected'?labels[i]+': '+(x.reason?.message||'ошибка'):null).filter(Boolean);
   const merged=[],seen=new Set();
-  const normalizeUpcomingTitle=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'').trim();
+  const normalizeUpcomingTitle=value=>String(value||'').toLocaleLowerCase('en').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'').trim();
   successful.forEach(result=>result.value.forEach(item=>{
    const key=normalizeUpcomingTitle(item.title_english||item.title||item.title_romaji);
    if(!key)return;
