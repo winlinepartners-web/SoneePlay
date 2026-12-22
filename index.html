@@ -3116,11 +3116,13 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  };
  mode.addEventListener('change',applyPreset);
  quality.addEventListener('change',()=>{localStorage.setItem('kp_quality',quality.value);});
+ if(!savedQuality)applyPreset();
  showCustom();
  const volume=document.getElementById('playerVolume');
  const savedVolume=localStorage.getItem('sonee_player_volume');
  if(savedVolume!==null){video.volume=Math.max(0,Math.min(1,Number(savedVolume)));volume.value=String(video.volume);}
  volume.addEventListener('input',()=>{video.volume=Number(volume.value);localStorage.setItem('sonee_player_volume',volume.value);});
+ video.addEventListener('volumechange',()=>{volume.value=String(video.volume);localStorage.setItem('sonee_player_volume',String(video.volume));});
  const speed=document.getElementById('speed');
  const savedSpeed=localStorage.getItem('kp_speed');
  if(savedSpeed){speed.value=savedSpeed;video.playbackRate=Number(savedSpeed);}
