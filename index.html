@@ -3362,7 +3362,7 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 .sonee-emoji-atmosphere span:nth-child(16){left:36%;top:82%;--tilt:11deg}
 .sonee-emoji-atmosphere span:nth-child(17){left:59%;top:82%;--tilt:-7deg}
 .sonee-emoji-atmosphere span:nth-child(18){left:81%;top:82%;--tilt:14deg}
-header.top{isolation:isolate;overflow:hidden!important}
+header.top{isolation:isolate;overflow:visible!important}
 header.top>.sonee-emoji-atmosphere{z-index:0;opacity:.82}
 header.top>*:not(.sonee-emoji-atmosphere){position:relative;z-index:1}
 header.top>.sonee-emoji-atmosphere span{font-size:clamp(20px,2.1vw,29px);opacity:.24;filter:blur(4.5px)}
@@ -3372,7 +3372,8 @@ header.top>.sonee-emoji-atmosphere span{font-size:clamp(20px,2.1vw,29px);opacity
 .hero>.sonee-emoji-atmosphere span{font-size:clamp(32px,5vw,62px);opacity:.22;filter:blur(5px)}
 .catalog-intro>.sonee-emoji-atmosphere span,.catalog-filter-head>.sonee-emoji-atmosphere span{font-size:clamp(20px,3vw,36px);opacity:.25;filter:blur(4.5px)}
 .catalog-chips{position:relative;isolation:isolate;overflow:hidden;padding:8px 2px 12px}
-.catalog-chips:before{content:"🌸　⚔️　✨　🌙　🦊　💫　🐉　💜　🎴　🌌　⭐　🪽　💥　🌺　🌀　🎭　☄️";position:absolute;inset:-5px 0 auto;z-index:-1;white-space:nowrap;overflow:hidden;font-size:25px;letter-spacing:8px;opacity:.23;filter:blur(5px);pointer-events:none}
+.catalog-chips:before{content:"🌸　⚔️　✨　🌙　🦊　💫　🐉　💜　🎴　🌌　⭐　🪽　💥　🌺　🌀　🎭　☄️";position:absolute;inset:-5px 0 auto;z-index:0;white-space:nowrap;overflow:hidden;font-size:25px;letter-spacing:8px;opacity:.23;filter:blur(5px);pointer-events:none}
+.catalog-chips>.chip{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.sonee-emoji-atmosphere span{filter:blur(4px)}}
 
 /* Catalog search: soft-focus anime emoji atmosphere behind the input. */
