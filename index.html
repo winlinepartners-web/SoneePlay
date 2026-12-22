@@ -2521,6 +2521,20 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 .hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hub-card{min-width:0;padding:20px;border:1px solid #273e53;border-radius:17px;background:linear-gradient(145deg,#142131,#0e1723);box-shadow:0 12px 28px #0003}.hub-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#b7ff3519;color:#caff65;font-size:20px}.hub-card h3{font:650 17px var(--font-display,'Unbounded',sans-serif);margin:13px 0 7px}.hub-card p{color:#9eafc2;font-size:12px;line-height:1.6;margin:0 0 14px}.hub-inline{display:flex;gap:8px;flex-wrap:wrap}.hub-inline input{flex:1;min-width:120px;background:#09131f;color:#fff;border:1px solid #34495d;border-radius:10px;padding:10px}.hub-inline button{font-size:11px;padding:10px 13px}.hub-room-result,.hub-list,.achievement-line{margin-top:12px;padding:11px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff0e;color:#9eafc2;font-size:11px;line-height:1.5;overflow-wrap:anywhere}.hub-note{display:block;color:#758ba0;font-size:10px;line-height:1.5;margin-top:12px}.achievement-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.achievement-stats div{padding:12px 8px;text-align:center;border-radius:11px;background:#ffffff08}.achievement-stats b{display:block;color:#caff65;font:700 22px var(--font-display,'Unbounded',sans-serif)}.achievement-stats span{display:block;color:#8fa4b7;font-size:9px;margin-top:4px}.update-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff10;font-size:11px}.update-row span{color:#9bb2c5;text-align:right}.sonee-skip-controls{justify-content:flex-start;flex-wrap:wrap}.sonee-skip-controls button{border:1px solid #b7ff3555;background:#b7ff3517;color:#eaffbd;border-radius:9px;padding:9px 12px}.sonee-skip-controls button:active{transform:scale(.97)}#skipStatus{font-size:10px}
 @media(max-width:650px){.hub-grid{grid-template-columns:1fr}.hub-hero{padding:21px 17px}.hub-orbit{right:12px;font-size:70px}.hub-inline button{flex:1}.sonee-hub{border-radius:17px}.hub-card{padding:16px}}
 </style>
+<style id="soneeplay-mobile-header-hard-override">
+/* Android/mobile browsers, including desktop-site viewport mode. */
+@media (max-width:600px), (pointer:coarse) and (hover:none) and (max-width:1400px){
+  .top>.logo{
+    width:148px!important;min-width:148px!important;max-width:148px!important;
+    font-size:32px!important;line-height:1!important;letter-spacing:.2px!important;
+  }
+  .top>.header-notifications{
+    position:relative!important;left:90px!important;right:auto!important;
+    transform:none!important;z-index:20!important;
+  }
+  .top>.header-notifications:hover{transform:translateY(-2px)!important}
+}
+</style>
 <script id="soneeplay-feature-suite-runtime">
 (()=> {
  const $=id=>document.getElementById(id);
