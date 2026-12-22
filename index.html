@@ -948,7 +948,7 @@ function renderUpcoming(){
  const visible=upcomingItems;
  upcomingGrid.innerHTML=visible.map(item=>{
   const title=item.title||item.title_english||item.title_romaji||'Без названия';
-  const rawPosterCandidates=[...(item.posterCandidates||[]),item.poster,item.images?.webp?.large_image_url,item.images?.jpg?.large_image_url,item.images?.webp?.image_url,item.images?.jpg?.image_url,item.images?.webp?.small_image_url].filter((url,index,all)=>typeof url==='string'&&/^https?:\/\//i.test(url)&&all.indexOf(url)===index);
+  const rawPosterCandidates=[item.manualPoster,...(item.posterCandidates||[]),item.poster,item.images?.webp?.large_image_url,item.images?.jpg?.large_image_url,item.images?.webp?.image_url,item.images?.jpg?.image_url,item.images?.webp?.small_image_url].filter((url,index,all)=>typeof url==='string'&&/^https?:\/\//i.test(url)&&all.indexOf(url)===index);
   const posterCandidates=rawPosterCandidates;
   const poster=posterCandidates[0]||'';
   const type=item.type||'Аниме',status=item.status||'Анонсировано';
@@ -1099,7 +1099,7 @@ const upcomingVerifiedFallback=[
  ['Red Riding Hood: A Detective Story','2027-01-11','Премьера'],
  ['The World’s Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2','2027-01-13','Продолжение'],
  ['Spice and Wolf: MERCHANT MEETS THE WISE WOLF Season 2','2027-01-13','Продолжение'],
- ['Lord of Mysteries Season 2','2027-01','Продолжение',{poster:'https://nxsnjqfqtwiaoedulnpr.supabase.co/storage/v1/object/public/partner-media/ad8b62b9b39b5749fb39fbd772c4d6732666c785fdc90291ad29506dcb45390f.jpg'}],
+ ['Lord of Mysteries Season 2','2027-01','Продолжение',{poster:'https://img.animeschedule.net/production/assets/public/img/anime/jpg/default/guimi-zhi-zhu-wu-mian-ren-67efcd575baec30fb2a8613f0ff9d1a8.jpg',posters:['https://img.animeschedule.net/production/assets/public/img/anime/jpg/default/guimi-zhi-zhu-wu-mian-ren-67efcd575baec30fb2a8613f0ff9d1a8.jpg','https://img.animeschedule.net/production/assets/public/img/anime/jpg/default/guimi-zhi-zhu-wu-mian-ren-bf52fc0d0fe4f4cfce7ff16620b42f08.jpg']}],
  ['A Pen, Handcuffs, and a Common-Law Marriage','','Премьера'],
  ['Akane-banashi Season 2','','Продолжение'],
  ['Aoharu Once More','','Премьера'],
@@ -1109,7 +1109,7 @@ const upcomingVerifiedFallback=[
  ['Golden Kamuy Final Season: Runaway Train Arc','','Продолжение'],
  ['Hirayasumi','','Премьера'],
  ['Historie','','Премьера']
-].slice(0,41).map((x,i)=>({source:'Crunchyroll Winter 2027 schedule',sourceId:'cr-fallback-'+i,mal_id:'cr-fallback-'+i,title:x[0],title_english:x[0],type:'TV',status:'Анонсировано',synopsis:'В расписании зимнего сезона 2027. Дата премьеры может измениться.',startDate:{full:x[1]},year:2027,season:'winter',poster:x[3]?.poster||'',posterCandidates:x[3]?.poster?[x[3].poster]:[],posterSource:x[3]?.poster?'AniList':'',siteUrl:'https://www.crunchyroll.com/news/seasonal-lineup/2026/12/15/winter-2027-anime-crunchyroll',fallbackKind:x[2]}));
+].slice(0,41).map((x,i)=>({source:'Crunchyroll Winter 2027 schedule',sourceId:'cr-fallback-'+i,mal_id:'cr-fallback-'+i,title:x[0],title_english:x[0],type:'TV',status:'Анонсировано',synopsis:'В расписании зимнего сезона 2027. Дата премьеры может измениться.',startDate:{full:x[1]},year:2027,season:'winter',poster:x[3]?.poster||'',manualPoster:x[3]?.poster||'',posterCandidates:x[3]?.posters|| (x[3]?.poster?[x[3].poster]:[]),posterSource:x[3]?.poster?'Verified direct image':'',siteUrl:'https://www.crunchyroll.com/news/seasonal-lineup/2026/12/15/winter-2027-anime-crunchyroll',fallbackKind:x[2]}));
 async function upcomingRequestJson(url,options={},timeoutMs=7500){
  const controller=new AbortController();
  const timer=setTimeout(()=>controller.abort(),timeoutMs);
@@ -1259,7 +1259,7 @@ async function loadUpcoming(reset=false){
    const key=item.title.toLocaleLowerCase('ru').replace(/[^\p{L}\p{N}]/gu,'');
    const existing=normalized.find(x=>(x.title||'').toLocaleLowerCase('ru').replace(/[^\p{L}\p{N}]/gu,'')===key);
    if(existing){
-    if(item.poster){existing.poster=item.poster;existing.posterCandidates=[...new Set([item.poster,...(existing.posterCandidates||[])].filter(url=>typeof url==='string'&&/^https?:\/\//i.test(url)))];}
+    if(item.poster){existing.manualPoster=item.poster;existing.poster=item.poster;existing.posterCandidates=[...new Set([...(item.posterCandidates||[]),item.poster,...(existing.posterCandidates||[])].filter(url=>typeof url==='string'&&/^https?:\/\//i.test(url)))];}
    }else{fallbackNames.add(key);normalized.push(item);}
   });
   normalized.sort((a,b)=>{
