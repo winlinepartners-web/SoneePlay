@@ -2426,13 +2426,13 @@ function renderNewsStickerPicker(query=''){
   packBar.setAttribute('aria-label','Наборы стикеров — листайте по горизонтали');
   packBar.setAttribute('tabindex','0');
   packBar.innerHTML=tabs.map(([id,label,count])=>{
-   const first=newsStickerItems.find(item=>id==='all'?true:id==='stickers'?item.type!=='gif':id==='heroes'?!!item.character:id==='gifs'?item.type==='gif':item.series===id);
-   const categoryLabel=({all:'ВСЕ',stickers:'СТИКЕРЫ',heroes:'ГЕРОИ',gifs:'GIF'})[id];
-   const visual=categoryLabel
-    ?'<span class="news-sticker-pack-category" aria-hidden="true">'+categoryLabel+'</span>'
+   const categorySymbol=({all:'▦',stickers:'✦',heroes:'♟',gifs:'GIF'})[id];
+   const first=categorySymbol?null:newsStickerItems.find(item=>item.series===id);
+   const visual=categorySymbol
+    ?'<span class="news-sticker-pack-symbol" aria-hidden="true">'+categorySymbol+'</span>'
     :first
-     ?'<img src="'+escapeHtml(first.image)+'" alt="" loading="lazy" onerror="this.onerror=null;this.remove();this.parentElement.classList.add(\"is-empty\")">'
-     :'<span class="news-sticker-pack-empty" aria-hidden="true"></span>';
+     ?'<img src="'+escapeHtml(first.image)+'" alt="" loading="lazy" onerror="this.onerror=null;this.remove();this.parentElement.classList.add(\'is-empty\')">'
+     :'<span class="news-sticker-pack-symbol" aria-hidden="true">✦</span>';
    return '<button type="button" role="tab" aria-label="'+escapeHtml(label)+' — '+count+'" aria-selected="'+(newsStickerActivePack===id?'true':'false')+'" title="'+escapeHtml(label)+' · '+count+'" class="news-sticker-pack '+(newsStickerActivePack===id?'is-active':'')+'" data-news-sticker-pack="'+escapeHtml(id)+'">'+visual+'<i class="news-sticker-pack-count">'+count+'</i></button>';
   }).join('');
   const active=packBar.querySelector('.news-sticker-pack.is-active');
@@ -2445,7 +2445,25 @@ function renderNewsStickerPicker(query=''){
  const matches=newsStickerItems.filter(item=>inPack(item)&&(!q||[item.tags,item.emotion,item.character,item.packTitle,item.seriesTitle].join(' ').toLocaleLowerCase('ru').includes(q)));
  const countLabel=newsCommentForm.querySelector('[data-news-sticker-count]');
  if(countLabel)countLabel.textContent=matches.length+' стикеров';
- grid.innerHTML=matches.map(item=>'<button type="button" data-news-sticker="'+escapeHtml(item.id)+'" data-kind="'+(item.type==='gif'?'gif':'sticker')+'" aria-label="'+escapeHtml(item.character||('Аниме-стикер '+item.index))+'" title="'+escapeHtml(item.character||item.packTitle||'Аниме')+'"><img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy" onerror="this.onerror=null;this.remove();this.parentElement.classList.add(\'is-missing\');this.parentElement.insertAdjacentHTML(\'beforeend\',\'<span class="news-sticker-missing">✦</span>\')"></button>').join('');
+ const chunkSize=48;
+ let rendered=0;
+ grid.innerHTML='';
+ grid.scrollTop=0;
+ const appendStickerChunk=()=>{
+  if(rendered>=matches.length)return;
+  const slice=matches.slice(rendered,rendered+chunkSize);
+  const html=slice.map(item=>'<button type="button" data-news-sticker="'+escapeHtml(item.id)+'" data-kind="'+(item.type==='gif'?'gif':'sticker')+'" aria-label="'+escapeHtml(item.character||('Аниме-стикер '+item.index))+'" title="'+escapeHtml(item.character||item.packTitle||'Аниме')+'"><img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove();this.parentElement.classList.add(\'is-missing\');this.parentElement.insertAdjacentHTML(\'beforeend\',\'<span class="news-sticker-missing">✦</span>\')"></button>').join('');
+  grid.insertAdjacentHTML('beforeend',html);
+  rendered+=slice.length;
+ };
+ grid._newsStickerAppendChunk=appendStickerChunk;
+ if(!grid.dataset.newsStickerChunkScroll){
+  grid.dataset.newsStickerChunkScroll='1';
+  grid.addEventListener('scroll',()=>{
+   if(grid.scrollTop+grid.clientHeight>=grid.scrollHeight-240)grid._newsStickerAppendChunk?.();
+  },{passive:true});
+ }
+ appendStickerChunk();
 }
 function newsUser(){return profileState?.user||null;}
 function newsToast(title,message){if(typeof showAccountToast==='function')showAccountToast(title,message);else if(typeof showToast==='function')showToast(message);}
@@ -5269,6 +5287,27 @@ html body.sonee-animation-neon .genre-scroll-shell:after{
 @media(max-width:600px){
  .news-chat-sticker-picker{padding:10px!important;border-radius:13px!important}
  .news-sticker-grid{max-height:56vh!important;min-height:200px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+}
+</style>
+<style id="soneeplay-sticker-picker-restored">
+#newsDiscussionForm .news-sticker-pack .news-sticker-pack-symbol{
+ display:grid!important;place-items:center!important;width:100%!important;height:100%!important;
+ color:#e8f6ff!important;font:900 24px/1 system-ui,sans-serif!important;
+}
+#newsDiscussionForm .news-sticker-pack[data-news-sticker-pack="gifs"] .news-sticker-pack-symbol{font-size:13px!important;letter-spacing:-.7px!important;color:#ff9be9!important}
+#newsDiscussionForm .news-sticker-pack[data-news-sticker-pack="all"] .news-sticker-pack-symbol{color:#9ff4ff!important}
+#newsDiscussionForm .news-sticker-pack[data-news-sticker-pack="stickers"] .news-sticker-pack-symbol{color:#ffe5a1!important}
+#newsDiscussionForm .news-sticker-pack[data-news-sticker-pack="heroes"] .news-sticker-pack-symbol{color:#c9b8ff!important}
+#newsDiscussionForm .news-sticker-grid{grid-auto-rows:min-content!important;align-content:start!important}
+#newsDiscussionForm .news-sticker-grid button{
+ display:grid!important;place-items:center!important;position:relative!important;width:100%!important;height:auto!important;
+ min-width:0!important;min-height:0!important;aspect-ratio:1/1!important;padding:3px!important;box-sizing:border-box!important;
+ overflow:hidden!important;border:1px solid #526984!important;border-radius:12px!important;background:#17263a!important;
+}
+#newsDiscussionForm .news-sticker-grid .news-sticker-art{
+ display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ min-width:0!important;min-height:0!important;object-fit:contain!important;object-position:center!important;
+ transform:none!important;border:0!important;border-radius:9px!important;
 }
 </style>
 
