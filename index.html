@@ -1608,7 +1608,7 @@ html body .poster::before{content:none!important;display:none!important}
    <div class="profile-actions"><button class="primary" id="saveProfileBtn" type="button">Создать профиль</button><button class="secondary" id="resetAvatarBtn" type="button">Сбросить аватар</button><button class="secondary" id="profileSignOut" type="button" style="display:none;border-color:#a94b60;color:#ff9aaa">Выйти из аккаунта</button></div>
    <p class="profile-help" id="profileMessage">Можно менять никнейм и аватар в любое время.</p>
   </div>
- </div>
+ </div><div class="profile-social-area"><div class="profile-social-tabs" role="tablist" aria-label="Публикации профиля"><button type="button" class="profile-social-tab active" data-profile-social="shares" role="tab" aria-selected="true"><span>↗</span><b>Репосты</b></button><button type="button" class="profile-social-tab" data-profile-social="likes" role="tab" aria-selected="false"><span>♥</span><b>Лайки</b></button><button type="button" class="profile-social-tab" data-profile-social="favorites" role="tab" aria-selected="false"><span>▣</span><b>Избранное</b></button></div><div id="profileSocialFeed" class="profile-social-feed"><div class="profile-social-empty">Войди в аккаунт, чтобы увидеть свои публикации.</div></div></div>
 </section>
 <section id="myspace">
  <div class="section-head"><h2>Моя библиотека</h2><span class="muted" id="userStatus">Гостевой режим · списки на этом устройстве</span></div>
@@ -2361,28 +2361,31 @@ function newsYearMatches(item,year){
  if(year==='2027')return /2027|winter 27|spring 27|summer 27|fall 27|autumn 27/i.test(text);
  return String(item.published_at||'').startsWith('2026')||/2026/.test(text);
 }
-let newsEngagement=Object.create(null),newsMyLikes=new Set(),newsRealtimeChannel=null,newsActiveDiscussion='';
+let newsEngagement=Object.create(null),newsMyLikes=new Set(),newsMyFavorites=new Set(),newsRealtimeChannel=null,newsActiveDiscussion='';
 function newsUser(){return profileState?.user||null;}
 function newsToast(title,message){if(typeof showAccountToast==='function')showAccountToast(title,message);else if(typeof showToast==='function')showToast(message);}
 function updateNewsSocialCounts(){
  document.querySelectorAll('#newsGrid .news-card').forEach(card=>{
   const url=card.dataset.newsCard,stats=newsEngagement[url]||{likes:0,comments:0,shares:0};
-  const like=card.querySelector('[data-news-action="like"]'),share=card.querySelector('[data-news-action="share"]'),discussion=card.querySelector('[data-news-action="discussion"]');
+  const like=card.querySelector('[data-news-action="like"]'),share=card.querySelector('[data-news-action="share"]'),favorite=card.querySelector('[data-news-action="favorite"]'),discussion=card.querySelector('[data-news-action="discussion"]');
   if(like){like.querySelector('b').textContent=stats.likes;like.classList.toggle('is-liked',newsMyLikes.has(url));like.setAttribute('aria-pressed',newsMyLikes.has(url)?'true':'false');}
   if(share)share.querySelector('b').textContent=stats.shares;
+  if(favorite){favorite.classList.toggle('is-favorited',newsMyFavorites.has(url));favorite.setAttribute('aria-pressed',newsMyFavorites.has(url)?'true':'false');}
   if(discussion)discussion.querySelector('b').textContent=stats.comments;
  });
 }
 async function refreshNewsEngagement(){
  if(!supabaseClient||!animeNewsItems.length)return;
- const [counts,myLikes]=await Promise.all([
+ const [counts,myLikes,myFavorites]=await Promise.all([
   supabaseClient.from('news_engagement_counts').select('news_url,like_count,comment_count,share_count'),
-  newsUser()?supabaseClient.from('news_likes').select('news_url').eq('user_id',newsUser().id):Promise.resolve({data:[],error:null})
+  newsUser()?supabaseClient.from('news_likes').select('news_url').eq('user_id',newsUser().id):Promise.resolve({data:[],error:null}),
+  newsUser()?supabaseClient.from('news_favorites').select('news_url').eq('user_id',newsUser().id):Promise.resolve({data:[],error:null})
  ]);
  const next=Object.create(null);
  for(const row of counts.data||[])next[row.news_url]={likes:Number(row.like_count)||0,comments:Number(row.comment_count)||0,shares:Number(row.share_count)||0};
  newsEngagement=next;
  newsMyLikes=new Set((myLikes.data||[]).map(row=>row.news_url));
+ newsMyFavorites=new Set((myFavorites.data||[]).map(row=>row.news_url));
  updateNewsSocialCounts();
 }
 function ensureNewsRealtime(){
@@ -2473,8 +2476,8 @@ function renderAnimeNews(){
   const dateLabel=date&&!Number.isNaN(date.getTime())?escapeHtml(date.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})):'Дата не указана';
   const image=/^https?:\/\//i.test(item.image||'')?'<img src="'+escapeHtml(item.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<div class="news-card-placeholder">SONEEPLAY <span>✦</span></div>';
   const stats=newsEngagement[url]||{likes:0,comments:0,shares:0};
-  const liked=newsMyLikes.has(url);
-  return '<article class="news-card" data-news-card="'+safeUrl+'"><a class="news-image" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+image+'</a><div class="news-card-body"><div class="news-card-meta"><span>'+source+'</span><time>'+dateLabel+'</time></div><h3><a href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+title+'</a></h3><p>'+summary+'</p><a class="news-read" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">Читать новость <span>↗</span></a><div class="news-social"><button type="button" class="news-social-btn'+(liked?' is-liked':'')+'" data-news-action="like" data-news-url="'+safeUrl+'" aria-pressed="'+(liked?'true':'false')+'"><span>♥</span><b>'+stats.likes+'</b><small>Лайк</small></button><button type="button" class="news-social-btn" data-news-action="share" data-news-url="'+safeUrl+'" data-news-title="'+title+'"><span>↗</span><b>'+stats.shares+'</b><small>Репост</small></button><button type="button" class="news-social-btn" data-news-action="discussion" data-news-url="'+safeUrl+'"><span>▤</span><b>'+stats.comments+'</b><small>Обсудить</small></button></div><section class="news-discussion" data-news-discussion data-news-url="'+safeUrl+'" hidden><div class="news-chat-heading"><b>Обсуждение новости</b><span>Чат в реальном времени</span></div><div class="news-chat-messages"></div><form class="news-chat-form" data-news-form data-news-url="'+safeUrl+'"><textarea maxlength="1200" rows="2" placeholder="Напиши своё мнение…" aria-label="Сообщение для обсуждения"></textarea><button type="submit">Отправить</button></form><p class="news-chat-hint">Сообщения видны другим пользователям SoneePlay.</p></section></div></article>';
+  const liked=newsMyLikes.has(url),favorited=newsMyFavorites.has(url);
+  return '<article class="news-card" data-news-card="'+safeUrl+'"><a class="news-image" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+image+'</a><div class="news-card-body"><div class="news-card-meta"><span>'+source+'</span><time>'+dateLabel+'</time></div><h3><a href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+title+'</a></h3><p>'+summary+'</p><a class="news-read" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">Читать новость <span>↗</span></a><div class="news-social"><button type="button" class="news-social-btn'+(liked?' is-liked':'')+'" data-news-action="like" data-news-url="'+safeUrl+'" aria-pressed="'+(liked?'true':'false')+'"><span>♥</span><b>'+stats.likes+'</b><small>Лайк</small></button><button type="button" class="news-social-btn" data-news-action="share" data-news-url="'+safeUrl+'" data-news-title="'+title+'"><span>↗</span><b>'+stats.shares+'</b><small>Репост</small></button><button type="button" class="news-social-btn'+(favorited?' is-favorited':'')+'" data-news-action="favorite" data-news-url="'+safeUrl+'" aria-pressed="'+(favorited?'true':'false')+'"><span>▣</span><b> </b><small>Избранное</small></button><button type="button" class="news-social-btn" data-news-action="discussion" data-news-url="'+safeUrl+'"><span>▤</span><b>'+stats.comments+'</b><small>Обсудить</small></button></div><section class="news-discussion" data-news-discussion data-news-url="'+safeUrl+'" hidden><div class="news-chat-heading"><b>Обсуждение новости</b><span>Чат в реальном времени</span></div><div class="news-chat-messages"></div><form class="news-chat-form" data-news-form data-news-url="'+safeUrl+'"><textarea maxlength="1200" rows="2" placeholder="Напиши своё мнение…" aria-label="Сообщение для обсуждения"></textarea><button type="submit">Отправить</button></form><p class="news-chat-hint">Сообщения видны другим пользователям SoneePlay.</p></section></div></article>';
  }).join('');
  document.getElementById('newsEmpty').hidden=rows.length>0;
 }
@@ -2483,6 +2486,7 @@ document.getElementById('newsGrid').addEventListener('click',async event=>{
  const url=button.dataset.newsUrl;
  if(button.dataset.newsAction==='like'){button.disabled=true;try{await toggleNewsLike(url);}finally{button.disabled=false;}}
  if(button.dataset.newsAction==='share')await repostNews(url,button.dataset.newsTitle);
+ if(button.dataset.newsAction==='favorite'){button.disabled=true;try{await toggleNewsFavorite(url);}finally{button.disabled=false;}}
  if(button.dataset.newsAction==='discussion'){
   const card=button.closest('.news-card'),panel=card?.querySelector('[data-news-discussion]');
   if(!panel)return;
@@ -4947,3 +4951,65 @@ body.sonee-animation-neon .genre-scroll-shell:before{
  html body header.top>.profile-entry{max-width:112px!important}
 }
 </style>
+
+<style id="soneeplay-profile-social-tabs">
+.profile-social-area{margin-top:24px;border:1px solid #54245f;border-radius:17px;background:rgba(12,10,27,.72);overflow:hidden}
+.profile-social-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #54245f}
+.profile-social-tab{display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;padding:10px 8px;background:transparent;color:#c6b2d8;border-bottom:2px solid transparent;font-weight:800}
+.profile-social-tab span{font-size:19px;color:#ff8be7}
+.profile-social-tab.active{color:#fff;background:linear-gradient(180deg,#3a1746aa,transparent);border-bottom-color:#ff4ed7;text-shadow:0 0 12px #ff28c844}
+.profile-social-tab.active span{color:#36eaff}
+.profile-social-feed{padding:16px;min-height:110px}
+.profile-social-empty{padding:24px 12px;text-align:center;color:#bca8cd;font-size:13px}
+.profile-social-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.profile-social-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #50315f;border-radius:13px;background:linear-gradient(145deg,#21132f,#101b2b);color:#fff;text-decoration:none;transition:border-color .2s,transform .2s}
+.profile-social-card:hover{border-color:#36eaff;transform:translateY(-2px)}
+.profile-social-card img,.profile-social-thumb{display:block;width:100%;height:112px;object-fit:cover;background:linear-gradient(135deg,#3b1c4d,#14364b)}
+.profile-social-card strong{padding:10px 11px 4px;font-size:12px;line-height:1.45}
+.profile-social-card small{padding:0 11px 10px;color:#bba8ce;font-size:10px}
+.news-social{display:flex;align-items:center;justify-content:space-around;gap:8px;margin-top:16px;padding-top:13px;border-top:1px solid #49335f}
+.news-social-btn.is-favorited{color:#ffe58a;border-color:#d6a94c;background:#3a2a1b}
+.news-social-btn.is-favorited span{color:#ffe58a}
+@media(max-width:700px){.profile-social-list{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-social-tabs button{font-size:12px;gap:5px}.profile-social-feed{padding:11px}}
+@media(max-width:390px){.profile-social-tabs button{font-size:11px}.profile-social-tabs button span{font-size:17px}}
+</style>
+<script id="soneeplay-profile-news-social">
+async function toggleNewsFavorite(url){
+ const user=newsUser();
+ if(!user){newsToast('Нужен аккаунт','Войди в SoneePlay, чтобы добавлять новости в избранное.');return;}
+ const {data:existing,error:readError}=await supabaseClient.from('news_favorites').select('id').eq('news_url',url).eq('user_id',user.id).maybeSingle();
+ if(readError){newsToast('Ошибка','Не удалось проверить избранное.');return;}
+ const result=existing?await supabaseClient.from('news_favorites').delete().eq('id',existing.id):await supabaseClient.from('news_favorites').insert({news_url:url,user_id:user.id});
+ if(result.error){newsToast('Ошибка','Не удалось обновить избранное. Попробуй ещё раз.');return;}
+ await refreshNewsEngagement();
+}
+let profileSocialTab='shares';
+async function renderProfileSocial(tab=profileSocialTab){
+ profileSocialTab=tab;
+ const host=document.getElementById('profileSocialFeed');if(!host)return;
+ document.querySelectorAll('[data-profile-social]').forEach(button=>{const active=button.dataset.profileSocial===tab;button.classList.toggle('active',active);button.setAttribute('aria-selected',active?'true':'false');});
+ const user=newsUser();
+ if(!user){host.innerHTML='<div class="profile-social-empty">Войди в аккаунт, чтобы видеть свои репосты, лайки и избранное.</div>';return;}
+ host.innerHTML='<div class="profile-social-empty">Загружаем публикации…</div>';
+ if(!animeNewsItems.length){
+  try{const response=await fetch('data/anime-news.json?profile='+Date.now(),{cache:'no-store'});if(response.ok){const payload=await response.json();animeNewsItems=Array.isArray(payload.articles)?payload.articles:[];}}catch(error){console.warn('Profile news list unavailable',error);}
+ }
+ const table=tab==='shares'?'news_shares':tab==='likes'?'news_likes':'news_favorites';
+ const {data,error}=await supabaseClient.from(table).select('news_url,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100);
+ if(error){host.innerHTML='<div class="profile-social-empty">Не удалось загрузить список. Попробуй обновить страницу.</div>';return;}
+ const rows=data||[];
+ if(!rows.length){host.innerHTML='<div class="profile-social-empty">'+(tab==='shares'?'Ты ещё не делился новостями.':tab==='likes'?'Пока нет новостей с твоими лайками.':'В избранном пока пусто.')+'</div>';return;}
+ const byUrl=new Map(animeNewsItems.map(item=>[item.url,item]));
+ host.innerHTML='<div class="profile-social-list">'+rows.map(row=>{
+  const item=byUrl.get(row.news_url)||{};
+  const title=escapeHtml(item.title||'Новость об аниме');
+  const image=/^https?:\/\//i.test(item.image||'')?'<img src="'+escapeHtml(item.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<div class="profile-social-thumb"></div>';
+  const source=escapeHtml(item.source||'Новости SoneePlay');
+  const url=/^https?:\/\//i.test(row.news_url||'')?row.news_url:'#';
+  return '<a class="profile-social-card" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">'+image+'<strong>'+title+'</strong><small>'+source+'</small></a>';
+ }).join('')+'</div>';
+}
+document.querySelectorAll('[data-profile-social]').forEach(button=>button.addEventListener('click',()=>renderProfileSocial(button.dataset.profileSocial)));
+const profileSection=document.getElementById('profile');
+if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.classList.contains('page-hidden'))renderProfileSocial(profileSocialTab);});observer.observe(profileSection,{attributes:true,attributeFilter:['class']});}
+</script>
