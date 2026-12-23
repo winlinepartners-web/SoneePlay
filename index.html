@@ -5013,3 +5013,34 @@ document.querySelectorAll('[data-profile-social]').forEach(button=>button.addEve
 const profileSection=document.getElementById('profile');
 if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.classList.contains('page-hidden'))renderProfileSocial(profileSocialTab);});observer.observe(profileSection,{attributes:true,attributeFilter:['class']});}
 </script>
+
+<style id="soneeplay-profile-header-position-fix">
+/* Keep the account control anchored to the right edge after adding the news shortcut. */
+@media (max-width:850px),(pointer:coarse) and (hover:none) and (max-width:1400px){
+ html body header.top>.profile-entry{
+  grid-column:5!important;grid-row:1!important;
+  justify-self:end!important;align-self:center!important;
+  width:100%!important;max-width:124px!important;min-width:0!important;
+  margin:0!important;transform:none!important;
+  display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:flex-start!important;
+  box-sizing:border-box!important;gap:6px!important;
+  padding:3px 7px 3px 4px!important;
+ }
+ html body header.top>.profile-entry .header-avatar{
+  flex:0 0 29px!important;width:29px!important;min-width:29px!important;height:29px!important;
+ }
+ html body header.top>.profile-entry .header-nickname{
+  display:block!important;flex:1 1 auto!important;
+  min-width:0!important;max-width:none!important;width:auto!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+  margin:0!important;
+ }
+}
+@media screen and (max-width:370px){
+ html body header.top>.profile-entry{
+  grid-column:5!important;max-width:112px!important;
+  gap:4px!important;padding:3px 5px 3px 4px!important;
+ }
+}
+</style>
