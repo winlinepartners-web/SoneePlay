@@ -1620,6 +1620,7 @@ html body .poster::before{content:none!important;display:none!important}
    <div class="news-chat-attachment-preview" data-news-attachment-preview></div>
    <div class="news-chat-sticker-picker" data-news-sticker-picker hidden>
     <input class="news-sticker-search" type="search" data-news-sticker-search placeholder="Поиск по аниме или реакции" autocomplete="off">
+    <div class="news-sticker-packs" data-news-sticker-packs aria-label="Наборы стикеров"></div>
     <div class="news-sticker-grid" data-news-sticker-grid></div>
    </div>
   </form>
@@ -2450,14 +2451,18 @@ async function loadNewsStickerLibrary(){
  }catch(error){newsStickerItems=[];}
  return newsStickerItems;
 }
+let newsStickerActivePack='all';
 function renderNewsStickerPicker(query=''){
  const grid=newsCommentForm.querySelector('[data-news-sticker-grid]');
  if(!grid)return;
  const q=String(query||'').trim().toLocaleLowerCase('ru');
- const matches=newsStickerItems.filter(item=>!q||[item.packTitle,item.tags,item.emotion].join(' ').toLocaleLowerCase('ru').includes(q));
+ const packs=[...new Map(newsStickerItems.map(item=>[item.pack,item])).values()];
  const packBar=newsCommentForm.querySelector('[data-news-sticker-packs]');
- if(packBar)packBar.innerHTML='<button type="button" class="news-sticker-pack is-active" data-news-sticker-pack="all" aria-label="Все стикеры">✦</button>'+[...new Map(newsStickerItems.map(item=>[item.pack,item])).values()].map(item=>'<button type="button" class="news-sticker-pack" data-news-sticker-pack="'+item.pack+'" aria-label="'+escapeHtml(item.packTitle)+'"><img src="'+escapeHtml(item.image)+'" alt="" loading="lazy"></button>').join('');
- grid.innerHTML=matches.map(item=>'<button type="button" data-news-sticker="'+item.id+'" aria-label="Стикер '+item.index+'"><img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy"></button>').join('');
+ if(packBar){
+  packBar.innerHTML='<button type="button" class="news-sticker-pack'+(newsStickerActivePack==='all'?' is-active':'')+'" data-news-sticker-pack="all" aria-label="Все наборы">✦</button>'+packs.map(item=>'<button type="button" class="news-sticker-pack'+(newsStickerActivePack===item.pack?' is-active':'')+'" data-news-sticker-pack="'+item.pack+'" aria-label="'+escapeHtml(item.packTitle)+'" title="'+escapeHtml(item.packTitle)+'"><img src="'+escapeHtml(item.image)+'" alt="" loading="lazy"></button>').join('');
+ }
+ const matches=newsStickerItems.filter(item=>(newsStickerActivePack==='all'||item.pack===newsStickerActivePack)&&(!q||[item.packTitle,item.tags,item.emotion].join(' ').toLocaleLowerCase('ru').includes(q)));
+ grid.innerHTML=matches.map(item=>'<button type="button" data-news-sticker="'+item.id+'" aria-label="'+escapeHtml(item.packTitle)+' — стикер '+item.index+'"><img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy"></button>').join('');
 }
 function newsUser(){return profileState?.user||null;}
 function newsToast(title,message){if(typeof showAccountToast==='function')showAccountToast(title,message);else if(typeof showToast==='function')showToast(message);}
@@ -2650,12 +2655,8 @@ newsCommentForm.addEventListener('click',async event=>{
   if(!picker.hidden){await loadNewsStickerLibrary();renderNewsStickerPicker(newsCommentForm.querySelector('[data-news-sticker-search]')?.value||'');}
  }
  if(packButton){
-  newsCommentForm.querySelectorAll('[data-news-sticker-pack]').forEach(button=>button.classList.toggle('is-active',button===packButton));
-  const pack=packButton.dataset.newsStickerPack;
-  const grid=newsCommentForm.querySelector('[data-news-sticker-grid]');
-  const q=newsCommentForm.querySelector('[data-news-sticker-search]')?.value||'';
-  const matches=newsStickerItems.filter(item=>(pack==='all'||item.pack===pack)&&(!q||[item.packTitle,item.tags,item.emotion].join(' ').toLocaleLowerCase('ru').includes(q)));
-  grid.innerHTML=matches.map(item=>'<button type="button" data-news-sticker="'+item.id+'" aria-label="Стикер '+item.index+'"><img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy"></button>').join('');
+  newsStickerActivePack=packButton.dataset.newsStickerPack;
+  renderNewsStickerPicker(newsCommentForm.querySelector('[data-news-sticker-search]')?.value||'');
  }
  if(stickerButton){
   newsCommentForm.dataset.newsSticker=stickerButton.dataset.newsSticker;
@@ -2666,6 +2667,10 @@ newsCommentForm.addEventListener('click',async event=>{
  }
 });
 newsCommentForm.querySelector('[data-news-sticker-search]').addEventListener('input',event=>renderNewsStickerPicker(event.target.value));
+const newsStickerPackBar=newsCommentForm.querySelector('[data-news-sticker-packs]');
+if(newsStickerPackBar)newsStickerPackBar.addEventListener('wheel',event=>{
+ if(Math.abs(event.deltaY)>Math.abs(event.deltaX)){newsStickerPackBar.scrollLeft+=event.deltaY;event.preventDefault();}
+},{passive:false});
 newsCommentForm.querySelector('[data-news-photo-input]').addEventListener('change',event=>{
  const file=event.target.files?.[0],preview=newsCommentForm.querySelector('[data-news-attachment-preview]');
  preview.innerHTML='';
@@ -5431,4 +5436,16 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
 .news-social-btn.is-liked>svg{fill:#ff3158!important;stroke:#ff3158!important}
 .news-social-btn.is-favorited,.news-social-btn.is-favorited>b{color:#ffd34e!important}
 .news-social-btn.is-favorited>svg{fill:#ffd34e22!important;stroke:#ffd34e!important}
+</style>
+<style id="soneeplay-telegram-sticker-pack-carousel">
+.news-chat-sticker-picker{display:flex!important;flex-direction:column!important;gap:9px!important}
+.news-sticker-search{flex:0 0 auto;width:100%;min-height:38px;padding:9px 12px;border:1px solid #ffffff20;border-radius:10px;background:#0b1220;color:#fff;outline:none}
+.news-sticker-packs{display:flex;flex:0 0 auto;align-items:center;gap:8px;width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 1px 8px;scrollbar-width:thin;scrollbar-color:#b7ff35 #171326;overscroll-behavior-x:contain;touch-action:pan-x;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.news-sticker-pack{display:grid!important;place-items:center;flex:0 0 42px!important;width:42px!important;height:42px!important;padding:4px!important;border:1px solid #ffffff22!important;border-radius:13px!important;background:#ffffff0a!important;scroll-snap-align:start}
+.news-sticker-pack img{display:block;width:100%;height:100%;object-fit:contain}
+.news-sticker-pack.is-active{border-color:#b7ff35!important;background:#b7ff351c!important;box-shadow:0 0 14px #b7ff3530}
+.news-sticker-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;width:100%;max-height:280px;overflow-y:auto;overscroll-behavior:contain}
+.news-sticker-grid button{display:grid;place-items:center;min-width:0;aspect-ratio:1;border:1px solid #ffffff12!important;border-radius:11px!important;background:#ffffff08!important;padding:5px!important}
+.news-sticker-grid .news-sticker-art{width:100%;height:100%;object-fit:contain}
+@media(max-width:600px){.news-sticker-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:260px}.news-sticker-pack{flex-basis:40px!important;width:40px!important;height:40px!important}}
 </style>
