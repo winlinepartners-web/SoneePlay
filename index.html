@@ -1357,6 +1357,48 @@ html body.sonee-animation-neon .genre-scroll-shell>.catalog-chips>.chip.active{
 }
 </style>
 
+
+<style id="soneeplay-holiday-2026">
+/* New Year details: lightweight CSS decorations, no external images or scripts. */
+html body header.top{position:sticky}
+html body header.top::before{
+ content:"";position:absolute;left:0;right:0;top:0;height:13px;z-index:8;pointer-events:none;
+ background:
+  radial-gradient(circle at 7px 8px,#fff7c9 0 2px,transparent 3.5px) 0 0/38px 13px repeat-x,
+  radial-gradient(circle at 7px 8px,#e83b52 0 3px,transparent 4.5px) 19px 0/38px 13px repeat-x;
+ border-top:1px solid #e8c86a88;
+ filter:drop-shadow(0 1px 5px #e8c86a66);
+ animation:soneeHolidayLights 4.8s ease-in-out infinite alternate;
+}
+html body .poster{isolation:isolate;overflow:hidden}
+html body .poster::before{
+ content:"";position:absolute;z-index:4;top:7px;right:10px;width:34px;height:27px;
+ pointer-events:none;transform:rotate(19deg);
+ background:
+  radial-gradient(circle at 79% 9%,#fff 0 4px,transparent 4.8px),
+  linear-gradient(155deg,transparent 0 28%,#e52c43 29% 77%,#b81435 78% 100%);
+ clip-path:polygon(0 100%,100% 100%,82% 10%,68% 0,58% 17%,43% 29%,25% 53%);
+ filter:drop-shadow(0 2px 3px #000b);
+}
+html body .poster::after{
+ content:"";position:absolute;z-index:3;inset:3px;border:3px dotted #f0d27a;
+ border-radius:10px;pointer-events:none;
+ box-shadow:inset 0 0 0 2px #16784e, inset 0 0 12px #e22e4b66,0 0 8px #f5d77b66;
+ animation:soneeHolidayGarland 5.5s ease-in-out infinite alternate;
+}
+@keyframes soneeHolidayLights{
+ 0%,100%{opacity:.82;filter:drop-shadow(0 1px 3px #e8c86a55)}
+ 50%{opacity:1;filter:drop-shadow(0 1px 8px #f4dc8baa)}
+}
+@keyframes soneeHolidayGarland{
+ 0%,100%{border-color:#f4d77d;box-shadow:inset 0 0 0 2px #16784e,inset 0 0 12px #e22e4b55,0 0 7px #f5d77b55}
+ 50%{border-color:#f7f1c9;box-shadow:inset 0 0 0 2px #c32e4b,inset 0 0 15px #16784e66,0 0 12px #f5d77baa}
+}
+@media(prefers-reduced-motion:reduce){
+ html body header.top::before,html body .poster::after{animation:none!important}
+}
+</style>
+
 </head>
 <body class="auth-pending">
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><p id="welcomeAuthMessage" role="status" aria-live="polite" style="display:none;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #a75b70;border-radius:12px;background:#261522;color:#ffd4df;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere"></p><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
