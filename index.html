@@ -3259,10 +3259,10 @@ async function fetchAniListAvatar(ch){
  try{
   const query='query ($search:String) { Character(search:$search) { image { large } } }';
   const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query,variables:{search:ch.search}})});
-  if(!response.ok)return '';
+  if(!response.ok)return {url:'',confirmed:false};
   const json=await response.json();
-  return json.data?.Character?.image?.large||'';
- }catch(error){console.warn('AniList avatar retry failed:',ch.name,error);return '';}
+  return {url:json.data?.Character?.image?.large||'',confirmed:!!json.data};
+ }catch(error){console.warn('AniList avatar retry failed:',ch.name,error);return {url:'',confirmed:false};}
 }
 window.retryAnimeAvatar=async function(img,id){
  if(!img||img.dataset.fallbackTried)return;
@@ -3271,31 +3271,38 @@ window.retryAnimeAvatar=async function(img,id){
  if(!ch)return;
  const stale=avatarImages[id];
  delete avatarImages[id];
- try{localStorage.setItem('soneeplay_avatar_urls_v8',JSON.stringify(avatarImages));}catch{}
- const candidates=[await fetchAniListAvatar(ch),await fetchKitsuAvatar(ch)];
+ try{localStorage.setItem('soneeplay_avatar_urls_v9',JSON.stringify(avatarImages));}catch{}
+ const [anilist,kitsu]=await Promise.all([fetchAniListAvatar(ch),fetchKitsuAvatar(ch)]);
+ const candidates=[anilist.url,kitsu.url];
  for(const url of candidates){
   if(url&&url!==stale&&await avatarImageIsUsable(url)){
    avatarImages[id]=url;
-   try{localStorage.setItem('soneeplay_avatar_urls_v8',JSON.stringify(avatarImages));}catch{}
+   try{localStorage.setItem('soneeplay_avatar_urls_v9',JSON.stringify(avatarImages));}catch{}
    img.src=url;
    img.dataset.fallbackTried='';
    return;
   }
  }
- // Both image providers failed: remove this unavailable portrait from the catalog.
- delete avatarImages[id];
- const index=avatarCatalog.findIndex(item=>item.id===id);
- if(index>=0)avatarCatalog.splice(index,1);
- try{localStorage.setItem('soneeplay_avatar_urls_v9',JSON.stringify(avatarImages));}catch{}
- if(profileState.avatar===id){
-  profileState.avatar=avatarCatalog.some(item=>item.id==='gojo')?'gojo':(avatarCatalog[0]?.id||'');
-  try{const saved=JSON.parse(localStorage.getItem(profileKey())||'{}');saved.avatar=profileState.avatar;localStorage.setItem(profileKey(),JSON.stringify(saved));}catch{}
+ // Do not delete an avatar when either provider failed: keep its generated placeholder.
+ if(anilist.confirmed&&kitsu.confirmed){
+  const index=avatarCatalog.findIndex(item=>item.id===id);
+  if(index>=0)avatarCatalog.splice(index,1);
+  if(profileState.avatar===id){
+   profileState.avatar=avatarCatalog.some(item=>item.id==='gojo')?'gojo':(avatarCatalog[0]?.id||'');
+   try{const saved=JSON.parse(localStorage.getItem(profileKey())||'{}');saved.avatar=profileState.avatar;localStorage.setItem(profileKey(),JSON.stringify(saved));}catch{}
+  }
+  renderAvatarChoices();
+  if(!profileState.customImage)setProfileAvatar(profileState.avatar);
+ }else{
+  const index=Math.max(1,avatarCatalog.findIndex(item=>item.id===id)+1);
+  img.onerror=null;
+  img.src=animeAvatarSvg(index);
  }
- renderAvatarChoices();
- if(!profileState.customImage)setProfileAvatar(profileState.avatar);
+ try{localStorage.setItem('soneeplay_avatar_urls_v9',JSON.stringify(avatarImages));}catch{}
  img.onerror=null;
  img.removeAttribute('data-fallback-tried');
 };
+
 function avatarMarkup(value){
  if(value&&value.startsWith('data:image/'))return '<img alt="Аватар профиля" loading="eager" decoding="async" src="'+value+'">';
  const legacy=/^anime-[1-8]$/.test(value||'')?avatarCatalog[Number(value.slice(6))-1]?.id:value;
@@ -3314,20 +3321,19 @@ function renderAvatarChoices(){
 async function fetchKitsuAvatar(ch){
  try{
   const response=await fetch('https://kitsu.io/api/edge/characters?filter%5Bname%5D='+encodeURIComponent(ch.search)+'&page%5Blimit%5D=8',{headers:{'Accept':'application/vnd.api+json'}});
-  if(!response.ok)return '';
+  if(!response.ok)return {url:'',confirmed:false};
   const json=await response.json();
   const rows=Array.isArray(json.data)?json.data:[];
   const norm=s=>(s||'').toLowerCase().match(/[a-z0-9]+/g)?.sort().join('')||'';
   const target=norm(ch.search);
   const exact=rows.find(row=>norm(row.attributes?.canonicalName||row.attributes?.name)===target);
   const chosen=exact||rows.find(row=>{const name=norm(row.attributes?.canonicalName||row.attributes?.name);return name&&target&&(name.includes(target)||target.includes(name));});
-  return chosen?.attributes?.image?.original||chosen?.attributes?.image?.large||'';
- }catch(error){console.warn('Kitsu avatar lookup failed:',ch.name,error);return '';}
+  return {url:chosen?.attributes?.image?.original||chosen?.attributes?.image?.large||'',confirmed:true};
+ }catch(error){console.warn('Kitsu avatar lookup failed:',ch.name,error);return {url:'',confirmed:false};}
 }
 async function loadAnimeAvatarImages(){
  const cacheKey='soneeplay_avatar_urls_v9';
- const lookupConfirmed=new Set();
- // Recheck cached links: stale URLs were previously treated as valid forever.
+ const anilistConfirmed=new Set(),kitsuConfirmed=new Set();
  for(const key of ['soneeplay_avatar_urls_v3','soneeplay_avatar_urls_v4','soneeplay_avatar_urls_v5','soneeplay_avatar_urls_v6','soneeplay_avatar_urls_v7','soneeplay_avatar_urls_v8',cacheKey]){
   try{
    const saved=JSON.parse(localStorage.getItem(key)||'{}')||{};
@@ -3345,39 +3351,40 @@ async function loadAnimeAvatarImages(){
  }
  renderAvatarChoices();
  if(!profileState.customImage)setProfileAvatar(profileState.avatar);
+
  const missing=avatarCatalog.filter(ch=>!avatarImages[ch.id]);
  for(let i=0;i<missing.length;i+=24){
   const batch=missing.slice(i,i+24);
   const fields=batch.map((ch,n)=>'c'+n+': Character(search: '+JSON.stringify(ch.search)+') { image { large } }').join(' ');
+  const anilistCandidates=new Map();
   try{
    const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:'query { '+fields+' }'})});
    const json=await response.json();
    if(response.ok&&json.data){
     batch.forEach((ch,n)=>{
-     lookupConfirmed.add(ch.id);
+     anilistConfirmed.add(ch.id);
      const url=json.data?.['c'+n]?.image?.large;
-     if(url)avatarImages[ch.id]=url;
+     if(url)anilistCandidates.set(ch.id,url);
     });
    }
   }catch(error){console.warn('AniList avatar batch failed; using Kitsu fallback:',error);}
-  for(const ch of batch.filter(item=>!avatarImages[item.id])){
-   const url=await fetchKitsuAvatar(ch);
-   if(url&&await avatarImageIsUsable(url))avatarImages[ch.id]=url;
-  }
+
+  const resolved=await Promise.all(batch.map(async ch=>{
+   const candidate=anilistCandidates.get(ch.id);
+   if(candidate&&await avatarImageIsUsable(candidate))return {id:ch.id,url:candidate};
+   const fallback=await fetchKitsuAvatar(ch);
+   if(fallback.confirmed)kitsuConfirmed.add(ch.id);
+   if(fallback.url&&await avatarImageIsUsable(fallback.url))return {id:ch.id,url:fallback.url};
+   return {id:ch.id,url:''};
+  }));
+  resolved.forEach(item=>{if(item.url)avatarImages[item.id]=item.url;});
   try{localStorage.setItem(cacheKey,JSON.stringify(avatarImages));}catch{}
   renderAvatarChoices();
   if(!profileState.customImage)setProfileAvatar(profileState.avatar);
   await new Promise(resolve=>setTimeout(resolve,250));
  }
- // Verify every newly discovered URL before keeping its avatar in the catalog.
- const discovered=avatarCatalog.filter(ch=>avatarImages[ch.id]);
- for(let i=0;i<discovered.length;i+=16){
-  const group=discovered.slice(i,i+16);
-  const checks=await Promise.all(group.map(async ch=>({id:ch.id,ok:await avatarImageIsUsable(avatarImages[ch.id])})));
-  checks.forEach(x=>{if(!x.ok)delete avatarImages[x.id];});
- }
- // Remove only entries confirmed by a successful AniList lookup but lacking any working portrait.
- const unavailable=avatarCatalog.filter(ch=>!avatarImages[ch.id]);
+
+ const unavailable=avatarCatalog.filter(ch=>!avatarImages[ch.id]&&anilistConfirmed.has(ch.id)&&kitsuConfirmed.has(ch.id));
  unavailable.forEach(ch=>{const index=avatarCatalog.findIndex(item=>item.id===ch.id);if(index>=0)avatarCatalog.splice(index,1);});
  if(!avatarCatalog.some(ch=>ch.id===profileState.avatar)){
   profileState.avatar=avatarCatalog.some(ch=>ch.id==='gojo')?'gojo':(avatarCatalog[0]?.id||'');
