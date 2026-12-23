@@ -4805,28 +4805,11 @@ html body .catalog-intro:after,html body .catalog-chips:before,html body .catalo
 
 
 
-<style id="soneeplay-restore-catalog-title-rainbow-text">
-/* Restore the slow rainbow animation on the catalog heading text only. */
-html body.sonee-animation-neon .catalog-intro h2{
- color:transparent!important;
- background-image:linear-gradient(105deg,#ff719d 0%,#ffc16b 16%,#f7ef83 31%,#8df0b0 47%,#72e6f5 62%,#8ea8ff 77%,#d59aff 90%,#ff86c4 100%)!important;
- background-size:300% 100%!important;
- background-position:0% 50%!important;
- background-clip:text!important;
- -webkit-background-clip:text!important;
- -webkit-text-fill-color:transparent!important;
- animation:soneeCatalogTitleRainbow 42s linear infinite!important;
- text-shadow:none!important;
-}
-@keyframes soneeCatalogTitleRainbow{
- from{background-position:0% 50%}
- to{background-position:300% 50%}
-}
-</style>
 
 
-<style id="soneeplay-christmas-baubles-replacement">
-/* Replace rainbow accents and scattered remote ornaments with a lightweight animated bauble garland. */
+
+<style id="soneeplay-disable-legacy-neon-rainbow-backgrounds">
+/* Keep obsolete rainbow pseudo-backgrounds disabled without adding any decorative layer. */
 html body.sonee-animation-neon .catalog-intro h2{
  color:inherit!important;background:none!important;background-image:none!important;
  -webkit-text-fill-color:currentColor!important;animation:none!important;text-shadow:none!important;
