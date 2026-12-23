@@ -2464,7 +2464,7 @@ function renderNewsStickerPicker(query=''){
    const mp4=item.type==='gif'?newsStickerMp4Url(item.image):'';
    const media=mp4
     ?'<video class="news-sticker-art news-sticker-gif" src="'+escapeHtml(mp4)+'" muted loop playsinline autoplay preload="none"></video>'
-    :'<img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove();this.parentElement.classList.add(\'is-missing\');this.parentElement.insertAdjacentHTML(\'beforeend\',\'<span class="news-sticker-missing">✦</span>\')">';
+    :'<img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove();this.parentElement.classList.add(\'is-missing\')">';
    return '<button type="button" data-news-sticker="'+escapeHtml(item.id)+'" data-kind="'+(item.type==='gif'?'gif':'sticker')+'" aria-label="'+escapeHtml(item.character||('Аниме-стикер '+item.index))+'" title="'+escapeHtml(item.character||item.packTitle||'Аниме')+'">'+media+'</button>';
   }).join('');
   grid.insertAdjacentHTML('beforeend',html);
@@ -2635,9 +2635,11 @@ function newsCommentTextAllowed(value){
 async function submitNewsComment(form){
  const user=newsUser();
  if(!user){newsToast('Требуется аккаунт','Войди в SoneePlay, чтобы участвовать в обсуждении.');return;}
+ if(form.dataset.newsSubmitting==='1')return;
  const url=form.dataset.newsUrl||newsActiveDiscussion,field=form.querySelector('textarea'),body=(field?.value||'').trim();
  const fileInput=form.querySelector('[data-news-photo-input]'),file=fileInput?.files?.[0]||null,sticker=form.dataset.newsSticker||'',gifUrl=form.dataset.newsGifUrl||'';
  if(!body&&!file&&!sticker&&!gifUrl)return;
+ form.dataset.newsSubmitting='1';
  if(!newsCommentTextAllowed(body)){newsToast('Сообщение не отправлено','Оскорбления, травля, ненормативная лексика и угрозы запрещены. Напиши без нападок на других.');return;}
  if(gifUrl&&!/^https:\/\/(media\.tenor\.com|media\d*\.giphy\.com)\//i.test(gifUrl)){newsToast('Неподдерживаемая GIF-ссылка','Нужна прямая HTTPS-ссылка с Tenor или Giphy.');return;}
  if(body.length>1200){newsToast('Сообщение слишком длинное','Максимум — 1200 символов.');return;}
@@ -2652,18 +2654,19 @@ async function submitNewsComment(form){
   const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'})[file.type]||'media';
   const path=user.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.'+ext;
   const upload=await supabaseClient.storage.from('news-comments-media').upload(path,file,{contentType:file.type,upsert:false});
-  if(upload.error){if(send)send.disabled=false;newsToast('Не удалось приложить файл','Проверь формат и размер файла, затем попробуй снова.');return;}
+  if(upload.error){form.dataset.newsSubmitting='';if(send)send.disabled=false;newsToast('Не удалось приложить файл','Проверь формат и размер файла, затем попробуй снова.');return;}
   const publicUrl=supabaseClient.storage.from('news-comments-media').getPublicUrl(path).data.publicUrl;
   if(isVideo)video_url=publicUrl;else image_url=publicUrl;
  }
  const created_at=new Date().toISOString();
  const selectedSticker=newsStickerItems.find(item=>item.id===sticker);
- if(sticker&&!selectedSticker){if(send)send.disabled=false;newsToast('Стикер не найден','Открой набор ещё раз и выбери стикер повторно.');return;}
+ if(sticker&&!selectedSticker){form.dataset.newsSubmitting='';if(send)send.disabled=false;newsToast('Стикер не найден','Открой набор ещё раз и выбери стикер повторно.');return;}
  if(selectedSticker)image_url=selectedSticker.image;
  const payload={news_url:url,user_id:user.id,author_name:nickname,avatar_key:avatar,body,image_url,video_url,sticker:sticker||null,created_at};
  const optimisticId='optimistic-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
  appendNewsCommentToChat({...payload,id:optimisticId},url);
  const {data,error}=await supabaseClient.from('news_comments').insert(payload).select('id,news_url,user_id,author_name,avatar_key,body,image_url,video_url,sticker,created_at').single();
+ form.dataset.newsSubmitting='';
  if(send)send.disabled=false;
  if(error){
   removeNewsCommentFromChat(optimisticId);
@@ -2820,6 +2823,14 @@ newsCommentForm.querySelector('[data-news-stickers-toggle]').addEventListener('c
  else if(picker)picker.hidden=true;
 });
 newsCommentForm.addEventListener('click',event=>{
+ const clearSticker=event.target.closest('[data-news-clear-sticker]');
+ if(clearSticker){
+  event.preventDefault();
+  newsCommentForm.dataset.newsSticker='';
+  const preview=newsCommentForm.querySelector('[data-news-attachment-preview]');
+  if(preview)preview.innerHTML='';
+  return;
+ }
  const attach=event.target.closest('[data-news-attach]');
  const packButton=event.target.closest('[data-news-sticker-pack]');
  const stickerButton=event.target.closest('[data-news-sticker]');
@@ -2843,10 +2854,15 @@ newsCommentForm.addEventListener('click',event=>{
   newsCommentForm.dataset.newsSticker=id;
   newsCommentForm.dataset.newsGifUrl='';
   const preview=newsCommentForm.querySelector('[data-news-attachment-preview]');
-  if(preview)preview.innerHTML='<span>Отправляем стикер…</span>';
+  if(preview){
+   const mp4=match.type==='gif'?newsStickerMp4Url(match.image):'';
+   const media=mp4
+    ?'<video class="news-sticker-art news-sticker-gif" src="'+escapeHtml(mp4)+'" muted loop autoplay playsinline></video>'
+    :'<img class="news-sticker-art" src="'+escapeHtml(match.image)+'" alt="" loading="lazy" decoding="async">';
+   preview.innerHTML='<span>Стикер выбран. Нажми кнопку отправки, чтобы отправить его вместе с текстом.</span><div class="news-chat-selected-sticker">'+media+'<button type="button" data-news-clear-sticker aria-label="Убрать стикер">×</button></div>';
+  }
   const picker=newsCommentForm.querySelector('[data-news-sticker-picker]');
   if(picker)picker.hidden=true;
-  submitNewsComment(newsCommentForm);
  }
 });
 newsCommentForm.querySelector('[data-news-sticker-search]').addEventListener('input',event=>renderNewsStickerPicker(event.target.value));
@@ -5418,4 +5434,27 @@ html body.sonee-animation-neon .genre-scroll-shell:after{
 }
 #newsDiscussionForm .news-sticker-grid button .news-sticker-name,
 #newsDiscussionForm .news-sticker-grid button .news-sticker-missing{display:none!important}
+</style>
+<style id="soneeplay-sticker-full-bleed-final">
+/* Sticker artwork only: no stars, labels, pseudo-elements or fallback decorations. */
+#newsDiscussionForm .news-sticker-grid button::before,
+#newsDiscussionForm .news-sticker-grid button::after{content:none!important;display:none!important}
+#newsDiscussionForm .news-sticker-grid button{
+ position:relative!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;
+ min-height:0!important;padding:0!important;overflow:hidden!important;border:1px solid #526984!important;
+ border-radius:12px!important;background:#17263a!important;box-shadow:none!important
+}
+#newsDiscussionForm .news-sticker-grid button > :not(.news-sticker-art){display:none!important}
+#newsDiscussionForm .news-sticker-grid button .news-sticker-art{
+ position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+ max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;
+ margin:0!important;padding:0!important;object-fit:cover!important;object-position:center!important;
+ border:0!important;border-radius:11px!important;transform:none!important;filter:none!important
+}
+#newsDiscussionForm .news-sticker-grid button.is-missing{background:#17263a!important}
+.news-chat-selected-sticker{position:relative;display:inline-flex;width:76px;height:76px;margin-top:6px;overflow:hidden;border:1px solid #526984;border-radius:10px;background:#17263a}
+.news-chat-selected-sticker .news-sticker-art{display:block;width:100%;height:100%;object-fit:cover}
+.news-chat-selected-sticker [data-news-clear-sticker]{position:absolute;top:2px;right:2px;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:#091321dd;color:#fff;font-size:18px;line-height:1}
+#newsDiscussionMessages .news-comment-sticker{width:min(132px,100%)!important;height:auto!important;aspect-ratio:1/1!important;padding:0!important;overflow:hidden!important}
+#newsDiscussionMessages .news-comment-sticker .news-sticker-art{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border-radius:12px!important}
 </style>
