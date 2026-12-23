@@ -5248,4 +5248,29 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
 @media screen and (max-width:370px){
  html body header.top{padding-right:3px!important}
 }
+
+/* Match the news shortcut bubble to the notification button. */
+@media screen and (max-width:850px), (pointer:coarse) and (hover:none) and (max-width:1400px){
+ html body header.top>.header-news-icon{
+  box-sizing:border-box!important;
+  border:1px solid #35e7ff66!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,#142638,#211632)!important;
+  color:#eafaff!important;
+  box-shadow:none!important;
+  place-items:center!important;
+ }
+ html body header.top>.header-news-icon svg{
+  display:block!important;width:20px!important;height:20px!important;
+  margin:0!important;flex:none!important;
+ }
+ html body header.top>.header-notifications{
+  box-sizing:border-box!important;
+  border:1px solid #35e7ff66!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,#142638,#211632)!important;
+  color:#eafaff!important;
+ }
+}
+
 </style>
