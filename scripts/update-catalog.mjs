@@ -39,6 +39,7 @@ for (let page = 1; page <= 10; page++) {
 const animeRows = [...all.values()];
 let completed = 0;
 const enriched = new Array(animeRows.length);
+const failedIndices = [];
 let nextIndex = 0;
 async function worker() {
   while (true) {
@@ -57,6 +58,7 @@ async function worker() {
     } catch (error) {
       console.warn(`Could not load genres for anime ${anime.id}: ${error.message}`);
       enriched[index] = { ...anime, genres: anime.genres || [] };
+      failedIndices.push(index);
     }
     completed++;
     if (completed % 25 === 0) console.log(`Loaded details for ${completed}/${animeRows.length}`);
@@ -64,6 +66,28 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: 4 }, () => worker()));
+
+// Retry transient Shikimori failures one at a time after the parallel batch.
+// This recovers genre metadata without increasing pressure on the API.
+if (failedIndices.length) {
+  console.log(`Retrying genre details for ${failedIndices.length} anime sequentially`);
+  for (const index of failedIndices) {
+    const anime = animeRows[index];
+    try {
+      const detail = await getJson(`/animes/${anime.id}`);
+      enriched[index] = {
+        ...anime,
+        genres: (detail?.genres || anime.genres || []).map(g => ({
+          id: String(g.id ?? ''),
+          name: String(g.russian || g.name || '').trim()
+        })).filter(g => g.name)
+      };
+    } catch (error) {
+      console.warn(`Final genre retry failed for anime ${anime.id}: ${error.message}`);
+    }
+    await new Promise(resolve => setTimeout(resolve, 900));
+  }
+}
 
 const uniqueGenres = new Map();
 for (const genre of (genres || [])) {
