@@ -113,7 +113,15 @@ def main() -> int:
         try:
             parser = PackParser(source)
             parser.feed(fetch_page(source))
-            selected = [(url, alt) for url, alt in parser.images if url not in existing_urls][:40]
+            blocked = re.compile(
+                r"middle finger|offensive|swear|\bfuck\b|\bshit\b|\bbitch\b|asshole|retard|"
+                r"пош[её]л\s+нахуй|долба[её]б|пизд|хуй|сука|бля|сись|груд[ьи]|breast|boob|nude|naked|porn|\bsex\b|nsfw",
+                re.I,
+            )
+            selected = [
+                (url, alt) for url, alt in parser.images
+                if url not in existing_urls and not blocked.search(alt or "")
+            ][:40]
             if len(selected) < 40:
                 failures.append(f"{title}: found only {len(selected)} unique CDN images (need 40)")
                 continue
