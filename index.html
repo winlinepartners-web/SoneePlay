@@ -1430,32 +1430,11 @@ html body .poster[style*="background"]{
  background-repeat:no-repeat!important;
 }
 </style>
-<style id="soneeplay-poster-holiday-trim">
-/* Restore the original two-side garland only; preserve the poster frame dimensions. */
-html body .poster{position:relative!important;isolation:isolate!important;overflow:hidden!important}
-html body .poster>.poster-garland-side{
- display:block!important;position:absolute!important;top:0!important;bottom:0!important;
- width:12px!important;z-index:9!important;overflow:hidden!important;pointer-events:none!important;
- filter:drop-shadow(0 0 3px #00eaff) drop-shadow(0 0 7px #00bfff)!important;
-}
-html body .poster>.poster-garland-side.left{left:0!important}
-html body .poster>.poster-garland-side.right{right:0!important}
-html body .poster>.poster-garland-side::before{
- content:""!important;position:absolute!important;width:400px!important;height:12px!important;
- left:50%!important;top:50%!important;transform:translate(-50%,-50%) rotate(90deg)!important;
- background-image:url("https://atuin.ru/blog/img/other/gir.png")!important;
- background-repeat:repeat-x!important;background-size:47.2px 35.4px!important;
- filter:saturate(2.2) brightness(1.22) contrast(1.12)!important;
- animation:soneePosterGarlandFrames 60s steps(1,end) infinite!important;
-}
-html body .poster::before{
- content:""!important;position:absolute!important;z-index:10!important;top:5px!important;right:8px!important;
- width:36px!important;height:29px!important;pointer-events:none!important;transform:rotate(17deg)!important;
- background:radial-gradient(circle at 83% 10%,#fff 0 4px,transparent 4.8px),linear-gradient(155deg,transparent 0 27%,#ed263e 28% 76%,#a90e2c 77% 100%)!important;
- clip-path:polygon(0 100%,100% 100%,82% 10%,68% 0,58% 17%,43% 29%,25% 53%)!important;
- filter:drop-shadow(0 2px 3px #000b)!important;
-}
-@media(prefers-reduced-motion:reduce){html body .poster>.poster-garland-side::before{animation:none!important}}
+<style id="soneeplay-remove-poster-holiday-decor">
+/* Remove only the festive decorations from anime covers; leave cover artwork and dimensions untouched. */
+html body .poster .poster-garland-side,
+html body .poster .poster-garland-edge{display:none!important}
+html body .poster::before{content:none!important;display:none!important}
 </style>
 
 
