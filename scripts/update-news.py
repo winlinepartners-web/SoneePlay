@@ -18,8 +18,40 @@ FEEDS = [
     ("Anime Corner", "https://animecorner.me/category/anime/feed/"),
 ]
 OUTPUT = Path("data/anime-news.json")
-MAX_ITEMS = 75
 USER_AGENT = "SoneePlayNewsBot/1.0 (+https://winlinepartners-web.github.io/SoneePlay/)"
+
+def canonical_news_url(url):
+    return (url or "").split("#", 1)[0].rstrip("/")
+
+def merge_news_items(previous_items, fresh_items):
+    """Merge fresh feed entries into the archive without dropping older articles."""
+    merged = {}
+    for row in previous_items or []:
+        if not isinstance(row, dict) or not row.get("url"):
+            continue
+        key = canonical_news_url(row["url"])
+        if key:
+            merged[key] = dict(row)
+
+    for row in fresh_items or []:
+        if not isinstance(row, dict) or not row.get("url"):
+            continue
+        key = canonical_news_url(row["url"])
+        if not key:
+            continue
+        previous = merged.get(key, {})
+        combined = {**previous, **row}
+        for field in ("image", "title_ru", "summary_ru", "source_ru"):
+            if not row.get(field) and previous.get(field):
+                combined[field] = previous[field]
+        combined["url"] = row.get("url") or previous.get("url") or key
+        merged[key] = combined
+
+    return sorted(
+        merged.values(),
+        key=lambda row: row.get("published_at") or "",
+        reverse=True,
+    )
 
 def tag_name(tag):
     return tag.rsplit("}", 1)[-1].lower()
@@ -219,12 +251,17 @@ def translate_news_item(row):
     return row
 
 def main():
-    previous = {}
+    old_items = []
     try:
         old_payload = json.loads(OUTPUT.read_text(encoding="utf-8"))
-        previous = {row.get("url"): row for row in old_payload.get("items", []) if row.get("url")}
+        old_items = old_payload.get("items", []) if isinstance(old_payload, dict) else []
     except Exception:
-        previous = {}
+        old_items = []
+    previous = {
+        canonical_news_url(row.get("url")): row
+        for row in old_items
+        if isinstance(row, dict) and row.get("url")
+    }
 
     gathered = []
     errors = []
@@ -237,21 +274,15 @@ def main():
             errors.append(f"{source}: {type(exc).__name__}: {exc}")
             print(errors[-1])
 
-    if not gathered and previous.get("items"):
+    if not gathered and old_items:
         print("All news feeds failed or returned no entries; preserving the previous news snapshot.")
         return
 
-    unique = {}
-    for row in gathered:
-        key = row["url"].split("#", 1)[0].rstrip("/")
-        if key not in unique or (not unique[key]["image"] and row["image"]):
-            unique[key] = row
-
-    ordered = sorted(unique.values(), key=lambda row: row["published_at"], reverse=True)
+    ordered = merge_news_items(old_items, gathered)
     translated_count = 0
     reused_count = 0
-    for row in ordered[:MAX_ITEMS]:
-        cached = previous.get(row["url"])
+    for row in ordered:
+        cached = previous.get(canonical_news_url(row["url"]))
         if (cached and cached.get("title") == row["title"]
                 and cached.get("summary") == row["summary"]
                 and has_russian_text(cached.get("title_ru", ""))
@@ -278,7 +309,7 @@ def main():
 
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "items": ordered[:MAX_ITEMS],
+        "items": ordered,
         "sources": [name for name, _ in FEEDS],
         "feed_errors": errors,
     }
