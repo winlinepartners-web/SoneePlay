@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "total": 88,
+  "total": 98,
   "packs": [
     {
       "id": "anime-mix",
@@ -19,6 +19,12 @@
       "title": "Аниме GIF",
       "source": "https://giphy.com/explore/anime",
       "items": 5
+    },
+    {
+      "id": "anime-reaction-mix",
+      "title": "Аниме-реакции",
+      "source": "https://stickers.wiki/telegram/animereaction_by_stickernote10bot/",
+      "items": 10
     }
   ],
   "items": [
@@ -855,6 +861,116 @@
       "tags": "yuji юдзи реакция jujutsu kaisen gif",
       "character": "Юдзи — реакция",
       "type": "gif"
+    },
+    {
+      "id": "anime-reaction-yuji-itadori",
+      "pack": "anime-reaction-mix",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/ee8dde62f7a49ce261b392020aab3b39.thumb.webp",
+      "source": "https://stickers.wiki/telegram/animereaction_by_stickernote10bot/",
+      "index": 89,
+      "tags": "jujutsu kaisen yuji itadori юдзи грусть",
+      "character": "Юдзи Итадори",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-reaction-yuta-okkotsu",
+      "pack": "anime-reaction-mix",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/5112b5e0be3ae9ef5bc77f7ca4510ec9.thumb.webp",
+      "source": "https://stickers.wiki/telegram/animereaction_by_stickernote10bot/",
+      "index": 90,
+      "tags": "jujutsu kaisen yuta okkotsu юта реакция",
+      "character": "Юта Оккоцу",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-reaction-izuku-midoriya",
+      "pack": "anime-reaction-mix",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/50a85004f3e3a09b811a92b0b684a818.thumb.webp",
+      "source": "https://stickers.wiki/telegram/animereaction_by_stickernote10bot/",
+      "index": 91,
+      "tags": "my hero academia izuku midoriya deku мидория",
+      "character": "Идзуку Мидория",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-reaction-kenma-kozume",
+      "pack": "anime-reaction-mix",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/6d26bb8b8682696aa615f896e8e0a316.thumb.webp",
+      "source": "https://stickers.wiki/telegram/animereaction_by_stickernote10bot/",
+      "index": 92,
+      "tags": "haikyuu kenma kozume кенма",
+      "character": "Кенма Козуме",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-reaction-chuuya-nakahara",
+      "pack": "anime-reaction-mix",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/04c586717f6443eed2d4aa7b984b76c1.thumb.webp",
+      "source": "https://stickers.wiki/telegram/animereaction_by_stickernote10bot/",
+      "index": 93,
+      "tags": "bungou stray dogs chuuya чуя",
+      "character": "Чуя Накахара",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-reaction-hisoka",
+      "pack": "anime-reaction-mix",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/c19e79bf929686d0d1749c23ac9ecf57.thumb.webp",
+      "source": "https://stickers.wiki/telegram/animereaction_by_stickernote10bot/",
+      "index": 94,
+      "tags": "hunter x hunter hisoka хисока",
+      "character": "Хисока",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-reaction-osamu-dazai",
+      "pack": "anime-reaction-mix",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/a01096f08a85214481218e58f3fc159c.thumb.webp",
+      "source": "https://stickers.wiki/telegram/animereaction_by_stickernote10bot/",
+      "index": 95,
+      "tags": "bungou stray dogs osamu dazai дазай",
+      "character": "Осаму Дазай",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-reaction-nene-yashiro",
+      "pack": "anime-reaction-mix",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/fc097b61b5c757e48d3fe684423cbfec.thumb.webp",
+      "source": "https://stickers.wiki/telegram/animereaction_by_stickernote10bot/",
+      "index": 96,
+      "tags": "toilet bound hanako kun nene yashiro нэнэ",
+      "character": "Нэнэ Ясиро",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-reaction-atsuko-kagari",
+      "pack": "anime-reaction-mix",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/ba488891e4f0cb96cfed419eb12ab059.thumb.webp",
+      "source": "https://stickers.wiki/telegram/animereaction_by_stickernote10bot/",
+      "index": 97,
+      "tags": "little witch academia atsuko kagari ацуко",
+      "character": "Ацуко Кагари",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-reaction-luffy-reaction",
+      "pack": "anime-reaction-mix",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/39fc635819a03e829869f9091cc935d3.thumb.webp",
+      "source": "https://stickers.wiki/telegram/animereaction_by_stickernote10bot/",
+      "index": 98,
+      "tags": "one piece monkey d luffy луффи реакция",
+      "character": "Монки Д. Луффи — реакция",
+      "type": "sticker"
     }
   ]
 }
