@@ -4973,3 +4973,30 @@ html body.sonee-animation-neon .genre-scroll-shell:after{
  .news-sticker-pack{min-height:52px!important;font-size:11px!important}
 }
 </style>
+
+<style id="soneeplay-news-sticker-picker-wide-frame">
+/* Give the sticker chooser the full available discussion width and a taller scroll area. */
+.news-chat-sticker-picker{
+ width:100%!important;max-width:none!important;min-width:0!important;
+ box-sizing:border-box!important;align-self:stretch!important;
+ padding:14px!important;border:2px solid #70dff2!important;
+ border-radius:16px!important;
+ background:linear-gradient(145deg,#111d30,#0b1422)!important;
+ box-shadow:0 0 0 2px #70dff21c,0 8px 26px #0008!important;
+}
+.news-sticker-search,.news-sticker-packs,.news-sticker-count,.news-sticker-grid{
+ width:100%!important;max-width:none!important;box-sizing:border-box!important;
+}
+.news-sticker-grid{
+ max-height:min(58vh,620px)!important;min-height:220px!important;
+ overflow-y:auto!important;overflow-x:hidden!important;
+ padding:8px!important;border:1px solid #5b7899!important;
+ border-radius:13px!important;background:#091321!important;
+ scrollbar-width:thin!important;scrollbar-color:#70dff2 #142238!important;
+}
+.news-sticker-grid button{min-width:0!important;width:100%!important}
+@media(max-width:600px){
+ .news-chat-sticker-picker{padding:10px!important;border-radius:13px!important}
+ .news-sticker-grid{max-height:56vh!important;min-height:200px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+}
+</style>
