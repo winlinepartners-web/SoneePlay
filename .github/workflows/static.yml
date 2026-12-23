@@ -47,6 +47,12 @@ jobs:
           print(f'Found {len(parser.items)} inline scripts')
           PY
           for file in /tmp/soneeplay-inline-*.js; do node --check "$file"; done
+      - name: Validate data and automation scripts
+        run: |
+          python3 -m py_compile scripts/update-news.py
+          python3 -m json.tool data/catalog.json > /dev/null
+          python3 -m json.tool data/anime-news.json > /dev/null
+          node --check scripts/update-catalog.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
