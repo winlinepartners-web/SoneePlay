@@ -1441,16 +1441,16 @@ html body .poster>.poster-garland-side::before{
  filter:saturate(2.2) brightness(1.22) contrast(1.12)!important;
  animation:soneePosterGarlandFrames 60s steps(1,end) infinite!important;
 }
-html body .poster>.poster-garland-edge{left:0!important;right:0!important;height:20px!important}
-html body .poster>.poster-garland-edge.top{top:0!important}
-html body .poster>.poster-garland-edge.bottom{bottom:0!important;transform:rotate(180deg)!important}
+html body .poster>.poster-garland-edge{left:0!important;right:0!important;height:12px!important}
+html body .poster>.poster-garland-edge.top{top:0!important;bottom:auto!important}
+html body .poster>.poster-garland-edge.bottom{bottom:0!important;top:auto!important;transform:none!important}
 html body .poster>.poster-garland-edge::before{
  content:""!important;position:absolute!important;inset:0!important;
  background-image:url("https://atuin.ru/blog/img/other/gir.png")!important;
- background-repeat:repeat-x!important;background-size:70.8px 53.1px!important;
- background-position:center!important;
+ background-repeat:repeat-x!important;background-size:47.2px 35.4px!important;
+ background-position:0 0!important;
  filter:saturate(2.2) brightness(1.22) contrast(1.12)!important;
- animation:soneePosterGarlandFrames 60s steps(1,end) infinite!important;
+ animation:none!important;
 }
 html body .poster::before{
  content:""!important;position:absolute!important;z-index:10!important;top:5px!important;right:8px!important;
