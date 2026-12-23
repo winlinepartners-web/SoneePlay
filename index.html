@@ -2598,7 +2598,7 @@ function renderUpcoming(){
   const posterCandidates=rawPosterCandidates;
   const poster=posterCandidates[0]||'';
   const rawType=String(item.type||'Аниме'),rawStatus=String(item.status||'Анонсировано');
-  const type=({tv:'Сериал',movie:'Фильм',ova:'OVA',ona:'ONA',special:'Спецвыпуск',music:'Музыкальное видео',TV:'Сериал',Movie:'Фильм',Special:'Спецвыпуск'})[rawType]||rawType;
+  const type=({tv:'Сериал',movie:'Фильм',ova:'OVA',ona:'ONA',special:'Спецвыпуск',music:'Музыкальное видео'})[rawType.toLowerCase()]||rawType;
   const status=({'not yet aired':'Анонсировано','not_yet_released':'Анонсировано',upcoming:'Анонсировано','releasing':'Выходит','currently airing':'Выходит','finished airing':'Завершено',finished:'Завершено',cancelled:'Отменено',canceled:'Отменено'})[rawStatus.toLowerCase()]||rawStatus;
   const synopsis=item.synopsis||item.description||'Описание пока не добавлено.';
   const link=item.url||item.siteUrl||'https://anilist.co/search/anime';
