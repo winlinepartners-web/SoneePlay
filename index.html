@@ -2653,9 +2653,11 @@ function newsCommentTextAllowed(value){
  return /(долбо[её]б|пошелнахуй|пошланахуй|идиот|дебил|дурак|тупой|тупая|тупые|мразь|ублюд|сволоч|скотин|гнид|падл|ничтож|уебок|пиздец|fuckyou|killyourself|убейсебя|сдохни|ятебяубью|suka|blyad|blyat|nahui|nahuy|mudak|pidor|dumbass)/i.test(compact);
 }
 async function submitNewsComment(form){
+ // profileState can lag behind Supabase after refresh; never block sending
+ // just because the cached profile object has not hydrated yet.
  const cachedUser=newsUser();
- if(!cachedUser){newsToast('Требуется аккаунт','Войди в SoneePlay, чтобы участвовать в обсуждении.');return;}
  if(form.dataset.newsSubmitting==='1')return;
+ if(!supabaseClient){newsToast('Обсуждения недоступны','Не удалось подключиться к Supabase. Обнови страницу и попробуй снова.');return;}
  const panel=document.getElementById('newsDiscussion');
  const url=form.dataset.newsUrl||panel?.dataset.newsUrl||newsActiveDiscussion||'';
  if(!url){newsToast('Не выбрана новость','Вернись в ленту новостей и открой обсуждение ещё раз.');return;}
@@ -2677,7 +2679,7 @@ async function submitNewsComment(form){
  if(file&&file.size>(isVideo?50:5)*1024*1024){newsToast('Файл слишком большой',isVideo?'Максимальный размер видео — 50 МБ.':'Максимальный размер фото — 5 МБ.');return;}
  const selectedSticker=sticker?newsStickerItems.find(item=>item.id===sticker):null;
  if(sticker&&!selectedSticker){newsToast('Стикер не найден','Заново открой набор и выбери стикер.');return;}
- const nickname=(document.getElementById('profileNickname')?.value||cachedUser.user_metadata?.profile_nickname||'Аниме-фанат').trim().slice(0,32)||'Аниме-фанат';
+ const nickname=(document.getElementById('profileNickname')?.value||cachedUser?.user_metadata?.profile_nickname||'Аниме-фанат').trim().slice(0,32)||'Аниме-фанат';
  const avatar=avatarCatalog?.some(item=>item.id===profileState.avatar)?profileState.avatar:'gojo';
  const send=form.querySelector('button[type="submit"]');
  let optimisticId='';
@@ -2689,6 +2691,12 @@ async function submitNewsComment(form){
   if(authError)throw authError;
   const user=authData?.user;
   if(!user)throw new Error('Сессия входа истекла. Войди в аккаунт и попробуй снова.');
+  // Re-check the discussion URL after the async auth lookup: navigation may
+  // have completed while the session was being restored.
+  const currentPanel=document.getElementById('newsDiscussion');
+  const currentUrl=form.dataset.newsUrl||currentPanel?.dataset.newsUrl||newsActiveDiscussion||url;
+  if(!currentUrl)throw new Error('Не удалось определить новость для отправки. Открой обсуждение заново.');
+  if(currentUrl!==url)form.dataset.newsUrl=currentUrl;
   let image_url=gifUrl||null,video_url=null;
   if(file){
    const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'})[file.type]||'media';
@@ -2700,9 +2708,9 @@ async function submitNewsComment(form){
    if(isVideo)video_url=publicUrl;else image_url=publicUrl;
   }
   if(selectedSticker){image_url=selectedSticker.image;video_url=null;}
-  const payload={news_url:url,user_id:user.id,author_name:nickname,avatar_key:avatar,body,image_url,video_url,sticker:sticker||null,created_at:new Date().toISOString()};
+  const payload={news_url:form.dataset.newsUrl||url,user_id:user.id,author_name:nickname,avatar_key:avatar,body,image_url,video_url,sticker:sticker||null,created_at:new Date().toISOString()};
   optimisticId='optimistic-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
-  appendNewsCommentToChat({...payload,id:optimisticId},url);
+  appendNewsCommentToChat({...payload,id:optimisticId},payload.news_url);
   const result=await supabaseClient.from('news_comments').insert(payload).select('id,news_url,user_id,author_name,avatar_key,body,image_url,video_url,sticker,created_at').single();
   if(result.error)throw result.error;
   const host=document.querySelector('#newsDiscussion .news-chat-messages');
@@ -2721,7 +2729,7 @@ async function submitNewsComment(form){
   console.error('SoneePlay message send failed:',error);
   const message=error?.message||'Проверь подключение и попробуй ещё раз.';
   if(error?.code==='22023'||/оскорблен|лексик|угроз/i.test(message))newsToast('Сообщение не отправлено','Оскорбления, травля, ненормативная лексика и угрозы запрещены.');
-  else newsToast('Не удалось отправить сообщение',message);
+  else newsToast('Не удалось отправить сообщение',(error?.code?'Код '+error.code+': ':'')+message);
  }finally{
   form.dataset.newsSubmitting='';
   if(send){send.disabled=false;send.removeAttribute('aria-busy');}
