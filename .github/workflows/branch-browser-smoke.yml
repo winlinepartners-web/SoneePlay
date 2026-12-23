@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Test news archive retention
+        run: python3 -m unittest discover -s tests -v
       - name: Install browser test runner
         run: |
           npm init -y
