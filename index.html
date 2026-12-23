@@ -1529,10 +1529,17 @@ html body .poster::before{content:none!important;display:none!important}
 .news-chat-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .news-chat-tool{padding:9px 10px!important;border:1px solid #6d64a8!important;border-radius:11px!important;background:#1b1c37!important;color:#e9e4ff!important;font-size:11px!important}
 .news-chat-send{min-width:40px;padding:10px 12px!important}
-.news-chat-sticker-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:100%;padding:10px;border:1px solid #51416d;border-radius:14px;background:#101326}
+.news-chat-sticker-picker{display:block;width:100%;max-height:390px;overflow:auto;padding:10px;border:1px solid #51416d;border-radius:14px;background:#101326}
 .news-chat-sticker-picker[hidden]{display:none}
-.news-chat-sticker-picker button{display:flex;min-height:76px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px!important;border:1px solid #ffffff1a!important;border-radius:12px!important;background:linear-gradient(145deg,#252344,#131b30)!important;color:#fff!important;font-size:10px!important;white-space:normal!important}
-.news-chat-sticker-picker button span{font-size:26px;line-height:1.1}
+.news-sticker-search{display:block;width:100%;margin:0 0 9px;padding:10px 12px;border:1px solid #45415f;border-radius:10px;background:#0b1020;color:#fff;font:inherit;font-size:12px;outline:none}
+.news-sticker-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.news-sticker-grid button{display:flex;align-items:center;justify-content:center;min-width:0;aspect-ratio:1;padding:5px!important;border:0!important;border-radius:12px!important;background:transparent!important}
+.news-sticker-art{display:block;width:100%;height:100%;max-height:86px;object-fit:cover;border:4px solid #fff;border-radius:19px;box-shadow:0 3px 12px #0009;filter:drop-shadow(0 0 4px #bdaaff88)}
+.news-sticker-grid button[data-variant="1"] .news-sticker-art{transform:rotate(5deg) scale(.94);filter:drop-shadow(0 0 5px #ff9ac988) saturate(1.2)}
+.news-sticker-grid button[data-variant="0"] .news-sticker-art{transform:rotate(-3deg);filter:drop-shadow(0 0 5px #8ceeff99) saturate(1.12)}
+.news-comment-sticker{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;padding:3px;border:0;border-radius:18px;background:transparent;box-shadow:none;transform:rotate(-2deg)}
+.news-comment-sticker .news-sticker-art{width:116px;height:116px;max-height:116px;border-width:5px;border-radius:24px}
+@media(max-width:430px){.news-sticker-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.news-sticker-grid button{min-height:66px}}
 .news-chat-attachment-preview{width:100%;font-size:10px;color:#9fb1cb;overflow-wrap:anywhere}
 .news-chat-attachment-preview img,.news-chat-attachment-preview video{display:block;max-width:140px;max-height:100px;margin-top:5px;border-radius:8px}
 .news-chat-form{display:flex;align-items:flex-end;gap:7px;padding-top:9px;border-top:1px solid #ffffff12}
@@ -1608,7 +1615,8 @@ html body .poster::before{content:none!important;display:none!important}
    </div>
    <div class="news-chat-attachment-preview" data-news-attachment-preview></div>
    <div class="news-chat-sticker-picker" data-news-sticker-picker hidden>
-    <button type="button" data-news-sticker="sp-hype"><span>🔥</span><b>ЭТО ИМБА</b></button><button type="button" data-news-sticker="sp-peak"><span>👑</span><b>ШЕДЕВР</b></button><button type="button" data-news-sticker="sp-shock"><span>😱</span><b>ЧТО?!</b></button><button type="button" data-news-sticker="sp-cry"><span>😭</span><b>Я ПЛАЧУ</b></button><button type="button" data-news-sticker="sp-wait"><span>👀</span><b>ЖДУ ПРОДЫ</b></button><button type="button" data-news-sticker="sp-love"><span>💖</span><b>В САМОЕ СЕРДЦЕ</b></button><button type="button" data-news-sticker="sp-chaos"><span>🤯</span><b>МОЙ МОЗГ</b></button><button type="button" data-news-sticker="sp-cool"><span>😎</span><b>ВОТ ЭТО ДА</b></button><button type="button" data-news-sticker="sp-rage"><span>💢</span><b>НУ ПОЧЕМУ?!</b></button><button type="button" data-news-sticker="sp-ship"><span>🫶</span><b>ЭТО ПАРА!</b></button><button type="button" data-news-sticker="sp-lol"><span>🤣</span><b>ОРУ</b></button><button type="button" data-news-sticker="sp-sonee"><span>✦</span><b>SONEEPLAY</b></button>
+    <input class="news-sticker-search" type="search" data-news-sticker-search placeholder="Поиск по аниме или реакции" autocomplete="off">
+    <div class="news-sticker-grid" data-news-sticker-grid></div>
    </div>
   </form>
   <p class="news-chat-hint">Сообщения видны другим пользователям SoneePlay.</p>
@@ -2425,6 +2433,26 @@ function newsYearMatches(item,year){
  return String(item.published_at||'').startsWith('2026')||/2026/.test(text);
 }
 let newsEngagement=Object.create(null),newsMyLikes=new Set(),newsMyFavorites=new Set(),newsRealtimeChannel=null,newsActiveDiscussion='';
+const newsStickerEmotions=[['joy','радость'],['sad','грусть'],['shock','шок'],['laugh','смех'],['angry','злость'],['love','любовь'],['cry','слёзы'],['cool','спокойствие'],['fear','страх'],['surprise','удивление']];
+let newsStickerItems=[],newsStickerReady=false;
+async function loadNewsStickerLibrary(){
+ if(newsStickerReady)return newsStickerItems;
+ try{
+  const response=await fetch('data/anime-stickers.json?v=1',{cache:'force-cache'});
+  if(!response.ok)throw new Error('sticker library unavailable');
+  const payload=await response.json();
+  newsStickerItems=Array.isArray(payload.items)?payload.items:[];
+  newsStickerReady=true;
+ }catch(error){newsStickerItems=[];}
+ return newsStickerItems;
+}
+function renderNewsStickerPicker(query=''){
+ const grid=newsCommentForm.querySelector('[data-news-sticker-grid]');
+ if(!grid)return;
+ const q=String(query||'').trim().toLocaleLowerCase('ru');
+ const matches=newsStickerItems.filter(item=>!q||[item.title,item.tags,item.emotion].join(' ').toLocaleLowerCase('ru').includes(q));
+ grid.innerHTML=matches.map(item=>'<button type="button" data-news-sticker="'+item.id+'" data-variant="'+item.variant+'" aria-label="'+escapeHtml(item.title+' · '+item.tags)+'"><img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy"></button>').join('');
+}
 function newsUser(){return profileState?.user||null;}
 function newsToast(title,message){if(typeof showAccountToast==='function')showAccountToast(title,message);else if(typeof showToast==='function')showToast(message);}
 function updateNewsSocialCounts(){
@@ -2491,9 +2519,8 @@ function renderNewsComments(comments,url){
   const avatar=avatarMarkup(avatarId),date=new Date(comment.created_at);
   const stamp=Number.isNaN(date.getTime())?'':date.toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
   const imageUrl=/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/news-comments-media\//i.test(comment.image_url||'')?'<img class="news-comment-image" src="'+escapeHtml(comment.image_url)+'" alt="Фото к сообщению" loading="lazy">':'';
-  const stickerLabels={'sp-hype':['🔥','ЭТО ИМБА'],'sp-peak':['👑','ШЕДЕВР'],'sp-shock':['😱','ЧТО?!'],'sp-cry':['😭','Я ПЛАЧУ'],'sp-wait':['👀','ЖДУ ПРОДЫ'],'sp-love':['💖','В САМОЕ СЕРДЦЕ'],'sp-chaos':['🤯','МОЙ МОЗГ'],'sp-cool':['😎','ВОТ ЭТО ДА'],'sp-rage':['💢','НУ ПОЧЕМУ?!'],'sp-ship':['🫶','ЭТО ПАРА!'],'sp-lol':['🤣','ОРУ'],'sp-sonee':['✦','SONEEPLAY']};
-  const stickerData=stickerLabels[comment.sticker];
-  const sticker=stickerData?'<div class="news-comment-sticker" aria-label="Стикер"><span class="news-comment-sticker-emoji">'+stickerData[0]+'</span><b>'+stickerData[1]+'</b></div>':comment.sticker?'<div class="news-comment-sticker" aria-label="Стикер">'+escapeHtml(comment.sticker)+'</div>':'';
+  const stickerMatch=/^a(\\d+)[ab]$/.exec(comment.sticker||'');
+  const sticker=stickerMatch?'<div class="news-comment-sticker" aria-label="Аниме-стикер"><img class="news-sticker-art" src="https://shikimori.io/system/animes/original/'+stickerMatch[1]+'.jpg" alt="" loading="lazy"></div>':'';
   const body=comment.body?'<p>'+escapeHtml(comment.body)+'</p>':'';
   const videoUrl=/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/news-comments-media\//i.test(comment.video_url||'')?'<video class="news-comment-video" src="'+escapeHtml(comment.video_url)+'" controls playsinline preload="metadata"></video>':'';
   return '<article class="news-comment"><div class="news-comment-avatar">'+avatar+'</div><div class="news-comment-content"><div class="news-comment-meta"><b>'+escapeHtml(comment.author_name||'Аниме-фанат')+'</b><time>'+escapeHtml(stamp)+'</time></div>'+body+imageUrl+videoUrl+sticker+'</div></article>';
@@ -2607,12 +2634,23 @@ newsCommentForm.addEventListener('submit',event=>{
  newsCommentForm.dataset.newsUrl=newsActiveDiscussion;
  submitNewsComment(newsCommentForm);
 });
-newsCommentForm.addEventListener('click',event=>{
+newsCommentForm.addEventListener('click',async event=>{
  const attach=event.target.closest('[data-news-attach]'),toggle=event.target.closest('[data-news-stickers-toggle]'),stickerButton=event.target.closest('[data-news-sticker]');
  if(attach)newsCommentForm.querySelector('[data-news-photo-input]').click();
- if(toggle){const picker=newsCommentForm.querySelector('[data-news-sticker-picker]');picker.hidden=!picker.hidden;}
- if(stickerButton){newsCommentForm.dataset.newsSticker=stickerButton.dataset.newsSticker;const preview=newsCommentForm.querySelector('[data-news-attachment-preview]');preview.textContent='Выбран стикер '+stickerButton.dataset.newsSticker;newsCommentForm.querySelector('[data-news-sticker-picker]').hidden=true;}
+ if(toggle){
+  const picker=newsCommentForm.querySelector('[data-news-sticker-picker]');
+  picker.hidden=!picker.hidden;
+  if(!picker.hidden){await loadNewsStickerLibrary();renderNewsStickerPicker(newsCommentForm.querySelector('[data-news-sticker-search]')?.value||'');}
+ }
+ if(stickerButton){
+  newsCommentForm.dataset.newsSticker=stickerButton.dataset.newsSticker;
+  const match=newsStickerItems.find(item=>item.id===stickerButton.dataset.newsSticker);
+  const preview=newsCommentForm.querySelector('[data-news-attachment-preview]');
+  preview.innerHTML=match?'<img class="news-sticker-art" src="'+escapeHtml(match.image)+'" alt="" loading="lazy">':'';
+  newsCommentForm.querySelector('[data-news-sticker-picker]').hidden=true;
+ }
 });
+newsCommentForm.querySelector('[data-news-sticker-search]').addEventListener('input',event=>renderNewsStickerPicker(event.target.value));
 newsCommentForm.querySelector('[data-news-photo-input]').addEventListener('change',event=>{
  const file=event.target.files?.[0],preview=newsCommentForm.querySelector('[data-news-attachment-preview]');
  preview.innerHTML='';
