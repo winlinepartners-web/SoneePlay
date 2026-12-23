@@ -5218,35 +5218,34 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
 
 
 
-<style id="soneeplay-logo-news-gap-exact-1px">
+<style id="soneeplay-header-spacing-root-fix">
+/* Root fix: use one real grid gap; remove the old extra logo pixel and
+   relative offsets that pushed the profile bubble beyond the clipped header. */
 @media screen and (max-width:850px), (pointer:coarse) and (hover:none) and (max-width:1400px){
- html body header.top>.logo{
-  width:max-content!important;
-  max-width:calc(100% - 1px)!important;
-  justify-self:end!important;
-  margin-right:0!important;
- }
- html body header.top>.header-news-icon{margin-left:0!important}
-}
-</style>
-
-<style id="soneeplay-header-controls-exact-spacing-2px">
-/* Keep 1px gaps between news, notifications and the full profile chip; shift the group 2px right. */
-@media screen and (max-width:850px), (pointer:coarse) and (hover:none) and (max-width:1400px){
- html body header.top>.header-news-icon,
- html body header.top>.header-notifications,
- html body header.top>#accountBtn.profile-entry{
-  position:relative!important;
-  left:2px!important;
-  right:auto!important;
-  margin-left:0!important;
-  margin-right:0!important;
-  transform:none!important;
-  translate:none!important;
- }
  html body header.top{
   column-gap:1px!important;
   grid-column-gap:1px!important;
+  padding-right:9px!important;
  }
+ html body header.top>.logo{
+  width:max-content!important;
+  max-width:100%!important;
+  justify-self:end!important;
+  margin:0!important;
+ }
+ html body header.top>.header-news-icon,
+ html body header.top>.header-notifications,
+ html body header.top>#accountBtn.profile-entry{
+  position:static!important;
+  left:auto!important;
+  right:auto!important;
+  translate:none!important;
+  transform:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+ }
+}
+@media screen and (max-width:370px){
+ html body header.top{padding-right:7px!important}
 }
 </style>
