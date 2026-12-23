@@ -2519,7 +2519,7 @@ function renderNewsComments(comments,url){
   const avatar=avatarMarkup(avatarId),date=new Date(comment.created_at);
   const stamp=Number.isNaN(date.getTime())?'':date.toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
   const imageUrl=/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/news-comments-media\//i.test(comment.image_url||'')?'<img class="news-comment-image" src="'+escapeHtml(comment.image_url)+'" alt="Фото к сообщению" loading="lazy">':'';
-  const stickerMatch=/^a(\\d+)[ab]$/.exec(comment.sticker||'');
+  const stickerMatch=/^a(\d+)[ab]$/.exec(comment.sticker||'');
   const sticker=stickerMatch?'<div class="news-comment-sticker" aria-label="Аниме-стикер"><img class="news-sticker-art" src="https://shikimori.io/system/animes/original/'+stickerMatch[1]+'.jpg" alt="" loading="lazy"></div>':'';
   const body=comment.body?'<p>'+escapeHtml(comment.body)+'</p>':'';
   const videoUrl=/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/news-comments-media\//i.test(comment.video_url||'')?'<video class="news-comment-video" src="'+escapeHtml(comment.video_url)+'" controls playsinline preload="metadata"></video>':'';
