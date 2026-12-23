@@ -1781,8 +1781,9 @@ function render(){
    const year=a.startDate?.slice(0,4)||'Год неизвестен';
    const genres=(x.genres||[]).slice(0,2).join(' · ');
    const score=Number(a.score||0);
+   const status=({released:'Вышло',ongoing:'Выходит',anons:'Анонсировано',latest:'Выходит'})[String(a.status||'').toLowerCase()]||a.status||'Аниме';
    const rating=score>0?`<span class="anime-rating" title="Оценка Shikimori"><i>★</i> ${score.toFixed(2)}</span>`:'<span class="anime-rating unrated">Нет оценки</span>';
-   return `<article class="anime" data-id="${x.id}"><div class="poster catalog-poster" style="background:#171c2b url('${escapeHtml(poster)}') center/cover no-repeat"><span class="poster-garland-side left" aria-hidden="true"></span><span class="poster-garland-side right" aria-hidden="true"></span><small>${escapeHtml(a.status||'Аниме')}</small>${poster?'': '🎬'}</div><div class="anime-info"><b>${escapeHtml(name)}</b><span>${escapeHtml(year)} · ${escapeHtml(genres||'Аниме')}</span>${rating}</div><div class="anime-card-actions"><button type="button" class="chip catalog-details">Подробнее</button></div></article>`;
+   return `<article class="anime" data-id="${x.id}"><div class="poster catalog-poster" style="background:#171c2b url('${escapeHtml(poster)}') center/cover no-repeat"><span class="poster-garland-side left" aria-hidden="true"></span><span class="poster-garland-side right" aria-hidden="true"></span><small>${escapeHtml(status)}</small>${poster?'': '🎬'}</div><div class="anime-info"><b>${escapeHtml(name)}</b><span>${escapeHtml(year)} · ${escapeHtml(genres||'Аниме')}</span>${rating}</div><div class="anime-card-actions"><button type="button" class="chip catalog-details">Подробнее</button></div></article>`;
  }).join('');
  document.getElementById('empty').style.display=arr.length?'none':'block';
  document.getElementById('count').textContent=`${arr.length} тайтлов · каталог Shikimori`;
@@ -2596,7 +2597,9 @@ function renderUpcoming(){
   const rawPosterCandidates=[item.manualPoster,...(item.posterCandidates||[]),item.poster,item.images?.webp?.large_image_url,item.images?.jpg?.large_image_url,item.images?.webp?.image_url,item.images?.jpg?.image_url,item.images?.webp?.small_image_url].filter((url,index,all)=>typeof url==='string'&&/^https?:\/\//i.test(url)&&all.indexOf(url)===index);
   const posterCandidates=rawPosterCandidates;
   const poster=posterCandidates[0]||'';
-  const type=item.type||'Аниме',status=item.status||'Анонсировано';
+  const rawType=String(item.type||'Аниме'),rawStatus=String(item.status||'Анонсировано');
+  const type=({tv:'Сериал',movie:'Фильм',ova:'OVA',ona:'ONA',special:'Спецвыпуск',music:'Музыкальное видео',TV:'Сериал',Movie:'Фильм',Special:'Спецвыпуск'})[rawType]||rawType;
+  const status=({'not yet aired':'Анонсировано','not_yet_released':'Анонсировано',upcoming:'Анонсировано','releasing':'Выходит','currently airing':'Выходит','finished airing':'Завершено',finished:'Завершено',cancelled:'Отменено',canceled:'Отменено'})[rawStatus.toLowerCase()]||rawStatus;
   const synopsis=item.synopsis||item.description||'Описание пока не добавлено.';
   const link=item.url||item.siteUrl||'https://anilist.co/search/anime';
   const sequel=/2nd season|3rd season|4th season|season [2-9]|part [2-9]|second season|third season|cour [2-9]|続編/i.test([title,item.title_english||'',synopsis].join(' '));
