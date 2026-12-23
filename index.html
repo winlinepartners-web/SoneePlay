@@ -164,7 +164,7 @@ body,button,input,select{font-family:var(--font-ui)}
 .catalog-page .grid{gap:18px}
 .catalog-page .anime{border-radius:15px;border-color:#263c50;background:linear-gradient(155deg,#141f30,#0d1521);box-shadow:0 8px 22px #0002}
 .catalog-page .anime:hover{transform:translateY(-5px);border-color:#35e7ff;box-shadow:0 14px 32px #35e7ff17}
-.catalog-page .poster{height:clamp(175px,22vw,245px);background-position:center center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;position:relative!important;overflow:hidden!important}
+.catalog-page .poster{height:clamp(175px,22vw,245px);background-position:center 22%!important;background-size:cover!important}
 .catalog-page .anime-info{padding:13px 14px 15px}
 .catalog-page .anime-info b{font-size:13px;letter-spacing:-.01em}
 .catalog-page .anime-info span{display:block;margin-top:5px;font-size:11px;color:#91a6b9}
@@ -175,7 +175,7 @@ body,button,input,select{font-family:var(--font-ui)}
 #settings .setting select{min-height:44px;border-radius:11px;background:#0b1420;border-color:#30495e;font-weight:600}
 #settings .notice{border-radius:14px;line-height:1.7}
 #myspace .chip{border-radius:11px}
-@media(max-width:760px){.catalog-page{margin-top:24px;padding:17px 13px;border-radius:20px}.catalog-intro{align-items:flex-start}.catalog-stamp{width:54px;height:54px;flex-basis:54px;border-radius:16px;font-size:17px}.catalog-intro p{font-size:12px}.catalog-toolbar{padding:12px;margin-bottom:24px}.catalog-toolbar .search{height:50px;font-size:13px}.catalog-filter-hint{display:none}.catalog-page .grid{gap:11px}.catalog-page .poster{height:clamp(145px,48vw,205px);background-position:center center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;position:relative!important;overflow:hidden!important}.catalog-page .anime-info{padding:10px}.catalog-page .anime-info b{font-size:12px}.catalog-chips .chip{padding:8px 12px}}
+@media(max-width:760px){.catalog-page{margin-top:24px;padding:17px 13px;border-radius:20px}.catalog-intro{align-items:flex-start}.catalog-stamp{width:54px;height:54px;flex-basis:54px;border-radius:16px;font-size:17px}.catalog-intro p{font-size:12px}.catalog-toolbar{padding:12px;margin-bottom:24px}.catalog-toolbar .search{height:50px;font-size:13px}.catalog-filter-hint{display:none}.catalog-page .grid{gap:11px}.catalog-page .poster{height:clamp(145px,48vw,205px)}.catalog-page .anime-info{padding:10px}.catalog-page .anime-info b{font-size:12px}.catalog-chips .chip{padding:8px 12px}}
 
 
 /* Dynamic genre filters */
@@ -1422,66 +1422,8 @@ html body.sonee-holiday-enabled .poster-garland-edge::before{
 </style>
 
 
-<style id="soneeplay-poster-final-overrides">
-/* Final poster layout: fixed portrait viewport; image fills it; garland is independent of holiday toggle. */
-html body #catalog .poster.catalog-poster{
- display:block!important;position:relative!important;
- width:100%!important;height:auto!important;aspect-ratio:2/3!important;
- min-height:0!important;max-height:none!important;
- padding:0!important;margin:0!important;
- overflow:hidden!important;isolation:isolate!important;
- background:#090d18!important;
-}
-html body #catalog .poster.catalog-poster>.poster-image{
- display:block!important;position:absolute!important;
- inset:10px!important;width:calc(100% - 20px)!important;height:calc(100% - 20px)!important;
- min-width:0!important;min-height:0!important;
- max-width:none!important;max-height:none!important;
- object-fit:cover!important;object-position:center center!important;
- margin:0!important;padding:0!important;border:0!important;
- border-radius:2px!important;
- z-index:1!important;
-}
-html body #catalog .poster.catalog-poster>.poster-garland-edge,
-html body #catalog .poster.catalog-poster>.poster-garland-side{
- display:block!important;position:absolute!important;z-index:8!important;
- pointer-events:none!important;overflow:hidden!important;
- filter:drop-shadow(0 0 2px rgba(0,190,255,.55));
-}
-html body #catalog .poster.catalog-poster>.poster-garland-edge{
- left:0!important;right:0!important;height:12px!important;
-}
-html body #catalog .poster.catalog-poster>.poster-garland-edge.top{top:0!important}
-html body #catalog .poster.catalog-poster>.poster-garland-edge.bottom{bottom:0!important}
-html body #catalog .poster.catalog-poster>.poster-garland-edge::before{
- content:""!important;position:absolute!important;inset:0!important;
- background-image:url("https://atuin.ru/blog/img/other/gir.png")!important;
- background-repeat:repeat-x!important;background-size:47.2px 35.4px!important;
- animation:soneePosterGarlandFrames 1.5s steps(1,end) infinite!important;
-}
-html body #catalog .poster.catalog-poster>.poster-garland-side{
- top:0!important;bottom:0!important;width:12px!important;
-}
-html body #catalog .poster.catalog-poster>.poster-garland-side.left{left:0!important}
-html body #catalog .poster.catalog-poster>.poster-garland-side.right{right:0!important}
-html body #catalog .poster.catalog-poster>.poster-garland-side::before{
- content:""!important;position:absolute!important;
- width:400px!important;height:12px!important;left:50%!important;top:50%!important;
- transform:translate(-50%,-50%) rotate(90deg)!important;
- background-image:url("https://atuin.ru/blog/img/other/gir.png")!important;
- background-repeat:repeat-x!important;background-size:47.2px 35.4px!important;
- animation:soneePosterGarlandFrames 1.5s steps(1,end) infinite!important;
-}
-html body #catalog .poster.catalog-poster>small{z-index:9!important}
-@media(max-width:760px){
- html body #catalog .poster.catalog-poster{height:auto!important;aspect-ratio:2/3!important}
-}
-@media(prefers-reduced-motion:reduce){
- html body #catalog .poster.catalog-poster>.poster-garland-edge::before,
- html body #catalog .poster.catalog-poster>.poster-garland-side::before{animation:none!important}
-}
-
-/* Unified holiday decoration: keep all decorative elements inside each poster. */
+<style id="soneeplay-poster-holiday-trim">
+/* Decorations only: poster dimensions remain controlled by the original responsive layout. */
 html body .poster{position:relative!important;isolation:isolate!important;overflow:hidden!important}
 html body .poster::before{
  content:""!important;position:absolute!important;z-index:10!important;top:5px!important;right:8px!important;
