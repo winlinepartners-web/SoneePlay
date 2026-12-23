@@ -2406,8 +2406,8 @@ let newsStickerActivePack='all';
 function newsStickerMp4Url(value){
  try{
   const url=new URL(value);
-  if(!/^(media\\d*\\.)?giphy\\.com$/i.test(url.hostname)||!url.pathname.endsWith('/giphy.gif'))return '';
-  url.pathname=url.pathname.replace(/giphy\\.gif$/i,'giphy.mp4');
+  if(!url.hostname.toLowerCase().endsWith('giphy.com')||!url.pathname.endsWith('/giphy.gif'))return '';
+  url.pathname=url.pathname.slice(0,-'giphy.gif'.length)+'giphy.mp4';
   return url.href;
  }catch(error){return '';}
 }
