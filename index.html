@@ -1516,20 +1516,7 @@ html body .poster::before{content:none!important;display:none!important}
  <div class="notification-list" id="notificationList"></div>
  <div class="notification-empty" id="notificationEmpty">Пока уведомлений нет. Здесь появятся премьеры и события твоего профиля.</div>
 </section>
-<section id="catalog" class="catalog-page"><div class="catalog-bg-ornaments" aria-hidden="true">
-<img class="toy toy-blue" src="https://mint.gg/free-3d-models/png/blue-christmas-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
-<img class="toy toy-icicle" src="https://mint.gg/free-3d-models/png/glass-icicle-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
-<img class="toy toy-pinecone" src="https://mint.gg/free-3d-models/png/glass-pinecone-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
-<img class="toy toy-gold" src="https://mint.gg/free-3d-models/png/gold-christmas-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
-<img class="toy toy-star" src="https://mint.gg/free-3d-models/png/star-christmas-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
-<img class="toy toy-striped" src="https://mint.gg/free-3d-models/png/striped-christmas-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
-<img class="toy toy-drop" src="https://mint.gg/free-3d-models/png/teardrop-christmas-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
-<img class="toy toy-silver" src="https://mint.gg/free-3d-models/png/silver-christmas-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
-<img class="toy toy-snowflake" src="https://mint.gg/free-3d-models/png/snowflake-ornament.png?v=2026-12-02" alt="" loading="lazy" decoding="async">
-<img class="toy toy-candy" src="https://mint.gg/free-3d-models/png/candy-cane-bundle.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
-<img class="toy toy-lantern" src="https://mint.gg/free-3d-models/png/christmas-candle-lantern.png?v=2026-12-02" alt="" loading="lazy" decoding="async">
-<img class="toy toy-glitter" src="https://mint.gg/free-3d-models/png/glitter-christmas-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
-</div>
+<section id="catalog" class="catalog-page">
  <div class="catalog-intro"><div class="sonee-emoji-atmosphere" aria-hidden="true"><span>🌸</span><span>⚔️</span><span>✨</span><span>🌙</span><span>🦊</span><span>💫</span><span>🐉</span><span>💜</span><span>🎴</span><span>🌌</span><span>⭐</span><span>🪽</span><span>💥</span><span>🌺</span><span>🌀</span><span>🗡️</span><span>🎭</span><span>☄️</span></div><div><span class="catalog-eyebrow">SONEEPLAY / ANIME DATABASE</span><h2>Твоя следующая история начинается здесь</h2><p>Ищи любимые тайтлы, открывай новые миры и собирай личную коллекцию.</p></div></div>
  <div class="catalog-toolbar"><div class="catalog-search-label">ПОИСК ПО КАТАЛОГУ</div><div class="search-wrap catalog-search-wrap"><input class="search" id="search" placeholder="Поиск аниме…" autocomplete="off" aria-label="Поиск аниме"><button class="search-btn" id="searchBtn" type="button" aria-label="Найти аниме"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><div class="search-results" id="searchResults" hidden></div></div></div>
  <div class="catalog-filter-head"><div class="sonee-emoji-atmosphere" aria-hidden="true"><span>🌸</span><span>⚔️</span><span>✨</span><span>🌙</span><span>🦊</span><span>💫</span><span>🐉</span><span>💜</span><span>🎴</span><span>🌌</span><span>⭐</span><span>🪽</span><span>💥</span><span>🌺</span><span>🌀</span><span>🗡️</span><span>🎭</span><span>☄️</span></div><div><b>Исследуй каталог</b><span class="muted" id="count">Загружаем аниме…</span></div><span class="catalog-filter-hint">ФИЛЬТРЫ ПО ЖАНРУ</span></div>
@@ -3102,6 +3089,7 @@ upcomingGrid.addEventListener('keydown',event=>{if(event.key!=='Enter'&&event.ke
 document.getElementById('upcomingRefresh').addEventListener('click',()=>loadUpcoming(true));
 document.getElementById('upcomingMore').addEventListener('click',()=>{upcomingVisibleCount=Math.min(upcomingVisibleCount+20,upcomingItems.length);renderUpcoming();});
 function showPageNow(page){
+ document.body.classList.toggle('sonee-player-active',page==='player');
  if(document.body.classList.contains('profile-onboarding')&&page!=='profile'){showAccountToast('Сначала оформи профиль','Выбери аватарку и никнейм, затем откроется каталог.');return;}
  const main=document.querySelector('main.wrap');
  const top=document.querySelector('.top');
@@ -3925,15 +3913,17 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  effects.forEach(name=>{effectSettings[name].speed=Math.max(1,Math.min(10,Number(effectSettings[name].speed)||5));effectSettings[name].amount=Math.max(5,Math.min(particleLimits[name],Math.round((Number(effectSettings[name].amount)||defaultSettings[name].amount)/5)*5));});
  let weatherLayer=null;
  let neonGlow=localStorage.getItem('sonee_neon_glow')!=='false';
- const holidayDefaults={enabled:true,speed:5,hats:true};
+ const holidayDefaults={enabled:true,speed:5,hats:true,ornaments:true};
  let holidaySettings;
  try{holidaySettings={...holidayDefaults,...JSON.parse(localStorage.getItem('sonee_holiday_settings')||'{}')};}catch(e){holidaySettings={...holidayDefaults};}
  holidaySettings.enabled=holidaySettings.enabled!==false;
  holidaySettings.hats=holidaySettings.hats!==false;
+ holidaySettings.ornaments=holidaySettings.ornaments!==false;
  holidaySettings.speed=Math.max(1,Math.min(10,Number(holidaySettings.speed)||5));
  const saveHolidaySettings=()=>{
   document.body.classList.toggle('sonee-holiday-enabled',holidaySettings.enabled);
   document.body.classList.toggle('sonee-holiday-hats',holidaySettings.hats);
+  document.body.classList.toggle('sonee-holiday-ornaments-enabled',holidaySettings.enabled&&holidaySettings.ornaments);
   document.documentElement.style.setProperty('--sonee-holiday-glow-duration',(13-(holidaySettings.speed-1)*1.1).toFixed(1)+'s');
   localStorage.setItem('sonee_holiday_settings',JSON.stringify(holidaySettings));
  };
@@ -4013,10 +4003,11 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
      }).join('')}</div>
       <div class="sonee-effect-row sonee-holiday-effect-row">
        <button class="sonee-effect-gear" type="button" data-holiday-gear aria-label="Настройки новогоднего оформления" title="Настройки новогоднего оформления">⚙</button>
-       <label class="sonee-effect-toggle"><span>🎄 Новогоднее оформление</span><input type="checkbox" data-holiday-toggle><i aria-hidden="true"></i></label>
+       <label class="sonee-effect-toggle"><span>🎄 Новый год</span><input type="checkbox" data-holiday-toggle><i aria-hidden="true"></i></label>
        <div class="sonee-effect-controls" data-holiday-panel hidden>
         <label>Скорость свечения <input type="range" min="1" max="10" step="1" value="${holidaySettings.speed}" data-holiday-speed><button type="button" data-holiday-speed-step="-1" aria-label="Уменьшить скорость свечения">−</button><button type="button" data-holiday-speed-step="1" aria-label="Увеличить скорость свечения">+</button><output data-holiday-speed-output>${holidaySettings.speed}/10</output></label>
         <button type="button" class="sonee-glow-toggle" data-holiday-hats aria-pressed="${holidaySettings.hats}">🎅 Шапочки на обложках: ${holidaySettings.hats?'Включены':'Выключены'}</button>
+        <button type="button" class="sonee-glow-toggle" data-holiday-ornaments aria-pressed="${holidaySettings.ornaments}">🎄 Ёлочные игрушки по всему сайту: ${holidaySettings.ornaments?'Включены':'Выключены'}</button>
        </div>
       </div>
      <button class="sonee-animation-close" type="button">Сохранить</button>
@@ -4035,12 +4026,16 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
   updateToggles();
   const holidayToggle=modal.querySelector('[data-holiday-toggle]');
   const holidayHatsButton=modal.querySelector('[data-holiday-hats]');
+  const holidayOrnamentsButton=modal.querySelector('[data-holiday-ornaments]');
   const holidaySpeed=modal.querySelector('[data-holiday-speed]');
   const holidaySpeedOutput=modal.querySelector('[data-holiday-speed-output]');
   holidayToggle.checked=draftHoliday.enabled;
   holidayToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayToggle.checked);
   holidayToggle.addEventListener('change',()=>{draftHoliday.enabled=holidayToggle.checked;holidayToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayToggle.checked);markChanged();});
   const updateHolidayHats=()=>{holidayHatsButton.setAttribute('aria-pressed',String(draftHoliday.hats));holidayHatsButton.textContent='🎅 Шапочки на обложках: '+(draftHoliday.hats?'Включены':'Выключены');};
+  const updateHolidayOrnaments=()=>{holidayOrnamentsButton.setAttribute('aria-pressed',String(draftHoliday.ornaments));holidayOrnamentsButton.textContent='🎄 Ёлочные игрушки по всему сайту: '+(draftHoliday.ornaments?'Включены':'Выключены');};
+  updateHolidayOrnaments();
+  holidayOrnamentsButton.addEventListener('click',()=>{draftHoliday.ornaments=!draftHoliday.ornaments;updateHolidayOrnaments();markChanged();});
   updateHolidayHats();
   holidayHatsButton.addEventListener('click',()=>{draftHoliday.hats=!draftHoliday.hats;updateHolidayHats();markChanged();});
   const updateHolidaySpeed=value=>{draftHoliday.speed=Math.max(1,Math.min(10,Math.round(Number(value)||1)));holidaySpeed.value=String(draftHoliday.speed);holidaySpeedOutput.textContent=draftHoliday.speed+'/10';markChanged();};
@@ -5168,72 +5163,7 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
 </style>
 
 
-<style id="soneeplay-catalog-glass-christmas-baubles">
-/* Actual transparent PNG ornaments scattered across the full catalog backdrop. */
-.catalog-page{position:relative!important;isolation:isolate!important;overflow:hidden!important;background-color:#0b1421!important;background-image:linear-gradient(145deg,rgba(13,21,34,.94),rgba(9,15,25,.94))!important}
-.catalog-page>.catalog-bg-ornaments{position:absolute!important;inset:0!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important}
-.catalog-page>.catalog-bg-ornaments .toy{
- position:absolute!important;display:block!important;height:auto!important;width:auto!important;
- max-width:none!important;object-fit:contain!important;object-position:center!important;
- background:transparent!important;border:0!important;border-radius:0!important;
- box-shadow:none!important;opacity:.64!important;visibility:visible!important;pointer-events:none!important;
- filter:drop-shadow(0 5px 9px #0009) drop-shadow(0 0 8px #d8edff55)!important;
- transform-origin:50% 12%!important;
- animation:catalogRealToyFloat 11s ease-in-out infinite!important;animation-fill-mode:both!important;
-}
-.catalog-page>.catalog-bg-ornaments .toy-blue{width:82px!important;left:5%;top:5%;animation-delay:-2s!important}
-.catalog-page>.catalog-bg-ornaments .toy-icicle{width:57px!important;left:31%;top:3%;animation-delay:-6s!important}
-.catalog-page>.catalog-bg-ornaments .toy-pinecone{width:76px!important;right:8%;top:13%;animation-delay:-4s!important}
-.catalog-page>.catalog-bg-ornaments .toy-gold{width:72px!important;left:68%;top:27%;animation-delay:-8s!important}
-.catalog-page>.catalog-bg-ornaments .toy-star{width:78px!important;right:28%;top:7%;animation-delay:-3s!important}
-.catalog-page>.catalog-bg-ornaments .toy-striped{width:77px!important;left:12%;top:35%;animation-delay:-7s!important}
-.catalog-page>.catalog-bg-ornaments .toy-drop{width:57px!important;right:7%;top:43%;animation-delay:-1s!important}
-.catalog-page>.catalog-bg-ornaments .toy-silver{width:76px!important;left:43%;top:54%;animation-delay:-5s!important}
-.catalog-page>.catalog-bg-ornaments .toy-snowflake{width:73px!important;right:32%;top:65%;animation-delay:-9s!important}
-.catalog-page>.catalog-bg-ornaments .toy-candy{width:80px!important;left:5%;top:76%;animation-delay:-3.5s!important}
-.catalog-page>.catalog-bg-ornaments .toy-lantern{width:72px!important;right:6%;top:83%;animation-delay:-6.5s!important}
-.catalog-page>.catalog-bg-ornaments .toy-glitter{width:67px!important;left:66%;top:91%;animation-delay:-1.5s!important}
-.catalog-page>.catalog-intro,.catalog-page>.catalog-toolbar,.catalog-page>.catalog-filter-head,
-.catalog-page>.genre-scroll-shell,.catalog-page>.grid,.catalog-page>.empty{position:relative!important;z-index:1!important}
-@keyframes catalogRealToyFloat{0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}50%{transform:translate3d(2px,7px,0) rotate(2deg)}}
-@media(max-width:600px){
- .catalog-page>.catalog-bg-ornaments .toy{opacity:.48!important}
- .catalog-page>.catalog-bg-ornaments .toy-blue{width:58px!important;left:1%;top:4%}
- .catalog-page>.catalog-bg-ornaments .toy-icicle{width:42px!important;left:31%;top:2%}
- .catalog-page>.catalog-bg-ornaments .toy-pinecone{width:56px!important;right:1%;top:12%}
- .catalog-page>.catalog-bg-ornaments .toy-gold{width:53px!important;left:69%;top:27%}
- .catalog-page>.catalog-bg-ornaments .toy-star{width:57px!important;right:26%;top:7%}
- .catalog-page>.catalog-bg-ornaments .toy-striped{width:58px!important;left:1%;top:35%}
- .catalog-page>.catalog-bg-ornaments .toy-drop{width:43px!important;right:1%;top:43%}
- .catalog-page>.catalog-bg-ornaments .toy-silver{width:55px!important;left:43%;top:54%}
- .catalog-page>.catalog-bg-ornaments .toy-snowflake{width:55px!important;right:29%;top:65%}
- .catalog-page>.catalog-bg-ornaments .toy-candy{width:58px!important;left:0;top:76%}
- .catalog-page>.catalog-bg-ornaments .toy-lantern{width:54px!important;right:0;top:83%}
- .catalog-page>.catalog-bg-ornaments .toy-glitter{width:49px!important;left:65%;top:91%}
-}
-@media(prefers-reduced-motion:reduce){.catalog-page>.catalog-bg-ornaments .toy{animation:none!important}}
-/* Legacy rainbow pseudo-stripes existed outside neon mode too; remove them unconditionally. */
-.catalog-intro:after,.catalog-chips:before,.catalog-page .grid:before{content:none!important;display:none!important;background:none!important;animation:none!important}
-.catalog-toolbar:after{content:none!important;display:none!important;background:none!important;animation:none!important}
-.catalog-intro h2{animation:none!important}
-/* Remove every moving rainbow stripe/dust layer from the catalog and genre area. */
-body.sonee-animation-neon .catalog-page{animation:none!important}
-body.sonee-animation-neon .catalog-page:before,
-body.sonee-animation-neon .catalog-page:after,
-body.sonee-animation-neon .catalog-intro:after,
-body.sonee-animation-neon .catalog-chips:before,
-body.sonee-animation-neon .catalog-page .grid:before,
-body.sonee-animation-neon .genre-scroll-shell:before,
-body.sonee-animation-neon .genre-scroll-shell:after,
-body.sonee-animation-neon .catalog-toolbar:after{content:none!important;display:none!important;animation:none!important;background:none!important}
-body.sonee-animation-neon .catalog-page{background-image:linear-gradient(145deg,rgba(13,21,34,.94),rgba(9,15,25,.94))!important;background-size:cover!important}
-body.sonee-animation-neon .catalog-filter-head b,
-body.sonee-animation-neon .catalog-search-label{color:#b9d9f3!important;background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important}
-body.sonee-animation-neon .catalog-intro h2{color:#d7e6ff!important;background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important}
-body.sonee-animation-neon .genre-scroll-shell>.catalog-chips{background:transparent!important;background-image:none!important;animation:none!important}
-body.sonee-animation-neon .genre-scrollbar{background:#15283a!important;border-color:#45617788!important;box-shadow:none!important}
-body.sonee-animation-neon .genre-scrollbar-thumb{background:#8ca9c4!important;box-shadow:none!important}
-</style>
+
 
 <style id="soneeplay-header-logo-3px-gap">
 /* Keep the existing header grid intact; make the logo exactly 3px from the hamburger. */
@@ -5241,49 +5171,111 @@ body.sonee-animation-neon .genre-scrollbar-thumb{background:#8ca9c4!important;bo
  html body header.top>.logo{margin-left:2px!important}
 }
 </style>
-<script id="soneeplay-catalog-ornaments-persistence">
-/* Keep the decorative layer alive if the catalog UI is rebuilt by client-side scripts. */
-(function(){
- const layerHTML='<div class="catalog-bg-ornaments" aria-hidden="true">'+
- '<img class="toy toy-blue" src="https://mint.gg/free-3d-models/png/blue-christmas-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
- '<img class="toy toy-icicle" src="https://mint.gg/free-3d-models/png/glass-icicle-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
- '<img class="toy toy-pinecone" src="https://mint.gg/free-3d-models/png/glass-pinecone-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
- '<img class="toy toy-gold" src="https://mint.gg/free-3d-models/png/gold-christmas-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
- '<img class="toy toy-star" src="https://mint.gg/free-3d-models/png/star-christmas-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
- '<img class="toy toy-striped" src="https://mint.gg/free-3d-models/png/striped-christmas-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
- '<img class="toy toy-drop" src="https://mint.gg/free-3d-models/png/teardrop-christmas-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
- '<img class="toy toy-silver" src="https://mint.gg/free-3d-models/png/silver-christmas-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
- '<img class="toy toy-snowflake" src="https://mint.gg/free-3d-models/png/snowflake.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
- '<img class="toy toy-candy" src="https://mint.gg/free-3d-models/png/candy-cane-bundle.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
- '<img class="toy toy-lantern" src="https://mint.gg/free-3d-models/png/christmas-candle-lantern.png?v=2026-12-02" alt="" loading="eager" decoding="async">'+
- '<img class="toy toy-glitter" src="https://mint.gg/free-3d-models/png/glitter-christmas-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async"></div>';
- function ensure(){
-  const catalog=document.getElementById('catalog');
-  if(!catalog)return;
-  if(!catalog.querySelector(':scope > .catalog-bg-ornaments')){
-   catalog.insertAdjacentHTML('afterbegin',layerHTML);
-  }
-  const layer=catalog.querySelector(':scope > .catalog-bg-ornaments');
-  if(layer){
-   layer.setAttribute('aria-hidden','true');
-   layer.style.setProperty('display','block','important');
-   layer.style.setProperty('visibility','visible','important');
-   layer.style.setProperty('opacity','1','important');
-   layer.querySelectorAll('img').forEach(img=>{
-    img.loading='eager';
-    img.style.setProperty('visibility','visible','important');
-   });
-  }
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensure,{once:true});
- else ensure();
- let queued=false;
- const observer=new MutationObserver(()=>{
-  if(queued)return;
-  queued=true;
-  requestAnimationFrame(()=>{queued=false;ensure();});
+
+
+<style id="soneeplay-newyear-global-ornaments">
+/* Global New Year ornament layer: below every page's text/cards/posters, outside the player. */
+body>.sonee-newyear-ornaments{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+ z-index:0!important;overflow:hidden!important;pointer-events:none!important;contain:layout paint!important;
+ display:none!important;
+}
+body.sonee-holiday-ornaments-enabled:not(.sonee-player-active):not(.auth-mode)>.sonee-newyear-ornaments{display:block!important}
+body>.sonee-newyear-ornaments img{
+ position:absolute!important;display:block!important;width:var(--ornament-size,68px)!important;height:auto!important;
+ max-width:20vw!important;max-height:22vh!important;object-fit:contain!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ opacity:var(--ornament-opacity,.62)!important;filter:drop-shadow(0 5px 10px #0009) drop-shadow(0 0 9px #f5d88a44)!important;
+ pointer-events:none!important;transform-origin:50% 12%!important;
+ animation:soneeNewYearOrnamentSway var(--ornament-duration,12s) ease-in-out var(--ornament-delay,0s) infinite!important;
+}
+body>.sonee-newyear-ornaments .o1{left:3%;top:7%;--ornament-size:88px;--ornament-delay:-3s}
+body>.sonee-newyear-ornaments .o2{left:24%;top:1%;--ornament-size:68px;--ornament-duration:14s;--ornament-delay:-7s}
+body>.sonee-newyear-ornaments .o3{right:4%;top:9%;--ornament-size:91px;--ornament-delay:-5s}
+body>.sonee-newyear-ornaments .o4{right:25%;top:3%;--ornament-size:74px;--ornament-duration:13s;--ornament-delay:-2s}
+body>.sonee-newyear-ornaments .o5{left:9%;top:34%;--ornament-size:76px;--ornament-delay:-8s}
+body>.sonee-newyear-ornaments .o6{left:40%;top:27%;--ornament-size:84px;--ornament-duration:15s;--ornament-delay:-4s}
+body>.sonee-newyear-ornaments .o7{right:8%;top:37%;--ornament-size:78px;--ornament-delay:-9s}
+body>.sonee-newyear-ornaments .o8{right:39%;top:49%;--ornament-size:62px;--ornament-duration:14s;--ornament-delay:-6s}
+body>.sonee-newyear-ornaments .o9{left:3%;top:65%;--ornament-size:84px;--ornament-delay:-1s}
+body>.sonee-newyear-ornaments .o10{left:29%;top:77%;--ornament-size:72px;--ornament-duration:15s;--ornament-delay:-10s}
+body>.sonee-newyear-ornaments .o11{right:4%;top:69%;--ornament-size:89px;--ornament-delay:-4s}
+body>.sonee-newyear-ornaments .o12{right:30%;top:84%;--ornament-size:69px;--ornament-duration:13s;--ornament-delay:-7s}
+body>.sonee-newyear-ornaments .o13{left:57%;top:63%;--ornament-size:58px;--ornament-delay:-2s}
+body>.sonee-newyear-ornaments .o14{left:16%;top:49%;--ornament-size:64px;--ornament-duration:16s;--ornament-delay:-11s}
+body>.sonee-newyear-ornaments .o15{right:15%;top:22%;--ornament-size:60px;--ornament-delay:-6s}
+body>.sonee-newyear-ornaments .o16{left:48%;top:91%;--ornament-size:70px;--ornament-duration:15s;--ornament-delay:-5s}
+@keyframes soneeNewYearOrnamentSway{0%,100%{transform:translate3d(0,0,0) rotate(-3deg)}50%{transform:translate3d(3px,8px,0) rotate(3deg)}}
+@media(max-width:600px){
+ body>.sonee-newyear-ornaments img{max-width:19vw!important;max-height:17vh!important;opacity:.54!important}
+ body>.sonee-newyear-ornaments .o1{--ornament-size:68px;left:1%;top:7%}
+ body>.sonee-newyear-ornaments .o2{--ornament-size:52px;left:25%;top:1%}
+ body>.sonee-newyear-ornaments .o3{--ornament-size:70px;right:0;top:10%}
+ body>.sonee-newyear-ornaments .o4{--ornament-size:56px;right:23%;top:3%}
+ body>.sonee-newyear-ornaments .o5{--ornament-size:58px;left:0;top:34%}
+ body>.sonee-newyear-ornaments .o6{--ornament-size:63px;left:40%;top:27%}
+ body>.sonee-newyear-ornaments .o7{--ornament-size:61px;right:0;top:37%}
+ body>.sonee-newyear-ornaments .o8{--ornament-size:48px;right:38%;top:49%}
+ body>.sonee-newyear-ornaments .o9{--ornament-size:64px;left:0;top:65%}
+ body>.sonee-newyear-ornaments .o10{--ornament-size:55px;left:28%;top:77%}
+ body>.sonee-newyear-ornaments .o11{--ornament-size:68px;right:0;top:69%}
+ body>.sonee-newyear-ornaments .o12{--ornament-size:54px;right:28%;top:84%}
+ body>.sonee-newyear-ornaments .o13{--ornament-size:46px;left:58%;top:63%}
+ body>.sonee-newyear-ornaments .o14{--ornament-size:50px;left:14%;top:49%}
+ body>.sonee-newyear-ornaments .o15{--ornament-size:47px;right:12%;top:22%}
+ body>.sonee-newyear-ornaments .o16{--ornament-size:52px;left:47%;top:91%}
+}
+@media(prefers-reduced-motion:reduce){body>.sonee-newyear-ornaments img{animation:none!important}}
+/* Content stays above the decorative viewport layer. */
+header.top,main.wrap,body>.footer{position:relative;z-index:2}
+</style>
+<script id="soneeplay-newyear-global-ornaments-runtime">
+(()=>{
+ if(document.querySelector('body>.sonee-newyear-ornaments'))return;
+ const layer=document.createElement('div');
+ layer.className='sonee-newyear-ornaments';
+ layer.setAttribute('aria-hidden','true');
+ const assets=[
+  ['blue-christmas-ornament.png','o1'],
+  ['glass-icicle-ornament.png','o2'],
+  ['glass-pinecone-ornament.png','o3'],
+  ['gold-christmas-ornament.png','o4'],
+  ['star-christmas-ornament.png','o5'],
+  ['striped-christmas-ornament.png','o6'],
+  ['teardrop-christmas-ornament.png','o7'],
+  ['silver-christmas-ornament.png','o8'],
+  ['snowflake-ornament.png','o9'],
+  ['heart-christmas-ornament.png','o10'],
+  ['gold-jingle-bell.png','o11'],
+  ['gold-ribbon-bow.png','o12'],
+  ['candy-cane-bundle.png','o13'],
+  ['christmas-candle-lantern.png','o14'],
+  ['glitter-christmas-ornament.png','o15'],
+  ['christmas-bell-pair.png','o16']
+ ];
+ assets.forEach(([file,cls],index)=>{
+  const img=document.createElement('img');
+  img.className=cls;
+  img.alt='';
+  img.decoding='async';
+  img.loading='eager';
+  img.src='https://mint.gg/free-3d-models/png/'+file+'?v=2026-12-23';
+  img.addEventListener('error',()=>{
+   img.dataset.failed='true';
+   img.style.display='none';
+  },{once:true});
+  layer.appendChild(img);
  });
- const start=()=>{if(document.body)observer.observe(document.body,{childList:true,subtree:true});ensure();};
- if(document.body)start();else document.addEventListener('DOMContentLoaded',start,{once:true});
+ document.body.appendChild(layer);
+ const syncPlayer=()=>{
+  const player=document.getElementById('player');
+  const isPlayer=!!player&&!player.classList.contains('page-hidden');
+  document.body.classList.toggle('sonee-player-active',isPlayer);
+ };
+ syncPlayer();
+ document.addEventListener('click',event=>{
+  if(event.target.closest('[data-page]'))requestAnimationFrame(syncPlayer);
+ });
+ window.addEventListener('hashchange',syncPlayer);
 })();
 </script>
