@@ -2425,7 +2425,7 @@ function renderNewsComments(comments,url){
   const avatarId=avatarCatalog?.some(item=>item.id===comment.avatar_key)?comment.avatar_key:'gojo';
   const avatar=avatarMarkup(avatarId),date=new Date(comment.created_at);
   const stamp=Number.isNaN(date.getTime())?'':date.toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  const imageUrlAllowed=(value)=>{try{const u=new URL(value);return u.protocol==='https:'&&((/^[a-z0-9-]+\.supabase\.co$/i.test(u.hostname)&&u.pathname.includes('/storage/v1/object/public/news-comments-media/'))||u.hostname==='media.tenor.com'||/^media\\d*\\.giphy\\.com$/i.test(u.hostname));}catch(e){return false;}};
+  const imageUrlAllowed=(value)=>{try{const u=new URL(value);return u.protocol==='https:'&&((/^[a-z0-9-]+\.supabase\.co$/i.test(u.hostname)&&u.pathname.includes('/storage/v1/object/public/news-comments-media/'))||u.hostname==='media.tenor.com'||/^media\d*\.giphy\.com$/i.test(u.hostname));}catch(e){return false;}};
   const imageUrl=imageUrlAllowed(comment.image_url)?'<img class="news-comment-image" src="'+escapeHtml(comment.image_url)+'" alt="GIF или фото к сообщению" loading="lazy">':'';
   const stickerData=newsStickerItems.find(item=>item.id===comment.sticker);
   const sticker=stickerData?'<div class="news-comment-sticker" aria-label="Аниме-стикер"><img class="news-sticker-art" src="'+escapeHtml(stickerData.image)+'" alt="" loading="lazy"></div>':'';
@@ -2450,7 +2450,7 @@ async function submitNewsComment(form){
  const url=form.dataset.newsUrl,field=form.querySelector('textarea'),body=(field?.value||'').trim();
  const fileInput=form.querySelector('[data-news-photo-input]'),file=fileInput?.files?.[0]||null,sticker=form.dataset.newsSticker||'',gifUrl=form.dataset.newsGifUrl||'';
  if(!body&&!file&&!sticker&&!gifUrl)return;
- if(gifUrl&&!/^https:\/\/(media\.tenor\.com|media\d*\.giphy\.com)\//i.test(gifUrl)){newsToast('Неподдерживаемая GIF-ссылка','Нужна прямая HTTPS-ссылка с media.tenor.com или media.giphy.com.');return;}
+ if(gifUrl&&!/^https:\/\/(media\.tenor\.com|media\d*\.giphy\.com)\//i.test(gifUrl)){newsToast('Неподдерживаемая GIF-ссылка','Нужна прямая HTTPS-ссылка с Tenor или Giphy.');return;}
  if(body.length>1200){newsToast('Сообщение слишком длинное','Максимум — 1200 символов.');return;}
  const isImage=file&&/^image\/(jpeg|png|webp|gif)$/i.test(file.type),isVideo=file&&/^video\/(mp4|webm|quicktime)$/i.test(file.type);
  if(file&&!isImage&&!isVideo){newsToast('Формат не поддерживается','Выбери JPG, PNG, WEBP, GIF, MP4, WEBM или MOV.');return;}
