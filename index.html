@@ -1423,51 +1423,51 @@ html body.sonee-holiday-enabled .poster-garland-edge::before{
 
 <style id="soneeplay-poster-garland-fix">
 /* Reliable poster frame: image is a real element; garland is four explicit overlays. */
-html body .catalog-page .poster.catalog-poster{
+html body .poster.catalog-poster{
  position:relative!important;display:block!important;overflow:hidden!important;
  isolation:isolate!important;background:#101522!important;
  background-image:none!important;
 }
-html body .catalog-page .poster.catalog-poster>.poster-image{
+html body .poster.catalog-poster>.poster-image{
  position:absolute!important;inset:0!important;display:block!important;
  width:100%!important;height:100%!important;max-width:none!important;
  object-fit:cover!important;object-position:center center!important;
  z-index:1!important;margin:0!important;padding:0!important;
 }
-html body .catalog-page .poster.catalog-poster>small{z-index:7!important}
-html body .catalog-page .poster.catalog-poster>.poster-garland-edge,
-html body .catalog-page .poster.catalog-poster>.poster-garland-side{
+html body .poster.catalog-poster>small{z-index:7!important}
+html body .poster.catalog-poster>.poster-garland-edge,
+html body .poster.catalog-poster>.poster-garland-side{
  position:absolute!important;display:block!important;pointer-events:none!important;
  overflow:hidden!important;z-index:6!important;
  filter:drop-shadow(0 1px 2px rgba(35,155,255,.45));
 }
-html body .catalog-page .poster.catalog-poster>.poster-garland-edge{
+html body .poster.catalog-poster>.poster-garland-edge{
  left:0!important;right:0!important;height:12px!important;
 }
-html body .catalog-page .poster.catalog-poster>.poster-garland-edge.top{top:0!important}
-html body .catalog-page .poster.catalog-poster>.poster-garland-edge.bottom{bottom:0!important}
-html body .catalog-page .poster.catalog-poster>.poster-garland-edge::before{
+html body .poster.catalog-poster>.poster-garland-edge.top{top:0!important}
+html body .poster.catalog-poster>.poster-garland-edge.bottom{bottom:0!important}
+html body .poster.catalog-poster>.poster-garland-edge::before{
  content:"";position:absolute;inset:0;
  background:url("https://atuin.ru/blog/img/other/gir.png") 0 0/47.2px 35.4px repeat-x;
  animation:soneePosterGarlandFrames 1.5s steps(1,end) infinite;
 }
-html body .catalog-page .poster.catalog-poster>.poster-garland-side{
+html body .poster.catalog-poster>.poster-garland-side{
  top:0!important;bottom:0!important;width:12px!important;
 }
-html body .catalog-page .poster.catalog-poster>.poster-garland-side.left{left:0!important}
-html body .catalog-page .poster.catalog-poster>.poster-garland-side.right{right:0!important}
-html body .catalog-page .poster.catalog-poster>.poster-garland-side::before{
+html body .poster.catalog-poster>.poster-garland-side.left{left:0!important}
+html body .poster.catalog-poster>.poster-garland-side.right{right:0!important}
+html body .poster.catalog-poster>.poster-garland-side::before{
  content:"";position:absolute;width:400px;height:12px;left:50%;top:50%;
  transform:translate(-50%,-50%) rotate(90deg);
  background:url("https://atuin.ru/blog/img/other/gir.png") 0 0/47.2px 35.4px repeat-x;
  animation:soneePosterGarlandFrames 1.5s steps(1,end) infinite;
 }
 @media(max-width:760px){
- html body .catalog-page .poster.catalog-poster{height:clamp(145px,48vw,205px)!important;aspect-ratio:auto!important}
+ html body .poster.catalog-poster{height:clamp(145px,48vw,205px)!important;aspect-ratio:auto!important}
 }
 @media(prefers-reduced-motion:reduce){
- html body .catalog-page .poster.catalog-poster>.poster-garland-edge::before,
- html body .catalog-page .poster.catalog-poster>.poster-garland-side::before{animation:none!important}
+ html body .poster.catalog-poster>.poster-garland-edge::before,
+ html body .poster.catalog-poster>.poster-garland-side::before{animation:none!important}
 }
 </style>
 </head>
