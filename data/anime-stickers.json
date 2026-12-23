@@ -1,6 +1,6 @@
 {
   "version": 18,
-  "total": 323,
+  "total": 322,
   "packs": [
     {
       "id": "anime-mix",
@@ -1340,19 +1340,6 @@
       "tags": "ями yami sukehiro black clover",
       "type": "sticker",
       "index": 117
-    },
-    {
-      "id": "series-black-clover-12",
-      "pack": "series-black-clover",
-      "packTitle": "Чёрный клевер",
-      "series": "black-clover",
-      "seriesTitle": "Чёрный клевер",
-      "character": "Ноэль Сильва",
-      "image": "https://assets.stickers.wiki/img/6012030c.thumb.webp",
-      "source": "https://stickers.wiki/telegram/blackclover52/",
-      "tags": "ноэль noelle silva black clover",
-      "type": "sticker",
-      "index": 118
     },
     {
       "id": "series-death-note-13",
