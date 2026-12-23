@@ -2370,7 +2370,7 @@ let newsStickerItems=[],newsStickerReady=false;
 async function loadNewsStickerLibrary(){
  if(newsStickerReady)return newsStickerItems;
  try{
-  const libraryUrl=new URL('data/anime-stickers.json?v=16',document.baseURI);
+  const libraryUrl=new URL('data/anime-stickers.json?v=17',document.baseURI);
   const response=await fetch(libraryUrl.href,{cache:'no-store'});
   if(!response.ok)throw new Error('HTTP '+response.status);
   const payload=await response.json();
