@@ -5014,97 +5014,89 @@ const profileSection=document.getElementById('profile');
 if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.classList.contains('page-hidden'))renderProfileSocial(profileSocialTab);});observer.observe(profileSection,{attributes:true,attributeFilter:['class']});}
 </script>
 
-<style id="soneeplay-profile-header-position-fix">
-/* Keep the account control anchored to the right edge after adding the news shortcut. */
-@media (max-width:850px),(pointer:coarse) and (hover:none) and (max-width:1400px){
- html body header.top>.profile-entry{
-  grid-column:5!important;grid-row:1!important;
-  justify-self:end!important;align-self:center!important;
-  width:100%!important;max-width:124px!important;min-width:0!important;
-  margin:0!important;transform:none!important;
-  display:flex!important;flex-direction:row!important;
-  align-items:center!important;justify-content:flex-start!important;
-  box-sizing:border-box!important;gap:6px!important;
-  padding:3px 7px 3px 4px!important;
- }
- html body header.top>.profile-entry .header-avatar{
-  flex:0 0 29px!important;width:29px!important;min-width:29px!important;height:29px!important;
- }
- html body header.top>.profile-entry .header-nickname{
-  display:block!important;flex:1 1 auto!important;
-  min-width:0!important;max-width:none!important;width:auto!important;
-  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
-  margin:0!important;
- }
-}
-@media screen and (max-width:370px){
- html body header.top>.profile-entry{
-  grid-column:5!important;max-width:112px!important;
-  gap:4px!important;padding:3px 5px 3px 4px!important;
- }
-}
-</style>
 
-<style id="soneeplay-header-six-column-repair">
-/* Mobile header: nickname sits immediately before notifications; avatar stays at the far right. */
-@media (max-width:850px),(pointer:coarse) and (hover:none) and (max-width:1600px){
+
+<style id="soneeplay-header-restored-layout">
+/* Restore the proven five-item mobile header: menu, logo, news, notifications, profile. */
+@media screen and (max-width:850px), (pointer:coarse) and (hover:none) and (max-width:1400px){
  html body header.top{
   display:grid!important;
-  grid-template-columns:28px minmax(0,1fr) minmax(42px,auto) 34px 34px 34px!important;
+  grid-template-columns:28px minmax(0,1fr) 34px 34px minmax(90px,124px)!important;
   grid-template-rows:44px auto!important;
-  column-gap:1px!important;
-  align-items:center!important;
+  column-gap:1px!important;row-gap:4px!important;
+  width:100%!important;height:auto!important;min-height:0!important;
+  padding:8px 10px 9px!important;
+  align-items:center!important;align-content:start!important;justify-content:stretch!important;
+  overflow:hidden!important;transform:none!important;
  }
- html body header.top>.menu-toggle{grid-column:1!important;grid-row:1!important}
- html body header.top>.logo{grid-column:2!important;grid-row:1!important;min-width:0!important}
- html body header.top>#headerNickname.header-nickname{
-  grid-column:3!important;grid-row:1!important;
-  display:block!important;visibility:visible!important;opacity:1!important;
-  position:relative!important;justify-self:end!important;align-self:center!important;
-  width:auto!important;min-width:0!important;max-width:100%!important;
-  margin:0!important;padding:0!important;
-  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
-  color:#f3fbff!important;font-family:Manrope,system-ui,sans-serif!important;
-  font-size:10px!important;font-weight:800!important;line-height:1.2!important;
-  text-align:right!important;
+ html body header.top>.menu-toggle{
+  grid-column:1!important;grid-row:1!important;width:28px!important;min-width:28px!important;
+  margin:0!important;justify-self:start!important;transform:none!important;
+ }
+ html body header.top>.logo{
+  grid-column:2!important;grid-row:1!important;width:auto!important;min-width:0!important;
+  max-width:100%!important;margin:0!important;padding:0!important;justify-self:start!important;
  }
  html body header.top>.header-news-icon{
-  grid-column:4!important;grid-row:1!important;
-  display:grid!important;visibility:visible!important;opacity:1!important;
-  justify-self:center!important;align-self:center!important;
+  grid-column:3!important;grid-row:1!important;display:grid!important;
+  visibility:visible!important;opacity:1!important;place-items:center!important;
   width:34px!important;min-width:34px!important;height:34px!important;
-  margin:0!important;padding:0!important;
+  margin:0!important;padding:0!important;justify-self:center!important;z-index:3!important;
  }
  html body header.top>.header-notifications{
-  grid-column:5!important;grid-row:1!important;
-  display:grid!important;visibility:visible!important;opacity:1!important;
-  justify-self:center!important;align-self:center!important;
+  grid-column:4!important;grid-row:1!important;display:grid!important;
+  visibility:visible!important;opacity:1!important;place-items:center!important;
   width:34px!important;min-width:34px!important;height:34px!important;
-  margin:0!important;padding:0!important;
+  margin:0!important;padding:0!important;justify-self:center!important;z-index:3!important;
  }
+ html body header.top>.header-notifications svg{display:block!important;width:20px!important;height:20px!important}
  html body header.top>#accountBtn.profile-entry{
-  display:contents!important;
- }
- html body header.top>#headerAvatar.header-avatar{
-  grid-column:6!important;grid-row:1!important;
+  grid-column:5!important;grid-row:1!important;
   display:flex!important;visibility:visible!important;opacity:1!important;
+  flex-direction:row-reverse!important;align-items:center!important;justify-content:flex-start!important;
   justify-self:end!important;align-self:center!important;
-  box-sizing:border-box!important;flex:none!important;
-  width:32px!important;min-width:32px!important;height:32px!important;
-  margin:0!important;padding:0!important;overflow:hidden!important;
-  border:1px solid #35e7ff!important;border-radius:50%!important;
-  background:#18283a!important;
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:124px!important;
+  height:42px!important;min-height:42px!important;flex:none!important;
+  gap:6px!important;margin:0!important;padding:4px 5px 4px 5px!important;
+  overflow:hidden!important;transform:none!important;
+  border:1px solid #35e7ff88!important;border-radius:24px!important;
+  background:linear-gradient(110deg,#132638,#201633)!important;color:#f3fbff!important;
+  box-shadow:0 0 18px #35e7ff18!important;
  }
- html body header.top>#headerAvatar.header-avatar img{
+ html body header.top>#accountBtn.profile-entry .header-avatar{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;flex:0 0 32px!important;
+  width:32px!important;min-width:32px!important;height:32px!important;
+  border:1px solid #b7ff35aa!important;border-radius:50%!important;
+  background:#18283a!important;color:#b7ff35!important;overflow:hidden!important;
+ }
+ html body header.top>#accountBtn.profile-entry .header-avatar img{
   display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
  }
- html body header.top>.header-anime-copy{grid-column:2/7!important;grid-row:2!important}
+ html body header.top>#accountBtn.profile-entry .header-nickname{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+  color:#f3fbff!important;font-family:Manrope,system-ui,sans-serif!important;
+  font-size:11px!important;line-height:1.2!important;font-weight:800!important;text-align:left!important;
+ }
+ html body header.top>.header-anime-copy{
+  grid-column:2/6!important;grid-row:2!important;width:100%!important;min-width:0!important;
+  margin:0!important;padding:3px 0 0!important;transform:none!important;
+ }
+ html body header.top>nav{display:none!important}
 }
 @media screen and (max-width:370px){
- html body header.top{grid-template-columns:26px minmax(0,1fr) minmax(38px,auto) 30px 30px 30px!important}
+ html body header.top{
+  grid-template-columns:26px minmax(0,1fr) 30px 30px minmax(84px,112px)!important;
+  padding-left:8px!important;padding-right:8px!important;
+ }
+ html body header.top>.menu-toggle{width:26px!important;min-width:26px!important}
  html body header.top>.header-news-icon,
  html body header.top>.header-notifications{width:30px!important;min-width:30px!important;height:30px!important}
- html body header.top>#headerAvatar.header-avatar{width:29px!important;min-width:29px!important;height:29px!important}
- html body header.top>#headerNickname.header-nickname{font-size:9px!important}
+ html body header.top>#accountBtn.profile-entry{max-width:112px!important;gap:4px!important;padding-left:4px!important;padding-right:4px!important}
+ html body header.top>#accountBtn.profile-entry .header-avatar{width:29px!important;min-width:29px!important;height:29px!important;flex-basis:29px!important}
+ html body header.top>#accountBtn.profile-entry .header-nickname{font-size:10px!important}
 }
 </style>
