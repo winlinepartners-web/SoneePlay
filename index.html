@@ -2464,20 +2464,21 @@ async function loadNewsDiscussionPage(url){
  await loadNewsComments(url,panel);
 }
 function renderNewsComments(comments,url){
- const safeUrl=escapeHtml(url);
  return comments.map(comment=>{
   const avatarId=avatarCatalog?.some(item=>item.id===comment.avatar_key)?comment.avatar_key:'gojo';
-  const avatar=avatarMarkup(avatarId);
-  const date=new Date(comment.created_at);
+  const avatar=avatarMarkup(avatarId),date=new Date(comment.created_at);
   const stamp=Number.isNaN(date.getTime())?'':date.toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  return '<article class="news-comment"><div class="news-comment-avatar">'+avatar+'</div><div class="news-comment-content"><div class="news-comment-meta"><b>'+escapeHtml(comment.author_name||'Аниме-фанат')+'</b><time>'+escapeHtml(stamp)+'</time></div><p>'+escapeHtml(comment.body||'')+'</p></div></article>';
+  const imageUrl=/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/news-comments-media\//i.test(comment.image_url||'')?'<img class="news-comment-image" src="'+escapeHtml(comment.image_url)+'" alt="Фото к сообщению" loading="lazy">':'';
+  const sticker=comment.sticker?'<div class="news-comment-sticker" aria-label="Стикер">'+escapeHtml(comment.sticker)+'</div>':'';
+  const body=comment.body?'<p>'+escapeHtml(comment.body)+'</p>':'';
+  return '<article class="news-comment"><div class="news-comment-avatar">'+avatar+'</div><div class="news-comment-content"><div class="news-comment-meta"><b>'+escapeHtml(comment.author_name||'Аниме-фанат')+'</b><time>'+escapeHtml(stamp)+'</time></div>'+body+imageUrl+sticker+'</div></article>';
  }).join('')||'<div class="news-chat-empty">Пока тихо. Начни обсуждение первым!</div>';
 }
 async function loadNewsComments(url,panel){
  const host=panel.querySelector('.news-chat-messages');
  if(!host||!supabaseClient){if(host)host.innerHTML='<div class="news-chat-empty">Обсуждения временно недоступны.</div>';return;}
  host.innerHTML='<div class="news-chat-empty">Загружаем обсуждение…</div>';
- const {data,error}=await supabaseClient.from('news_comments').select('id,news_url,author_name,avatar_key,body,created_at').eq('news_url',url).order('created_at',{ascending:true}).limit(100);
+ const {data,error}=await supabaseClient.from('news_comments').select('id,news_url,author_name,avatar_key,body,image_url,sticker,created_at').eq('news_url',url).order('created_at',{ascending:true}).limit(100);
  if(error){host.innerHTML='<div class="news-chat-empty">Не удалось загрузить сообщения. Попробуй ещё раз.</div>';return;}
  host.innerHTML=renderNewsComments(data||[],url);
  host.scrollTop=host.scrollHeight;
@@ -2485,18 +2486,30 @@ async function loadNewsComments(url,panel){
 async function submitNewsComment(form){
  const user=newsUser();
  if(!user){newsToast('Требуется аккаунт','Войди в SoneePlay, чтобы участвовать в обсуждении.');return;}
- const url=form.dataset.newsUrl;
- const field=form.querySelector('textarea');
- const body=(field?.value||'').trim();
- if(!body)return;
+ const url=form.dataset.newsUrl,field=form.querySelector('textarea'),body=(field?.value||'').trim();
+ const fileInput=form.querySelector('[data-news-photo-input]'),file=fileInput?.files?.[0]||null,sticker=form.dataset.newsSticker||'';
+ if(!body&&!file&&!sticker)return;
  if(body.length>1200){newsToast('Сообщение слишком длинное','Максимум — 1200 символов.');return;}
+ if(file&&(!/^image\/(jpeg|png|webp|gif)$/i.test(file.type)||file.size>5*1024*1024)){newsToast('Не подходит фотография','Выбери JPG, PNG, WEBP или GIF размером до 5 МБ.');return;}
  const nickname=(document.getElementById('profileNickname')?.value||user.user_metadata?.profile_nickname||'Аниме-фанат').trim().slice(0,32)||'Аниме-фанат';
  const avatar=avatarCatalog?.some(item=>item.id===profileState.avatar)?profileState.avatar:'gojo';
  const send=form.querySelector('button[type="submit"]');if(send)send.disabled=true;
- const {error}=await supabaseClient.from('news_comments').insert({news_url:url,user_id:user.id,author_name:nickname,avatar_key:avatar,body});
+ let image_url=null;
+ if(file){
+  const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'})[file.type]||'img';
+  const path=user.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.'+ext;
+  const upload=await supabaseClient.storage.from('news-comments-media').upload(path,file,{contentType:file.type,upsert:false});
+  if(upload.error){if(send)send.disabled=false;newsToast('Не удалось приложить фото','Попробуй выбрать другое изображение.');return;}
+  image_url=supabaseClient.storage.from('news-comments-media').getPublicUrl(path).data.publicUrl;
+ }
+ const {error}=await supabaseClient.from('news_comments').insert({news_url:url,user_id:user.id,author_name:nickname,avatar_key:avatar,body,image_url,sticker:sticker||null});
  if(send)send.disabled=false;
  if(error){newsToast('Не удалось отправить сообщение','Проверь подключение к интернету и попробуй снова.');return;}
  if(field)field.value='';
+ if(fileInput)fileInput.value='';
+ form.dataset.newsSticker='';
+ const preview=form.querySelector('[data-news-attachment-preview]');if(preview)preview.innerHTML='';
+ const picker=form.querySelector('[data-news-sticker-picker]');if(picker)picker.hidden=true;
  const panel=form.closest('[data-news-discussion]')||document.getElementById('newsDiscussion');
  if(panel)await loadNewsComments(url,panel);
  await refreshNewsEngagement();
