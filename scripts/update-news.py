@@ -126,7 +126,8 @@ def read_feed(source, url):
             continue
         description = first_text(entry, {"description", "summary", "encoded", "content"})
         published = parse_date(first_text(entry, {"pubdate", "published", "updated", "date"}))
-        if published and not (published.startswith("2026") or published.startswith("2027")):
+        current_year = datetime.now(timezone.utc).year
+        if published and not any(published.startswith(str(year)) for year in (current_year, current_year + 1)):
             continue
         rows.append({
             "title": strip_html(title, 220),
@@ -224,6 +225,10 @@ def main():
         except Exception as exc:
             errors.append(f"{source}: {type(exc).__name__}: {exc}")
             print(errors[-1])
+
+    if not gathered and previous.get("items"):
+        print("All news feeds failed or returned no entries; preserving the previous news snapshot.")
+        return
 
     unique = {}
     for row in gathered:
