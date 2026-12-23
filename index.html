@@ -4932,22 +4932,16 @@ header.top,main.wrap,body>.footer{position:relative;z-index:2}
  const layer=document.createElement('div');
  layer.className='sonee-newyear-ornaments';
  layer.setAttribute('aria-hidden','true');
- const assets=[
-  ['blue-christmas-ornament.png','o1'],['glass-icicle-ornament.png','o2'],
-  ['glass-pinecone-ornament.png','o3'],['gold-christmas-ornament.png','o4'],
-  ['star-christmas-ornament.png','o5'],['striped-christmas-ornament.png','o6'],
-  ['teardrop-christmas-ornament.png','o7'],['silver-christmas-ornament.png','o8'],
-  ['snowflake-ornament.png','o9'],['heart-christmas-ornament.png','o10'],
-  ['gold-jingle-bell.png','o11'],['gold-ribbon-bow.png','o12'],
-  ['candy-cane-bundle.png','o13'],['christmas-candle-lantern.png','o14'],
-  ['glitter-christmas-ornament.png','o15'],['christmas-bell-pair.png','o16']
- ];
- assets.forEach(([file,cls])=>{
-  const img=document.createElement('img');img.className=cls;img.alt='';img.decoding='async';img.loading='eager';
-  img.src='https://mint.gg/free-3d-models/png/'+file+'?v=2026-12-08';
-  img.addEventListener('error',()=>{img.remove();},{once:true});
-  layer.appendChild(img);
- });
+ // Build the baubles from CSS, not remote PNGs: no broken-image gaps or external dependencies.
+ for(let i=0;i<14;i++){
+  const ornament=document.createElement('span');
+  ornament.className='sonee-hanging-bauble bauble-'+(i%7);
+  ornament.setAttribute('aria-hidden','true');
+  ornament.style.setProperty('--bauble-delay',(-i*0.83)+'s');
+  ornament.style.setProperty('--bauble-sway',(10+(i%4)*2)+'s');
+  ornament.style.setProperty('--bauble-drop',(18+(i%5)*9)+'px');
+  layer.appendChild(ornament);
+ }
  document.body.appendChild(layer);
  const sync=()=>{
   const player=document.getElementById('player');
@@ -5030,4 +5024,76 @@ html body.sonee-animation-neon .catalog-intro h2{
  from{background-position:0% 50%}
  to{background-position:300% 50%}
 }
+</style>
+
+
+<style id="soneeplay-christmas-baubles-replacement">
+/* Replace rainbow accents and scattered remote ornaments with a lightweight animated bauble garland. */
+html body.sonee-animation-neon .catalog-intro h2{
+ color:inherit!important;background:none!important;background-image:none!important;
+ -webkit-text-fill-color:currentColor!important;animation:none!important;text-shadow:none!important;
+}
+html body.sonee-animation-neon .catalog-page,
+html body.sonee-animation-neon .catalog-page *,
+html body.sonee-animation-neon .catalog-toolbar,
+html body.sonee-animation-neon .catalog-toolbar *,
+html body.sonee-animation-neon .catalog-chips,
+html body.sonee-animation-neon .catalog-filter-head b,
+html body.sonee-animation-neon .catalog-search-label{
+ background-image:none!important;
+}
+html body.sonee-animation-neon .catalog-intro:before,
+html body.sonee-animation-neon .catalog-intro:after,
+html body.sonee-animation-neon .catalog-chips:before,
+html body.sonee-animation-neon .catalog-page .grid:before,
+html body.sonee-animation-neon .catalog-page:before,
+html body.sonee-animation-neon .catalog-page:after,
+html body.sonee-animation-neon .catalog-toolbar:before,
+html body.sonee-animation-neon .catalog-toolbar:after,
+html body.sonee-animation-neon .genre-scroll-shell:before,
+html body.sonee-animation-neon .genre-scroll-shell:after{
+ content:none!important;display:none!important;animation:none!important;
+ background:none!important;background-image:none!important;
+}
+body>.sonee-newyear-ornaments{
+ position:fixed!important;inset:0 0 auto!important;width:100vw!important;height:1px!important;
+ z-index:4!important;overflow:visible!important;pointer-events:none!important;contain:layout!important;
+ display:none!important;
+}
+body.sonee-holiday-ornaments-enabled:not(.sonee-player-active)>.sonee-newyear-ornaments{display:block!important}
+body>.sonee-newyear-ornaments .sonee-hanging-bauble{
+ position:absolute!important;top:0!important;left:var(--bauble-x)!important;
+ display:block!important;width:25px!important;height:var(--bauble-drop)!important;
+ border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
+ opacity:.96!important;pointer-events:none!important;transform-origin:50% 0!important;
+ animation:soneeBaubleSwing var(--bauble-sway) ease-in-out var(--bauble-delay) infinite!important;
+}
+body>.sonee-newyear-ornaments .sonee-hanging-bauble:before{
+ content:""!important;position:absolute!important;left:50%!important;top:0!important;
+ width:1px!important;height:calc(100% - 12px)!important;background:linear-gradient(#d8c18a,#8c744b)!important;
+ transform:translateX(-50%)!important;box-shadow:0 0 3px #f8d98b88!important;
+}
+body>.sonee-newyear-ornaments .sonee-hanging-bauble:after{
+ content:""!important;position:absolute!important;left:50%!important;bottom:0!important;
+ width:17px!important;height:17px!important;border-radius:50%!important;transform:translateX(-50%)!important;
+ border:1px solid #ffffff99!important;
+ background:radial-gradient(circle at 32% 24%,#ffffff 0 5%,transparent 17%),radial-gradient(ellipse at 35% 25%,#ffffff66,transparent 38%),linear-gradient(135deg,var(--bauble-light),var(--bauble-main) 52%,var(--bauble-dark))!important;
+ box-shadow:inset -3px -4px 6px #0005,inset 2px 2px 4px #fff8,0 2px 8px var(--bauble-glow)!important;
+}
+body>.sonee-newyear-ornaments .bauble-0{--bauble-x:4%;--bauble-main:#f54263;--bauble-light:#ff9aaa;--bauble-dark:#8f102b;--bauble-glow:#ff315b99}
+body>.sonee-newyear-ornaments .bauble-1{--bauble-x:15%;--bauble-main:#27c9bd;--bauble-light:#a5fff0;--bauble-dark:#08756e;--bauble-glow:#21f4df99}
+body>.sonee-newyear-ornaments .bauble-2{--bauble-x:27%;--bauble-main:#f5c34d;--bauble-light:#fff0a6;--bauble-dark:#9a6410;--bauble-glow:#ffd35b99}
+body>.sonee-newyear-ornaments .bauble-3{--bauble-x:39%;--bauble-main:#8d70ed;--bauble-light:#d5caff;--bauble-dark:#44308c;--bauble-glow:#9d7aff99}
+body>.sonee-newyear-ornaments .bauble-4{--bauble-x:51%;--bauble-main:#e8edf5;--bauble-light:#fff;--bauble-dark:#8294ad;--bauble-glow:#d9efff99}
+body>.sonee-newyear-ornaments .bauble-5{--bauble-x:63%;--bauble-main:#ef873e;--bauble-light:#ffd0a0;--bauble-dark:#934116;--bauble-glow:#ff9a4c99}
+body>.sonee-newyear-ornaments .bauble-6{--bauble-x:75%;--bauble-main:#48a7f2;--bauble-light:#b9e4ff;--bauble-dark:#17548c;--bauble-glow:#53baff99}
+body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(8){--bauble-x:87%}
+body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(9){--bauble-x:94%}
+@keyframes soneeBaubleSwing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@media(max-width:600px){
+ body>.sonee-newyear-ornaments .sonee-hanging-bauble{width:19px!important}
+ body>.sonee-newyear-ornaments .sonee-hanging-bauble:after{width:14px!important;height:14px!important}
+ body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(n+11){display:none!important}
+}
+@media(prefers-reduced-motion:reduce){body>.sonee-newyear-ornaments .sonee-hanging-bauble{animation:none!important}}
 </style>
