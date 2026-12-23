@@ -138,35 +138,53 @@ def read_feed(source, url):
         })
     return rows
 
+def has_russian_text(value):
+    letters = len(re.findall(r"[A-Za-zА-Яа-яЁё]", value or ""))
+    cyrillic = len(re.findall(r"[А-Яа-яЁё]", value or ""))
+    return bool(letters and cyrillic / letters > 0.12)
+
 def translate_to_russian(value):
-    """Translate short news text to Russian using Google's public translation endpoint."""
+    """Translate news text with several public endpoints and verify Cyrillic output."""
     value = (value or "").strip()
-    if not value:
-        return ""
-    cyrillic = len(re.findall(r"[А-Яа-яЁё]", value))
-    letters = len(re.findall(r"[A-Za-zА-Яа-яЁё]", value))
-    if letters and cyrillic / letters > 0.35:
+    if not value or has_russian_text(value):
         return value
-    query = urlencode({
-        "client": "gtx",
-        "sl": "auto",
-        "tl": "ru",
-        "dt": "t",
-        "q": value,
-    })
-    endpoint = "https://translate.googleapis.com/translate_a/single?" + query
-    for attempt in range(2):
+
+    params = {"client": "gtx", "sl": "auto", "tl": "ru", "dt": "t", "q": value}
+    endpoints = [
+        ("google", "https://translate.google.com/translate_a/single?" + urlencode(params)),
+        ("google-api", "https://translate.googleapis.com/translate_a/single?" + urlencode(params)),
+        ("chrome", "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=en&tl=ru&q=" + urlencode({"q": value})["q"]),
+        ("mymemory", "https://api.mymemory.translated.net/get?" + urlencode({"q": value, "langpair": "en|ru"})),
+    ]
+    headers = {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "application/json,text/plain,*/*",
+        "Referer": "https://translate.google.com/",
+    }
+    for provider, endpoint in endpoints:
         try:
-            data = json.loads(request_bytes(endpoint, 1_000_000).decode("utf-8", "replace"))
-            translated = "".join(
-                segment[0] for segment in (data[0] or [])
-                if isinstance(segment, list) and segment and segment[0]
-            ).strip()
-            if translated:
+            req = Request(endpoint, headers=headers)
+            with urlopen(req, timeout=20) as response:
+                raw = response.read(1_000_000).decode("utf-8", "replace")
+            data = json.loads(raw)
+            translated = ""
+            if provider == "mymemory":
+                translated = (data.get("responseData") or {}).get("translatedText", "")
+            elif isinstance(data, list) and data and isinstance(data[0], list):
+                translated = "".join(
+                    segment[0] for segment in data[0]
+                    if isinstance(segment, list) and segment and segment[0]
+                )
+            elif isinstance(data, str):
+                translated = data
+            translated = unescape(translated).strip()
+            if translated and has_russian_text(translated):
                 return translated
+            print(f"Translation provider {provider} returned no verified Russian text")
         except Exception as exc:
-            print(f"Translation attempt {attempt + 1} failed: {type(exc).__name__}")
-            time.sleep(0.4 * (attempt + 1))
+            status = getattr(exc, "code", "")
+            print(f"Translation provider {provider} failed: {type(exc).__name__} {status}")
+        time.sleep(0.7)
     return value
 
 def translate_news_item(row):
@@ -189,6 +207,13 @@ def translate_news_item(row):
     return row
 
 def main():
+    previous = {}
+    try:
+        old_payload = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        previous = {row.get("url"): row for row in old_payload.get("items", []) if row.get("url")}
+    except Exception:
+        previous = {}
+
     gathered = []
     errors = []
     for source, url in FEEDS:
@@ -207,12 +232,27 @@ def main():
             unique[key] = row
 
     ordered = sorted(unique.values(), key=lambda row: row["published_at"], reverse=True)
+    translated_count = 0
+    reused_count = 0
     for row in ordered[:MAX_ITEMS]:
-        translate_news_item(row)
-        time.sleep(0.08)
+        cached = previous.get(row["url"])
+        if (cached and cached.get("title") == row["title"]
+                and cached.get("summary") == row["summary"]
+                and has_russian_text(cached.get("title_ru", ""))
+                and (not row["summary"] or has_russian_text(cached.get("summary_ru", "")))):
+            row["title_ru"] = cached["title_ru"]
+            row["summary_ru"] = cached.get("summary_ru", "")
+            row["source_ru"] = cached.get("source_ru", row["source"])
+            reused_count += 1
+        else:
+            translate_news_item(row)
+            if has_russian_text(row.get("title_ru", "")):
+                translated_count += 1
+            time.sleep(0.7)
         if not row["image"]:
             row["image"] = scrape_open_graph(row["url"])
             time.sleep(0.12)
+    print(f"Russian translations: {translated_count} new, {reused_count} reused")
 
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
