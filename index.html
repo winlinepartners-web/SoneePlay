@@ -1572,7 +1572,7 @@ html body .poster::before{content:none!important;display:none!important}
  <div class="news-status" id="newsStatus" role="status" aria-live="polite">Загружаем свежие новости…</div>
  <div class="news-grid" id="newsGrid"></div>
  <div class="news-empty" id="newsEmpty" hidden>Пока нет новостей для выбранного периода. Попробуй другой фильтр.</div>
- <p class="news-footnote">Новости собираются из международных аниме-изданий и переводятся на русский язык. Оригинал публикации доступен по ссылке «Читать новость».</p>
+ <p class="news-footnote">Новости собираются из международных аниме-изданий и публикуются на русском языке. Первоисточник доступен по ссылке «Читать новость».</p>
 </section>
 <section id="news-discussion" class="news-discussion-page page-hidden">
  <div class="news-discussion-hero">
@@ -1580,7 +1580,7 @@ html body .poster::before{content:none!important;display:none!important}
   <span class="catalog-eyebrow">SONEEPLAY / ОБСУЖДЕНИЕ НОВОСТИ</span>
   <h2 id="newsDiscussionTitle">Обсуждение новости</h2>
   <p id="newsDiscussionSummary"></p>
-  <a id="newsDiscussionOriginal" class="news-read" href="#" target="_blank" rel="noopener noreferrer">Открыть оригинал у источника ↗</a>
+  <a id="newsDiscussionOriginal" class="news-read" href="#" target="_blank" rel="noopener noreferrer">Открыть первоисточник ↗</a>
  </div>
  <article class="news-discussion-page-card" id="newsDiscussion" data-news-discussion>
   <div class="news-chat-heading"><b>Комментарии</b><span>Общение в реальном времени</span></div>
@@ -2484,18 +2484,18 @@ async function loadNewsComments(url,panel){
 }
 async function submitNewsComment(form){
  const user=newsUser();
- if(!user){newsToast('Нужен аккаунт','Войди в SoneePlay, чтобы участвовать в обсуждении.');return;}
+ if(!user){newsToast('Требуется аккаунт','Войди в SoneePlay, чтобы участвовать в обсуждении.');return;}
  const url=form.dataset.newsUrl;
  const field=form.querySelector('textarea');
  const body=(field?.value||'').trim();
  if(!body)return;
- if(body.length>1200){newsToast('Слишком длинное сообщение','Максимум 1200 символов.');return;}
+ if(body.length>1200){newsToast('Сообщение слишком длинное','Максимум — 1200 символов.');return;}
  const nickname=(document.getElementById('profileNickname')?.value||user.user_metadata?.profile_nickname||'Аниме-фанат').trim().slice(0,32)||'Аниме-фанат';
  const avatar=avatarCatalog?.some(item=>item.id===profileState.avatar)?profileState.avatar:'gojo';
  const send=form.querySelector('button[type="submit"]');if(send)send.disabled=true;
  const {error}=await supabaseClient.from('news_comments').insert({news_url:url,user_id:user.id,author_name:nickname,avatar_key:avatar,body});
  if(send)send.disabled=false;
- if(error){newsToast('Не удалось отправить','Проверь соединение и попробуй снова.');return;}
+ if(error){newsToast('Не удалось отправить сообщение','Проверь подключение к интернету и попробуй снова.');return;}
  if(field)field.value='';
  const panel=form.closest('[data-news-discussion]')||document.getElementById('newsDiscussion');
  if(panel)await loadNewsComments(url,panel);
@@ -2503,22 +2503,22 @@ async function submitNewsComment(form){
 }
 async function toggleNewsLike(url){
  const user=newsUser();
- if(!user){newsToast('Нужен аккаунт','Войди в SoneePlay, чтобы ставить лайки.');return;}
+ if(!user){newsToast('Требуется аккаунт','Войди в SoneePlay, чтобы ставить отметки «Нравится».');return;}
  const {data:existing,error:readError}=await supabaseClient.from('news_likes').select('id').eq('news_url',url).eq('user_id',user.id).maybeSingle();
- if(readError){newsToast('Ошибка','Не удалось проверить лайк.');return;}
+ if(readError){newsToast('Ошибка','Не удалось проверить отметку «Нравится».');return;}
  const result=existing
   ?await supabaseClient.from('news_likes').delete().eq('id',existing.id)
   :await supabaseClient.from('news_likes').insert({news_url:url,user_id:user.id});
- if(result.error){newsToast('Ошибка','Не удалось сохранить лайк. Попробуй ещё раз.');return;}
+ if(result.error){newsToast('Ошибка','Не удалось сохранить отметку «Нравится». Попробуй ещё раз.');return;}
  await refreshNewsEngagement();
 }
 async function repostNews(url,title){
  let shared=false;
  try{
   if(navigator.share){await navigator.share({title:title||'Новости SoneePlay',text:title||'Новость об аниме',url});shared=true;}
-  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);shared=true;newsToast('Ссылка скопирована','Можешь отправить её друзьям.');}
+  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);shared=true;newsToast('Ссылка скопирована','Теперь её можно отправить друзьям.');}
   else{window.prompt('Скопируй ссылку на новость:',url);shared=true;}
- }catch(error){if(error?.name==='AbortError')return;newsToast('Не удалось поделиться','Попробуй скопировать ссылку вручную.');return;}
+ }catch(error){if(error?.name==='AbortError')return;newsToast('Не удалось поделиться новостью','Попробуй скопировать ссылку вручную.');return;}
  if(shared&&newsUser()){
   const {error}=await supabaseClient.from('news_shares').insert({news_url:url,user_id:newsUser().id});
   if(!error)await refreshNewsEngagement();
@@ -2562,8 +2562,8 @@ async function loadAnimeNews(force=false){
  if(animeNewsBusy)return;
  animeNewsBusy=true;
  const status=document.getElementById('newsStatus'),button=document.getElementById('newsRefresh');
- if(button){button.disabled=true;button.textContent='↻ Загрузка…';}
- if(status)status.textContent='Загружаем последние новости…';
+ if(button){button.disabled=true;button.textContent='↻ Загружаем…';}
+ if(status)status.textContent='Загружаем свежие новости…';
  try{
   const response=await fetch('data/anime-news.json?v='+(force?Date.now():Math.floor(Date.now()/60000)),{cache:'no-store'});
   if(!response.ok)throw new Error('Файл новостей пока недоступен ('+response.status+').');
@@ -2574,7 +2574,7 @@ async function loadAnimeNews(force=false){
   refreshNewsEngagement().catch(()=>{});
   const updated=payload.generated_at?new Date(payload.generated_at):null;
   document.getElementById('newsUpdated').textContent=updated&&!Number.isNaN(updated.getTime())?'Обновлено: '+updated.toLocaleString('ru-RU'):'Автообновление каждый день';
-  if(status)status.textContent=animeNewsItems.length?'Новостей: '+animeNewsItems.length+' · Лента обновляется автоматически каждый день.':'Лента пока пуста. Новости появятся после первого обновления.';
+  if(status)status.textContent=animeNewsItems.length?'Новостей: '+animeNewsItems.length+' · Лента обновляется автоматически каждый день.':'Лента пока пуста. Новости появятся после ближайшего обновления.';
  }catch(error){
   if(status)status.textContent=error.message||'Не удалось загрузить новости. Попробуй ещё раз.';
   if(!animeNewsLoaded)document.getElementById('newsEmpty').hidden=false;
