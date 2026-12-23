@@ -1499,6 +1499,18 @@ html body .poster[style*="background"]{
 .news-chat-send svg{display:block!important;width:19px!important;height:19px!important;margin:0!important;flex:none!important}
 </style></head>
 <body class="auth-pending">
+<div class="auth-loading show" id="authLoading" data-loading-kind="refresh" role="status" aria-live="assertive" aria-hidden="false">
+ <div class="auth-loading-card">
+  <div class="auth-scene" aria-hidden="true">
+   <div class="auth-moon"></div><div class="auth-hero">🥷</div>
+   <span class="auth-petal p1">✿</span><span class="auth-petal p2">✧</span><span class="auth-petal p3">✿</span><span class="auth-petal p4">✧</span>
+  </div>
+  <h3 class="auth-loading-title" id="authLoadingTitle">Загружаем SoneePlay…</h3>
+  <p class="auth-loading-caption" id="authLoadingCaption">Обновляем страницы, сообщения и аниме-каталог</p>
+  <div class="auth-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+ </div>
+</div>
+
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><p id="welcomeAuthMessage" role="status" aria-live="polite" style="display:none;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #a75b70;border-radius:12px;background:#261522;color:#ffd4df;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere"></p><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
 <header class="top"><div class="sonee-emoji-atmosphere" aria-hidden="true"><span>🌸</span><span>⚔️</span><span>✨</span><span>🌙</span><span>🦊</span><span>💫</span><span>🐉</span><span>💜</span><span>🎴</span><span>🌌</span><span>⭐</span><span>🪽</span><span>💥</span><span>🌺</span><span>🌀</span><span>🗡️</span><span>🎭</span><span>☄️</span></div><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sideMenu"><span></span><span></span><span></span></button><a class="logo" href="#discover" data-page="home" aria-label="SoneePlay — главная страница">Sonee<span>Play</span></a><div class="header-anime-copy"><div class="header-anime-copy-top"><span class="header-anime-tagline">АНИМЕ В ТВОЁМ РИТМЕ</span><span class="header-anime-extra">ПРЕМЬЕРЫ • ЛЮБИМЫЕ ИСТОРИИ • НОВЫЕ ОТКРЫТИЯ</span></div><span class="header-anime-subline">КАТАЛОГ • ПОДБОРКИ • ПРЕМЬЕРЫ</span></div><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#upcoming" data-page="upcoming">Скоро</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a><a href="#news" data-page="news">Новости</a></nav><button class="header-news-icon" id="headerNews" type="button" aria-label="Новости" title="Новости"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h12.5A1.5 1.5 0 0 1 19 6v14H6a2 2 0 0 1-2-2V6a1.5 1.5 0 0 1 1.5-1.5Z"/><path d="M8 8h7M8 11.5h7M8 15h4M4 18V7.5A1.5 1.5 0 0 1 5.5 6H6"/></svg></button><button class="header-notifications" id="headerNotifications" type="button" aria-label="Уведомления" title="Уведомления"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span><em id="headerNotificationCount" hidden>0</em></button><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть профиль" title="Мой профиль"><span class="header-avatar" id="headerAvatar"><span aria-hidden="true">✦</span></span><span class="header-nickname" id="headerNickname">Аниме-фанат</span></button></header>
 <div class="menu-backdrop" id="menuBackdrop" hidden></div>
@@ -2389,7 +2401,7 @@ let newsStickerItems=[],newsStickerReady=false;
 async function loadNewsStickerLibrary(){
  if(newsStickerReady)return newsStickerItems;
  try{
-  const libraryUrl=new URL('data/anime-stickers.json?v=18',document.baseURI);
+  const libraryUrl=new URL('data/anime-stickers.json?v=19',document.baseURI);
   const response=await fetch(libraryUrl.href,{cache:'no-store'});
   if(!response.ok)throw new Error('HTTP '+response.status);
   const payload=await response.json();
@@ -3859,18 +3871,6 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  document.getElementById('signOut').onclick=signOutFromAccount;
  document.getElementById('profileSignOut').onclick=signOutFromAccount;
 </script>
-<div class="auth-loading show" id="authLoading" data-loading-kind="refresh" role="status" aria-live="assertive" aria-hidden="false">
- <div class="auth-loading-card">
-  <div class="auth-scene" aria-hidden="true">
-   <div class="auth-moon"></div><div class="auth-hero">🥷</div>
-   <span class="auth-petal p1">✿</span><span class="auth-petal p2">✧</span><span class="auth-petal p3">✿</span><span class="auth-petal p4">✧</span>
-  </div>
-  <h3 class="auth-loading-title" id="authLoadingTitle">Загружаем SoneePlay…</h3>
-  <p class="auth-loading-caption" id="authLoadingCaption">Обновляем страницы, сообщения и аниме-каталог</p>
-  <div class="auth-dots" aria-hidden="true"><i></i><i></i><i></i></div>
- </div>
-</div>
-
 <style id="soneeplay-onboarding">
 .profile-onboarding #profile{display:block!important}
 .profile-onboarding #profile .section-head h2{font-size:clamp(28px,4vw,38px)}
