@@ -151,7 +151,7 @@ def main() -> int:
 
     payload["items"] = existing + generated
     payload["total"] = len(payload["items"])
-    payload["version"] = 17
+    payload["version"] = 18
     payload["generated_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     DATA_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Built {len(PACKS)} new packs / {len(generated)} stickers; total library: {payload['total']}")
