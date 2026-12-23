@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<script id="sonee-refresh-detect">
+(function(){
+ let reload=false;
+ try{
+  const nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  reload=!!(nav&&nav.type==='reload');
+  if(!nav&&performance.navigation)reload=performance.navigation.type===1;
+ }catch(_){}
+ window.soneeIsHardReload=reload;
+ if(reload)document.documentElement.classList.add('sonee-hard-reload');
+})();
+</script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SoneePlay — киберпанк-аниме плеер</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=optional" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -13,6 +25,10 @@
 /* Anime-style authentication loading scene */
 .auth-loading{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(5,7,15,.88);backdrop-filter:blur(14px)}
 .auth-loading.show{display:flex;animation:authFadeIn .25s ease-out}
+html:not(.sonee-hard-reload) #authLoading[data-loading-kind="refresh"]{display:none!important}
+html.sonee-hard-reload #authLoading[data-loading-kind="refresh"]{display:flex!important;animation:authFadeIn .09s ease-out}
+html.sonee-hard-reload,html.sonee-hard-reload body{overflow:hidden!important}
+@media(prefers-reduced-motion:reduce){html.sonee-hard-reload #authLoading[data-loading-kind="refresh"]{animation:none!important}}
 .auth-loading-card{position:relative;width:min(440px,100%);min-height:330px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 24px;border:1px solid #5e4c91;border-radius:24px;background:radial-gradient(circle at 50% 30%,#44316d 0,#1b1b36 42%,#101827 100%);box-shadow:0 25px 90px #0009,0 0 55px #9b7bff22}
 .auth-loading-card:before{content:"";position:absolute;width:240px;height:240px;border:1px solid #c9b5ff33;border-radius:50%;box-shadow:0 0 0 25px #c9b5ff08,0 0 0 50px #c9b5ff05;animation:authOrbit 8s linear infinite}
 .auth-loading-card:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#ffffff09 48%,transparent 70%);transform:translateX(-100%);animation:authShimmer 2.5s ease-in-out infinite}
@@ -5536,15 +5552,22 @@ html body.sonee-animation-neon .genre-scroll-shell:after{
  if(!overlay)return;
  let hidden=false;
  const finish=()=>{
-  if(hidden||overlay.dataset.loadingKind!=='refresh')return;
+  if(hidden)return;
   hidden=true;
   window.soneeRefreshLoaderFinished=true;
   overlay.classList.remove('show');
   overlay.setAttribute('aria-hidden','true');
+  document.documentElement.classList.remove('sonee-hard-reload');
+  document.documentElement.classList.remove('sonee-refresh-lock');
+  document.body&&document.body.classList.remove('sonee-refresh-lock');
  };
- if(document.readyState==='complete')setTimeout(finish,320);
- else window.addEventListener('load',()=>setTimeout(finish,320),{once:true});
- window.setTimeout(finish,12000);
+ // The early <head> detector and CSS display the cover on the first paint
+ // of a real reload. Remove it shortly after the browser's load event, not
+ // after an arbitrary long timer or an auth callback.
+ if(!window.soneeIsHardReload){finish();return;}
+ if(document.readyState==='complete')requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(finish,140)));
+ else window.addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(finish,140))),{once:true});
+ window.setTimeout(finish,10000);
  window.addEventListener('pageshow',event=>{if(event.persisted)finish();});
 })();
 </script>
