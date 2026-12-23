@@ -2435,10 +2435,9 @@ async function loadNewsDiscussionPage(url){
  if(summaryNode)summaryNode.textContent=summary;
  if(original){original.href=/^https?:\/\//i.test(url||'')?url:'#';original.hidden=!/^https?:\/\//i.test(url||'');}
  const panel=document.getElementById('newsDiscussion');
- if(panel)panel.dataset.newsUrl=url||'';
  const host=document.getElementById('newsDiscussionMessages');
- if(!url||!host){if(host)host.innerHTML='<div class="news-chat-empty">Не удалось найти эту новость.</div>';return;}
- const panel={querySelector(selector){return selector==='.news-chat-messages'?host:null;}};
+ if(!url||!host||!panel){if(host)host.innerHTML='<div class="news-chat-empty">Не удалось найти эту новость.</div>';return;}
+ panel.dataset.newsUrl=url;
  await loadNewsComments(url,panel);
 }
 function renderNewsComments(comments,url){
