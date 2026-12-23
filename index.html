@@ -2827,12 +2827,12 @@ function observeNewsCardViews(){
 function newsItemCategory(item){
  const value=[item.title,item.summary,item.title_ru,item.summary_ru].filter(Boolean).join(' ').toLocaleLowerCase('ru');
  const matches=(pattern)=>pattern.test(value);
- if(matches(/\\b(funny|comedy|humou?r|parody|meme|joke)\\b|забавн|смешн|юмор|пароди|мем/))return 'funny';
- if(matches(/\\b(death|passed away|memorial|tribute|tragedy|cancelled|canceled)\\b|скончал|умер|погиб|траур|памяти|трагеди|отмен[а-я]*/))return 'sad';
- if(matches(/\\b(manga|mangaka|chapter|volume|comic)\\b|манг[а-я]*|том[а-я]*|глав[а-я]*/))return 'manga';
- if(matches(/\\b(video game|gaming|game|console)\\b|видеоигр[а-я]*|игр[а-я]*|гейминг/))return 'games';
- if(matches(/\\b(premiere|premieres|release date|debut|airing|broadcast|streaming|episode|season)\\b|премьер[а-я]*|релиз[а-я]*|выход[а-я]*|эфир[а-я]*|сер[ия][а-я]*|сезон[а-я]*/))return 'premieres';
- if(matches(/\\b(announce|announced|announcement|reveal|reveals|confirmed|greenlit|new anime|production begins)\\b|анонс[а-я]*|объяв[а-я]*|подтвержд[а-я]*|аним[еэ]-проект/))return 'announcements';
+ if(matches(/\b(funny|comedy|humou?r|parody|meme|joke)\b|забавн|смешн|юмор|пароди|мем/))return 'funny';
+ if(matches(/\b(death|passed away|memorial|tribute|tragedy|cancelled|canceled)\b|скончал|умер|погиб|траур|памяти|трагеди|отмен[а-я]*/))return 'sad';
+ if(matches(/\b(manga|mangaka|chapter|volume|comic)\b|манг[а-я]*|том[а-я]*|глав[а-я]*/))return 'manga';
+ if(matches(/\b(video game|gaming|game|console)\b|видеоигр[а-я]*|игр[а-я]*|гейминг/))return 'games';
+ if(matches(/\b(premiere|premieres|release date|debut|airing|broadcast|streaming|episode|season)\b|премьер[а-я]*|релиз[а-я]*|выход[а-я]*|эфир[а-я]*|сер[ия][а-я]*|сезон[а-я]*/))return 'premieres';
+ if(matches(/\b(announce|announced|announcement|reveal|reveals|confirmed|greenlit|new anime|production begins)\b|анонс[а-я]*|объяв[а-я]*|подтвержд[а-я]*|аним[еэ]-проект/))return 'announcements';
  return 'industry';
 }
 const newsCategoryLabels={announcements:'Анонсы',premieres:'Премьеры',industry:'Индустрия',manga:'Манга',games:'Игры',funny:'Забавно',sad:'Грустно'};
@@ -2850,13 +2850,13 @@ function renderAnimeNews(){
  });
  host.innerHTML=rows.map(item=>{
   const title=escapeHtml(item.title_ru||item.title||'Новости аниме');
-  const url=/^https?:\\/\\//i.test(item.url||'')?item.url:'#';
+  const url=/^https?:\/\//i.test(item.url||'')?item.url:'#';
   const safeUrl=escapeHtml(url);
-  const summary=escapeHtml(String(item.summary_ru||item.summary||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim().slice(0,360));
+  const summary=escapeHtml(String(item.summary_ru||item.summary||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,360));
   const source=escapeHtml(({ 'Anime News Network':'Новости Anime News Network','Crunchyroll News':'Новости Crunchyroll','Anime Corner':'Новости Anime Corner' })[item.source]||item.source_ru||item.source||'Источник');
   const date=item.published_at?new Date(item.published_at):null;
   const dateLabel=date&&!Number.isNaN(date.getTime())?escapeHtml(date.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})):'Дата не указана';
-  const image=/^https?:\\/\\//i.test(item.image||'')?'<img src="'+escapeHtml(item.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<div class="news-card-placeholder">SONEEPLAY <span>✦</span></div>';
+  const image=/^https?:\/\//i.test(item.image||'')?'<img src="'+escapeHtml(item.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<div class="news-card-placeholder">SONEEPLAY <span>✦</span></div>';
   const stats=newsEngagement[url]||{likes:0,comments:0,shares:0,favorites:0,views:0};
   const liked=newsMyLikes.has(url),favorited=newsMyFavorites.has(url);
   const category=escapeHtml(newsCategoryLabels[newsItemCategory(item)]||'Индустрия');
