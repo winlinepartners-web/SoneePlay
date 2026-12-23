@@ -3968,7 +3968,22 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
 @media(max-width:850px){.top nav{display:none!important}}
 </style>
 <script id="soneeplay-restore-navigation">
-(()=>{const page=getPageFromHash();if(!location.hash)history.replaceState(null,'','#discover');if(page&&!document.body.classList.contains('profile-onboarding'))showPage(page,true);})();
+(()=> {
+ const page=getPageFromHash();
+ if(!location.hash)history.replaceState(null,'','#discover');
+ // The discussion URL is encoded in the hash; restore it before the page is shown.
+ if(page==='news-discussion'){
+  const query=(location.hash.split('?')[1]||'');
+  const params=new URLSearchParams(query);
+  const url=params.get('url')||'';
+  if(url){
+   newsActiveDiscussion=url;
+   const form=document.getElementById('newsDiscussionForm');
+   if(form)form.dataset.newsUrl=url;
+  }
+ }
+ if(page&&!document.body.classList.contains('profile-onboarding'))showPage(page,true);
+})();
 </script>
 
 
