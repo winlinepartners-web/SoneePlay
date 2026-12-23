@@ -2434,7 +2434,6 @@ async function submitNewsComment(form){
  if(fileInput)fileInput.value='';
  form.dataset.newsSticker='';
  form.dataset.newsGifUrl='';
- const gifPicker=form.querySelector('[data-news-gif-picker]');if(gifPicker)gifPicker.hidden=true;
  const preview=form.querySelector('[data-news-attachment-preview]');if(preview)preview.innerHTML='';
  const picker=form.querySelector('[data-news-sticker-picker]');if(picker)picker.hidden=true;
  const panel=form.closest('[data-news-discussion]')||document.getElementById('newsDiscussion');
