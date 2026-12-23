@@ -1633,9 +1633,9 @@ html body .poster::before{content:none!important;display:none!important}
  <div class="notification-list" id="notificationList"></div>
  <div class="notification-empty" id="notificationEmpty">Пока уведомлений нет. Здесь появятся премьеры и события твоего профиля.</div>
 </section>
-<section id="catalog" class="catalog-page">
+<section id="catalog" class="catalog-page"><div class="catalog-bg-ornaments" aria-hidden="true"><i class="toy toy-red"></i><i class="toy toy-gold"></i><i class="toy toy-blue"></i><i class="toy toy-green"></i><i class="toy toy-purple"></i><i class="toy toy-silver"></i><i class="toy toy-striped"></i><i class="toy toy-teardrop"></i><i class="toy toy-red-small"></i><i class="toy toy-gold-small"></i><i class="toy toy-blue-small"></i><i class="toy toy-green-small"></i></div>
  <div class="catalog-intro"><div class="sonee-emoji-atmosphere" aria-hidden="true"><span>🌸</span><span>⚔️</span><span>✨</span><span>🌙</span><span>🦊</span><span>💫</span><span>🐉</span><span>💜</span><span>🎴</span><span>🌌</span><span>⭐</span><span>🪽</span><span>💥</span><span>🌺</span><span>🌀</span><span>🗡️</span><span>🎭</span><span>☄️</span></div><div><span class="catalog-eyebrow">SONEEPLAY / ANIME DATABASE</span><h2>Твоя следующая история начинается здесь</h2><p>Ищи любимые тайтлы, открывай новые миры и собирай личную коллекцию.</p></div></div>
- <div class="catalog-toolbar"><div class="catalog-ornaments" aria-hidden="true"><img class="catalog-bauble bauble-left" src="https://previews.psdreams.com/01M8F4REDR42ZQG83XSP33PZBD_cutout.webp" alt="" loading="eager" decoding="async"><img class="catalog-bauble bauble-right" src="https://previews.psdreams.com/01M8F4REDR42ZQG83XSP33PZBD_cutout.webp" alt="" loading="eager" decoding="async"></div><div class="catalog-search-label">ПОИСК ПО КАТАЛОГУ</div><div class="search-wrap catalog-search-wrap"><input class="search" id="search" placeholder="Поиск аниме…" autocomplete="off" aria-label="Поиск аниме"><button class="search-btn" id="searchBtn" type="button" aria-label="Найти аниме"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><div class="search-results" id="searchResults" hidden></div></div></div>
+ <div class="catalog-toolbar"><div class="catalog-search-label">ПОИСК ПО КАТАЛОГУ</div><div class="search-wrap catalog-search-wrap"><input class="search" id="search" placeholder="Поиск аниме…" autocomplete="off" aria-label="Поиск аниме"><button class="search-btn" id="searchBtn" type="button" aria-label="Найти аниме"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><div class="search-results" id="searchResults" hidden></div></div></div>
  <div class="catalog-filter-head"><div class="sonee-emoji-atmosphere" aria-hidden="true"><span>🌸</span><span>⚔️</span><span>✨</span><span>🌙</span><span>🦊</span><span>💫</span><span>🐉</span><span>💜</span><span>🎴</span><span>🌌</span><span>⭐</span><span>🪽</span><span>💥</span><span>🌺</span><span>🌀</span><span>🗡️</span><span>🎭</span><span>☄️</span></div><div><b>Исследуй каталог</b><span class="muted" id="count">Загружаем аниме…</span></div><span class="catalog-filter-hint">ФИЛЬТРЫ ПО ЖАНРУ</span></div>
  <div class="genre-scroll-shell" id="genreScrollShell"><div class="chips catalog-chips" id="genreFilters"><button class="chip active" type="button" data-filter="Все">Все тайтлы</button></div><div class="genre-scrollbar" id="genreScrollbar" aria-label="Прокрутка списка жанров"><div class="genre-scrollbar-thumb" id="genreScrollbarThumb"></div></div></div>
  <div class="grid" id="grid"></div><div class="empty" id="empty">Ничего не найдено. Попробуй другое название или жанр.</div>
@@ -5460,54 +5460,64 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
 
 
 <style id="soneeplay-catalog-glass-christmas-baubles">
-/* True transparent cutout ornament artwork; confined to the search toolbar only. */
-.catalog-toolbar{position:relative!important;isolation:isolate!important;overflow:hidden!important}
-.catalog-toolbar>.catalog-ornaments{
- position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
- overflow:hidden!important;pointer-events:none!important;z-index:1!important;
+/* Decorative glass baubles distributed throughout the full catalog background. */
+.catalog-page{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+.catalog-page>.catalog-bg-ornaments{
+ position:absolute!important;inset:0!important;z-index:0!important;
+ overflow:hidden!important;pointer-events:none!important;
 }
-.catalog-toolbar>.catalog-ornaments .catalog-bauble{
+.catalog-page>.catalog-bg-ornaments .toy{
+ --toy-color:#d9233e;
  position:absolute!important;display:block!important;
- width:64px!important;height:94px!important;max-width:20%!important;
- object-fit:contain!important;background:transparent!important;
- border:0!important;border-radius:0!important;box-shadow:none!important;
- pointer-events:none!important;user-select:none!important;
- filter:drop-shadow(0 3px 6px #0008) drop-shadow(0 0 7px #ffd97855)!important;
- transform-origin:50% 5%!important;
- animation:catalogBaubleSway 8s ease-in-out infinite!important;
+ width:clamp(34px,5vw,58px)!important;aspect-ratio: .78!important;
+ border-radius:48% 48% 46% 46%!important;
+ background:
+  radial-gradient(ellipse at 29% 22%,#ffffffdc 0 3%,#ffffff66 8%,transparent 20%),
+  radial-gradient(ellipse at 70% 76%,#0008 0 5%,transparent 35%),
+  linear-gradient(105deg,#0008 0%,transparent 20%,#ffffff66 43%,transparent 61%,#0005 100%),
+  radial-gradient(ellipse at 40% 32%,color-mix(in srgb,var(--toy-color),white 35%),var(--toy-color) 58%,color-mix(in srgb,var(--toy-color),black 55%) 100%)!important;
+ border:1px solid #ffffff45!important;
+ box-shadow:inset 0 2px 5px #ffffff66,inset 0 -7px 12px #0005,0 5px 16px #0007!important;
+ opacity:.24!important;transform-origin:50% -12px!important;
+ animation:catalogToyFloat 9s ease-in-out infinite!important;
 }
-.catalog-toolbar>.catalog-ornaments .bauble-left{
- left:7px!important;top:-5px!important;opacity:.92!important;
+.catalog-page>.catalog-bg-ornaments .toy:before{
+ content:""!important;position:absolute!important;left:36%!important;top:-9px!important;
+ width:28%!important;height:10px!important;border:1px solid #e7d39a!important;
+ border-radius:3px 3px 1px 1px!important;
+ background:linear-gradient(90deg,#6e5526,#f8e6a8 45%,#80632d)!important;
 }
-.catalog-toolbar>.catalog-ornaments .bauble-right{
- right:7px!important;top:-7px!important;opacity:.9!important;
- filter:hue-rotate(165deg) saturate(1.15) drop-shadow(0 3px 6px #0008) drop-shadow(0 0 7px #7bdfff66)!important;
- animation-delay:-3.5s!important;
+.catalog-page>.catalog-bg-ornaments .toy:after{
+ content:""!important;position:absolute!important;left:43%!important;top:-17px!important;
+ width:14%!important;height:9px!important;border:2px solid #d8bd77!important;
+ border-bottom:0!important;border-radius:9px 9px 0 0!important;
 }
-.catalog-toolbar>.catalog-search-label,
-.catalog-toolbar>.search-wrap{position:relative!important;z-index:2!important}
-.catalog-toolbar>.catalog-search-label{text-shadow:0 1px 8px #08131f!important}
-.catalog-toolbar .search{box-shadow:0 5px 20px #0005!important}
-.catalog-toolbar:after{
- content:""!important;position:absolute!important;inset:0!important;z-index:1!important;
- pointer-events:none!important;opacity:.5!important;
- background:radial-gradient(circle,#fff 0 1px,transparent 2px) 0 0/67px 53px,
- radial-gradient(circle,#ffe7a0 0 1px,transparent 2.5px) 17px 11px/89px 71px!important;
- animation:catalogBaubleGlints 7s ease-in-out infinite!important;
+.catalog-page>.catalog-bg-ornaments .toy-red{--toy-color:#e51e39;left:7%;top:8%;animation-delay:-2s!important}
+.catalog-page>.catalog-bg-ornaments .toy-gold{--toy-color:#d6a52b;left:48%;top:17%;width:47px!important;animation-delay:-5s!important}
+.catalog-page>.catalog-bg-ornaments .toy-blue{--toy-color:#168fc8;right:8%;top:10%;animation-delay:-3s!important}
+.catalog-page>.catalog-bg-ornaments .toy-green{--toy-color:#15965c;left:24%;top:33%;width:46px!important;animation-delay:-6s!important}
+.catalog-page>.catalog-bg-ornaments .toy-purple{--toy-color:#9655c9;right:29%;top:43%;width:50px!important;animation-delay:-1s!important}
+.catalog-page>.catalog-bg-ornaments .toy-silver{--toy-color:#aebdca;right:6%;top:59%;width:42px!important;animation-delay:-4s!important}
+.catalog-page>.catalog-bg-ornaments .toy-striped{--toy-color:#c52b37;left:9%;top:69%;background:repeating-linear-gradient(45deg,#f7e6d0 0 5px,#c52b37 5px 11px)!important;animation-delay:-7s!important}
+.catalog-page>.catalog-bg-ornaments .toy-teardrop{--toy-color:#2cae9d;right:17%;top:82%;width:38px!important;aspect-ratio:.62!important;border-radius:48% 48% 55% 55%  !important;animation-delay:-2.5s!important}
+.catalog-page>.catalog-bg-ornaments .toy-red-small{--toy-color:#dc3a42;left:39%;top:55%;width:29px!important;animation-delay:-3.5s!important}
+.catalog-page>.catalog-bg-ornaments .toy-gold-small{--toy-color:#c99b35;right:39%;top:70%;width:31px!important;animation-delay:-6.5s!important}
+.catalog-page>.catalog-bg-ornaments .toy-blue-small{--toy-color:#278dcc;left:17%;top:88%;width:32px!important;animation-delay:-4.5s!important}
+.catalog-page>.catalog-bg-ornaments .toy-green-small{--toy-color:#25935a;right:10%;top:31%;width:30px!important;animation-delay:-1.5s!important}
+.catalog-page>.catalog-bg-ornaments .toy-striped:after{border-color:#e9d8a7!important}
+.catalog-page>.catalog-intro,.catalog-page>.catalog-toolbar,.catalog-page>.catalog-filter-head,
+.catalog-page>.genre-scroll-shell,.catalog-page>.grid,.catalog-page>.empty{
+ position:relative!important;z-index:1!important
 }
-@keyframes catalogBaubleSway{
- 0%,100%{transform:rotate(-2deg) translateY(0)}
- 50%{transform:rotate(2deg) translateY(3px)}
+@keyframes catalogToyFloat{
+ 0%,100%{translate:0 0;rotate:-3deg}
+ 50%{translate:3px 9px;rotate:4deg}
 }
-@keyframes catalogBaubleGlints{0%,100%{opacity:.2}50%{opacity:.7}}
 @media(max-width:600px){
- .catalog-toolbar>.catalog-ornaments .catalog-bauble{
-  width:52px!important;height:78px!important;max-width:18%!important
- }
- .catalog-toolbar>.catalog-ornaments .bauble-left{left:3px!important;top:-3px!important}
- .catalog-toolbar>.catalog-ornaments .bauble-right{right:3px!important;top:-4px!important}
+ .catalog-page>.catalog-bg-ornaments .toy{opacity:.19!important;width:37px!important}
+ .catalog-page>.catalog-bg-ornaments .toy-gold{width:32px!important}
+ .catalog-page>.catalog-bg-ornaments .toy-purple{width:34px!important}
+ .catalog-page>.catalog-bg-ornaments .toy-striped{width:30px!important}
 }
-@media(prefers-reduced-motion:reduce){
- .catalog-toolbar>.catalog-ornaments .catalog-bauble,.catalog-toolbar:after{animation:none!important}
-}
+@media(prefers-reduced-motion:reduce){.catalog-page>.catalog-bg-ornaments .toy{animation:none!important}}
 </style>
