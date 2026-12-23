@@ -2366,16 +2366,12 @@ function newsUser(){return profileState?.user||null;}
 function newsToast(title,message){if(typeof showAccountToast==='function')showAccountToast(title,message);else if(typeof showToast==='function')showToast(message);}
 async function refreshNewsEngagement(){
  if(!supabaseClient||!animeNewsItems.length)return;
- const [likes,comments,shares,myLikes]=await Promise.all([
-  supabaseClient.from('news_like_counts').select('news_url,like_count'),
-  supabaseClient.from('news_comment_counts').select('news_url,comment_count'),
-  supabaseClient.from('news_share_counts').select('news_url,share_count'),
+ const [counts,myLikes]=await Promise.all([
+  supabaseClient.from('news_engagement_counts').select('news_url,like_count,comment_count,share_count'),
   newsUser()?supabaseClient.from('news_likes').select('news_url').eq('user_id',newsUser().id):Promise.resolve({data:[],error:null})
  ]);
  const next=Object.create(null);
- for(const row of likes.data||[])(next[row.news_url]??={likes:0,comments:0,shares:0}).likes=Number(row.like_count)||0;
- for(const row of comments.data||[])(next[row.news_url]??={likes:0,comments:0,shares:0}).comments=Number(row.comment_count)||0;
- for(const row of shares.data||[])(next[row.news_url]??={likes:0,comments:0,shares:0}).shares=Number(row.share_count)||0;
+ for(const row of counts.data||[])next[row.news_url]={likes:Number(row.like_count)||0,comments:Number(row.comment_count)||0,shares:Number(row.share_count)||0};
  newsEngagement=next;
  newsMyLikes=new Set((myLikes.data||[]).map(row=>row.news_url));
  renderAnimeNews();
@@ -2391,6 +2387,7 @@ function ensureNewsRealtime(){
    }
    refreshNewsEngagement().catch(()=>{});
   })
+  .on('postgres_changes',{event:'*',schema:'public',table:'news_engagement_counts'},()=>refreshNewsEngagement().catch(()=>{}))
   .subscribe();
 }
 function renderNewsComments(comments,url){
