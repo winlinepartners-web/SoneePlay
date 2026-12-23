@@ -2464,7 +2464,7 @@ function renderNewsStickerPicker(query=''){
    const mp4=item.type==='gif'?newsStickerMp4Url(item.image):'';
    const media=mp4
     ?'<video class="news-sticker-art news-sticker-gif" src="'+escapeHtml(mp4)+'" muted loop playsinline autoplay preload="none"></video>'
-    :'<img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove();this.parentElement.classList.add(\\'is-missing\\');this.parentElement.insertAdjacentHTML(\\'beforeend\\',\\'<span class="news-sticker-missing">✦</span>\\')">';
+    :'<img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.remove();this.parentElement.classList.add(\'is-missing\');this.parentElement.insertAdjacentHTML(\'beforeend\',\'<span class="news-sticker-missing">✦</span>\')">';
    return '<button type="button" data-news-sticker="'+escapeHtml(item.id)+'" data-kind="'+(item.type==='gif'?'gif':'sticker')+'" aria-label="'+escapeHtml(item.character||('Аниме-стикер '+item.index))+'" title="'+escapeHtml(item.character||item.packTitle||'Аниме')+'">'+media+'</button>';
   }).join('');
   grid.insertAdjacentHTML('beforeend',html);
