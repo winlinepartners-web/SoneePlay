@@ -2502,6 +2502,7 @@ newsCommentForm.addEventListener('click',async event=>{
   const value=(field?.value||'').trim();
   if(!/^https:\/\/(media\.tenor\.com|media\.giphy\.com)\//i.test(value)){newsToast('Нужна прямая GIF-ссылка','Вставь HTTPS-ссылку на GIF-файл с media.tenor.com или media.giphy.com.');return;}
   newsCommentForm.dataset.newsGifUrl=value;
+  newsCommentForm.dataset.newsSticker='';
   const preview=newsCommentForm.querySelector('[data-news-attachment-preview]');
   preview.innerHTML='<img class="news-sticker-art" src="'+escapeHtml(value)+'" alt="GIF" loading="lazy">';
   newsCommentForm.querySelector('[data-news-gif-picker]').hidden=true;
@@ -2522,6 +2523,7 @@ newsCommentForm.addEventListener('click',async event=>{
   newsCommentForm.querySelector('[data-news-sticker-picker]').hidden=true;
  }
  if(stickerButton){
+  newsCommentForm.dataset.newsGifUrl='';
   newsCommentForm.dataset.newsSticker=stickerButton.dataset.newsSticker;
   const match=newsStickerItems.find(item=>item.id===stickerButton.dataset.newsSticker);
   const preview=newsCommentForm.querySelector('[data-news-attachment-preview]');
