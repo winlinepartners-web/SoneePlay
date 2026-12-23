@@ -5029,8 +5029,9 @@ async function renderProfileSocial(tab=profileSocialTab){
  const user=newsUser();
  if(!user){host.innerHTML='<div class="profile-social-empty">Войди в аккаунт, чтобы видеть свои репосты, лайки и избранное.</div>';return;}
  host.innerHTML='<div class="profile-social-empty">Загружаем публикации…</div>';
+ if(!supabaseClient){host.innerHTML='<div class="profile-social-empty">Облачная лента временно недоступна. Попробуй позже.</div>';return;}
  if(!animeNewsItems.length){
-  try{const response=await fetch('data/anime-news.json?profile='+Date.now(),{cache:'no-store'});if(response.ok){const payload=await response.json();animeNewsItems=Array.isArray(payload.articles)?payload.articles:[];}}catch(error){console.warn('Profile news list unavailable',error);}
+  try{const response=await fetch('data/anime-news.json?profile='+Date.now(),{cache:'no-store'});if(response.ok){const payload=await response.json();animeNewsItems=Array.isArray(payload.items)?payload.items:[];}}catch(error){console.warn('Profile news list unavailable',error);}
  }
  const table=tab==='shares'?'news_shares':tab==='likes'?'news_likes':'news_favorites';
  const {data,error}=await supabaseClient.from(table).select('news_url,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100);
@@ -5040,9 +5041,9 @@ async function renderProfileSocial(tab=profileSocialTab){
  const byUrl=new Map(animeNewsItems.map(item=>[item.url,item]));
  host.innerHTML='<div class="profile-social-list">'+rows.map(row=>{
   const item=byUrl.get(row.news_url)||{};
-  const title=escapeHtml(item.title||'Новость об аниме');
+  const title=escapeHtml(item.title_ru||item.title||'Новость об аниме');
   const image=/^https?:\/\//i.test(item.image||'')?'<img src="'+escapeHtml(item.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<div class="profile-social-thumb"></div>';
-  const source=escapeHtml(item.source||'Новости SoneePlay');
+  const source=escapeHtml(item.source_ru||item.source||'Новости SoneePlay');
   const url=/^https?:\/\//i.test(row.news_url||'')?row.news_url:'#';
   return '<a class="profile-social-card" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">'+image+'<strong>'+title+'</strong><small>'+source+'</small></a>';
  }).join('')+'</div>';
