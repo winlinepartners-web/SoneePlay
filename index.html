@@ -5215,14 +5215,7 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
 }
 </style>
 
-<style id="soneeplay-header-controls-shift-right-1px">
-@media screen and (max-width:850px), (pointer:coarse) and (hover:none) and (max-width:1400px){
- html body header.top>.header-news-icon,
- html body header.top>.header-notifications{
-  transform:translateX(1px)!important;
- }
-}
-</style>
+
 
 
 <style id="soneeplay-logo-news-gap-exact-1px">
@@ -5237,16 +5230,23 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
 }
 </style>
 
-
-<style id="soneeplay-profile-bubble-shift-right-1px">
-/* A single mobile-only relative offset moves the entire profile chip, not its contents. */
+<style id="soneeplay-header-controls-exact-spacing-2px">
+/* Keep 1px gaps between news, notifications and the full profile chip; shift the group 2px right. */
 @media screen and (max-width:850px), (pointer:coarse) and (hover:none) and (max-width:1400px){
+ html body header.top>.header-news-icon,
+ html body header.top>.header-notifications,
  html body header.top>#accountBtn.profile-entry{
   position:relative!important;
-  left:auto!important;
-  right:-1px!important;
+  left:2px!important;
+  right:auto!important;
   margin-left:0!important;
+  margin-right:0!important;
+  transform:none!important;
   translate:none!important;
+ }
+ html body header.top{
+  column-gap:1px!important;
+  grid-column-gap:1px!important;
  }
 }
 </style>
