@@ -5169,13 +5169,13 @@ body.sonee-holiday-ornaments-enabled:not(.sonee-player-active) #catalog>.sonee-c
 <script id="soneeplay-expanded-bauble-scenes-runtime">
 (()=>{
  const catalog=document.getElementById('catalog');
- if(!catalog||catalog.dataset.baubleScenesReady==='2')return;
- catalog.dataset.baubleScenesReady='2';
+ if(!catalog||catalog.dataset.baubleScenesReady==='3')return;
+ catalog.dataset.baubleScenesReady='3';
  const scene=document.createElement('div');
  scene.className='sonee-catalog-background-baubles';
  scene.setAttribute('aria-hidden','true');
  const fragment=document.createDocumentFragment();
- const count=86;
+ const count=180;
  for(let i=0;i<count;i++){
   const b=document.createElement('span');
   b.className='sonee-scene-bauble';
@@ -5194,3 +5194,25 @@ body.sonee-holiday-ornaments-enabled:not(.sonee-player-active) #catalog>.sonee-c
  catalog.insertBefore(scene,catalog.firstChild);
 })();
 </script>
+
+<style id="soneeplay-catalog-baubles-final-fix">
+/* The header already has its own animation: absolutely no baubles in the header layer. */
+body>.sonee-newyear-ornaments{display:none!important;visibility:hidden!important}
+body.sonee-holiday-ornaments-enabled:not(.sonee-player-active)>.sonee-newyear-ornaments{display:none!important;visibility:hidden!important}
+header.top{position:relative!important;z-index:20!important}
+#catalog{position:relative!important;isolation:isolate!important}
+#catalog>.sonee-catalog-background-baubles{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ z-index:0!important;overflow:hidden!important;pointer-events:none!important;
+}
+body.sonee-holiday-ornaments-enabled:not(.sonee-player-active) #catalog>.sonee-catalog-background-baubles{
+ display:block!important;visibility:visible!important
+}
+#catalog>:not(.sonee-catalog-background-baubles){position:relative;z-index:1}
+#catalog .sonee-catalog-background-baubles .sonee-scene-bauble{will-change:transform,opacity}
+@media(max-width:600px){
+ #catalog .sonee-catalog-background-baubles .sonee-scene-bauble{opacity:0!important}
+ #catalog .sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(3n){opacity:0!important}
+ #catalog .sonee-catalog-background-baubles .sonee-scene-bauble:after{filter:brightness(1.12)}
+}
+</style>
