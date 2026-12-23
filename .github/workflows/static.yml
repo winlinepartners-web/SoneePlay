@@ -25,6 +25,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Build 15 anime sticker packs
+        run: python3 scripts/sync-anime-stickers.py
+
       - name: Validate inline JavaScript
         run: |
           python3 - <<'PY'
@@ -49,9 +52,10 @@ jobs:
           for file in /tmp/soneeplay-inline-*.js; do node --check "$file"; done
       - name: Validate data and automation scripts
         run: |
-          python3 -m py_compile scripts/update-news.py
+          python3 -m py_compile scripts/update-news.py scripts/sync-anime-stickers.py
           python3 -m json.tool data/catalog.json > /dev/null
           python3 -m json.tool data/anime-news.json > /dev/null
+          python3 -m json.tool data/anime-stickers.json > /dev/null
           node --check scripts/update-catalog.mjs
       - name: Audit navigation and markup
         run: |
