@@ -1438,10 +1438,69 @@ html body .poster::before{content:none!important;display:none!important}
 </style>
 
 
+
+<style id="soneeplay-news-page">
+.news-page{min-height:60vh;margin-top:26px}
+.news-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;padding:clamp(22px,4vw,36px);border:1px solid #693c83;border-radius:22px;background:radial-gradient(ellipse at 85% 20%,#59245d88,transparent 38%),linear-gradient(115deg,#17152f,#102c3b 72%,#21132e);box-shadow:0 16px 45px #0005,inset 0 1px #ffffff12}
+.news-hero h2{font-family:var(--font-display,'Manrope',sans-serif);font-size:clamp(27px,4vw,39px);margin:7px 0}
+.news-hero p{max-width:680px;margin:0;color:#c8c4dc}
+.news-mark{display:grid;place-items:center;flex:0 0 82px;width:82px;height:82px;border:1px solid #ff5bdc88;border-radius:24px;background:#ff36c51b;color:#ff8be7;font-size:43px;box-shadow:0 0 35px #ff36c533}
+.news-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:20px 0 13px}
+.news-filters{display:flex;gap:8px;flex-wrap:wrap}
+.news-refresh-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.news-refresh-wrap .muted{font-size:12px}
+.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.news-card{min-width:0;overflow:hidden;border:1px solid #49335f;border-radius:17px;background:linear-gradient(145deg,#171528,#101a29);box-shadow:0 8px 25px #0003;transition:transform .2s,border-color .2s}
+.news-card:hover{transform:translateY(-3px);border-color:#ff65d8}
+.news-image{display:block;height:175px;overflow:hidden;background:linear-gradient(135deg,#271a43,#12384a)}
+.news-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.news-card:hover .news-image img{transform:scale(1.035)}
+.news-card-placeholder{height:100%;display:grid;place-items:center;color:#ff9be8;font:800 12px var(--font-display,Manrope);letter-spacing:3px;background:radial-gradient(circle at 50% 40%,#61306a,#18253c 70%)}
+.news-card-placeholder span{font-size:40px;color:#4ceaff;text-shadow:0 0 20px #4ceaff88}
+.news-card-body{padding:15px}
+.news-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#9eafc5;font-size:10px}
+.news-card-meta span{color:#70e7f4;font-weight:850;text-transform:uppercase;letter-spacing:.7px}
+.news-card h3{margin:10px 0 8px;font-size:16px;line-height:1.4}
+.news-card h3 a{color:#fff2ff;text-decoration:none}
+.news-card h3 a:hover{color:#ff9be8}
+.news-card p{min-height:58px;margin:0;color:#b9c3d4;font-size:12px;line-height:1.6}
+.news-read{display:inline-flex;align-items:center;gap:7px;margin-top:13px;color:#b7ff35;text-decoration:none;font-size:12px;font-weight:850}
+.news-read:hover{color:#6deeff}
+.news-status,.news-empty{padding:20px;border:1px dashed #51436b;border-radius:14px;text-align:center;color:#b9c3d4;background:#111827}
+.news-empty[hidden]{display:none}
+.news-footnote{margin:17px 0;color:#8494aa;font-size:11px;line-height:1.6}
+.header-news-icon{display:grid;place-items:center;width:34px;height:34px;min-width:34px;padding:0;margin:0 1px 0 0;border:1px solid #35e7ff55;border-radius:50%;background:transparent;color:#aabbd1;cursor:pointer}
+.header-news-icon:hover{color:#ff8be7;border-color:#ff5bdc;box-shadow:0 0 15px #ff5bdc44}
+@media(min-width:851px){
+ html body header.top{grid-template-columns:132px minmax(0,1fr) 34px 34px 158px!important;column-gap:12px!important}
+ html body header.top>.header-news-icon{grid-column:3!important;grid-row:1!important;justify-self:center!important}
+ html body header.top>.header-notifications{grid-column:4!important;grid-row:1!important;justify-self:center!important;margin:0!important}
+ html body header.top>.profile-entry{grid-column:5!important;grid-row:1!important}
+}
+@media(max-width:850px),(pointer:coarse) and (hover:none) and (max-width:1400px){
+ html body header.top{grid-template-columns:28px minmax(0,1fr) 34px 34px minmax(90px,124px)!important;column-gap:1px!important}
+ html body header.top>.header-news-icon{grid-column:3!important;grid-row:1!important;width:34px!important;min-width:34px!important;height:34px!important;justify-self:end!important;margin:0 1px 0 0!important;z-index:3!important}
+ html body header.top>.header-notifications{grid-column:4!important;grid-row:1!important;width:34px!important;min-width:34px!important;justify-self:end!important;margin:0!important}
+ html body header.top>.profile-entry{grid-column:5!important;grid-row:1!important}
+ html body header.top>.header-anime-copy{grid-column:2/6!important}
+}
+@media(max-width:600px){
+ .news-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .news-image{height:132px}
+ .news-card-body{padding:11px}
+ .news-card h3{font-size:13px}
+ .news-card p{font-size:11px;min-height:72px}
+ .news-card-meta{font-size:9px;flex-wrap:wrap}
+ .news-hero{padding:20px}
+ .news-mark{width:58px;height:58px;flex-basis:58px;border-radius:18px;font-size:30px}
+ .news-refresh-wrap{width:100%;justify-content:space-between}
+}
+@media(max-width:360px){.news-grid{grid-template-columns:1fr}.news-image{height:175px}}
+</style>
 </head>
 <body class="auth-pending">
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><p id="welcomeAuthMessage" role="status" aria-live="polite" style="display:none;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #a75b70;border-radius:12px;background:#261522;color:#ffd4df;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere"></p><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
-<header class="top"><div class="sonee-emoji-atmosphere" aria-hidden="true"><span>🌸</span><span>⚔️</span><span>✨</span><span>🌙</span><span>🦊</span><span>💫</span><span>🐉</span><span>💜</span><span>🎴</span><span>🌌</span><span>⭐</span><span>🪽</span><span>💥</span><span>🌺</span><span>🌀</span><span>🗡️</span><span>🎭</span><span>☄️</span></div><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sideMenu"><span></span><span></span><span></span></button><a class="logo" href="#discover" data-page="home" aria-label="SoneePlay — главная страница">Sonee<span>Play</span></a><div class="header-anime-copy"><div class="header-anime-copy-top"><span class="header-anime-tagline">АНИМЕ В ТВОЁМ РИТМЕ</span><span class="header-anime-extra">ПРЕМЬЕРЫ • ЛЮБИМЫЕ ИСТОРИИ • НОВЫЕ ОТКРЫТИЯ</span></div><span class="header-anime-subline">КАТАЛОГ • ПОДБОРКИ • ПРЕМЬЕРЫ</span></div><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#upcoming" data-page="upcoming">Скоро</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a></nav><button class="header-notifications" id="headerNotifications" type="button" aria-label="Уведомления" title="Уведомления"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span><em id="headerNotificationCount" hidden>0</em></button><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть профиль" title="Мой профиль"><span class="header-avatar" id="headerAvatar"><span aria-hidden="true">✦</span></span><span class="header-nickname" id="headerNickname">Аниме-фанат</span></button></header>
+<header class="top"><div class="sonee-emoji-atmosphere" aria-hidden="true"><span>🌸</span><span>⚔️</span><span>✨</span><span>🌙</span><span>🦊</span><span>💫</span><span>🐉</span><span>💜</span><span>🎴</span><span>🌌</span><span>⭐</span><span>🪽</span><span>💥</span><span>🌺</span><span>🌀</span><span>🗡️</span><span>🎭</span><span>☄️</span></div><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sideMenu"><span></span><span></span><span></span></button><a class="logo" href="#discover" data-page="home" aria-label="SoneePlay — главная страница">Sonee<span>Play</span></a><div class="header-anime-copy"><div class="header-anime-copy-top"><span class="header-anime-tagline">АНИМЕ В ТВОЁМ РИТМЕ</span><span class="header-anime-extra">ПРЕМЬЕРЫ • ЛЮБИМЫЕ ИСТОРИИ • НОВЫЕ ОТКРЫТИЯ</span></div><span class="header-anime-subline">КАТАЛОГ • ПОДБОРКИ • ПРЕМЬЕРЫ</span></div><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#upcoming" data-page="upcoming">Скоро</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a><a href="#news" data-page="news">Новости</a></nav><button class="header-news-icon" id="headerNews" type="button" aria-label="Новости" title="Новости"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h12.5A1.5 1.5 0 0 1 19 6v14H6a2 2 0 0 1-2-2V6a1.5 1.5 0 0 1 1.5-1.5Z"/><path d="M8 8h7M8 11.5h7M8 15h4M4 18V7.5A1.5 1.5 0 0 1 5.5 6H6"/></svg></button><button class="header-notifications" id="headerNotifications" type="button" aria-label="Уведомления" title="Уведомления"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span><em id="headerNotificationCount" hidden>0</em></button><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть профиль" title="Мой профиль"><span class="header-avatar" id="headerAvatar"><span aria-hidden="true">✦</span></span><span class="header-nickname" id="headerNickname">Аниме-фанат</span></button></header>
 <div class="menu-backdrop" id="menuBackdrop" hidden></div>
 <aside class="side-menu" id="sideMenu" aria-hidden="true">
  <div class="side-menu-head"><div class="side-menu-brand">Sonee<span>Play</span></div><button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">✕</button></div>
@@ -1455,6 +1514,7 @@ html body .poster::before{content:none!important;display:none!important}
   <a href="#myspace" data-page="library"><span>♡</span>Моя библиотека</a>
   <a href="#profile" data-page="profile"><span>◉</span>Профиль</a>
   <a href="#settings" data-page="settings"><span>⚙</span>Настройки</a>
+  <a href="#news" data-page="news"><span>▤</span>Новости</a>
   <a href="#notifications" data-page="notifications"><span>♧</span>Уведомления <em class="notification-count" id="menuNotificationCount" hidden>0</em></a>
  </nav>
  <div class="side-menu-footer">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</div>
@@ -1472,6 +1532,14 @@ html body .poster::before{content:none!important;display:none!important}
  <div class="upcoming-empty" id="upcomingEmpty" hidden>Пока не удалось загрузить список. Попробуй обновить страницу чуть позже.</div>
  <button class="primary upcoming-more" id="upcomingMore" type="button" hidden>Показать ещё</button>
  <p class="upcoming-footnote">Даты предварительные и могут изменяться студиями и правообладателями. Если точный день ещё не объявлен, будет показан месяц или статус «Дата уточняется». Обложки тестируются через <a href="https://api.hiyori.tv/" target="_blank" rel="noopener noreferrer">Hiyori API</a>.</p>
+</section>
+<section id="news" class="news-page page-hidden">
+ <div class="news-hero"><div><span class="catalog-eyebrow">SONEEPLAY / ANIME NEWS 2026—2027</span><h2>Новости аниме</h2><p>Анонсы, премьеры, продолжения и главные события аниме-индустрии 2026–2027 годов.</p></div><div class="news-mark" aria-hidden="true">▤</div></div>
+ <div class="news-toolbar"><div class="news-filters" role="group" aria-label="Фильтр новостей"><button class="chip active" type="button" data-news-filter="all">Все новости</button><button class="chip" type="button" data-news-filter="2026">2026</button><button class="chip" type="button" data-news-filter="2027">2027</button></div><div class="news-refresh-wrap"><span id="newsUpdated" class="muted">Обновление каждый день</span><button class="chip" id="newsRefresh" type="button">↻ Обновить</button></div></div>
+ <div class="news-status" id="newsStatus" role="status" aria-live="polite">Загружаем свежие новости…</div>
+ <div class="news-grid" id="newsGrid"></div>
+ <div class="news-empty" id="newsEmpty" hidden>Пока нет новостей для выбранного периода. Попробуй другой фильтр.</div>
+ <p class="news-footnote">Новости поступают из Anime News Network, Crunchyroll и Anime Corner. Нажми на публикацию, чтобы открыть оригинал у источника.</p>
 </section>
 <section id="notifications" class="notifications-page">
  <div class="notifications-hero"><div><span class="catalog-eyebrow">SONEEPLAY / YOUR ACTIVITY</span><h2>Уведомления</h2><p>Премьеры, события профиля и твоя история в SoneePlay.</p></div><div class="notifications-actions"><button class="chip" id="notificationsBack" type="button">← Выйти из уведомлений</button><button class="chip" id="markNotificationsRead" type="button">Прочитать все</button><button class="chip danger" id="clearNotifications" type="button">Удалить все</button></div></div>
@@ -2252,7 +2320,59 @@ document.getElementById('markNotificationsRead').addEventListener('click',()=>{s
 document.getElementById('notificationsBack').addEventListener('click',()=>showPage('home'));
 document.getElementById('clearNotifications').addEventListener('click',()=>saveNotifications([]));
 document.getElementById('notificationList').addEventListener('click',e=>{const btn=e.target.closest('[data-delete-notification]');if(!btn)return;const id=btn.dataset.deleteNotification;saveNotifications(readNotifications().filter(x=>x.id!==id));});
+document.getElementById('headerNews').addEventListener('click',()=>showPage('news'));
 document.getElementById('headerNotifications').addEventListener('click',()=>showPage('notifications'));
+let animeNewsItems=[],animeNewsFilter='all',animeNewsBusy=false,animeNewsLoaded=false;
+function newsYearMatches(item,year){
+ const text=String(item.title||'')+' '+String(item.summary||'');
+ if(year==='2027')return /2027|winter 27|spring 27|summer 27|fall 27|autumn 27/i.test(text);
+ return String(item.published_at||'').startsWith('2026')||/2026/.test(text);
+}
+function renderAnimeNews(){
+ const host=document.getElementById('newsGrid');if(!host)return;
+ const rows=animeNewsFilter==='all'?animeNewsItems:animeNewsItems.filter(item=>newsYearMatches(item,animeNewsFilter));
+ host.innerHTML=rows.map(item=>{
+  const title=escapeHtml(item.title||'Новости аниме');
+  const url=/^https?:\/\//i.test(item.url||'')?item.url:'#';
+  const summary=escapeHtml(String(item.summary||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim().slice(0,360));
+  const source=escapeHtml(item.source||'Источник');
+  const date=item.published_at?new Date(item.published_at):null;
+  const dateLabel=date&&!Number.isNaN(date.getTime())?escapeHtml(date.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})):'Дата не указана';
+  const image=/^https?:\/\//i.test(item.image||'')?'<img src="'+escapeHtml(item.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<div class="news-card-placeholder">SONEEPLAY <span>✦</span></div>';
+  return '<article class="news-card"><a class="news-image" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">'+image+'</a><div class="news-card-body"><div class="news-card-meta"><span>'+source+'</span><time>'+dateLabel+'</time></div><h3><a href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">'+title+'</a></h3><p>'+summary+'</p><a class="news-read" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">Читать новость <span>↗</span></a></div></article>';
+ }).join('');
+ document.getElementById('newsEmpty').hidden=rows.length>0;
+}
+async function loadAnimeNews(force=false){
+ if(animeNewsBusy)return;
+ animeNewsBusy=true;
+ const status=document.getElementById('newsStatus'),button=document.getElementById('newsRefresh');
+ if(button){button.disabled=true;button.textContent='↻ Загружаем…';}
+ if(status)status.textContent='Получаем последние публикации…';
+ try{
+  const response=await fetch('data/anime-news.json?v='+(force?Date.now():Math.floor(Date.now()/60000)),{cache:'no-store'});
+  if(!response.ok)throw new Error('Файл новостей пока недоступен ('+response.status+').');
+  const payload=await response.json();
+  animeNewsItems=Array.isArray(payload.items)?payload.items:[];
+  animeNewsLoaded=true;
+  renderAnimeNews();
+  const updated=payload.generated_at?new Date(payload.generated_at):null;
+  document.getElementById('newsUpdated').textContent=updated&&!Number.isNaN(updated.getTime())?'Обновлено: '+updated.toLocaleString('ru-RU'):'Автообновление каждый день';
+  if(status)status.textContent=animeNewsItems.length?'Найдено новостей: '+animeNewsItems.length+' · Лента обновляется автоматически каждый день.':'Лента пока пуста. Новости появятся после первого обновления.';
+ }catch(error){
+  if(status)status.textContent=error.message||'Не удалось загрузить новости. Попробуй ещё раз.';
+  if(!animeNewsLoaded)document.getElementById('newsEmpty').hidden=false;
+ }finally{
+  animeNewsBusy=false;
+  if(button){button.disabled=false;button.textContent='↻ Обновить';}
+ }
+}
+document.getElementById('newsRefresh').addEventListener('click',()=>loadAnimeNews(true));
+document.querySelectorAll('[data-news-filter]').forEach(button=>button.addEventListener('click',()=>{
+ animeNewsFilter=button.dataset.newsFilter;
+ document.querySelectorAll('[data-news-filter]').forEach(item=>item.classList.toggle('active',item===button));
+ renderAnimeNews();
+}));
 function syncUpcomingNotifications(items){
  const now=new Date(),limit=new Date(now.getTime()+30*86400000);
  items.filter(item=>item.aired?.from).map(item=>({item,date:new Date(item.aired.from)})).filter(x=>!Number.isNaN(x.date.getTime())&&x.date>=new Date(now.toDateString())&&x.date<=limit).sort((a,b)=>a.date-b.date).slice(0,8).forEach(({item,date})=>{
@@ -2757,11 +2877,12 @@ function showPageNow(page){
  const main=document.querySelector('main.wrap');
  const top=document.querySelector('.top');
  const ad=document.getElementById('topAd');
- const showIds={home:['discover'],catalog:['catalog'],upcoming:['upcoming'],notifications:['notifications'],library:['myspace'],player:['player'],profile:['profile'],settings:['settings'],advertising:['advertising'],account:['account']};
+ const showIds={home:['discover'],catalog:['catalog'],upcoming:['upcoming'],news:['news'],notifications:['notifications'],library:['myspace'],player:['player'],profile:['profile'],settings:['settings'],advertising:['advertising'],account:['account']};
  [...main.children].forEach(el=>el.classList.add('page-hidden'));
  (showIds[page]||showIds.catalog).forEach(id=>{const el=document.getElementById(id);if(el){el.classList.remove('page-hidden');if(id==='account')el.style.display='block';}});
  if(page==='upcoming')loadUpcoming();
  if(page==='notifications')renderNotifications();
+ if(page==='news')loadAnimeNews();
  if(page==='home'){const hero=main.querySelector('.hero');if(hero)hero.classList.remove('page-hidden');if(ad)ad.classList.remove('page-hidden');}
  top.classList.toggle('page-catalog',page==='catalog');
  top.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===page));
