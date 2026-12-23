@@ -1447,6 +1447,21 @@ html body .poster[style*="background"]{
     <input class="news-sticker-search" type="search" data-news-sticker-search placeholder="Поиск стикеров" autocomplete="off">
     <div class="news-sticker-packs" data-news-sticker-packs aria-label="Наборы стикеров"></div>
     <div class="news-sticker-grid" data-news-sticker-grid></div>
+    <div class="news-sticker-pack-label">Ещё реакции с узнаваемыми героями</div>
+    <div class="news-gif-quick-search">
+     <a href="https://tenor.com/search/gojo-anime-stickers" target="_blank" rel="noopener">Годжо</a>
+     <a href="https://tenor.com/search/luffy-anime-stickers" target="_blank" rel="noopener">Луффи</a>
+     <a href="https://tenor.com/search/naruto-anime-stickers" target="_blank" rel="noopener">Наруто</a>
+     <a href="https://tenor.com/search/goku-anime-stickers" target="_blank" rel="noopener">Гоку</a>
+     <a href="https://tenor.com/search/denji-anime-stickers" target="_blank" rel="noopener">Дэндзи</a>
+     <a href="https://tenor.com/search/frieren-anime-stickers" target="_blank" rel="noopener">Фрирен</a>
+     <a href="https://tenor.com/search/anya-forger-anime-stickers" target="_blank" rel="noopener">Аня</a>
+     <a href="https://tenor.com/search/sukuna-anime-stickers" target="_blank" rel="noopener">Сукуна</a>
+     <a href="https://tenor.com/search/levi-ackerman-anime-stickers" target="_blank" rel="noopener">Леви</a>
+     <a href="https://tenor.com/search/maomao-anime-stickers" target="_blank" rel="noopener">Маомао</a>
+    </div>
+    <input class="news-sticker-search" type="url" data-news-sticker-url placeholder="Вставь прямую ссылку на стикер Tenor…" autocomplete="off">
+    <button type="button" class="news-chat-tool" data-news-sticker-url-use>Добавить стикер в сообщение</button>
    </div>
   </form>
   <p class="news-chat-hint">Сообщения видны другим пользователям SoneePlay.</p>
@@ -2495,6 +2510,16 @@ newsCommentForm.addEventListener('click',async event=>{
   const picker=newsCommentForm.querySelector('[data-news-sticker-picker]');
   picker.hidden=!picker.hidden;
   if(!picker.hidden){await loadNewsStickerLibrary();renderNewsStickerPicker(newsCommentForm.querySelector('[data-news-sticker-search]')?.value||'');}
+ }
+ const stickerUrlUse=event.target.closest('[data-news-sticker-url-use]');
+ if(stickerUrlUse){
+  const value=(newsCommentForm.querySelector('[data-news-sticker-url]')?.value||'').trim();
+  if(!/^https:\/\/(media\.tenor\.com|media\.giphy\.com)\//i.test(value)){newsToast('Нужна прямая ссылка','Вставь HTTPS-ссылку на изображение или анимированный стикер с media.tenor.com или media.giphy.com.');return;}
+  newsCommentForm.dataset.newsGifUrl=value;
+  newsCommentForm.dataset.newsSticker='';
+  const preview=newsCommentForm.querySelector('[data-news-attachment-preview]');
+  preview.innerHTML='<img class="news-sticker-art" src="'+escapeHtml(value)+'" alt="Аниме-стикер" loading="lazy">';
+  newsCommentForm.querySelector('[data-news-sticker-picker]').hidden=true;
  }
  if(stickerButton){
   newsCommentForm.dataset.newsSticker=stickerButton.dataset.newsSticker;
