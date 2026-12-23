@@ -53,6 +53,60 @@ jobs:
           python3 -m json.tool data/catalog.json > /dev/null
           python3 -m json.tool data/anime-news.json > /dev/null
           node --check scripts/update-catalog.mjs
+      - name: Audit navigation and markup
+        run: |
+          python3 - <<'PY'
+          import re
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          html = Path('index.html').read_text(encoding='utf-8')
+          class Audit(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = []
+                  self.sections = []
+                  self.errors = []
+                  self.main_depth = 0
+                  self.form_depth = 0
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if attrs.get('id'):
+                      self.ids.append(attrs['id'])
+                  if tag == 'main':
+                      self.main_depth += 1
+                  if tag == 'section' and self.main_depth and attrs.get('id'):
+                      self.sections.append(attrs['id'])
+                  if tag == 'form':
+                      self.form_depth += 1
+                  if tag == 'button' and self.form_depth and 'type' not in attrs:
+                      self.errors.append('button inside form has no type')
+                  if tag == 'img' and 'alt' not in attrs:
+                      self.errors.append('image has no alt attribute')
+                  if tag == 'a' and attrs.get('target') == '_blank' and 'noopener' not in attrs.get('rel', ''):
+                      self.errors.append('external blank link lacks noopener')
+              def handle_endtag(self, tag):
+                  if tag == 'form' and self.form_depth:
+                      self.form_depth -= 1
+                  if tag == 'main' and self.main_depth:
+                      self.main_depth -= 1
+
+          audit = Audit()
+          audit.feed(html)
+          duplicates = sorted({value for value in audit.ids if audit.ids.count(value) > 1})
+          id_set = set(audit.ids)
+          references = set(re.findall(r"""getElementById\(['"]([^'"]+)['"]\)""", html))
+          missing = sorted(references - id_set)
+          show_ids = re.search(r"const showIds=\{([\s\S]*?)\};", html)
+          mapped = set()
+          if show_ids:
+              for values in re.findall(r"\[([^\]]*)\]", show_ids.group(1)):
+                  mapped.update(re.findall(r"""['"]([^'"]+)['"]""", values))
+          unmapped = sorted(set(audit.sections) - mapped)
+          if duplicates or missing or unmapped or audit.errors:
+              raise SystemExit(f'DOM audit failed: duplicate_ids={duplicates}, missing_ids={missing}, unmapped_sections={unmapped}, errors={audit.errors}')
+          print(f'DOM audit passed: {len(id_set)} unique IDs, {len(audit.sections)} routed sections.')
+          PY
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
