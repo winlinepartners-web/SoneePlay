@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "total": 323,
   "packs": [
     {
@@ -65,7 +65,9 @@
       "image": "https://assets.stickers.wiki/img/31b170cdf6af2561c1fe2d8ee9961c63.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 1,
-      "tags": "улыбка смех радость"
+      "tags": "улыбка смех радость",
+      "type": "sticker",
+      "character": "улыбка смех"
     },
     {
       "id": "anime-reaction-002",
@@ -74,7 +76,9 @@
       "image": "https://assets.stickers.wiki/img/4dfa80ccde919b06c81d5722c152216b.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 2,
-      "tags": "приветствие улыбка"
+      "tags": "приветствие улыбка",
+      "type": "sticker",
+      "character": "приветствие улыбка"
     },
     {
       "id": "anime-reaction-003",
@@ -83,7 +87,9 @@
       "image": "https://assets.stickers.wiki/img/ea79cad0daf636fb6d9acf894ede4a0a.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 3,
-      "tags": "приветствие мило"
+      "tags": "приветствие мило",
+      "type": "sticker",
+      "character": "приветствие мило"
     },
     {
       "id": "anime-reaction-004",
@@ -92,7 +98,9 @@
       "image": "https://assets.stickers.wiki/img/815eb123c76b5910af214af35902f9b8.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 4,
-      "tags": "думать сомнение"
+      "tags": "думать сомнение",
+      "type": "sticker",
+      "character": "думать сомнение"
     },
     {
       "id": "anime-reaction-005",
@@ -101,7 +109,9 @@
       "image": "https://assets.stickers.wiki/img/d75627bb78ae79c0acc38ab2ba6cc575.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 5,
-      "tags": "самоуверенность"
+      "tags": "самоуверенность",
+      "type": "sticker",
+      "character": "самоуверенность"
     },
     {
       "id": "anime-reaction-006",
@@ -110,7 +120,9 @@
       "image": "https://assets.stickers.wiki/img/0dfa92270af38de2cffbf420c5d9c9a4.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 6,
-      "tags": "нейтрально реакция"
+      "tags": "нейтрально реакция",
+      "type": "sticker",
+      "character": "нейтрально реакция"
     },
     {
       "id": "anime-reaction-007",
@@ -119,7 +131,9 @@
       "image": "https://assets.stickers.wiki/img/a0608a096df5b944ba8a7db0cbb81b16.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 7,
-      "tags": "скука усталость"
+      "tags": "скука усталость",
+      "type": "sticker",
+      "character": "скука усталость"
     },
     {
       "id": "anime-reaction-008",
@@ -128,7 +142,9 @@
       "image": "https://assets.stickers.wiki/img/5837e0fc7191f72a5d3d7245e26767c3.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 8,
-      "tags": "очки задумчивость"
+      "tags": "очки задумчивость",
+      "type": "sticker",
+      "character": "очки задумчивость"
     },
     {
       "id": "anime-reaction-009",
@@ -137,7 +153,9 @@
       "image": "https://assets.stickers.wiki/img/7c51c49d4971a43db0d39a4286dc70e4.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 9,
-      "tags": "лето улыбка"
+      "tags": "лето улыбка",
+      "type": "sticker",
+      "character": "лето улыбка"
     },
     {
       "id": "anime-reaction-010",
@@ -146,7 +164,9 @@
       "image": "https://assets.stickers.wiki/img/ee1bc59f33085bf24439c7b1b3051b2e.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 10,
-      "tags": "шок удивление"
+      "tags": "шок удивление",
+      "type": "sticker",
+      "character": "шок удивление"
     },
     {
       "id": "anime-reaction-011",
@@ -155,7 +175,9 @@
       "image": "https://assets.stickers.wiki/img/0f590120a1c167477edea3f9710fff1e.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 11,
-      "tags": "смех улыбка"
+      "tags": "смех улыбка",
+      "type": "sticker",
+      "character": "смех улыбка"
     },
     {
       "id": "anime-reaction-012",
@@ -164,7 +186,9 @@
       "image": "https://assets.stickers.wiki/img/cd55e0fd07d178297ebd27526cd95376.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 12,
-      "tags": "сарказм усмешка"
+      "tags": "сарказм усмешка",
+      "type": "sticker",
+      "character": "сарказм усмешка"
     },
     {
       "id": "anime-reaction-013",
@@ -173,7 +197,9 @@
       "image": "https://assets.stickers.wiki/img/3ca2573f6cd653b8f7609a20dafcca89.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 13,
-      "tags": "демон злость"
+      "tags": "демон злость",
+      "type": "sticker",
+      "character": "демон злость"
     },
     {
       "id": "anime-reaction-014",
@@ -182,7 +208,9 @@
       "image": "https://assets.stickers.wiki/img/7a7a19720012a0ac00df651e216a3a11.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 14,
-      "tags": "радость смех"
+      "tags": "радость смех",
+      "type": "sticker",
+      "character": "радость смех"
     },
     {
       "id": "anime-reaction-015",
@@ -191,7 +219,9 @@
       "image": "https://assets.stickers.wiki/img/2d96e7a15b1c33030b7ca28b1a4c48de.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 15,
-      "tags": "смех веселье"
+      "tags": "смех веселье",
+      "type": "sticker",
+      "character": "смех веселье"
     },
     {
       "id": "anime-reaction-016",
@@ -200,7 +230,9 @@
       "image": "https://assets.stickers.wiki/img/17a01866d370478675a39c485aeadd39.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 16,
-      "tags": "одобрение жест"
+      "tags": "одобрение жест",
+      "type": "sticker",
+      "character": "одобрение жест"
     },
     {
       "id": "anime-reaction-017",
@@ -209,7 +241,9 @@
       "image": "https://assets.stickers.wiki/img/1aac20ea356a0ad0ba597ce3d96def34.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 17,
-      "tags": "сомнение вопрос"
+      "tags": "сомнение вопрос",
+      "type": "sticker",
+      "character": "сомнение вопрос"
     },
     {
       "id": "anime-reaction-018",
@@ -218,7 +252,9 @@
       "image": "https://assets.stickers.wiki/img/ae41a25d7ec3eefabe01d9000f815975.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 18,
-      "tags": "растерянность жест"
+      "tags": "растерянность жест",
+      "type": "sticker",
+      "character": "растерянность жест"
     },
     {
       "id": "anime-reaction-019",
@@ -227,7 +263,9 @@
       "image": "https://assets.stickers.wiki/img/86135d38625f26c9bbb494e543e512c0.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 19,
-      "tags": "размышление"
+      "tags": "размышление",
+      "type": "sticker",
+      "character": "размышление"
     },
     {
       "id": "anime-reaction-020",
@@ -236,7 +274,9 @@
       "image": "https://assets.stickers.wiki/img/b3543bb3dc2aa7896e82c580cfaa2948.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 20,
-      "tags": "фейспалм"
+      "tags": "фейспалм",
+      "type": "sticker",
+      "character": "фейспалм"
     },
     {
       "id": "anime-reaction-021",
@@ -245,7 +285,9 @@
       "image": "https://assets.stickers.wiki/img/2745ef7b9da18b6a902291870afb11cb.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 21,
-      "tags": "разочарование"
+      "tags": "разочарование",
+      "type": "sticker",
+      "character": "разочарование"
     },
     {
       "id": "anime-reaction-022",
@@ -254,7 +296,9 @@
       "image": "https://assets.stickers.wiki/img/33db4127793fdfd29acead75325818b1.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 22,
-      "tags": "радость объятия"
+      "tags": "радость объятия",
+      "type": "sticker",
+      "character": "радость объятия"
     },
     {
       "id": "anime-reaction-023",
@@ -263,7 +307,9 @@
       "image": "https://assets.stickers.wiki/img/98cf80066c055fd0ed176ee4e809f156.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 23,
-      "tags": "запрет отказ"
+      "tags": "запрет отказ",
+      "type": "sticker",
+      "character": "запрет отказ"
     },
     {
       "id": "anime-reaction-024",
@@ -272,7 +318,9 @@
       "image": "https://assets.stickers.wiki/img/d911485751577fe48287285f1df79ba0.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 24,
-      "tags": "страх испуг"
+      "tags": "страх испуг",
+      "type": "sticker",
+      "character": "страх испуг"
     },
     {
       "id": "anime-reaction-025",
@@ -281,7 +329,9 @@
       "image": "https://assets.stickers.wiki/img/0313afa5960f29ea87fca591c8974fc2.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 25,
-      "tags": "подмигивание"
+      "tags": "подмигивание",
+      "type": "sticker",
+      "character": "подмигивание"
     },
     {
       "id": "anime-reaction-026",
@@ -290,7 +340,9 @@
       "image": "https://assets.stickers.wiki/img/4678e18aba0dd22465515c03f58572ae.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 26,
-      "tags": "дерзость жест"
+      "tags": "дерзость жест",
+      "type": "sticker",
+      "character": "дерзость жест"
     },
     {
       "id": "anime-reaction-027",
@@ -299,7 +351,9 @@
       "image": "https://assets.stickers.wiki/img/929d8bbe6a294ecf50d5f83408e1b70b.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 27,
-      "tags": "плач грусть"
+      "tags": "плач грусть",
+      "type": "sticker",
+      "character": "плач грусть"
     },
     {
       "id": "anime-reaction-028",
@@ -308,7 +362,9 @@
       "image": "https://assets.stickers.wiki/img/516fc7b8f855a8d22fbf1d9e930cbb7e.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 28,
-      "tags": "злость раздражение"
+      "tags": "злость раздражение",
+      "type": "sticker",
+      "character": "злость раздражение"
     },
     {
       "id": "anime-reaction-029",
@@ -317,7 +373,9 @@
       "image": "https://assets.stickers.wiki/img/0ca036783a12d75a2ba063d1a559b4cd.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 29,
-      "tags": "усталость"
+      "tags": "усталость",
+      "type": "sticker",
+      "character": "усталость"
     },
     {
       "id": "anime-reaction-030",
@@ -326,7 +384,9 @@
       "image": "https://assets.stickers.wiki/img/d4aa3c027f3082adaa1cb95a847397ee.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 30,
-      "tags": "гнев"
+      "tags": "гнев",
+      "type": "sticker",
+      "character": "гнев"
     },
     {
       "id": "anime-reaction-031",
@@ -335,7 +395,9 @@
       "image": "https://assets.stickers.wiki/img/0033f315f737dd361b9d66764396a4b3.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 31,
-      "tags": "печаль слёзы"
+      "tags": "печаль слёзы",
+      "type": "sticker",
+      "character": "печаль слёзы"
     },
     {
       "id": "anime-reaction-032",
@@ -344,7 +406,9 @@
       "image": "https://assets.stickers.wiki/img/ceabad001b7430ab448eae555f60c3ce.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 32,
-      "tags": "объятия"
+      "tags": "объятия",
+      "type": "sticker",
+      "character": "объятия"
     },
     {
       "id": "anime-reaction-033",
@@ -353,7 +417,9 @@
       "image": "https://assets.stickers.wiki/img/bfa5c4d8aea395aa7108ad82ab95a319.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 33,
-      "tags": "милота улыбка"
+      "tags": "милота улыбка",
+      "type": "sticker",
+      "character": "милота улыбка"
     },
     {
       "id": "anime-reaction-034",
@@ -362,7 +428,9 @@
       "image": "https://assets.stickers.wiki/img/eb2ea9f5b2533fd43394e144ef808eea.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 34,
-      "tags": "восторг"
+      "tags": "восторг",
+      "type": "sticker",
+      "character": "восторг"
     },
     {
       "id": "anime-reaction-035",
@@ -371,7 +439,9 @@
       "image": "https://assets.stickers.wiki/img/9f4873f578d29a94f4a1440c40ebf437.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 35,
-      "tags": "удивление"
+      "tags": "удивление",
+      "type": "sticker",
+      "character": "удивление"
     },
     {
       "id": "anime-reaction-036",
@@ -380,7 +450,9 @@
       "image": "https://assets.stickers.wiki/img/2f0488cf3372530095b753d73bfe4c0f.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 36,
-      "tags": "грусть"
+      "tags": "грусть",
+      "type": "sticker",
+      "character": "грусть"
     },
     {
       "id": "anime-reaction-037",
@@ -389,7 +461,9 @@
       "image": "https://assets.stickers.wiki/img/97bdfff0b8c9e8342690b1b48a2f74a0.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 37,
-      "tags": "улыбка"
+      "tags": "улыбка",
+      "type": "sticker",
+      "character": "улыбка"
     },
     {
       "id": "anime-reaction-038",
@@ -398,7 +472,9 @@
       "image": "https://assets.stickers.wiki/img/91599e52c939c6f65ac0045077a28b34.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 38,
-      "tags": "испуг"
+      "tags": "испуг",
+      "type": "sticker",
+      "character": "испуг"
     },
     {
       "id": "anime-reaction-039",
@@ -407,7 +483,9 @@
       "image": "https://assets.stickers.wiki/img/143490a8318f495a0d441f64e39bd73e.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 39,
-      "tags": "любовь сердце"
+      "tags": "любовь сердце",
+      "type": "sticker",
+      "character": "любовь сердце"
     },
     {
       "id": "anime-reaction-040",
@@ -416,7 +494,9 @@
       "image": "https://assets.stickers.wiki/img/3337419cd13a067a2d5d313b9048f6c2.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 40,
-      "tags": "плач"
+      "tags": "плач",
+      "type": "sticker",
+      "character": "плач"
     },
     {
       "id": "anime-reaction-041",
@@ -425,7 +505,9 @@
       "image": "https://assets.stickers.wiki/img/c91299bbb1eb6165c4df47c065c20a00.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 41,
-      "tags": "крик"
+      "tags": "крик",
+      "type": "sticker",
+      "character": "крик"
     },
     {
       "id": "anime-reaction-042",
@@ -434,7 +516,9 @@
       "image": "https://assets.stickers.wiki/img/fb6c7a2a1fd973934ba89f2f5aa3e01b.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 42,
-      "tags": "стресс тревога"
+      "tags": "стресс тревога",
+      "type": "sticker",
+      "character": "стресс тревога"
     },
     {
       "id": "anime-reaction-043",
@@ -443,7 +527,9 @@
       "image": "https://assets.stickers.wiki/img/d6f738af82ac89b0a552380949cea372.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 43,
-      "tags": "сонливость"
+      "tags": "сонливость",
+      "type": "sticker",
+      "character": "сонливость"
     },
     {
       "id": "anime-reaction-044",
@@ -452,7 +538,9 @@
       "image": "https://assets.stickers.wiki/img/a8cf32b7835750871728bc80233b6ad3.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 44,
-      "tags": "смех"
+      "tags": "смех",
+      "type": "sticker",
+      "character": "смех"
     },
     {
       "id": "anime-reaction-045",
@@ -461,7 +549,9 @@
       "image": "https://assets.stickers.wiki/img/1af80f421fec140ad56842e39f7c8462.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 45,
-      "tags": "злость"
+      "tags": "злость",
+      "type": "sticker",
+      "character": "злость"
     },
     {
       "id": "anime-reaction-046",
@@ -470,7 +560,9 @@
       "image": "https://assets.stickers.wiki/img/cd5bbbdf824c051b19c6d454716a2c1b.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 46,
-      "tags": "раздражение"
+      "tags": "раздражение",
+      "type": "sticker",
+      "character": "раздражение"
     },
     {
       "id": "anime-reaction-047",
@@ -479,7 +571,9 @@
       "image": "https://assets.stickers.wiki/img/0c7e7368c50f552ff95ed2c110a2d518.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 47,
-      "tags": "поклон"
+      "tags": "поклон",
+      "type": "sticker",
+      "character": "поклон"
     },
     {
       "id": "anime-reaction-048",
@@ -488,7 +582,9 @@
       "image": "https://assets.stickers.wiki/img/07f0b23dc89caf0c6b9058ce6b5a828e.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 48,
-      "tags": "еда"
+      "tags": "еда",
+      "type": "sticker",
+      "character": "еда"
     },
     {
       "id": "anime-reaction-049",
@@ -497,7 +593,9 @@
       "image": "https://assets.stickers.wiki/img/14ffe8aa13fa8d9f92142b7f0fa039d3.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 49,
-      "tags": "лето"
+      "tags": "лето",
+      "type": "sticker",
+      "character": "лето"
     },
     {
       "id": "anime-reaction-050",
@@ -506,7 +604,9 @@
       "image": "https://assets.stickers.wiki/img/2c0cd408de097c70c86a244aed91d343.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 50,
-      "tags": "письмо"
+      "tags": "письмо",
+      "type": "sticker",
+      "character": "письмо"
     },
     {
       "id": "anime-reaction-051",
@@ -515,7 +615,9 @@
       "image": "https://assets.stickers.wiki/img/a9be1447c55c844925ebb35ff007090c.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 51,
-      "tags": "приветствие"
+      "tags": "приветствие",
+      "type": "sticker",
+      "character": "приветствие"
     },
     {
       "id": "anime-reaction-052",
@@ -524,7 +626,9 @@
       "image": "https://assets.stickers.wiki/img/132c458c2fdfc855bb63daaccb40c596.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 52,
-      "tags": "улыбка"
+      "tags": "улыбка",
+      "type": "sticker",
+      "character": "улыбка"
     },
     {
       "id": "anime-reaction-053",
@@ -533,7 +637,9 @@
       "image": "https://assets.stickers.wiki/img/7651caeaf1f0a781bdf05c4679067afb.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 53,
-      "tags": "думать"
+      "tags": "думать",
+      "type": "sticker",
+      "character": "думать"
     },
     {
       "id": "anime-reaction-054",
@@ -542,7 +648,9 @@
       "image": "https://assets.stickers.wiki/img/e711c1a5dd17fdfa7c9df0ffafd53bff.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 54,
-      "tags": "милота"
+      "tags": "милота",
+      "type": "sticker",
+      "character": "милота"
     },
     {
       "id": "anime-reaction-055",
@@ -551,7 +659,9 @@
       "image": "https://assets.stickers.wiki/img/bc2cf1d04274b08c78d0cd03fee71a4a.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 55,
-      "tags": "шок"
+      "tags": "шок",
+      "type": "sticker",
+      "character": "шок"
     },
     {
       "id": "anime-reaction-056",
@@ -560,7 +670,9 @@
       "image": "https://assets.stickers.wiki/img/b716c9eb79d8623a8eb488e0251f7790.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 56,
-      "tags": "слёзы"
+      "tags": "слёзы",
+      "type": "sticker",
+      "character": "слёзы"
     },
     {
       "id": "anime-reaction-057",
@@ -569,7 +681,9 @@
       "image": "https://assets.stickers.wiki/img/03ce2120ed886022c540eb961b769c10.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 57,
-      "tags": "испуг"
+      "tags": "испуг",
+      "type": "sticker",
+      "character": "испуг"
     },
     {
       "id": "anime-reaction-058",
@@ -578,7 +692,9 @@
       "image": "https://assets.stickers.wiki/img/7f225e84b32600b007405454505c9c98.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 58,
-      "tags": "злость"
+      "tags": "злость",
+      "type": "sticker",
+      "character": "злость"
     },
     {
       "id": "anime-reaction-059",
@@ -587,7 +703,9 @@
       "image": "https://assets.stickers.wiki/img/650a8e5c4a6bbf1e55010f3a11df3795.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 59,
-      "tags": "гнев"
+      "tags": "гнев",
+      "type": "sticker",
+      "character": "гнев"
     },
     {
       "id": "anime-reaction-060",
@@ -596,7 +714,9 @@
       "image": "https://assets.stickers.wiki/img/78bde5fbb133e8e9830e2805226e3037.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 60,
-      "tags": "грусть"
+      "tags": "грусть",
+      "type": "sticker",
+      "character": "грусть"
     },
     {
       "id": "anime-reaction-061",
@@ -605,7 +725,9 @@
       "image": "https://assets.stickers.wiki/img/ec86b00a3cf1e6880da593fa2b068976.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 61,
-      "tags": "отказ"
+      "tags": "отказ",
+      "type": "sticker",
+      "character": "отказ"
     },
     {
       "id": "anime-reaction-062",
@@ -614,7 +736,9 @@
       "image": "https://assets.stickers.wiki/img/82e50b755944be7a2d9a623f4f12443f.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 62,
-      "tags": "фейспалм"
+      "tags": "фейспалм",
+      "type": "sticker",
+      "character": "фейспалм"
     },
     {
       "id": "anime-reaction-063",
@@ -623,7 +747,9 @@
       "image": "https://assets.stickers.wiki/img/e1190cd3c5a6f1ce4cc5c3b534d581c4.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 63,
-      "tags": "жест"
+      "tags": "жест",
+      "type": "sticker",
+      "character": "жест"
     },
     {
       "id": "anime-reaction-064",
@@ -632,7 +758,9 @@
       "image": "https://assets.stickers.wiki/img/bae039a268e97d55b5007b138dd8cdd0.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 64,
-      "tags": "испуг"
+      "tags": "испуг",
+      "type": "sticker",
+      "character": "испуг"
     },
     {
       "id": "anime-reaction-065",
@@ -641,7 +769,9 @@
       "image": "https://assets.stickers.wiki/img/a7f504706a1aaf2ee88beeec17521774.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 65,
-      "tags": "смущение"
+      "tags": "смущение",
+      "type": "sticker",
+      "character": "смущение"
     },
     {
       "id": "anime-reaction-066",
@@ -650,7 +780,9 @@
       "image": "https://assets.stickers.wiki/img/65c9274637b462677b9d2161ecf32b95.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 66,
-      "tags": "самоуверенность"
+      "tags": "самоуверенность",
+      "type": "sticker",
+      "character": "самоуверенность"
     },
     {
       "id": "anime-reaction-067",
@@ -659,7 +791,9 @@
       "image": "https://assets.stickers.wiki/img/20bf9ab71e53ce00a183c365dbbcfdc1.thumb.webp",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 67,
-      "tags": "размышление"
+      "tags": "размышление",
+      "type": "sticker",
+      "character": "размышление"
     },
     {
       "id": "anime-character-kakashi-hatake",
@@ -1669,7 +1803,11 @@
       "image": "https://assets.stickers.wiki/img/be7d27db68fbb529e0ac7ec260004232.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 5,
-      "tags": "ями yami sukehiro black clover thumbs up"
+      "tags": "ями yami sukehiro black clover thumbs up",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "ями yami"
     },
     {
       "id": "series-black-clover-extra-2",
@@ -1678,7 +1816,11 @@
       "image": "https://assets.stickers.wiki/img/0a293d654bc00746fa5a3e08190dba98.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 6,
-      "tags": "мимоза mimosa vermillion black clover смущение"
+      "tags": "мимоза mimosa vermillion black clover смущение",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "мимоза mimosa"
     },
     {
       "id": "series-black-clover-extra-3",
@@ -1687,7 +1829,11 @@
       "image": "https://assets.stickers.wiki/img/d5583cf47ddd086fa7ce4613137f6618.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 7,
-      "tags": "чарми charmy black clover удивление"
+      "tags": "чарми charmy black clover удивление",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "чарми charmy"
     },
     {
       "id": "series-black-clover-extra-4",
@@ -1696,7 +1842,11 @@
       "image": "https://assets.stickers.wiki/img/2906ea69a482baf4868a84224793fa0c.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 8,
-      "tags": "ноэль noelle silva black clover спокойствие"
+      "tags": "ноэль noelle silva black clover спокойствие",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "ноэль noelle"
     },
     {
       "id": "series-black-clover-extra-5",
@@ -1705,7 +1855,11 @@
       "image": "https://assets.stickers.wiki/img/a0333f42e04772c172a9d9fed0b613d0.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 9,
-      "tags": "ноэль noelle silva black clover злость"
+      "tags": "ноэль noelle silva black clover злость",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "ноэль noelle"
     },
     {
       "id": "series-black-clover-extra-6",
@@ -1714,7 +1868,11 @@
       "image": "https://assets.stickers.wiki/img/630b4316925878ac797988d3de3e69a4.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 10,
-      "tags": "чарми charmy black clover книга улыбка"
+      "tags": "чарми charmy black clover книга улыбка",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "чарми charmy"
     },
     {
       "id": "series-black-clover-extra-7",
@@ -1723,7 +1881,11 @@
       "image": "https://assets.stickers.wiki/img/16d6b51626ce6f907da607e7ebb138b5.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 11,
-      "tags": "аста asta black clover ухмылка"
+      "tags": "аста asta black clover ухмылка",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "аста asta"
     },
     {
       "id": "series-black-clover-extra-8",
@@ -1732,7 +1894,11 @@
       "image": "https://assets.stickers.wiki/img/47dcf577983be6adfcdaf6e97a76d12f.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 12,
-      "tags": "аста asta black clover чай удивление"
+      "tags": "аста asta black clover чай удивление",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "аста asta"
     },
     {
       "id": "series-black-clover-extra-9",
@@ -1741,7 +1907,11 @@
       "image": "https://assets.stickers.wiki/img/cdab005fe780493b06de8450741abd87.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 13,
-      "tags": "финрал finral black clover радость"
+      "tags": "финрал finral black clover радость",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "финрал finral"
     },
     {
       "id": "series-black-clover-extra-10",
@@ -1750,7 +1920,11 @@
       "image": "https://assets.stickers.wiki/img/b66e60004798232e950d8935311a0d60.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 14,
-      "tags": "секре secre black clover реакция"
+      "tags": "секре secre black clover реакция",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "секре secre"
     },
     {
       "id": "series-black-clover-extra-11",
@@ -1759,7 +1933,11 @@
       "image": "https://assets.stickers.wiki/img/67bcd867a56e63e77377d6db40bac1d2.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 15,
-      "tags": "аста asta black clover плачет"
+      "tags": "аста asta black clover плачет",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "аста asta"
     },
     {
       "id": "series-black-clover-extra-12",
@@ -1768,7 +1946,11 @@
       "image": "https://assets.stickers.wiki/img/5c93ec511bb04d8ed8942e0b409e423f.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 16,
-      "tags": "ями yami sukehiro black clover смеётся"
+      "tags": "ями yami sukehiro black clover смеётся",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "ями yami"
     },
     {
       "id": "series-black-clover-extra-13",
@@ -1777,7 +1959,11 @@
       "image": "https://assets.stickers.wiki/img/7e53f21a2e28279945e9a705ddb14673.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 17,
-      "tags": "ями yami sukehiro black clover пьёт"
+      "tags": "ями yami sukehiro black clover пьёт",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "ями yami"
     },
     {
       "id": "series-black-clover-extra-14",
@@ -1786,7 +1972,11 @@
       "image": "https://assets.stickers.wiki/img/e7acdbce5886eb84daddf9a34205ca74.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 18,
-      "tags": "джулиус julius novachrono black clover весы"
+      "tags": "джулиус julius novachrono black clover весы",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "джулиус julius"
     },
     {
       "id": "series-black-clover-extra-15",
@@ -1795,7 +1985,11 @@
       "image": "https://assets.stickers.wiki/img/b2958c3e5b30f8cd98df68b71dfdeabe.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 19,
-      "tags": "юно yuno black clover серьёзный"
+      "tags": "юно yuno black clover серьёзный",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "юно yuno"
     },
     {
       "id": "series-black-clover-extra-16",
@@ -1804,7 +1998,11 @@
       "image": "https://assets.stickers.wiki/img/e0558474f95a6e67b304b639fcbb5745.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 20,
-      "tags": "ями yami sukehiro black clover ухмылка"
+      "tags": "ями yami sukehiro black clover ухмылка",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "ями yami"
     },
     {
       "id": "series-black-clover-extra-17",
@@ -1813,7 +2011,11 @@
       "image": "https://assets.stickers.wiki/img/e310dd8bd86bd6fd48547ed85f9c498e.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 21,
-      "tags": "аста asta black clover привет"
+      "tags": "аста asta black clover привет",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "аста asta"
     },
     {
       "id": "series-black-clover-extra-18",
@@ -1822,7 +2024,11 @@
       "image": "https://assets.stickers.wiki/img/7e0eaa7fad34bcf2ffa1d3cf7b2e01d1.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 22,
-      "tags": "аниме кот мем black clover pack"
+      "tags": "аниме кот мем black clover pack",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "аниме кот"
     },
     {
       "id": "series-black-clover-extra-19",
@@ -1831,7 +2037,11 @@
       "image": "https://assets.stickers.wiki/img/fbaaa2f988196773735716b337775cfe.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 23,
-      "tags": "секре secre black clover удивление"
+      "tags": "секре secre black clover удивление",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "секре secre"
     },
     {
       "id": "series-black-clover-extra-20",
@@ -1840,7 +2050,11 @@
       "image": "https://assets.stickers.wiki/img/8f9fa9d0a077091a36c88f6109eb5568.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 24,
-      "tags": "черный клевер реакция шок"
+      "tags": "черный клевер реакция шок",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "черный клевер"
     },
     {
       "id": "series-black-clover-extra-21",
@@ -1849,7 +2063,11 @@
       "image": "https://assets.stickers.wiki/img/5b93a97085211ae90f087f8d026661b7.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 25,
-      "tags": "аниме кот мем black clover pack"
+      "tags": "аниме кот мем black clover pack",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "аниме кот"
     },
     {
       "id": "series-black-clover-extra-22",
@@ -1858,7 +2076,11 @@
       "image": "https://assets.stickers.wiki/img/09301643f4b5a6b4e17110f3d5d20161.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 26,
-      "tags": "аста asta black clover пляж мем"
+      "tags": "аста asta black clover пляж мем",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "аста asta"
     },
     {
       "id": "series-black-clover-extra-23",
@@ -1867,7 +2089,11 @@
       "image": "https://assets.stickers.wiki/img/ded71b67744fc623f1631dc2aeb54daf.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 27,
-      "tags": "аста asta black clover король мем"
+      "tags": "аста asta black clover король мем",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "аста asta"
     },
     {
       "id": "series-black-clover-extra-24",
@@ -1876,7 +2102,11 @@
       "image": "https://assets.stickers.wiki/img/372652c33ef1c6f5f430ea41c3d1286b.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 28,
-      "tags": "фуэголеон fuegoleon vermillion black clover"
+      "tags": "фуэголеон fuegoleon vermillion black clover",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "фуэголеон fuegoleon"
     },
     {
       "id": "series-black-clover-extra-25",
@@ -1885,7 +2115,11 @@
       "image": "https://assets.stickers.wiki/img/26d0f26ac69db457d4a1446ed27ad4f8.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 29,
-      "tags": "мимоза mimosa vermillion black clover злость"
+      "tags": "мимоза mimosa vermillion black clover злость",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "мимоза mimosa"
     },
     {
       "id": "series-black-clover-extra-26",
@@ -1894,7 +2128,11 @@
       "image": "https://assets.stickers.wiki/img/340a09b6bbcefd2ded13b48c4792a37c.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 30,
-      "tags": "аста asta black clover больница мем"
+      "tags": "аста asta black clover больница мем",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "аста asta"
     },
     {
       "id": "series-black-clover-extra-27",
@@ -1903,7 +2141,11 @@
       "image": "https://assets.stickers.wiki/img/75a5c15323456cf33cff89b59fad5cab.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 31,
-      "tags": "секре secre swallowtail black clover смеётся"
+      "tags": "секре secre swallowtail black clover смеётся",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "секре secre"
     },
     {
       "id": "series-black-clover-extra-28",
@@ -1912,7 +2154,11 @@
       "image": "https://assets.stickers.wiki/img/df50ed087c57c6dee7615c1db1110420.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 32,
-      "tags": "ванесса vanessa enoteca black clover серьёзная"
+      "tags": "ванесса vanessa enoteca black clover серьёзная",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "ванесса vanessa"
     },
     {
       "id": "series-black-clover-extra-29",
@@ -1921,7 +2167,11 @@
       "image": "https://assets.stickers.wiki/img/1ab9a9057ccff0aa3b70489b01390e7d.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 33,
-      "tags": "аниме мем гриб black clover pack"
+      "tags": "аниме мем гриб black clover pack",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "аниме мем"
     },
     {
       "id": "series-black-clover-extra-30",
@@ -1930,7 +2180,11 @@
       "image": "https://assets.stickers.wiki/img/cb0b4a0574160f2ffc6e9204d31f49ba.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 34,
-      "tags": "мереолеона mereoleona vermillion black clover огонь"
+      "tags": "мереолеона mereoleona vermillion black clover огонь",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "мереолеона mereoleona"
     },
     {
       "id": "series-black-clover-extra-31",
@@ -1939,7 +2193,11 @@
       "image": "https://assets.stickers.wiki/img/b06a8558139de5dd665cb2ee71cb78d9.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 35,
-      "tags": "аста asta black clover ест"
+      "tags": "аста asta black clover ест",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "аста asta"
     },
     {
       "id": "series-black-clover-extra-32",
@@ -1948,7 +2206,11 @@
       "image": "https://assets.stickers.wiki/img/5bb078f474a4fde59b46ca52dcfa8ca2.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 36,
-      "tags": "ями yami sukehiro black clover смеётся"
+      "tags": "ями yami sukehiro black clover смеётся",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "ями yami"
     },
     {
       "id": "series-black-clover-extra-33",
@@ -1957,7 +2219,11 @@
       "image": "https://assets.stickers.wiki/img/af2bcd196177dd69b7005a800b73c082.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 37,
-      "tags": "ноцель nozel silva black clover"
+      "tags": "ноцель nozel silva black clover",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "ноцель nozel"
     },
     {
       "id": "series-black-clover-extra-34",
@@ -1966,7 +2232,11 @@
       "image": "https://assets.stickers.wiki/img/5aeb53ca6f0a748e0eff17ac91327880.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 38,
-      "tags": "ями yami sukehiro black clover повар мем"
+      "tags": "ями yami sukehiro black clover повар мем",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "ями yami"
     },
     {
       "id": "series-black-clover-extra-35",
@@ -1975,7 +2245,11 @@
       "image": "https://assets.stickers.wiki/img/b824d3642435f6f156811735927f31b3.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 39,
-      "tags": "юно yuno black clover радость"
+      "tags": "юно yuno black clover радость",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "юно yuno"
     },
     {
       "id": "series-black-clover-extra-36",
@@ -1984,7 +2258,11 @@
       "image": "https://assets.stickers.wiki/img/d7774964af1e43d60901f335b50a14d1.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 40,
-      "tags": "фуэголеон fuegoleon black clover улыбка"
+      "tags": "фуэголеон fuegoleon black clover улыбка",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "фуэголеон fuegoleon"
     },
     {
       "id": "giphy-black-clover-PoCD7s7dhKKx5NdDU6",
@@ -1993,7 +2271,9 @@
       "image": "https://media.giphy.com/media/PoCD7s7dhKKx5NdDU6/giphy.gif",
       "source": "https://giphy.com/gifs/PoCD7s7dhKKx5NdDU6",
       "index": 20,
-      "tags": "asta asta black clover reaction gif meme landing"
+      "tags": "asta asta black clover reaction gif meme landing",
+      "type": "gif",
+      "character": "asta asta"
     },
     {
       "id": "giphy-black-clover-1Aj1kw6q7e7omnrah5",
@@ -2002,7 +2282,9 @@
       "image": "https://media.giphy.com/media/1Aj1kw6q7e7omnrah5/giphy.gif",
       "source": "https://giphy.com/gifs/1Aj1kw6q7e7omnrah5",
       "index": 21,
-      "tags": "yami yami sukehiro black clover gif"
+      "tags": "yami yami sukehiro black clover gif",
+      "type": "gif",
+      "character": "yami yami"
     },
     {
       "id": "giphy-black-clover-9372p7f0DxsJ4EL2BW",
@@ -2011,7 +2293,9 @@
       "image": "https://media.giphy.com/media/9372p7f0DxsJ4EL2BW/giphy.gif",
       "source": "https://giphy.com/gifs/9372p7f0DxsJ4EL2BW",
       "index": 22,
-      "tags": "asta black clover angry reaction gif"
+      "tags": "asta black clover angry reaction gif",
+      "type": "gif",
+      "character": "asta black"
     },
     {
       "id": "giphy-black-clover-NBOm8eqZgbUbndyAXa",
@@ -2020,7 +2304,9 @@
       "image": "https://media.giphy.com/media/NBOm8eqZgbUbndyAXa/giphy.gif",
       "source": "https://giphy.com/gifs/NBOm8eqZgbUbndyAXa",
       "index": 23,
-      "tags": "yami black clover laugh reaction gif"
+      "tags": "yami black clover laugh reaction gif",
+      "type": "gif",
+      "character": "yami black"
     },
     {
       "id": "series-mob-extra-5",
@@ -2029,7 +2315,11 @@
       "image": "https://assets.stickers.wiki/img/bbe0692501bd36c7086271260582800e.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 5,
-      "tags": "моб mob psycho 100 шок взгляд"
+      "tags": "моб mob psycho 100 шок взгляд",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб mob"
     },
     {
       "id": "series-mob-extra-6",
@@ -2038,7 +2328,11 @@
       "image": "https://assets.stickers.wiki/img/8acd82dc12cb8c13c5532634aedd06e4.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 6,
-      "tags": "рейген reigen arataka mob psycho 100 паника"
+      "tags": "рейген reigen arataka mob psycho 100 паника",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "рейген reigen"
     },
     {
       "id": "series-mob-extra-7",
@@ -2047,7 +2341,11 @@
       "image": "https://assets.stickers.wiki/img/ef0b46259391d4939d76bfdf5cdb51cd.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 7,
-      "tags": "мезато mezato mob psycho 100 реакция"
+      "tags": "мезато mezato mob psycho 100 реакция",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "мезато mezato"
     },
     {
       "id": "series-mob-extra-8",
@@ -2056,7 +2354,11 @@
       "image": "https://assets.stickers.wiki/img/d86c5d050687b28fa0e2b8976d5c4e5b.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 8,
-      "tags": "цубоми tsubomi mob psycho 100 привет"
+      "tags": "цубоми tsubomi mob psycho 100 привет",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "цубоми tsubomi"
     },
     {
       "id": "series-mob-extra-9",
@@ -2065,7 +2367,11 @@
       "image": "https://assets.stickers.wiki/img/9a8835482c3c7a3a9104044b62158d5a.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 9,
-      "tags": "рейген reigen mob psycho 100 тёмный взгляд"
+      "tags": "рейген reigen mob psycho 100 тёмный взгляд",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "рейген reigen"
     },
     {
       "id": "series-mob-extra-10",
@@ -2074,7 +2380,11 @@
       "image": "https://assets.stickers.wiki/img/69dab166acd19dc91743fc54f5c2d334.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 10,
-      "tags": "моб mob psycho 100 чиби"
+      "tags": "моб mob psycho 100 чиби",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб mob"
     },
     {
       "id": "series-mob-extra-11",
@@ -2083,7 +2393,11 @@
       "image": "https://assets.stickers.wiki/img/08ad83cdb14f2a65460a2fb7081ec42d.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 11,
-      "tags": "моб mob psycho 100 падает мем"
+      "tags": "моб mob psycho 100 падает мем",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб mob"
     },
     {
       "id": "series-mob-extra-12",
@@ -2092,7 +2406,11 @@
       "image": "https://assets.stickers.wiki/img/56443b2336dcefa9ebb54b0bf0f0c38f.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 12,
-      "tags": "моб mob psycho 100 читает"
+      "tags": "моб mob psycho 100 читает",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб mob"
     },
     {
       "id": "series-mob-extra-13",
@@ -2101,7 +2419,11 @@
       "image": "https://assets.stickers.wiki/img/755c69ea53e6bdadc824db63d0b35b4a.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 13,
-      "tags": "цубоми tsubomi mob psycho 100 читает"
+      "tags": "цубоми tsubomi mob psycho 100 читает",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "цубоми tsubomi"
     },
     {
       "id": "series-mob-extra-14",
@@ -2110,7 +2432,11 @@
       "image": "https://assets.stickers.wiki/img/c10fa9341aa3698de3c2c849118b6afa.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 14,
-      "tags": "моб mob psycho 100 тёмная форма"
+      "tags": "моб mob psycho 100 тёмная форма",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб mob"
     },
     {
       "id": "series-mob-extra-15",
@@ -2119,7 +2445,11 @@
       "image": "https://assets.stickers.wiki/img/17fffbcc1f43985590494ab61ff7827d.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 15,
-      "tags": "рейген reigen mob psycho 100 думает"
+      "tags": "рейген reigen mob psycho 100 думает",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "рейген reigen"
     },
     {
       "id": "series-mob-extra-16",
@@ -2128,7 +2458,11 @@
       "image": "https://assets.stickers.wiki/img/b57d702de025c12a750f3017b7e0ba42.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 16,
-      "tags": "рейген reigen mob psycho 100 подозрение"
+      "tags": "рейген reigen mob psycho 100 подозрение",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "рейген reigen"
     },
     {
       "id": "series-mob-extra-17",
@@ -2137,7 +2471,11 @@
       "image": "https://assets.stickers.wiki/img/084f7eb20875fdf735d429c23ef50dc0.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 17,
-      "tags": "моб mob psycho 100 серьёзный"
+      "tags": "моб mob psycho 100 серьёзный",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб mob"
     },
     {
       "id": "series-mob-extra-18",
@@ -2146,7 +2484,11 @@
       "image": "https://assets.stickers.wiki/img/3edb4e19dcea4631b748f37bfb30c58a.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 18,
-      "tags": "моб mob psycho 100 жест рукой"
+      "tags": "моб mob psycho 100 жест рукой",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб mob"
     },
     {
       "id": "series-mob-extra-19",
@@ -2155,7 +2497,11 @@
       "image": "https://assets.stickers.wiki/img/c34e7e82374952423fbee584b767f255.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 19,
-      "tags": "моб psycho 100 мем гримаса"
+      "tags": "моб psycho 100 мем гримаса",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб psycho"
     },
     {
       "id": "series-mob-extra-20",
@@ -2164,7 +2510,11 @@
       "image": "https://assets.stickers.wiki/img/f92a07556fabb1403525f7c5f6660fad.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 20,
-      "tags": "рейген reigen mob psycho 100 нервничает"
+      "tags": "рейген reigen mob psycho 100 нервничает",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "рейген reigen"
     },
     {
       "id": "series-mob-extra-21",
@@ -2173,7 +2523,11 @@
       "image": "https://assets.stickers.wiki/img/0704a3ea00befbfee4d869d8b033bcd6.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 21,
-      "tags": "рейген reigen mob psycho 100 мем пальцы"
+      "tags": "рейген reigen mob psycho 100 мем пальцы",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "рейген reigen"
     },
     {
       "id": "series-mob-extra-22",
@@ -2182,7 +2536,11 @@
       "image": "https://assets.stickers.wiki/img/c193c97cd18a0fd7f9c4bb10a02edc77.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 22,
-      "tags": "моб mob psycho 100 смущён"
+      "tags": "моб mob psycho 100 смущён",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб mob"
     },
     {
       "id": "series-mob-extra-23",
@@ -2191,7 +2549,11 @@
       "image": "https://assets.stickers.wiki/img/2fa841cf32ebfa3361b88482f7b47958.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 23,
-      "tags": "моб mob psycho 100 улыбка"
+      "tags": "моб mob psycho 100 улыбка",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб mob"
     },
     {
       "id": "series-mob-extra-24",
@@ -2200,7 +2562,11 @@
       "image": "https://assets.stickers.wiki/img/38a0160ccaf12ea1b535a9944f3621ed.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 24,
-      "tags": "рейген reigen mob psycho 100 самодовольный"
+      "tags": "рейген reigen mob psycho 100 самодовольный",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "рейген reigen"
     },
     {
       "id": "series-mob-extra-25",
@@ -2209,7 +2575,11 @@
       "image": "https://assets.stickers.wiki/img/0a4b1d44d964b29dd6e21bd300bff4e8.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 25,
-      "tags": "моб mob psycho 100 улыбка"
+      "tags": "моб mob psycho 100 улыбка",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб mob"
     },
     {
       "id": "series-mob-extra-26",
@@ -2218,7 +2588,11 @@
       "image": "https://assets.stickers.wiki/img/783024e0df4faa75d0def97c28fbb045.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 26,
-      "tags": "моб mob psycho 100 проснулся"
+      "tags": "моб mob psycho 100 проснулся",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб mob"
     },
     {
       "id": "series-mob-extra-27",
@@ -2227,7 +2601,11 @@
       "image": "https://assets.stickers.wiki/img/d7117de5d052ac1a823bc973c2e25c84.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 27,
-      "tags": "моб mob psycho 100 устал"
+      "tags": "моб mob psycho 100 устал",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб mob"
     },
     {
       "id": "series-mob-extra-28",
@@ -2236,7 +2614,11 @@
       "image": "https://assets.stickers.wiki/img/153c7df19129eb98e03f0c7c27f25849.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 28,
-      "tags": "моб mob psycho 100 пишет"
+      "tags": "моб mob psycho 100 пишет",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб mob"
     },
     {
       "id": "series-mob-extra-29",
@@ -2245,7 +2627,11 @@
       "image": "https://assets.stickers.wiki/img/a1dfe29b7d125c322c8afd42abd9db92.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 29,
-      "tags": "моб mob psycho 100 плачет"
+      "tags": "моб mob psycho 100 плачет",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб mob"
     },
     {
       "id": "series-mob-extra-30",
@@ -2254,7 +2640,11 @@
       "image": "https://assets.stickers.wiki/img/da1a92219e4c39835c643cada8f401ba.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 30,
-      "tags": "рейген reigen mob psycho 100 сила"
+      "tags": "рейген reigen mob psycho 100 сила",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "рейген reigen"
     },
     {
       "id": "series-mob-extra-31",
@@ -2263,7 +2653,11 @@
       "image": "https://assets.stickers.wiki/img/5e4a7dcb9ba4738c8254e08cd7209d0f.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 31,
-      "tags": "мезато mob psycho 100 мем"
+      "tags": "мезато mob psycho 100 мем",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "мезато mob"
     },
     {
       "id": "series-mob-extra-32",
@@ -2272,7 +2666,11 @@
       "image": "https://assets.stickers.wiki/img/ceaea7f42dabc3576b5bdcf4a97d47c3.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 32,
-      "tags": "рейген reigen mob psycho 100 задумался"
+      "tags": "рейген reigen mob psycho 100 задумался",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "рейген reigen"
     },
     {
       "id": "series-mob-extra-33",
@@ -2281,7 +2679,11 @@
       "image": "https://assets.stickers.wiki/img/94bc2cd1b73b3aae9d2fd20d6933f8e5.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 33,
-      "tags": "моб mob psycho 100 пристальный взгляд"
+      "tags": "моб mob psycho 100 пристальный взгляд",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб mob"
     },
     {
       "id": "series-death-note-extra-12",
@@ -2290,7 +2692,11 @@
       "image": "https://assets.stickers.wiki/img/05d2b9db92b2267851f95c177b4bc17b.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 12,
-      "tags": "рюк ryuk death note улыбка"
+      "tags": "рюк ryuk death note улыбка",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-13",
@@ -2299,7 +2705,11 @@
       "image": "https://assets.stickers.wiki/img/3829da574581121e1032a2c6f3bbae9f.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 13,
-      "tags": "рюк ryuk death note ухмылка"
+      "tags": "рюк ryuk death note ухмылка",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-14",
@@ -2308,7 +2718,11 @@
       "image": "https://assets.stickers.wiki/img/73853bc40256eefa5c832c2ba7a67b3d.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 14,
-      "tags": "рюк ryuk death note удивление"
+      "tags": "рюк ryuk death note удивление",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-15",
@@ -2317,7 +2731,11 @@
       "image": "https://assets.stickers.wiki/img/10328cf5df8911952345eedcd71ffaaa.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 15,
-      "tags": "рюк ryuk death note взгляд"
+      "tags": "рюк ryuk death note взгляд",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-16",
@@ -2326,7 +2744,11 @@
       "image": "https://assets.stickers.wiki/img/935f7d484782f4ba4a9f18243ed034ff.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 16,
-      "tags": "рюк ryuk death note смеётся"
+      "tags": "рюк ryuk death note смеётся",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-17",
@@ -2335,7 +2757,11 @@
       "image": "https://assets.stickers.wiki/img/6ef6a67dc5cb9e07758779a405f7f923.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 17,
-      "tags": "рюк ryuk death note гримаса"
+      "tags": "рюк ryuk death note гримаса",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-18",
@@ -2344,7 +2770,11 @@
       "image": "https://assets.stickers.wiki/img/28c14371a61aff4736aaa50b3d36e3b8.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 18,
-      "tags": "рюк ryuk death note крупный план"
+      "tags": "рюк ryuk death note крупный план",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-19",
@@ -2353,7 +2783,11 @@
       "image": "https://assets.stickers.wiki/img/a78190720e01c09e4837d7e101f086f7.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 19,
-      "tags": "рюк ryuk death note ухмылка"
+      "tags": "рюк ryuk death note ухмылка",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-20",
@@ -2362,7 +2796,11 @@
       "image": "https://assets.stickers.wiki/img/0b2bfa199b6957fa07c1da091c6b5a1a.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 20,
-      "tags": "рюк ryuk death note удивлён"
+      "tags": "рюк ryuk death note удивлён",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-21",
@@ -2371,7 +2809,11 @@
       "image": "https://assets.stickers.wiki/img/c8317593df34a62dc6edd302d2964f3e.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 21,
-      "tags": "рюк ryuk death note ползёт"
+      "tags": "рюк ryuk death note ползёт",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-22",
@@ -2380,7 +2822,11 @@
       "image": "https://assets.stickers.wiki/img/137993649559206cb5bf51b6323d9820.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 22,
-      "tags": "рюк ryuk death note улыбается"
+      "tags": "рюк ryuk death note улыбается",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-23",
@@ -2389,7 +2835,11 @@
       "image": "https://assets.stickers.wiki/img/8ddc0e1065e7b862fe6215a3c32cd568.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 23,
-      "tags": "рюк ryuk death note хитрый"
+      "tags": "рюк ryuk death note хитрый",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-24",
@@ -2398,7 +2848,11 @@
       "image": "https://assets.stickers.wiki/img/e5c8c92a6cf6ab9069276012b55014eb.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 24,
-      "tags": "рюк ryuk death note смеётся"
+      "tags": "рюк ryuk death note смеётся",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-25",
@@ -2407,7 +2861,11 @@
       "image": "https://assets.stickers.wiki/img/c31023e379ec0872ed2be47327da7d0c.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 25,
-      "tags": "рюк ryuk death note ухмыляется"
+      "tags": "рюк ryuk death note ухмыляется",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-26",
@@ -2416,7 +2874,11 @@
       "image": "https://assets.stickers.wiki/img/956e99157487ed5e9139e27efd40988e.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 26,
-      "tags": "рюк ryuk death note злой взгляд"
+      "tags": "рюк ryuk death note злой взгляд",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-27",
@@ -2425,7 +2887,11 @@
       "image": "https://assets.stickers.wiki/img/f84c977ded4c795540ee1e24f5cc8ae0.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 27,
-      "tags": "рюк ryuk death note бежит"
+      "tags": "рюк ryuk death note бежит",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-28",
@@ -2434,7 +2900,11 @@
       "image": "https://assets.stickers.wiki/img/f9f1bf1f6edf72797639e3079c7762c0.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 28,
-      "tags": "рюк ryuk death note удивление"
+      "tags": "рюк ryuk death note удивление",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-29",
@@ -2443,7 +2913,11 @@
       "image": "https://assets.stickers.wiki/img/d9a537347c7ed865bf7751c3a34304f0.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 29,
-      "tags": "рюк ryuk death note серьёзный"
+      "tags": "рюк ryuk death note серьёзный",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-30",
@@ -2452,7 +2926,11 @@
       "image": "https://assets.stickers.wiki/img/bc3e2d6579820f751b762eca8ec7fa1f.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 30,
-      "tags": "рюк ryuk death note улыбка"
+      "tags": "рюк ryuk death note улыбка",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-31",
@@ -2461,7 +2939,11 @@
       "image": "https://assets.stickers.wiki/img/714ebce7f08fb63cf1e41c88a1557695.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 31,
-      "tags": "рюк ryuk death note крупный план"
+      "tags": "рюк ryuk death note крупный план",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-32",
@@ -2470,7 +2952,11 @@
       "image": "https://assets.stickers.wiki/img/fa1c04223ff1899beda3e2903afc1c20.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 32,
-      "tags": "рюк ryuk death note широко открыл рот"
+      "tags": "рюк ryuk death note широко открыл рот",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-33",
@@ -2479,7 +2965,11 @@
       "image": "https://assets.stickers.wiki/img/5f394c2554bbaed58d06075031aa0407.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 33,
-      "tags": "рюк ryuk death note удивление"
+      "tags": "рюк ryuk death note удивление",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "рюк ryuk"
     },
     {
       "id": "series-death-note-extra-34",
@@ -2488,7 +2978,11 @@
       "image": "https://assets.stickers.wiki/img/ea6e3c689191b0679f6df52e52760db1.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 34,
-      "tags": "лайт light yagami death note грусть"
+      "tags": "лайт light yagami death note грусть",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "лайт light"
     },
     {
       "id": "series-death-note-extra-35",
@@ -2497,7 +2991,11 @@
       "image": "https://assets.stickers.wiki/img/082c5aa14e02938227ca82f6201be58f.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 35,
-      "tags": "лайт light yagami death note ухмылка"
+      "tags": "лайт light yagami death note ухмылка",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "лайт light"
     },
     {
       "id": "series-death-note-extra-36",
@@ -2506,7 +3004,11 @@
       "image": "https://assets.stickers.wiki/img/01cc2a73dee883dabbae0eca5bc60a01.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 36,
-      "tags": "лайт light yagami death note думает"
+      "tags": "лайт light yagami death note думает",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "лайт light"
     },
     {
       "id": "series-death-note-extra-37",
@@ -2515,7 +3017,11 @@
       "image": "https://assets.stickers.wiki/img/03a3587963333f875ee9c17fd4a43c25.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 37,
-      "tags": "лайт light yagami death note взгляд"
+      "tags": "лайт light yagami death note взгляд",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "лайт light"
     },
     {
       "id": "series-death-note-extra-38",
@@ -2524,7 +3030,11 @@
       "image": "https://assets.stickers.wiki/img/415158610a22cdab4ecd9d60a9aeb817.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 38,
-      "tags": "лайт light yagami death note улыбка"
+      "tags": "лайт light yagami death note улыбка",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "лайт light"
     },
     {
       "id": "series-death-note-extra-39",
@@ -2533,7 +3043,11 @@
       "image": "https://assets.stickers.wiki/img/20494469bbdbe548a1be957dda1aa6f3.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 39,
-      "tags": "лайт light yagami death note спокойный"
+      "tags": "лайт light yagami death note спокойный",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "лайт light"
     },
     {
       "id": "series-death-note-extra-40",
@@ -2542,7 +3056,11 @@
       "image": "https://assets.stickers.wiki/img/e67c565eb99b54e479fca3d1693d4bad.thumb.webp",
       "source": "https://stickers.wiki/telegram/death_is_note/",
       "index": 40,
-      "tags": "лайт light yagami death note улыбается"
+      "tags": "лайт light yagami death note улыбается",
+      "type": "sticker",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "лайт light"
     },
     {
       "id": "series-demon-slayer-extra-12",
@@ -2551,7 +3069,11 @@
       "image": "https://assets.stickers.wiki/img/81cd1c04af922aa3c2c7eb04ed1f85d4.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 12,
-      "tags": "танджиро tanjiro demon slayer спасибо"
+      "tags": "танджиро tanjiro demon slayer спасибо",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "танджиро tanjiro"
     },
     {
       "id": "series-demon-slayer-extra-13",
@@ -2560,7 +3082,11 @@
       "image": "https://assets.stickers.wiki/img/c8c9e67549e6b0d1dbbbd0f1e5f326ad.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 13,
-      "tags": "муичиро muichiro demon slayer спокойствие"
+      "tags": "муичиро muichiro demon slayer спокойствие",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "муичиро muichiro"
     },
     {
       "id": "series-demon-slayer-extra-14",
@@ -2569,7 +3095,11 @@
       "image": "https://assets.stickers.wiki/img/e2ba15dad343cfc2708ce4040d8323f5.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 14,
-      "tags": "иноске inosuke demon slayer крик"
+      "tags": "иноске inosuke demon slayer крик",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "иноске inosuke"
     },
     {
       "id": "series-demon-slayer-extra-15",
@@ -2578,7 +3108,11 @@
       "image": "https://assets.stickers.wiki/img/7fcc526102180115bd1bdfcd78e683be.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 15,
-      "tags": "танджиро tanjiro demon slayer ok"
+      "tags": "танджиро tanjiro demon slayer ok",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "танджиро tanjiro"
     },
     {
       "id": "series-demon-slayer-extra-16",
@@ -2587,7 +3121,11 @@
       "image": "https://assets.stickers.wiki/img/a4430aeabeca262a313fd1f8cc5506d7.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 16,
-      "tags": "тэнгэн tengen uzui demon slayer мем"
+      "tags": "тэнгэн tengen uzui demon slayer мем",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "тэнгэн tengen"
     },
     {
       "id": "series-demon-slayer-extra-17",
@@ -2596,7 +3134,11 @@
       "image": "https://assets.stickers.wiki/img/8637bff818c4af5737b9b27f116a9d65.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 17,
-      "tags": "зеницу zenitsu demon slayer удивление"
+      "tags": "зеницу zenitsu demon slayer удивление",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "зеницу zenitsu"
     },
     {
       "id": "series-demon-slayer-extra-18",
@@ -2605,7 +3147,11 @@
       "image": "https://assets.stickers.wiki/img/bee42fdb649080ac61b432723035e45a.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 18,
-      "tags": "девушки демон слейер поздравление"
+      "tags": "девушки демон слейер поздравление",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "девушки демон"
     },
     {
       "id": "series-demon-slayer-extra-19",
@@ -2614,7 +3160,11 @@
       "image": "https://assets.stickers.wiki/img/244b40d910dd8cde7333a3b6b7376302.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 19,
-      "tags": "мудзан muzan demon slayer улыбка"
+      "tags": "мудзан muzan demon slayer улыбка",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "мудзан muzan"
     },
     {
       "id": "series-demon-slayer-extra-20",
@@ -2623,7 +3173,11 @@
       "image": "https://assets.stickers.wiki/img/c8c35f1ba325b5936801b9ece4e0b064.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 20,
-      "tags": "санеми sanemi demon slayer улыбка"
+      "tags": "санеми sanemi demon slayer улыбка",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "санеми sanemi"
     },
     {
       "id": "series-demon-slayer-extra-21",
@@ -2632,7 +3186,11 @@
       "image": "https://assets.stickers.wiki/img/6f4166469666d43fce18ba66bc9ced94.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 21,
-      "tags": "канао kanao demon slayer думает"
+      "tags": "канао kanao demon slayer думает",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "канао kanao"
     },
     {
       "id": "series-demon-slayer-extra-22",
@@ -2641,7 +3199,11 @@
       "image": "https://assets.stickers.wiki/img/6625f14cde7fe5209d823074991f2632.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 22,
-      "tags": "танджиро tanjiro demon slayer удивление"
+      "tags": "танджиро tanjiro demon slayer удивление",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "танджиро tanjiro"
     },
     {
       "id": "series-demon-slayer-extra-23",
@@ -2650,7 +3212,11 @@
       "image": "https://assets.stickers.wiki/img/beb4496a22f71523146ea082dad10cf3.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 23,
-      "tags": "тамайо tamayo demon slayer привет"
+      "tags": "тамайо tamayo demon slayer привет",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "тамайо tamayo"
     },
     {
       "id": "series-demon-slayer-extra-24",
@@ -2659,7 +3225,11 @@
       "image": "https://assets.stickers.wiki/img/3ce43e391dbbedb8538351dbe52afc51.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 24,
-      "tags": "зеницу zenitsu demon slayer подожди"
+      "tags": "зеницу zenitsu demon slayer подожди",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "зеницу zenitsu"
     },
     {
       "id": "series-demon-slayer-extra-25",
@@ -2668,7 +3238,11 @@
       "image": "https://assets.stickers.wiki/img/f3ced4a89ae503f7b6c0a69709c85eb2.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 25,
-      "tags": "геня genya demon slayer крик"
+      "tags": "геня genya demon slayer крик",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "геня genya"
     },
     {
       "id": "series-demon-slayer-extra-26",
@@ -2677,7 +3251,11 @@
       "image": "https://assets.stickers.wiki/img/b1015f79c90e11d6b52531a1ba9d2392.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 26,
-      "tags": "зеницу zenitsu demon slayer злость"
+      "tags": "зеницу zenitsu demon slayer злость",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "зеницу zenitsu"
     },
     {
       "id": "series-demon-slayer-extra-27",
@@ -2686,7 +3264,11 @@
       "image": "https://assets.stickers.wiki/img/c86bfe91f691a0e57d178e9d8dd73672.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 27,
-      "tags": "танджиро tanjiro demon slayer смущение"
+      "tags": "танджиро tanjiro demon slayer смущение",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "танджиро tanjiro"
     },
     {
       "id": "series-demon-slayer-extra-28",
@@ -2695,7 +3277,11 @@
       "image": "https://assets.stickers.wiki/img/dbc90a4b08ec8807d875f259592b9f2e.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 28,
-      "tags": "зеницу zenitsu demon slayer no meme"
+      "tags": "зеницу zenitsu demon slayer no meme",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "зеницу zenitsu"
     },
     {
       "id": "series-demon-slayer-extra-29",
@@ -2704,7 +3290,11 @@
       "image": "https://assets.stickers.wiki/img/59211a9804a3a3583efeb394e981c351.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 29,
-      "tags": "танджиро tanjiro demon slayer мотивация"
+      "tags": "танджиро tanjiro demon slayer мотивация",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "танджиро tanjiro"
     },
     {
       "id": "series-demon-slayer-extra-30",
@@ -2713,7 +3303,11 @@
       "image": "https://assets.stickers.wiki/img/7ba88268af614e00474e3ad3210d8db7.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 30,
-      "tags": "аой aoi demon slayer привет"
+      "tags": "аой aoi demon slayer привет",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "аой aoi"
     },
     {
       "id": "series-demon-slayer-extra-31",
@@ -2722,7 +3316,11 @@
       "image": "https://assets.stickers.wiki/img/20f685b92b832ffc83bd18ec5f5f3eb8.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 31,
-      "tags": "мудзан muzan demon slayer вопрос"
+      "tags": "мудзан muzan demon slayer вопрос",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "мудзан muzan"
     },
     {
       "id": "series-demon-slayer-extra-32",
@@ -2731,7 +3329,11 @@
       "image": "https://assets.stickers.wiki/img/4aee28b10eff084bf38ab66c21e6ef2b.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 32,
-      "tags": "синобу shinobu demon slayer улыбка"
+      "tags": "синобу shinobu demon slayer улыбка",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "синобу shinobu"
     },
     {
       "id": "series-demon-slayer-extra-33",
@@ -2740,7 +3342,11 @@
       "image": "https://assets.stickers.wiki/img/431830view0.thumb.webp",
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 33,
-      "tags": "tanjirou"
+      "tags": "tanjirou",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "tanjirou"
     },
     {
       "id": "series-cowboy-extra-11",
@@ -2749,7 +3355,11 @@
       "image": "https://assets.stickers.wiki/img/4ef12456717969064f7c9b80245c0bc9.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 11,
-      "tags": "спайк spike spiegel cowboy bebop курит"
+      "tags": "спайк spike spiegel cowboy bebop курит",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-12",
@@ -2758,7 +3368,11 @@
       "image": "https://assets.stickers.wiki/img/fd2bce15329548dc38cb995e00198794.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 12,
-      "tags": "спайк spike spiegel cowboy bebop задумался"
+      "tags": "спайк spike spiegel cowboy bebop задумался",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-13",
@@ -2767,7 +3381,11 @@
       "image": "https://assets.stickers.wiki/img/bd202f4ea0943398e78fecc6e5716d5a.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 13,
-      "tags": "спайк spike spiegel cowboy bebop удивление"
+      "tags": "спайк spike spiegel cowboy bebop удивление",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-14",
@@ -2776,7 +3394,11 @@
       "image": "https://assets.stickers.wiki/img/244797ba7912e3f066b0abd98640905a.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 14,
-      "tags": "спайк spike spiegel cowboy bebop серьёзный"
+      "tags": "спайк spike spiegel cowboy bebop серьёзный",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-15",
@@ -2785,7 +3407,11 @@
       "image": "https://assets.stickers.wiki/img/b30947bb2dceedd910656f035f5bfcbf.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 15,
-      "tags": "спайк spike spiegel cowboy bebop шок"
+      "tags": "спайк spike spiegel cowboy bebop шок",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-16",
@@ -2794,7 +3420,11 @@
       "image": "https://assets.stickers.wiki/img/cee89817e1414fe0274e444784acab52.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 16,
-      "tags": "спайк spike spiegel cowboy bebop ест"
+      "tags": "спайк spike spiegel cowboy bebop ест",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-17",
@@ -2803,7 +3433,11 @@
       "image": "https://assets.stickers.wiki/img/6a5747b3ac72116f4d027d620daf2821.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 17,
-      "tags": "спайк spike spiegel cowboy bebop устал"
+      "tags": "спайк spike spiegel cowboy bebop устал",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-18",
@@ -2812,7 +3446,11 @@
       "image": "https://assets.stickers.wiki/img/8ab48fbb4522f91a6053e574153cea83.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 18,
-      "tags": "спайк spike spiegel cowboy bebop удивлён"
+      "tags": "спайк spike spiegel cowboy bebop удивлён",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-19",
@@ -2821,7 +3459,11 @@
       "image": "https://assets.stickers.wiki/img/3070d0a758f91c745534dfc626f210cb.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 19,
-      "tags": "спайк spike spiegel cowboy bebop смеётся"
+      "tags": "спайк spike spiegel cowboy bebop смеётся",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-20",
@@ -2830,7 +3472,11 @@
       "image": "https://assets.stickers.wiki/img/72e388366340f85465ee2280b6c27811.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 20,
-      "tags": "спайк spike spiegel cowboy bebop улыбка"
+      "tags": "спайк spike spiegel cowboy bebop улыбка",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-21",
@@ -2839,7 +3485,11 @@
       "image": "https://assets.stickers.wiki/img/80e55ca67ab5918bc6d37746dc5a8925.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 21,
-      "tags": "спайк spike spiegel cowboy bebop раздражён"
+      "tags": "спайк spike spiegel cowboy bebop раздражён",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-22",
@@ -2848,7 +3498,11 @@
       "image": "https://assets.stickers.wiki/img/d2d5c1a3244b7f390a07bb212f6c1319.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 22,
-      "tags": "спайк spike spiegel cowboy bebop думает"
+      "tags": "спайк spike spiegel cowboy bebop думает",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-23",
@@ -2857,7 +3511,11 @@
       "image": "https://assets.stickers.wiki/img/24fec38e78877e4ba51db97021d47c95.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 23,
-      "tags": "спайк spike spiegel cowboy bebop потягивается"
+      "tags": "спайк spike spiegel cowboy bebop потягивается",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-24",
@@ -2866,7 +3524,11 @@
       "image": "https://assets.stickers.wiki/img/fb898a1ecffe8845e0e00a6103dee676.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 24,
-      "tags": "спайк spike spiegel cowboy bebop хитрый"
+      "tags": "спайк spike spiegel cowboy bebop хитрый",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-25",
@@ -2875,7 +3537,11 @@
       "image": "https://assets.stickers.wiki/img/901821089cffba9179edebf3b37f7741.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 25,
-      "tags": "спайк spike spiegel cowboy bebop расслаблен"
+      "tags": "спайк spike spiegel cowboy bebop расслаблен",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-26",
@@ -2884,7 +3550,11 @@
       "image": "https://assets.stickers.wiki/img/2ce387b7dd96a4f2896f54ce087e9968.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 26,
-      "tags": "спайк spike spiegel cowboy bebop устал"
+      "tags": "спайк spike spiegel cowboy bebop устал",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-27",
@@ -2893,7 +3563,11 @@
       "image": "https://assets.stickers.wiki/img/196d7e6abdaa8722304a77fdfaffcf35.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 27,
-      "tags": "спайк spike spiegel cowboy bebop недоволен"
+      "tags": "спайк spike spiegel cowboy bebop недоволен",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-28",
@@ -2902,7 +3576,11 @@
       "image": "https://assets.stickers.wiki/img/9de0446a035d4ce21bda40f6dd329cf7.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 28,
-      "tags": "спайк spike spiegel cowboy bebop задумчивый"
+      "tags": "спайк spike spiegel cowboy bebop задумчивый",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-29",
@@ -2911,7 +3589,11 @@
       "image": "https://assets.stickers.wiki/img/ebf7cb122b7190f82cdbebdd6707c32d.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 29,
-      "tags": "спайк spike spiegel cowboy bebop взгляд"
+      "tags": "спайк spike spiegel cowboy bebop взгляд",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-30",
@@ -2920,7 +3602,11 @@
       "image": "https://assets.stickers.wiki/img/9152681012c13bb589407de7781799c1.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 30,
-      "tags": "спайк spike spiegel cowboy bebop серьёзный взгляд"
+      "tags": "спайк spike spiegel cowboy bebop серьёзный взгляд",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-31",
@@ -2929,7 +3615,11 @@
       "image": "https://assets.stickers.wiki/img/d65d0a2a7ec4cc64cf81284f009e5776.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 31,
-      "tags": "спайк spike spiegel cowboy bebop грустный"
+      "tags": "спайк spike spiegel cowboy bebop грустный",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-32",
@@ -2938,7 +3628,11 @@
       "image": "https://assets.stickers.wiki/img/a326cf4cb6af72e3dc4a0c7281475ff1.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 32,
-      "tags": "спайк spike spiegel cowboy bebop уставший"
+      "tags": "спайк spike spiegel cowboy bebop уставший",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-33",
@@ -2947,7 +3641,11 @@
       "image": "https://assets.stickers.wiki/img/52ac988d2e1d164fbfc8cdc60513d0f3.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 33,
-      "tags": "спайк spike spiegel cowboy bebop смущение"
+      "tags": "спайк spike spiegel cowboy bebop смущение",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-34",
@@ -2956,7 +3654,11 @@
       "image": "https://assets.stickers.wiki/img/8c1621609f10bdc66cbeecca8a4119b5.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 34,
-      "tags": "спайк spike spiegel cowboy bebop курит"
+      "tags": "спайк spike spiegel cowboy bebop курит",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-35",
@@ -2965,7 +3667,11 @@
       "image": "https://assets.stickers.wiki/img/f39dc80bcb2a6353e291f7ce8d7da997.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 35,
-      "tags": "спайк spike spiegel cowboy bebop взгляд в сторону"
+      "tags": "спайк spike spiegel cowboy bebop взгляд в сторону",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-36",
@@ -2974,7 +3680,11 @@
       "image": "https://assets.stickers.wiki/img/50fd2f4dbc8b770fa37999dd0c9e6748.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 36,
-      "tags": "спайк spike spiegel cowboy bebop лежит"
+      "tags": "спайк spike spiegel cowboy bebop лежит",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-37",
@@ -2983,7 +3693,11 @@
       "image": "https://assets.stickers.wiki/img/e47be23deb127d4f05547d74d92d098a.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 37,
-      "tags": "спайк spike spiegel cowboy bebop идёт"
+      "tags": "спайк spike spiegel cowboy bebop идёт",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-38",
@@ -2992,7 +3706,11 @@
       "image": "https://assets.stickers.wiki/img/64858dcbae078b422eb0cd845a9dc7b9.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 38,
-      "tags": "спайк spike spiegel cowboy bebop улыбка"
+      "tags": "спайк spike spiegel cowboy bebop улыбка",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-39",
@@ -3001,7 +3719,11 @@
       "image": "https://assets.stickers.wiki/img/83eb78ec4fa1b6c838d6c6693f3085cb.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 39,
-      "tags": "спайк spike spiegel cowboy bebop недовольство"
+      "tags": "спайк spike spiegel cowboy bebop недовольство",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-cowboy-extra-40",
@@ -3010,7 +3732,11 @@
       "image": "https://assets.stickers.wiki/img/41d80ea4891143790a7bf3606fc58dc3.thumb.webp",
       "source": "https://stickers.wiki/telegram/spikecb/",
       "index": 40,
-      "tags": "спайк spike spiegel cowboy bebop крупный план"
+      "tags": "спайк spike spiegel cowboy bebop крупный план",
+      "type": "sticker",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "спайк spike"
     },
     {
       "id": "series-mob-extra-34",
@@ -3019,7 +3745,11 @@
       "image": "https://assets.stickers.wiki/img/c3ff0bada0c2a6ee6b9ab9d89a407fbf.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 34,
-      "tags": "моб psycho 100 цубоми tsubomi бежит"
+      "tags": "моб psycho 100 цубоми tsubomi бежит",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб psycho"
     },
     {
       "id": "series-mob-extra-35",
@@ -3028,7 +3758,11 @@
       "image": "https://assets.stickers.wiki/img/6bc4835ba83bfd1186a288c4c760839b.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 35,
-      "tags": "моб psycho 100 цубоми tsubomi пожимает плечами"
+      "tags": "моб psycho 100 цубоми tsubomi пожимает плечами",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб psycho"
     },
     {
       "id": "series-mob-extra-36",
@@ -3037,7 +3771,11 @@
       "image": "https://assets.stickers.wiki/img/289e90f1bc284e4be0aecace7b8fd801.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 36,
-      "tags": "моб psycho 100 цубоми tsubomi мем"
+      "tags": "моб psycho 100 цубоми tsubomi мем",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "моб psycho"
     },
     {
       "id": "series-mob-extra-37",
@@ -3046,7 +3784,11 @@
       "image": "https://assets.stickers.wiki/img/8531d012d39cbb96837de80c4d175137.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 37,
-      "tags": "рейген reigen arataka mob psycho 100 самодовольный"
+      "tags": "рейген reigen arataka mob psycho 100 самодовольный",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "рейген reigen"
     },
     {
       "id": "series-mob-extra-38",
@@ -3055,7 +3797,11 @@
       "image": "https://assets.stickers.wiki/img/1d0a86bc846cec3625a5c5854f13f93d.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 38,
-      "tags": "рейген reigen arataka mob psycho 100 палец вверх"
+      "tags": "рейген reigen arataka mob psycho 100 палец вверх",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "рейген reigen"
     },
     {
       "id": "series-mob-extra-39",
@@ -3064,7 +3810,11 @@
       "image": "https://assets.stickers.wiki/img/bc3f00040b4ace698db1ff491a921d8e.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 39,
-      "tags": "рейген reigen arataka mob psycho 100 крик"
+      "tags": "рейген reigen arataka mob psycho 100 крик",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "рейген reigen"
     },
     {
       "id": "series-mob-extra-40",
@@ -3073,7 +3823,11 @@
       "image": "https://assets.stickers.wiki/img/1d9ba80d1e08b172d934b1ef057dbce5.thumb.webp",
       "source": "https://stickers.wiki/telegram/mobps100/",
       "index": 40,
-      "tags": "цубоми tsubomi mob psycho 100 жест рукой"
+      "tags": "цубоми tsubomi mob psycho 100 жест рукой",
+      "type": "sticker",
+      "series": "mob",
+      "seriesTitle": "Моб Психо 100",
+      "character": "цубоми tsubomi"
     },
     {
       "id": "series-demon-slayer-extra-34",
@@ -3082,7 +3836,11 @@
       "image": "https://assets.stickers.wiki/img/4d192b2bf56121ba3db9363c083cce89.thumb.webp",
       "source": "https://stickers.wiki/telegram/loveeeeeeleeee/",
       "index": 34,
-      "tags": "синобу shinobu demon slayer сумерки"
+      "tags": "синобу shinobu demon slayer сумерки",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "синобу shinobu"
     },
     {
       "id": "series-demon-slayer-extra-35",
@@ -3091,7 +3849,11 @@
       "image": "https://assets.stickers.wiki/img/5b92d86ff119d66d8742ef77bf1efe10.thumb.webp",
       "source": "https://stickers.wiki/telegram/loveeeeeeleeee/",
       "index": 35,
-      "tags": "канао kanao tsuyuri demon slayer бабочка"
+      "tags": "канао kanao tsuyuri demon slayer бабочка",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "канао kanao"
     },
     {
       "id": "series-demon-slayer-extra-36",
@@ -3100,7 +3862,11 @@
       "image": "https://assets.stickers.wiki/img/e19de6e4ca37f8d92830fb100ad31dc1.thumb.webp",
       "source": "https://stickers.wiki/telegram/loveeeeeeleeee/",
       "index": 36,
-      "tags": "танджиро tanjiro demon slayer обнимает"
+      "tags": "танджиро tanjiro demon slayer обнимает",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "танджиро tanjiro"
     },
     {
       "id": "series-demon-slayer-extra-37",
@@ -3109,7 +3875,11 @@
       "image": "https://assets.stickers.wiki/img/67ed8bb21a9e21864fbe24e976c47f04.thumb.webp",
       "source": "https://stickers.wiki/telegram/loveeeeeeleeee/",
       "index": 37,
-      "tags": "демон slayer гроза силуэт"
+      "tags": "демон slayer гроза силуэт",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "демон slayer"
     },
     {
       "id": "series-demon-slayer-extra-38",
@@ -3118,7 +3888,11 @@
       "image": "https://assets.stickers.wiki/img/9ef1b9c9726289d9833ede06558f21c9.thumb.webp",
       "source": "https://stickers.wiki/telegram/loveeeeeeleeee/",
       "index": 38,
-      "tags": "канао kanao tsuyuri demon slayer грусть"
+      "tags": "канао kanao tsuyuri demon slayer грусть",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "канао kanao"
     },
     {
       "id": "series-demon-slayer-extra-39",
@@ -3127,7 +3901,11 @@
       "image": "https://assets.stickers.wiki/img/35e98fae4bcad4190e07a604cb0f74c5.thumb.webp",
       "source": "https://stickers.wiki/telegram/loveeeeeeleeee/",
       "index": 39,
-      "tags": "demon slayer розовый арт реакция"
+      "tags": "demon slayer розовый арт реакция",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "demon slayer"
     },
     {
       "id": "series-demon-slayer-extra-40",
@@ -3136,7 +3914,11 @@
       "image": "https://assets.stickers.wiki/img/08f81fd26520ca463e86e5efc96fe003.thumb.webp",
       "source": "https://stickers.wiki/telegram/loveeeeeeleeee/",
       "index": 40,
-      "tags": "канао kanao tsuyuri demon slayer полный рост"
+      "tags": "канао kanao tsuyuri demon slayer полный рост",
+      "type": "sticker",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "канао kanao"
     },
     {
       "id": "giphy-anime-reaction-wwGphkn7W5cW8NDNmg",
@@ -3145,7 +3927,9 @@
       "image": "https://media.giphy.com/media/wwGphkn7W5cW8NDNmg/giphy.gif",
       "source": "https://giphy.com/gifs/wwGphkn7W5cW8NDNmg",
       "index": 24,
-      "tags": "k on аниме шок удивление reaction meme gif"
+      "tags": "k on аниме шок удивление reaction meme gif",
+      "type": "gif",
+      "character": "k on"
     },
     {
       "id": "giphy-anime-reaction-4Z3lfPky1pLr0eSzTH",
@@ -3154,7 +3938,9 @@
       "image": "https://media.giphy.com/media/4Z3lfPky1pLr0eSzTH/giphy.gif",
       "source": "https://giphy.com/gifs/4Z3lfPky1pLr0eSzTH",
       "index": 25,
-      "tags": "cyberpunk edgerunners смех crazy laugh meme gif"
+      "tags": "cyberpunk edgerunners смех crazy laugh meme gif",
+      "type": "gif",
+      "character": "cyberpunk edgerunners"
     },
     {
       "id": "giphy-anime-reaction-XhtBAZcdeklfo5ewsE",
@@ -3163,7 +3949,9 @@
       "image": "https://media.giphy.com/media/XhtBAZcdeklfo5ewsE/giphy.gif",
       "source": "https://giphy.com/gifs/XhtBAZcdeklfo5ewsE",
       "index": 26,
-      "tags": "naruto laughing смех реакция meme gif"
+      "tags": "naruto laughing смех реакция meme gif",
+      "type": "gif",
+      "character": "naruto laughing"
     },
     {
       "id": "giphy-anime-reaction-AvwTgqJsXMorUaW9JJ",
@@ -3172,7 +3960,9 @@
       "image": "https://media.giphy.com/media/AvwTgqJsXMorUaW9JJ/giphy.gif",
       "source": "https://giphy.com/gifs/AvwTgqJsXMorUaW9JJ",
       "index": 27,
-      "tags": "anime confused comedy растерянность meme gif"
+      "tags": "anime confused comedy растерянность meme gif",
+      "type": "gif",
+      "character": "anime confused"
     },
     {
       "id": "giphy-anime-reaction-TcDUTK3EauzxkZmvCI",
@@ -3181,7 +3971,9 @@
       "image": "https://media.giphy.com/media/TcDUTK3EauzxkZmvCI/giphy.gif",
       "source": "https://giphy.com/gifs/TcDUTK3EauzxkZmvCI",
       "index": 28,
-      "tags": "anime shocked awkward неловкость gif"
+      "tags": "anime shocked awkward неловкость gif",
+      "type": "gif",
+      "character": "anime shocked"
     },
     {
       "id": "giphy-anime-reaction-MP3aM5cpBRXmoRbbLd",
@@ -3190,7 +3982,9 @@
       "image": "https://media.giphy.com/media/MP3aM5cpBRXmoRbbLd/giphy.gif",
       "source": "https://giphy.com/gifs/MP3aM5cpBRXmoRbbLd",
       "index": 29,
-      "tags": "anime for real what удивление reaction gif"
+      "tags": "anime for real what удивление reaction gif",
+      "type": "gif",
+      "character": "anime for"
     },
     {
       "id": "giphy-anime-reaction-FR1ulcbefUsP6",
@@ -3199,7 +3993,9 @@
       "image": "https://media.giphy.com/media/FR1ulcbefUsP6/giphy.gif",
       "source": "https://giphy.com/gifs/FR1ulcbefUsP6",
       "index": 30,
-      "tags": "anime guy screaming shocked reaction gif"
+      "tags": "anime guy screaming shocked reaction gif",
+      "type": "gif",
+      "character": "anime guy"
     },
     {
       "id": "series-black-clover-fixed-0c0f50ac",
@@ -3208,7 +4004,11 @@
       "image": "https://assets.stickers.wiki/img/0c0f50ac0408d1a4cd389874cf588a5f.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 39,
-      "tags": "мимоза mimosa vermillion black clover улыбка"
+      "tags": "мимоза mimosa vermillion black clover улыбка",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "мимоза mimosa"
     },
     {
       "id": "series-black-clover-fixed-631df278",
@@ -3217,7 +4017,11 @@
       "image": "https://assets.stickers.wiki/img/631df27852f563e85ed72f0748ecc084.thumb.webp",
       "source": "https://stickers.wiki/telegram/blackclover52/",
       "index": 40,
-      "tags": "ноэль noelle silva black clover напиток"
+      "tags": "ноэль noelle silva black clover напиток",
+      "type": "sticker",
+      "series": "black-clover",
+      "seriesTitle": "Чёрный клевер",
+      "character": "ноэль noelle"
     }
   ]
 }
