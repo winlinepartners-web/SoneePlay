@@ -2515,7 +2515,7 @@ async function submitNewsComment(form){
  const fileInput=form.querySelector('[data-news-photo-input]'),file=fileInput?.files?.[0]||null,sticker=form.dataset.newsSticker||'';
  if(!body&&!file&&!sticker)return;
  if(body.length>1200){newsToast('Сообщение слишком длинное','Максимум — 1200 символов.');return;}
- const isImage=file&&/^image\\/(jpeg|png|webp|gif)$/i.test(file.type),isVideo=file&&/^video\\/(mp4|webm|quicktime)$/i.test(file.type);
+ const isImage=file&&/^image\/(jpeg|png|webp|gif)$/i.test(file.type),isVideo=file&&/^video\/(mp4|webm|quicktime)$/i.test(file.type);
  if(file&&!isImage&&!isVideo){newsToast('Формат не поддерживается','Выбери JPG, PNG, WEBP, GIF, MP4, WEBM или MOV.');return;}
  if(file&&file.size>(isVideo?50:5)*1024*1024){newsToast('Файл слишком большой',isVideo?'Максимальный размер видео — 50 МБ.':'Максимальный размер фото — 5 МБ.');return;}
  const nickname=(document.getElementById('profileNickname')?.value||user.user_metadata?.profile_nickname||'Аниме-фанат').trim().slice(0,32)||'Аниме-фанат';
