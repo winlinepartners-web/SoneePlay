@@ -270,9 +270,11 @@ def main():
             row["image"] = scrape_open_graph(row["url"])
             time.sleep(0.12)
     print(f"Russian translations: {translated_count} new, {reused_count} reused")
-    if TRANSLATION_UNAVAILABLE:
-        print("Translation service is unavailable; keeping the previous news snapshot instead of publishing English text.")
+    if TRANSLATION_UNAVAILABLE and translated_count == 0 and reused_count == 0:
+        print("Translation services failed before translating any items; keeping the previous news snapshot.")
         return
+    if TRANSLATION_UNAVAILABLE:
+        print("Translation limit reached; publishing completed Russian translations and retrying remaining items on the next refresh.")
 
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
