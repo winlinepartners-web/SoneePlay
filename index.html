@@ -26,7 +26,7 @@
 .auth-loading{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(5,7,15,.88);backdrop-filter:blur(14px)}
 .auth-loading.show{display:flex;animation:authFadeIn .25s ease-out}
 html:not(.sonee-hard-reload) #authLoading[data-loading-kind="refresh"]{display:none!important}
-html.sonee-hard-reload #authLoading[data-loading-kind="refresh"]{display:flex!important;animation:authFadeIn .09s ease-out}
+html.sonee-hard-reload #authLoading[data-loading-kind="refresh"]{display:flex!important;opacity:1!important;visibility:visible!important;animation:none!important;background:#05070f!important;backdrop-filter:none!important}
 html.sonee-hard-reload,html.sonee-hard-reload body{overflow:hidden!important}
 @media(prefers-reduced-motion:reduce){html.sonee-hard-reload #authLoading[data-loading-kind="refresh"]{animation:none!important}}
 .auth-loading-card{position:relative;width:min(440px,100%);min-height:330px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 24px;border:1px solid #5e4c91;border-radius:24px;background:radial-gradient(circle at 50% 30%,#44316d 0,#1b1b36 42%,#101827 100%);box-shadow:0 25px 90px #0009,0 0 55px #9b7bff22}
@@ -5567,7 +5567,7 @@ html body.sonee-animation-neon .genre-scroll-shell:after{
  if(!window.soneeIsHardReload){finish();return;}
  if(document.readyState==='complete')requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(finish,140)));
  else window.addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(finish,140))),{once:true});
- window.setTimeout(finish,10000);
+ // Keep the opaque cover visible until the document load event completes.
  window.addEventListener('pageshow',event=>{if(event.persisted)finish();});
 })();
 </script>
