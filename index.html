@@ -1482,11 +1482,12 @@ html body #catalog .poster.catalog-poster{
 }
 html body #catalog .poster.catalog-poster>.poster-image{
  display:block!important;position:absolute!important;
- inset:0!important;width:100%!important;height:100%!important;
- min-width:100%!important;min-height:100%!important;
+ inset:10px!important;width:calc(100% - 20px)!important;height:calc(100% - 20px)!important;
+ min-width:0!important;min-height:0!important;
  max-width:none!important;max-height:none!important;
- object-fit:cover!important;object-position:50% 50%!important;
+ object-fit:cover!important;object-position:center center!important;
  margin:0!important;padding:0!important;border:0!important;
+ border-radius:2px!important;
  z-index:1!important;
 }
 html body #catalog .poster.catalog-poster>.poster-garland-edge,
