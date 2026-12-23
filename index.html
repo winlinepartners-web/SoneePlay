@@ -935,127 +935,10 @@ html[data-theme="light"] body .catalog-page .catalog-toolbar>.catalog-emoji-clou
 }
 </style>
 
-<style id="soneeplay-catalog-rainbow-scroll-final">
-/* The catalog owns one continuous full-height rainbow layer; it never depends on the title row. */
-.catalog-page{position:relative!important;isolation:isolate!important}
-body.sonee-animation-neon .catalog-page{
- background-image:
-  linear-gradient(145deg,rgba(13,21,34,.88),rgba(9,15,25,.88)),
-  repeating-linear-gradient(112deg,
-   rgba(255,55,100,.17) 0 7px,rgba(255,105,60,.16) 7px 14px,
-   rgba(255,165,55,.15) 14px 21px,rgba(255,225,65,.14) 21px 28px,
-   rgba(170,240,65,.14) 28px 35px,rgba(70,225,115,.15) 35px 42px,
-   rgba(35,220,175,.16) 42px 49px,rgba(45,205,235,.17) 49px 56px,
-   rgba(55,155,255,.17) 56px 63px,rgba(100,105,255,.17) 63px 70px,
-   rgba(155,85,255,.17) 70px 77px,rgba(225,75,220,.17) 77px 84px,
-   transparent 84px 104px)!important;
- background-size:100% 100%,240px 240px!important;
- background-repeat:no-repeat,repeat!important;
- animation:soneeCatalogSectionFlow 14s linear infinite!important;
-}
-/* Keep the animated layers pinned to the genre viewport, not inside its scrolling content. */
-.genre-scroll-shell{position:relative!important;isolation:isolate!important;overflow:hidden!important}
-.genre-scroll-shell:before,.genre-scroll-shell:after{
- content:""!important;display:block!important;position:absolute!important;
- inset:0!important;pointer-events:none!important;border-radius:inherit!important;
-}
-.genre-scroll-shell:before{z-index:0!important;opacity:0!important}
-.genre-scroll-shell:after{z-index:0!important;opacity:0!important}
-body.sonee-animation-neon .genre-scroll-shell:before{
- opacity:.78!important;
- background:repeating-linear-gradient(112deg,
-  rgba(255,48,112,.34) 0 7px,rgba(255,125,54,.32) 7px 14px,
-  rgba(255,218,65,.30) 14px 21px,rgba(128,235,76,.31) 21px 28px,
-  rgba(43,220,157,.32) 28px 35px,rgba(43,200,239,.34) 35px 42px,
-  rgba(75,130,255,.34) 42px 49px,rgba(166,83,255,.34) 49px 56px,
-  rgba(238,65,202,.34) 56px 63px,transparent 63px 82px)!important;
- background-size:220px 220px!important;
- animation:soneeGenreViewportRainbow 8s linear infinite!important;
- filter:blur(5px)!important;
-}
-body.sonee-animation-neon .genre-scroll-shell:after{
- opacity:.82!important;
- background:
-  radial-gradient(circle,rgba(255,255,255,.95) 0 1px,rgba(80,225,255,.65) 2px,transparent 5px) 0 0/47px 43px,
-  radial-gradient(circle,rgba(255,120,225,.9) 0 1px,rgba(255,120,225,.38) 2px,transparent 5px) 17px 13px/61px 57px,
-  radial-gradient(circle,rgba(255,230,130,.9) 0 1px,rgba(255,230,130,.35) 2px,transparent 5px) 29px 7px/73px 67px!important;
- animation:soneeGenreViewportDust 7s linear infinite!important;
-}
-/* Transparent scroll content exposes the fixed viewport layers instead of scrolling its own background away. */
-.genre-scroll-shell>.catalog-chips{
- position:relative!important;z-index:1!important;
- background:transparent!important;background-image:none!important;
- background-color:transparent!important;background-attachment:initial!important;
-}
-.genre-scroll-shell>.catalog-chips:before{content:none!important;display:none!important}
-.genre-scroll-shell>.catalog-chips>.chip{position:relative!important;z-index:2!important}
-.genre-scrollbar{z-index:5!important}
-@keyframes soneeCatalogSectionFlow{
- from{background-position:0 0,0 0}
- to{background-position:0 0,240px 240px}
-}
-@keyframes soneeGenreViewportRainbow{
- from{background-position:0 0}
- to{background-position:220px 220px}
-}
-@keyframes soneeGenreViewportDust{
- from{background-position:0 0,17px 13px,29px 7px}
- to{background-position:48px -36px,-33px 49px,75px -51px}
-}
-@media(prefers-reduced-motion:reduce){
- body.sonee-animation-neon .catalog-page,
- body.sonee-animation-neon .genre-scroll-shell:before,
- body.sonee-animation-neon .genre-scroll-shell:after{animation:none!important}
-}
-</style>
+<style id="soneeplay-catalog-rainbow-scroll-final">/* Removed obsolete animated rainbow stripe effects. */</style>
 
 
-<style id="soneeplay-catalog-heading-neon-fix">
-/* Bring the two catalog labels into the neon animation instead of leaving them static. */
-body.sonee-animation-neon .catalog-filter-head b,
-body.sonee-animation-neon .catalog-search-label{
- color:transparent!important;
- background-image:linear-gradient(100deg,
-  #ff719d 0%,#ffc16b 16%,#f7ef83 31%,#8df0b0 47%,
-  #72e6f5 62%,#8ea8ff 77%,#d59aff 90%,#ff86c4 100%)!important;
- background-size:300% 100%!important;
- background-position:0% 50%;
- background-clip:text!important;
- -webkit-background-clip:text!important;
- -webkit-text-fill-color:transparent!important;
- animation:soneeCatalogLabelRainbow 22s linear infinite!important;
- text-shadow:none!important;
-}
-@keyframes soneeCatalogLabelRainbow{
- from{background-position:0% 50%}
- to{background-position:300% 50%}
-}
-/* Slow down all moving rainbow stripes for a calmer, smoother flow. */
-body.sonee-animation-neon .catalog-page{
- animation:soneeCatalogSectionFlow 28s linear infinite!important;
-}
-body.sonee-animation-neon .genre-scroll-shell:before{
- animation:soneeGenreViewportRainbow 18s linear infinite!important;
-}
-body.sonee-animation-neon .genre-scroll-shell:after{
- animation:soneeGenreViewportDust 14s linear infinite!important;
-}
-body.sonee-animation-neon .catalog-intro:after,
-body.sonee-animation-neon .catalog-chips:before,
-body.sonee-animation-neon .catalog-page .grid:before{
- animation-duration:20s!important;
-}
-@media(prefers-reduced-motion:reduce){
- body.sonee-animation-neon .catalog-filter-head b,
- body.sonee-animation-neon .catalog-search-label,
- body.sonee-animation-neon .catalog-page,
- body.sonee-animation-neon .genre-scroll-shell:before,
- body.sonee-animation-neon .genre-scroll-shell:after,
- body.sonee-animation-neon .catalog-intro:after,
- body.sonee-animation-neon .catalog-chips:before,
- body.sonee-animation-neon .catalog-page .grid:before{animation:none!important}
-}
-</style>
+<style id="soneeplay-catalog-heading-neon-fix">/* Removed obsolete animated rainbow stripe effects. */</style>
 
 
 <style id="soneeplay-catalog-atmosphere-polish">
@@ -1633,7 +1516,20 @@ html body .poster::before{content:none!important;display:none!important}
  <div class="notification-list" id="notificationList"></div>
  <div class="notification-empty" id="notificationEmpty">Пока уведомлений нет. Здесь появятся премьеры и события твоего профиля.</div>
 </section>
-<section id="catalog" class="catalog-page"><div class="catalog-bg-ornaments" aria-hidden="true"><i class="toy toy-red"></i><i class="toy toy-gold"></i><i class="toy toy-blue"></i><i class="toy toy-green"></i><i class="toy toy-purple"></i><i class="toy toy-silver"></i><i class="toy toy-striped"></i><i class="toy toy-teardrop"></i><i class="toy toy-red-small"></i><i class="toy toy-gold-small"></i><i class="toy toy-blue-small"></i><i class="toy toy-green-small"></i></div>
+<section id="catalog" class="catalog-page"><div class="catalog-bg-ornaments" aria-hidden="true">
+<img class="toy toy-blue" src="https://mint.gg/free-3d-models/png/blue-christmas-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
+<img class="toy toy-icicle" src="https://mint.gg/free-3d-models/png/glass-icicle-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
+<img class="toy toy-pinecone" src="https://mint.gg/free-3d-models/png/glass-pinecone-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
+<img class="toy toy-gold" src="https://mint.gg/free-3d-models/png/gold-christmas-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
+<img class="toy toy-star" src="https://mint.gg/free-3d-models/png/star-christmas-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
+<img class="toy toy-striped" src="https://mint.gg/free-3d-models/png/striped-christmas-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
+<img class="toy toy-drop" src="https://mint.gg/free-3d-models/png/teardrop-christmas-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
+<img class="toy toy-silver" src="https://mint.gg/free-3d-models/png/silver-christmas-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
+<img class="toy toy-snowflake" src="https://mint.gg/free-3d-models/png/snowflake-ornament.png?v=2026-12-02" alt="" loading="lazy" decoding="async">
+<img class="toy toy-candy" src="https://mint.gg/free-3d-models/png/candy-cane-bundle.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
+<img class="toy toy-lantern" src="https://mint.gg/free-3d-models/png/christmas-candle-lantern.png?v=2026-12-02" alt="" loading="lazy" decoding="async">
+<img class="toy toy-glitter" src="https://mint.gg/free-3d-models/png/glitter-christmas-ornament.png?v=2026-12-08" alt="" loading="lazy" decoding="async">
+</div>
  <div class="catalog-intro"><div class="sonee-emoji-atmosphere" aria-hidden="true"><span>🌸</span><span>⚔️</span><span>✨</span><span>🌙</span><span>🦊</span><span>💫</span><span>🐉</span><span>💜</span><span>🎴</span><span>🌌</span><span>⭐</span><span>🪽</span><span>💥</span><span>🌺</span><span>🌀</span><span>🗡️</span><span>🎭</span><span>☄️</span></div><div><span class="catalog-eyebrow">SONEEPLAY / ANIME DATABASE</span><h2>Твоя следующая история начинается здесь</h2><p>Ищи любимые тайтлы, открывай новые миры и собирай личную коллекцию.</p></div></div>
  <div class="catalog-toolbar"><div class="catalog-search-label">ПОИСК ПО КАТАЛОГУ</div><div class="search-wrap catalog-search-wrap"><input class="search" id="search" placeholder="Поиск аниме…" autocomplete="off" aria-label="Поиск аниме"><button class="search-btn" id="searchBtn" type="button" aria-label="Найти аниме"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><div class="search-results" id="searchResults" hidden></div></div></div>
  <div class="catalog-filter-head"><div class="sonee-emoji-atmosphere" aria-hidden="true"><span>🌸</span><span>⚔️</span><span>✨</span><span>🌙</span><span>🦊</span><span>💫</span><span>🐉</span><span>💜</span><span>🎴</span><span>🌌</span><span>⭐</span><span>🪽</span><span>💥</span><span>🌺</span><span>🌀</span><span>🗡️</span><span>🎭</span><span>☄️</span></div><div><b>Исследуй каталог</b><span class="muted" id="count">Загружаем аниме…</span></div><span class="catalog-filter-hint">ФИЛЬТРЫ ПО ЖАНРУ</span></div>
@@ -4913,202 +4809,15 @@ html[data-theme="light"] body .sonee-weather-layer .sonee-falling-snow{
 
 
 
-<style id="soneeplay-rainbow-neon-catalog">
-/* SoneePlay rainbow neon mode: extend the glow through the full catalog, not the header. */
-/* A soft rainbow atmosphere continues behind the entire catalog section. */
-body.sonee-animation-neon .catalog-page{
- background-image:
-  radial-gradient(ellipse at 8% 18%,rgba(255,55,125,.19),transparent 35%),
-  radial-gradient(ellipse at 92% 28%,rgba(70,105,255,.2),transparent 38%),
-  radial-gradient(ellipse at 45% 72%,rgba(50,235,185,.13),transparent 42%),
-  radial-gradient(ellipse at 72% 96%,rgba(205,65,255,.17),transparent 38%),
-  repeating-linear-gradient(116deg,rgba(255,65,130,.035) 0 10px,rgba(255,180,65,.035) 10px 20px,rgba(90,235,130,.035) 20px 30px,rgba(55,175,255,.035) 30px 40px,rgba(185,75,255,.035) 40px 50px)!important;
- background-size:100% 100%,100% 100%,100% 100%,100% 100%,220% 220%!important;
- animation:soneeCatalogRainbowBackground 18s linear infinite!important;
-}
-/* Make existing blurred rainbow stripes shimmer and travel while neon dust is enabled. */
-body.sonee-animation-neon .catalog-intro:after,
-body.sonee-animation-neon .catalog-chips:before,
-body.sonee-animation-neon .catalog-page .grid:before{
- animation:soneeCatalogRainbowStripes 9s ease-in-out infinite alternate!important;
- background-size:220% 220%!important;
-}
-/* Catalog-only emoji glow: the header keeps its separate existing treatment. */
-body.sonee-animation-neon .catalog-page .sonee-emoji-atmosphere span,
-body.sonee-animation-neon .catalog-page .catalog-emoji-cloud span{
- animation:soneeCatalogRainbowEmoji 4.8s ease-in-out infinite!important;
- text-shadow:0 0 7px rgba(255,255,255,.75),0 0 15px hsl(var(--catalog-hue,210) 100% 65% / .9),0 0 28px hsl(var(--catalog-hue,210) 100% 60% / .65)!important;
-}
-body.sonee-animation-neon .catalog-page .sonee-emoji-atmosphere span:nth-child(6n+1),
-body.sonee-animation-neon .catalog-page .catalog-emoji-cloud span:nth-child(6n+1){--catalog-hue:0;animation-delay:-.4s!important}
-body.sonee-animation-neon .catalog-page .sonee-emoji-atmosphere span:nth-child(6n+2),
-body.sonee-animation-neon .catalog-page .catalog-emoji-cloud span:nth-child(6n+2){--catalog-hue:48;animation-delay:-1.1s!important}
-body.sonee-animation-neon .catalog-page .sonee-emoji-atmosphere span:nth-child(6n+3),
-body.sonee-animation-neon .catalog-page .catalog-emoji-cloud span:nth-child(6n+3){--catalog-hue:115;animation-delay:-1.8s!important}
-body.sonee-animation-neon .catalog-page .sonee-emoji-atmosphere span:nth-child(6n+4),
-body.sonee-animation-neon .catalog-page .catalog-emoji-cloud span:nth-child(6n+4){--catalog-hue:185;animation-delay:-2.5s!important}
-body.sonee-animation-neon .catalog-page .sonee-emoji-atmosphere span:nth-child(6n+5),
-body.sonee-animation-neon .catalog-page .catalog-emoji-cloud span:nth-child(6n+5){--catalog-hue:245;animation-delay:-3.2s!important}
-body.sonee-animation-neon .catalog-page .sonee-emoji-atmosphere span:nth-child(6n),
-body.sonee-animation-neon .catalog-page .catalog-emoji-cloud span:nth-child(6n){--catalog-hue:305;animation-delay:-3.9s!important}
-/* Rainbow custom genre scrollbar, matching the extended catalog background. */
-body.sonee-animation-neon .genre-scrollbar{
- background:linear-gradient(180deg,#ff4f91,#ffad45,#e9ee55,#4de6a0,#43d9f2,#638cff,#bd69ff,#ff5bba)!important;
- border-color:#ffffff66!important;
- box-shadow:0 0 12px #db5bff55,inset 0 0 7px #fff5!important;
-}
-body.sonee-animation-neon .genre-scrollbar-thumb{
- background:linear-gradient(180deg,#fff,#fff4a8,#ffc9f1)!important;
- box-shadow:0 0 9px #fff,0 0 16px #ff5bdc,0 0 22px #4ceaff!important;
-}
-body.sonee-animation-neon.sonee-neon-glow .sonee-weather-layer .sonee-neon-dust{
- background:hsl(var(--hue,200) 100% 74%)!important;
- box-shadow:0 0 7px hsl(var(--hue,200) 100% 70%),0 0 15px hsl(calc(var(--hue,200) + 45) 100% 65%)!important;
- filter:drop-shadow(0 0 5px hsl(var(--hue,200) 100% 70%)) drop-shadow(0 0 11px hsl(calc(var(--hue,200) + 90) 100% 65%))!important;
-}
-body.sonee-animation-neon:not(.sonee-neon-glow) .sonee-weather-layer .sonee-neon-dust{
- background:hsl(var(--hue,200) 100% 74%)!important;
- box-shadow:0 0 5px hsl(var(--hue,200) 100% 70%)!important;
-}
-@keyframes soneeCatalogRainbowBackground{
- 0%{background-position:0 0,0 0,0 0,0 0,0 0}
- 100%{background-position:0 0,0 0,0 0,0 0,220% 220%}
-}
-@keyframes soneeCatalogRainbowStripes{
- 0%{background-position:0% 50%;opacity:.48}
- 100%{background-position:100% 50%;opacity:.78}
-}
-@keyframes soneeCatalogRainbowEmoji{
- 0%,100%{opacity:.2;transform:scale(.94) rotate(var(--tilt,0deg));}
- 50%{opacity:.58;transform:scale(1.13) rotate(calc(var(--tilt,0deg) + 7deg));}
-}
-@media(prefers-reduced-motion:reduce){
- body.sonee-animation-neon .catalog-page,
- body.sonee-animation-neon .catalog-intro:after,
- body.sonee-animation-neon .catalog-chips:before,
- body.sonee-animation-neon .catalog-page .grid:before,
- body.sonee-animation-neon .catalog-page .sonee-emoji-atmosphere span,
- body.sonee-animation-neon .catalog-page .catalog-emoji-cloud span{animation:none!important}
-}
-</style>
+<style id="soneeplay-rainbow-neon-catalog">/* Removed obsolete animated rainbow stripe effects. */</style>
 
-<style id="soneeplay-genre-rainbow-animation">
-/* Full-height rainbow striping and local neon dust inside the scrollable genre viewport. */
-.genre-scroll-shell{position:relative!important;isolation:isolate!important;overflow:hidden!important;border-radius:12px!important}
-.genre-scroll-shell>.catalog-chips{position:relative!important;z-index:1!important;background:transparent!important}
-.genre-scroll-shell:before,.genre-scroll-shell:after{content:"";position:absolute;inset:0;pointer-events:none!important}
-.genre-scroll-shell:before{z-index:0;opacity:0}
-.genre-scroll-shell:after{z-index:0;opacity:0}
-body.sonee-animation-neon .genre-scroll-shell:before{
- opacity:.68;
- background:repeating-linear-gradient(112deg,
- rgba(255,48,112,.34) 0 7px,rgba(255,125,54,.31) 7px 14px,
- rgba(255,218,65,.29) 14px 21px,rgba(128,235,76,.3) 21px 28px,
- rgba(43,220,157,.32) 28px 35px,rgba(43,200,239,.34) 35px 42px,
- rgba(75,130,255,.34) 42px 49px,rgba(166,83,255,.34) 49px 56px,
- rgba(238,65,202,.34) 56px 63px,transparent 63px 82px);
- background-size:220% 220%;
- filter:blur(8px);
- animation:soneeGenreRainbowFlow 8s linear infinite;
-}
-body.sonee-animation-neon .genre-scroll-shell:after{
- opacity:.8;
- background:
-  radial-gradient(circle,rgba(255,255,255,.95) 0 1px,rgba(80,225,255,.65) 2px,transparent 5px) 0 0/47px 43px,
-  radial-gradient(circle,rgba(255,120,225,.9) 0 1px,rgba(255,120,225,.38) 2px,transparent 5px) 17px 13px/61px 57px,
-  radial-gradient(circle,rgba(255,230,130,.9) 0 1px,rgba(255,230,130,.35) 2px,transparent 5px) 29px 7px/73px 67px;
- animation:soneeGenreDustDrift 7s linear infinite;
-}
-body.sonee-animation-neon .genre-scroll-shell .catalog-chips:before{opacity:0!important}
-body.sonee-animation-neon .genre-scroll-shell .catalog-chips>.chip{
- text-shadow:0 0 9px rgba(255,255,255,.16);
-}
-@keyframes soneeGenreRainbowFlow{
- 0%{background-position:0% 0%;filter:blur(8px) hue-rotate(0deg)}
- 100%{background-position:220% 220%;filter:blur(8px) hue-rotate(22deg)}
-}
-@keyframes soneeGenreDustDrift{
- 0%{background-position:0 0,17px 13px,29px 7px;transform:translate3d(0,0,0)}
- 50%{background-position:24px -18px,-8px 31px,52px -22px;transform:translate3d(0,-3px,0)}
- 100%{background-position:48px -36px,-33px 49px,75px -51px;transform:translate3d(0,0,0)}
-}
-@media(prefers-reduced-motion:reduce){
- body.sonee-animation-neon .genre-scroll-shell:before,
- body.sonee-animation-neon .genre-scroll-shell:after{animation:none!important}
-}
-</style>
+<style id="soneeplay-genre-rainbow-animation">/* Removed obsolete animated rainbow stripe effects. */</style>
 
 
-<style id="soneeplay-rainbow-scroll-continuity">
-/* Keep the same moving rainbow atmosphere visible throughout the complete catalog. */
-body.sonee-animation-neon .catalog-page{
- background-image:
-  linear-gradient(145deg,rgba(13,21,34,.90),rgba(9,15,25,.90)),
-  repeating-linear-gradient(112deg,
-   rgba(255,55,100,.16) 0 7px,rgba(255,105,60,.15) 7px 14px,
-   rgba(255,165,55,.14) 14px 21px,rgba(255,225,65,.13) 21px 28px,
-   rgba(170,240,65,.13) 28px 35px,rgba(70,225,115,.14) 35px 42px,
-   rgba(35,220,175,.15) 42px 49px,rgba(45,205,235,.16) 49px 56px,
-   rgba(55,155,255,.16) 56px 63px,rgba(100,105,255,.16) 63px 70px,
-   rgba(155,85,255,.16) 70px 77px,rgba(225,75,220,.16) 77px 84px,
-   transparent 84px 104px)!important;
- background-size:100% 100%,220% 220%!important;
- background-position:0 0,0 0!important;
- animation:soneeCatalogFullHeightRainbow 12s linear infinite!important;
-}
-/* The scroll container itself owns the animated background, so it travels with the genres. */
-body.sonee-animation-neon .genre-scroll-shell .catalog-chips{
- background-color:rgba(9,13,25,.18)!important;
- background-image:
-  repeating-linear-gradient(112deg,
-   rgba(255,48,112,.27) 0 7px,rgba(255,125,54,.25) 7px 14px,
-   rgba(255,218,65,.23) 14px 21px,rgba(128,235,76,.24) 21px 28px,
-   rgba(43,220,157,.25) 28px 35px,rgba(43,200,239,.27) 35px 42px,
-   rgba(75,130,255,.27) 42px 49px,rgba(166,83,255,.27) 49px 56px,
-   rgba(238,65,202,.27) 56px 63px,transparent 63px 82px),
-  radial-gradient(circle,rgba(255,255,255,.95) 0 1px,rgba(80,225,255,.55) 2px,transparent 5px),
-  radial-gradient(circle,rgba(255,120,225,.9) 0 1px,rgba(255,120,225,.34) 2px,transparent 5px),
-  radial-gradient(circle,rgba(255,230,130,.9) 0 1px,rgba(255,230,130,.3) 2px,transparent 5px)!important;
- background-size:220% 220%,47px 43px,61px 57px,73px 67px!important;
- background-position:0 0,0 0,17px 13px,29px 7px!important;
- background-attachment:local,local,local,local!important;
- animation:soneeGenreScrollRainbow 9s linear infinite!important;
-}
-/* Keep the legacy decorative emoji strip hidden; the real animated layers above replace it. */
-body.sonee-animation-neon .genre-scroll-shell .catalog-chips:before{content:none!important;display:none!important}
-@keyframes soneeCatalogFullHeightRainbow{
- from{background-position:0 0,0 0}
- to{background-position:0 0,220% 220%}
-}
-@keyframes soneeGenreScrollRainbow{
- 0%{background-position:0 0,0 0,17px 13px,29px 7px}
- 50%{background-position:110% 110%,24px -18px,-8px 31px,52px -22px}
- 100%{background-position:220% 220%,48px -36px,-33px 49px,75px -51px}
-}
-@media(prefers-reduced-motion:reduce){
- body.sonee-animation-neon .catalog-page,
- body.sonee-animation-neon .genre-scroll-shell .catalog-chips{animation:none!important}
-}
-</style>
+<style id="soneeplay-rainbow-scroll-continuity">/* Removed obsolete animated rainbow stripe effects. */</style>
 
 
-<style id="soneeplay-rainbow-ultra-slow">
-/* Keep the rainbow atmosphere moving almost imperceptibly to reduce visual churn. */
-body.sonee-animation-neon .catalog-page,
-body.sonee-animation-neon .catalog-intro:after,
-body.sonee-animation-neon .catalog-chips:before,
-body.sonee-animation-neon .catalog-page .grid:before,
-body.sonee-animation-neon .genre-scroll-shell:before,
-body.sonee-animation-neon .genre-scroll-shell:after,
-body.sonee-animation-neon .genre-scroll-shell .catalog-chips{
- animation-duration:60s!important;
- animation-timing-function:linear!important;
-}
-/* Avoid animating expensive filter changes on the rainbow stripe layer. */
-body.sonee-animation-neon .genre-scroll-shell:before{
- filter:blur(8px)!important;
-}
-</style>
+<style id="soneeplay-rainbow-ultra-slow">/* Removed obsolete animated rainbow stripe effects. */</style>
 
 
 <style id="soneeplay-news-header-final-layout">
@@ -5460,64 +5169,64 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
 
 
 <style id="soneeplay-catalog-glass-christmas-baubles">
-/* Decorative glass baubles distributed throughout the full catalog background. */
-.catalog-page{position:relative!important;isolation:isolate!important;overflow:hidden!important}
-.catalog-page>.catalog-bg-ornaments{
- position:absolute!important;inset:0!important;z-index:0!important;
- overflow:hidden!important;pointer-events:none!important;
-}
+/* Actual transparent PNG ornaments scattered across the full catalog backdrop. */
+.catalog-page{position:relative!important;isolation:isolate!important;overflow:hidden!important;background-color:#0b1421!important;background-image:linear-gradient(145deg,rgba(13,21,34,.94),rgba(9,15,25,.94))!important}
+.catalog-page>.catalog-bg-ornaments{position:absolute!important;inset:0!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important}
 .catalog-page>.catalog-bg-ornaments .toy{
- --toy-color:#d9233e;
- position:absolute!important;display:block!important;
- width:clamp(34px,5vw,58px)!important;aspect-ratio: .78!important;
- border-radius:48% 48% 46% 46%!important;
- background:
-  radial-gradient(ellipse at 29% 22%,#ffffffdc 0 3%,#ffffff66 8%,transparent 20%),
-  radial-gradient(ellipse at 70% 76%,#0008 0 5%,transparent 35%),
-  linear-gradient(105deg,#0008 0%,transparent 20%,#ffffff66 43%,transparent 61%,#0005 100%),
-  radial-gradient(ellipse at 40% 32%,color-mix(in srgb,var(--toy-color),white 35%),var(--toy-color) 58%,color-mix(in srgb,var(--toy-color),black 55%) 100%)!important;
- border:1px solid #ffffff45!important;
- box-shadow:inset 0 2px 5px #ffffff66,inset 0 -7px 12px #0005,0 5px 16px #0007!important;
- opacity:.24!important;transform-origin:50% -12px!important;
- animation:catalogToyFloat 9s ease-in-out infinite!important;
+ position:absolute!important;display:block!important;height:auto!important;width:auto!important;
+ max-width:none!important;object-fit:contain!important;object-position:center!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;opacity:.64!important;pointer-events:none!important;
+ filter:drop-shadow(0 5px 9px #0009) drop-shadow(0 0 8px #d8edff55)!important;
+ transform-origin:50% 12%!important;
+ animation:catalogRealToyFloat 11s ease-in-out infinite!important;
 }
-.catalog-page>.catalog-bg-ornaments .toy:before{
- content:""!important;position:absolute!important;left:36%!important;top:-9px!important;
- width:28%!important;height:10px!important;border:1px solid #e7d39a!important;
- border-radius:3px 3px 1px 1px!important;
- background:linear-gradient(90deg,#6e5526,#f8e6a8 45%,#80632d)!important;
-}
-.catalog-page>.catalog-bg-ornaments .toy:after{
- content:""!important;position:absolute!important;left:43%!important;top:-17px!important;
- width:14%!important;height:9px!important;border:2px solid #d8bd77!important;
- border-bottom:0!important;border-radius:9px 9px 0 0!important;
-}
-.catalog-page>.catalog-bg-ornaments .toy-red{--toy-color:#e51e39;left:7%;top:8%;animation-delay:-2s!important}
-.catalog-page>.catalog-bg-ornaments .toy-gold{--toy-color:#d6a52b;left:48%;top:17%;width:47px!important;animation-delay:-5s!important}
-.catalog-page>.catalog-bg-ornaments .toy-blue{--toy-color:#168fc8;right:8%;top:10%;animation-delay:-3s!important}
-.catalog-page>.catalog-bg-ornaments .toy-green{--toy-color:#15965c;left:24%;top:33%;width:46px!important;animation-delay:-6s!important}
-.catalog-page>.catalog-bg-ornaments .toy-purple{--toy-color:#9655c9;right:29%;top:43%;width:50px!important;animation-delay:-1s!important}
-.catalog-page>.catalog-bg-ornaments .toy-silver{--toy-color:#aebdca;right:6%;top:59%;width:42px!important;animation-delay:-4s!important}
-.catalog-page>.catalog-bg-ornaments .toy-striped{--toy-color:#c52b37;left:9%;top:69%;background:repeating-linear-gradient(45deg,#f7e6d0 0 5px,#c52b37 5px 11px)!important;animation-delay:-7s!important}
-.catalog-page>.catalog-bg-ornaments .toy-teardrop{--toy-color:#2cae9d;right:17%;top:82%;width:38px!important;aspect-ratio:.62!important;border-radius:48% 48% 55% 55%  !important;animation-delay:-2.5s!important}
-.catalog-page>.catalog-bg-ornaments .toy-red-small{--toy-color:#dc3a42;left:39%;top:55%;width:29px!important;animation-delay:-3.5s!important}
-.catalog-page>.catalog-bg-ornaments .toy-gold-small{--toy-color:#c99b35;right:39%;top:70%;width:31px!important;animation-delay:-6.5s!important}
-.catalog-page>.catalog-bg-ornaments .toy-blue-small{--toy-color:#278dcc;left:17%;top:88%;width:32px!important;animation-delay:-4.5s!important}
-.catalog-page>.catalog-bg-ornaments .toy-green-small{--toy-color:#25935a;right:10%;top:31%;width:30px!important;animation-delay:-1.5s!important}
-.catalog-page>.catalog-bg-ornaments .toy-striped:after{border-color:#e9d8a7!important}
+.catalog-page>.catalog-bg-ornaments .toy-blue{width:82px!important;left:5%;top:5%;animation-delay:-2s!important}
+.catalog-page>.catalog-bg-ornaments .toy-icicle{width:57px!important;left:31%;top:3%;animation-delay:-6s!important}
+.catalog-page>.catalog-bg-ornaments .toy-pinecone{width:76px!important;right:8%;top:13%;animation-delay:-4s!important}
+.catalog-page>.catalog-bg-ornaments .toy-gold{width:72px!important;left:68%;top:27%;animation-delay:-8s!important}
+.catalog-page>.catalog-bg-ornaments .toy-star{width:78px!important;right:28%;top:7%;animation-delay:-3s!important}
+.catalog-page>.catalog-bg-ornaments .toy-striped{width:77px!important;left:12%;top:35%;animation-delay:-7s!important}
+.catalog-page>.catalog-bg-ornaments .toy-drop{width:57px!important;right:7%;top:43%;animation-delay:-1s!important}
+.catalog-page>.catalog-bg-ornaments .toy-silver{width:76px!important;left:43%;top:54%;animation-delay:-5s!important}
+.catalog-page>.catalog-bg-ornaments .toy-snowflake{width:73px!important;right:32%;top:65%;animation-delay:-9s!important}
+.catalog-page>.catalog-bg-ornaments .toy-candy{width:80px!important;left:5%;top:76%;animation-delay:-3.5s!important}
+.catalog-page>.catalog-bg-ornaments .toy-lantern{width:72px!important;right:6%;top:83%;animation-delay:-6.5s!important}
+.catalog-page>.catalog-bg-ornaments .toy-glitter{width:67px!important;left:66%;top:91%;animation-delay:-1.5s!important}
 .catalog-page>.catalog-intro,.catalog-page>.catalog-toolbar,.catalog-page>.catalog-filter-head,
-.catalog-page>.genre-scroll-shell,.catalog-page>.grid,.catalog-page>.empty{
- position:relative!important;z-index:1!important
-}
-@keyframes catalogToyFloat{
- 0%,100%{translate:0 0;rotate:-3deg}
- 50%{translate:3px 9px;rotate:4deg}
-}
+.catalog-page>.genre-scroll-shell,.catalog-page>.grid,.catalog-page>.empty{position:relative!important;z-index:1!important}
+@keyframes catalogRealToyFloat{0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}50%{transform:translate3d(2px,7px,0) rotate(2deg)}}
 @media(max-width:600px){
- .catalog-page>.catalog-bg-ornaments .toy{opacity:.19!important;width:37px!important}
- .catalog-page>.catalog-bg-ornaments .toy-gold{width:32px!important}
- .catalog-page>.catalog-bg-ornaments .toy-purple{width:34px!important}
- .catalog-page>.catalog-bg-ornaments .toy-striped{width:30px!important}
+ .catalog-page>.catalog-bg-ornaments .toy{opacity:.48!important}
+ .catalog-page>.catalog-bg-ornaments .toy-blue{width:58px!important;left:1%;top:4%}
+ .catalog-page>.catalog-bg-ornaments .toy-icicle{width:42px!important;left:31%;top:2%}
+ .catalog-page>.catalog-bg-ornaments .toy-pinecone{width:56px!important;right:1%;top:12%}
+ .catalog-page>.catalog-bg-ornaments .toy-gold{width:53px!important;left:69%;top:27%}
+ .catalog-page>.catalog-bg-ornaments .toy-star{width:57px!important;right:26%;top:7%}
+ .catalog-page>.catalog-bg-ornaments .toy-striped{width:58px!important;left:1%;top:35%}
+ .catalog-page>.catalog-bg-ornaments .toy-drop{width:43px!important;right:1%;top:43%}
+ .catalog-page>.catalog-bg-ornaments .toy-silver{width:55px!important;left:43%;top:54%}
+ .catalog-page>.catalog-bg-ornaments .toy-snowflake{width:55px!important;right:29%;top:65%}
+ .catalog-page>.catalog-bg-ornaments .toy-candy{width:58px!important;left:0;top:76%}
+ .catalog-page>.catalog-bg-ornaments .toy-lantern{width:54px!important;right:0;top:83%}
+ .catalog-page>.catalog-bg-ornaments .toy-glitter{width:49px!important;left:65%;top:91%}
 }
 @media(prefers-reduced-motion:reduce){.catalog-page>.catalog-bg-ornaments .toy{animation:none!important}}
+/* Remove every moving rainbow stripe/dust layer from the catalog and genre area. */
+body.sonee-animation-neon .catalog-page{animation:none!important}
+body.sonee-animation-neon .catalog-page:before,
+body.sonee-animation-neon .catalog-page:after,
+body.sonee-animation-neon .catalog-intro:after,
+body.sonee-animation-neon .catalog-chips:before,
+body.sonee-animation-neon .catalog-page .grid:before,
+body.sonee-animation-neon .genre-scroll-shell:before,
+body.sonee-animation-neon .genre-scroll-shell:after,
+body.sonee-animation-neon .catalog-toolbar:after{content:none!important;display:none!important;animation:none!important;background:none!important}
+body.sonee-animation-neon .catalog-page{background-image:linear-gradient(145deg,rgba(13,21,34,.94),rgba(9,15,25,.94))!important;background-size:cover!important}
+body.sonee-animation-neon .catalog-filter-head b,
+body.sonee-animation-neon .catalog-search-label{color:#b9d9f3!important;background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important}
+body.sonee-animation-neon .catalog-intro h2{color:#d7e6ff!important;background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important}
+body.sonee-animation-neon .genre-scroll-shell>.catalog-chips{background:transparent!important;background-image:none!important;animation:none!important}
+body.sonee-animation-neon .genre-scrollbar{background:#15283a!important;border-color:#45617788!important;box-shadow:none!important}
+body.sonee-animation-neon .genre-scrollbar-thumb{background:#8ca9c4!important;box-shadow:none!important}
 </style>
