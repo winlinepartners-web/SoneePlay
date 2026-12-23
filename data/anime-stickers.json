@@ -1,12 +1,24 @@
 {
-  "version": 4,
-  "total": 67,
+  "version": 5,
+  "total": 88,
   "packs": [
     {
       "id": "anime-mix",
       "title": "Аниме-реакции",
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "items": 67
+    },
+    {
+      "id": "anime-boys-mix",
+      "title": "Узнаваемые герои",
+      "source": "https://stickers.wiki/telegram/maaz_baig/",
+      "items": 16
+    },
+    {
+      "id": "anime-gif-mix",
+      "title": "Аниме GIF",
+      "source": "https://giphy.com/explore/anime",
+      "items": 5
     }
   ],
   "items": [
@@ -612,6 +624,237 @@
       "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 67,
       "tags": "размышление"
+    },
+    {
+      "id": "anime-character-kakashi-hatake",
+      "pack": "anime-boys-mix",
+      "packTitle": "Узнаваемые герои",
+      "image": "https://assets.stickers.wiki/img/8edbc9af4a34a1c59e97c6f31c4133a0.thumb.webp",
+      "source": "https://stickers.wiki/telegram/maaz_baig/",
+      "index": 68,
+      "tags": "наруто kakashi hatake какаши спокойствие улыбка",
+      "character": "Какаши Хатаке",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-character-gojo-satoru",
+      "pack": "anime-boys-mix",
+      "packTitle": "Узнаваемые герои",
+      "image": "https://assets.stickers.wiki/img/0cf211aa9c8ddc83b2d3f06e7f81a980.thumb.webp",
+      "source": "https://stickers.wiki/telegram/maaz_baig/",
+      "index": 69,
+      "tags": "jujutsu kaisen gojo satoru годжо уверенность",
+      "character": "Сатору Годжо",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-character-naruto-uzumaki",
+      "pack": "anime-boys-mix",
+      "packTitle": "Узнаваемые герои",
+      "image": "https://assets.stickers.wiki/img/e1d4cfd209f38b74a2cc67d64719f2d7.thumb.webp",
+      "source": "https://stickers.wiki/telegram/maaz_baig/",
+      "index": 70,
+      "tags": "naruto uzumaki наруто радость",
+      "character": "Наруто Узумаки",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-character-levi-ackerman",
+      "pack": "anime-boys-mix",
+      "packTitle": "Узнаваемые герои",
+      "image": "https://assets.stickers.wiki/img/2311501a49e6917a8407387b15718e2c.thumb.webp",
+      "source": "https://stickers.wiki/telegram/maaz_baig/",
+      "index": 71,
+      "tags": "attack on titan levi ackerman леви строгость",
+      "character": "Леви Аккерман",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-character-megumi-fushiguro",
+      "pack": "anime-boys-mix",
+      "packTitle": "Узнаваемые герои",
+      "image": "https://assets.stickers.wiki/img/2ba5a8266ff689dac566bb780bcab830.thumb.webp",
+      "source": "https://stickers.wiki/telegram/maaz_baig/",
+      "index": 72,
+      "tags": "jujutsu kaisen megumi мегуми холод спокойствие",
+      "character": "Мегуми Фушигуро",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-character-giyu-tomioka",
+      "pack": "anime-boys-mix",
+      "packTitle": "Узнаваемые герои",
+      "image": "https://assets.stickers.wiki/img/31016f77078e5f7a6b96f1d9bac27bea.thumb.webp",
+      "source": "https://stickers.wiki/telegram/maaz_baig/",
+      "index": 73,
+      "tags": "demon slayer giyu томиока гию",
+      "character": "Гию Томиока",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-character-sung-jinwoo",
+      "pack": "anime-boys-mix",
+      "packTitle": "Узнаваемые герои",
+      "image": "https://assets.stickers.wiki/img/a628802c4d24a3f6a6950aa0bf473991.thumb.webp",
+      "source": "https://stickers.wiki/telegram/maaz_baig/",
+      "index": 74,
+      "tags": "solo leveling sung jinwoo сон джин ву",
+      "character": "Сон Джин-Ву",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-character-denji",
+      "pack": "anime-boys-mix",
+      "packTitle": "Узнаваемые герои",
+      "image": "https://assets.stickers.wiki/img/4bbb38ab590fec51e76da06f1df0e015.thumb.webp",
+      "source": "https://stickers.wiki/telegram/maaz_baig/",
+      "index": 75,
+      "tags": "chainsaw man denji дэндзи улыбка",
+      "character": "Дэндзи",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-character-hinata-shoyo",
+      "pack": "anime-boys-mix",
+      "packTitle": "Узнаваемые герои",
+      "image": "https://assets.stickers.wiki/img/535621c4252786429afcb99badeb861e.thumb.webp",
+      "source": "https://stickers.wiki/telegram/maaz_baig/",
+      "index": 76,
+      "tags": "haikyuu hinata shoyo хината",
+      "character": "Хината Сёё",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-character-bakugo-katsuki",
+      "pack": "anime-boys-mix",
+      "packTitle": "Узнаваемые герои",
+      "image": "https://assets.stickers.wiki/img/493c1c6d18b727c66fcc375d111b6927.thumb.webp",
+      "source": "https://stickers.wiki/telegram/maaz_baig/",
+      "index": 77,
+      "tags": "my hero academia bakugo бакуго злость",
+      "character": "Кацуки Бакуго",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-character-itachi-uchiha",
+      "pack": "anime-boys-mix",
+      "packTitle": "Узнаваемые герои",
+      "image": "https://assets.stickers.wiki/img/577824dc50934180eb69979684b8ec0a.thumb.webp",
+      "source": "https://stickers.wiki/telegram/maaz_baig/",
+      "index": 78,
+      "tags": "naruto itachi uchiha итачи",
+      "character": "Итачи Учиха",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-character-roronoa-zoro",
+      "pack": "anime-boys-mix",
+      "packTitle": "Узнаваемые герои",
+      "image": "https://assets.stickers.wiki/img/ca79a516e4abeb7c8ffd152cc64c31bc.thumb.webp",
+      "source": "https://stickers.wiki/telegram/maaz_baig/",
+      "index": 79,
+      "tags": "one piece zoro зоро",
+      "character": "Ророноа Зоро",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-character-trafalgar-law",
+      "pack": "anime-boys-mix",
+      "packTitle": "Узнаваемые герои",
+      "image": "https://assets.stickers.wiki/img/377467aa4e898078fb49c56eac9b84f2.thumb.webp",
+      "source": "https://stickers.wiki/telegram/maaz_baig/",
+      "index": 80,
+      "tags": "one piece trafalgar law ло",
+      "character": "Трафальгар Ло",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-character-toge-inumaki",
+      "pack": "anime-boys-mix",
+      "packTitle": "Узнаваемые герои",
+      "image": "https://assets.stickers.wiki/img/c0a4ecb55f46c58450d5a786c93f829f.thumb.webp",
+      "source": "https://stickers.wiki/telegram/maaz_baig/",
+      "index": 81,
+      "tags": "jujutsu kaisen toge inumaki инумаки",
+      "character": "Тоге Инумаки",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-character-gaara",
+      "pack": "anime-boys-mix",
+      "packTitle": "Узнаваемые герои",
+      "image": "https://assets.stickers.wiki/img/fb80d141b9027af02726af51c3286ad1.thumb.webp",
+      "source": "https://stickers.wiki/telegram/maaz_baig/",
+      "index": 82,
+      "tags": "naruto gaara гаара",
+      "character": "Гаара",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-character-dazai-osamu",
+      "pack": "anime-boys-mix",
+      "packTitle": "Узнаваемые герои",
+      "image": "https://assets.stickers.wiki/img/e4500509b909a313389df086743e6470.thumb.webp",
+      "source": "https://stickers.wiki/telegram/maaz_baig/",
+      "index": 83,
+      "tags": "bungou stray dogs dazai дазай",
+      "character": "Осаму Дазай",
+      "type": "sticker"
+    },
+    {
+      "id": "anime-gif-gojo-gif",
+      "pack": "anime-gif-mix",
+      "packTitle": "Аниме GIF",
+      "image": "https://media.giphy.com/media/JlBAGYHOKv4WR1mo6Z/giphy.gif",
+      "source": "https://giphy.com/gifs/JlBAGYHOKv4WR1mo6Z",
+      "index": 84,
+      "tags": "gojo годжо реакция gif jjk",
+      "character": "Годжо — реакция",
+      "type": "gif"
+    },
+    {
+      "id": "anime-gif-gojo-dance-gif",
+      "pack": "anime-gif-mix",
+      "packTitle": "Аниме GIF",
+      "image": "https://media.giphy.com/media/l30tQXxFapj8vM4o6j/giphy.gif",
+      "source": "https://giphy.com/gifs/l30tQXxFapj8vM4o6j",
+      "index": 85,
+      "tags": "gojo годжо танец gif jjk",
+      "character": "Годжо — танец",
+      "type": "gif"
+    },
+    {
+      "id": "anime-gif-luffy-gif",
+      "pack": "anime-gif-mix",
+      "packTitle": "Аниме GIF",
+      "image": "https://media.giphy.com/media/2Me5BlSwy35GFnf4oO/giphy.gif",
+      "source": "https://giphy.com/gifs/2Me5BlSwy35GFnf4oO",
+      "index": 86,
+      "tags": "luffy луффи радость one piece gif",
+      "character": "Луффи — радость",
+      "type": "gif"
+    },
+    {
+      "id": "anime-gif-luffy-stare-gif",
+      "pack": "anime-gif-mix",
+      "packTitle": "Аниме GIF",
+      "image": "https://media.giphy.com/media/rDnmbK3KBX5IgDM3Rj/giphy.gif",
+      "source": "https://giphy.com/gifs/rDnmbK3KBX5IgDM3Rj",
+      "index": 87,
+      "tags": "luffy луффи удивление one piece gif",
+      "character": "Луффи — удивление",
+      "type": "gif"
+    },
+    {
+      "id": "anime-gif-yuji-gif",
+      "pack": "anime-gif-mix",
+      "packTitle": "Аниме GIF",
+      "image": "https://media.giphy.com/media/GJdTonG1jXFWsnJcc3/giphy.gif",
+      "source": "https://giphy.com/gifs/GJdTonG1jXFWsnJcc3",
+      "index": 88,
+      "tags": "yuji юдзи реакция jujutsu kaisen gif",
+      "character": "Юдзи — реакция",
+      "type": "gif"
     }
   ]
 }
