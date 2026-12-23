@@ -1638,7 +1638,14 @@ html body .poster::before{content:none!important;display:none!important}
  </div>
  <div class="grid" id="myGrid"></div><div class="empty" id="myEmpty">Здесь пока пусто. Добавляй аниме из каталога.</div>
 </section>
-<section id="player"><div class="section-head"><h2>Аниме-плеер</h2><span class="muted" id="nowPlaying">Выбери тайтл в каталоге</span></div><div class="playerbox"><div style="padding:14px 16px;background:#121624"><b id="selectedTitle">Выбери аниме в каталоге</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="openLibraryPicker" type="button">▣ Перейти в библиотеку</button></div><div id="selectedSynopsis" class="muted" style="font-size:13px;margin-top:5px">Каталог загружается из Shikimori.</div></div><video class="video" id="video" controls playsinline poster=""><source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video><div class="ad-slot" id="episodeAd"><span class="ad-tag">РЕКЛАМНЫЙ БЛОК ВО ВРЕМЯ ПРОСМОТРА</span><b>Здесь будет видеореклама партнёров</b><span>Для реальной вставки роликов подключается рекламная система VAST/VMAP.</span></div><div class="player-controls">
+<section id="player"><div class="section-head"><h2>Аниме-плеер</h2><span class="muted" id="nowPlaying">Выбери тайтл в каталоге</span></div><div class="playerbox"><div style="padding:14px 16px;background:#121624"><b id="selectedTitle">Выбери аниме в каталоге</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="openLibraryPicker" type="button">▣ Выбрать из библиотеки</button></div><div id="selectedSynopsis" class="muted" style="font-size:13px;margin-top:5px">Каталог загружается из Shikimori.</div></div>
+<div class="player-anime-picker" id="playerAnimePicker" hidden style="display:none">
+ <div class="player-picker-head"><div><b id="playerPickerTitle">Моя библиотека</b><span>Выбери тайтл для карточки плеера</span></div><button id="closePlayerPicker" type="button">Закрыть</button></div>
+ <div class="player-controls" style="margin:0 0 12px"><button class="chip active" id="playerPickerCollection" type="button">Моя библиотека</button><button class="chip" id="playerPickerFavorites" type="button">Избранное</button></div>
+ <div class="player-picker-grid" id="playerPickerGrid"></div>
+ <div class="player-picker-empty" id="playerPickerEmpty" hidden>В этом списке пока нет аниме. Добавь тайтлы в библиотеку из каталога.</div>
+</div>
+<video class="video" id="video" controls playsinline poster=""><source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">Ваш браузер не поддерживает видео.</video><div class="ad-slot" id="episodeAd"><span class="ad-tag">РЕКЛАМНЫЙ БЛОК ВО ВРЕМЯ ПРОСМОТРА</span><b>Здесь будет видеореклама партнёров</b><span>Для реальной вставки роликов подключается рекламная система VAST/VMAP.</span></div><div class="player-controls">
  <button id="play" type="button">▶ / ⏸</button>
  <span class="muted">Озвучка</span><select id="dub"><option>Демо-дорожка</option><option>Оригинал (демо)</option><option>Русская озвучка (пример)</option></select>
  <span class="muted">Субтитры</span><select id="subs"><option>Выключены</option><option>Русские</option><option>English</option></select>
@@ -2232,7 +2239,7 @@ function renderPlayerPicker(listType){
  const items=readLists()[listType]||[];
  title.textContent=labels[listType]||'Моя библиотека';
  grid.innerHTML=items.map(item=>{
-  const a=item.attributes||item,name=a.canonicalTitle||a.titles?.en||a.name||'Аниме',poster=a.posterImage?.large||a.posterImage?.medium||'';
+  const a=item.attributes||item,name=a.russian||a.canonicalTitle||a.titles?.en||a.name||'Аниме',poster=a.posterImage?.large||a.posterImage?.medium||'';
   return '<button class="player-picker-card" type="button" data-picker-id="'+escapeHtml(item.id)+'">'+(poster?'<img src="'+escapeHtml(poster)+'" alt="" loading="lazy">':'<span class="player-picker-poster">🎬</span>')+'<b>'+escapeHtml(name)+'</b></button>';
  }).join('');
  empty.hidden=items.length>0;
@@ -2259,7 +2266,22 @@ document.querySelectorAll('[data-list]').forEach(b=>b.addEventListener('click',(
 document.getElementById('historyRecommendations').addEventListener('click',e=>{const card=e.target.closest('.history-recommendation');if(!card)return;const item=titles.find(x=>String(x.id)===card.dataset.id);if(item)openAnimeDetails(item);});
 document.getElementById('myGrid').addEventListener('click',e=>{const b=e.target.closest('.removeItem');if(!b)return;const d=readLists();d[activeList]=(d[activeList]||[]).filter(x=>String(x.id)!==String(b.dataset.id));saveLists(d);renderMyList();if(cloudListTypes.includes(activeList))deleteAnimeListItem(activeList,b.dataset.id).catch(reportCloudListError);});
 
-document.getElementById('openLibraryPicker').onclick=()=>showPage('library');
+document.getElementById('openLibraryPicker').onclick=()=>renderPlayerPicker('collection');
+document.getElementById('closePlayerPicker').onclick=()=>window.closeSoneePlayerList();
+document.getElementById('playerPickerCollection').onclick=()=>{renderPlayerPicker('collection');document.getElementById('playerPickerCollection').classList.add('active');document.getElementById('playerPickerFavorites').classList.remove('active');};
+document.getElementById('playerPickerFavorites').onclick=()=>{renderPlayerPicker('favorites');document.getElementById('playerPickerFavorites').classList.add('active');document.getElementById('playerPickerCollection').classList.remove('active');};
+document.getElementById('playerPickerGrid').addEventListener('click',e=>{
+ const card=e.target.closest('[data-picker-id]');if(!card)return;
+ const listType=document.getElementById('playerAnimePicker').dataset.listType||'collection';
+ const item=(readLists()[listType]||[]).find(x=>String(x.id)===String(card.dataset.pickerId));
+ if(!item)return;
+ selected=item;
+ const a=item.attributes||item,name=a.russian||a.canonicalTitle||a.titles?.en||a.name||'Аниме';
+ document.getElementById('selectedTitle').textContent=name;
+ document.getElementById('selectedSynopsis').textContent=plainDescription(a.synopsis||a.description||'Готово к просмотру.');
+ document.getElementById('nowPlaying').textContent=name+' · выбери доступный источник видео';
+ window.closeSoneePlayerList();
+});
 document.getElementById('myGrid').addEventListener('click',e=>{
  if(e.target.closest('.removeItem'))return;
  const card=e.target.closest('[data-library-id]');if(!card)return;
