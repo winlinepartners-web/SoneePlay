@@ -2501,12 +2501,12 @@ function renderNewsComments(comments,url){
   const avatarId=avatarCatalog?.some(item=>item.id===comment.avatar_key)?comment.avatar_key:'gojo';
   const avatar=avatarMarkup(avatarId),date=new Date(comment.created_at);
   const stamp=Number.isNaN(date.getTime())?'':date.toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  const imageUrlAllowed=(value)=>{try{const u=new URL(value);return u.protocol==='https:'&&((/^[a-z0-9-]+\\.supabase\\.co$/i.test(u.hostname)&&u.pathname.includes('/storage/v1/object/public/news-comments-media/'))||u.hostname==='media.tenor.com'||/^media\\d*\\.giphy\\.com$/i.test(u.hostname));}catch(e){return false;}};
+  const imageUrlAllowed=(value)=>{try{const u=new URL(value);return u.protocol==='https:'&&((/^[a-z0-9-]+\.supabase\.co$/i.test(u.hostname)&&u.pathname.includes('/storage/v1/object/public/news-comments-media/'))||u.hostname==='media.tenor.com'||/^media\d*\.giphy\.com$/i.test(u.hostname));}catch(e){return false;}};
   const imageUrl=imageUrlAllowed(comment.image_url)?'<img class="news-comment-image" src="'+escapeHtml(comment.image_url)+'" alt="GIF или фото к сообщению" loading="lazy">':'';
   const stickerData=newsStickerItems.find(item=>item.id===comment.sticker);
   const sticker=stickerData?'<div class="news-comment-sticker" aria-label="'+(stickerData.type==='gif'?'Анимированная GIF-реакция':'Аниме-стикер')+'"><img class="news-sticker-art" src="'+escapeHtml(stickerData.image)+'" alt="" loading="lazy"></div>':'';
   const body=comment.body?'<p>'+escapeHtml(comment.body)+'</p>':'';
-  const videoUrl=/^https:\\/\\/[a-z0-9-]+\\.supabase\\.co\\/storage\\/v1\\/object\\/public\\/news-comments-media\\//i.test(comment.video_url||'')?'<video class="news-comment-video" src="'+escapeHtml(comment.video_url)+'" controls playsinline preload="metadata"></video>':'';
+  const videoUrl=/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/news-comments-media\//i.test(comment.video_url||'')?'<video class="news-comment-video" src="'+escapeHtml(comment.video_url)+'" controls playsinline preload="metadata"></video>':'';
   const id=comment.id||'';
   const signature=newsCommentSignature(comment);
   return '<article class="news-comment" data-comment-id="'+escapeHtml(id)+'" data-comment-signature="'+escapeHtml(signature)+'"><div class="news-comment-avatar">'+avatar+'</div><div class="news-comment-content"><div class="news-comment-meta"><b>'+escapeHtml(comment.author_name||'Аниме-фанат')+'</b><time>'+escapeHtml(stamp)+'</time></div>'+body+imageUrl+videoUrl+sticker+'</div></article>';
@@ -2549,16 +2549,16 @@ async function loadNewsComments(url,panel){
 }
 function normalizeNewsModerationText(value){
  return String(value||'').normalize('NFKC').toLocaleLowerCase('ru')
-  .replace(/[\\u200B-\\u200D\\uFEFF]/g,'')
+  .replace(/[\u200B-\u200D\uFEFF]/g,'')
   .replace(/[а]/g,'а').replace(/ё/g,'е')
-  .replace(/(.)\\1{2,}/gu,'$1$1');
+  .replace(/(.)\1{2,}/gu,'$1$1');
 }
 function newsCommentTextAllowed(value){
  const text=normalizeNewsModerationText(value);
  if(!text.trim())return true;
  const patterns=[
   /(^|[^а-яa-z0-9])(сука|бля[дт]?|пизд[а-я]*|хуй[а-я]*|ху[йеёя][а-я]*|еб[а-я]*|муд[а-я]*|долбо[её]б[а-я]*|дебил[а-я]*|идиот[а-я]*|урод[а-я]*|твар[а-я]*|мраз[а-я]*|чмо|гандон[а-я]*|пидор[а-я]*|fuck[a-z]*|shit[a-z]*|bitch[a-z]*|asshole[a-z]*|bastard[a-z]*|retard[a-z]*)(?=$|[^а-яa-z0-9])/i,
-  /(^|[^а-яa-z0-9])(kys|kill\\s+yourself|убей\\s+себя|сдохни|умри|я\\s+тебя\\s+убью|найду\\s+и\\s+убью)(?=$|[^а-яa-z0-9])/i
+  /(^|[^а-яa-z0-9])(kys|kill\s+yourself|убей\s+себя|сдохни|умри|я\s+тебя\s+убью|найду\s+и\s+убью)(?=$|[^а-яa-z0-9])/i
  ];
  if(patterns.some(pattern=>pattern.test(text)))return false;
  const compact=text.replace(/[^а-яa-z0-9]/g,'');
@@ -2571,9 +2571,9 @@ async function submitNewsComment(form){
  const fileInput=form.querySelector('[data-news-photo-input]'),file=fileInput?.files?.[0]||null,sticker=form.dataset.newsSticker||'',gifUrl=form.dataset.newsGifUrl||'';
  if(!body&&!file&&!sticker&&!gifUrl)return;
  if(!newsCommentTextAllowed(body)){newsToast('Сообщение не отправлено','Оскорбления, травля, ненормативная лексика и угрозы запрещены. Напиши без нападок на других.');return;}
- if(gifUrl&&!/^https:\\/\\/(media\\.tenor\\.com|media\\d*\\.giphy\\.com)\\//i.test(gifUrl)){newsToast('Неподдерживаемая GIF-ссылка','Нужна прямая HTTPS-ссылка с Tenor или Giphy.');return;}
+ if(gifUrl&&!/^https:\/\/(media\.tenor\.com|media\d*\.giphy\.com)\//i.test(gifUrl)){newsToast('Неподдерживаемая GIF-ссылка','Нужна прямая HTTPS-ссылка с Tenor или Giphy.');return;}
  if(body.length>1200){newsToast('Сообщение слишком длинное','Максимум — 1200 символов.');return;}
- const isImage=file&&/^image\\/(jpeg|png|webp|gif)$/i.test(file.type),isVideo=file&&/^video\\/(mp4|webm|quicktime)$/i.test(file.type);
+ const isImage=file&&/^image\/(jpeg|png|webp|gif)$/i.test(file.type),isVideo=file&&/^video\/(mp4|webm|quicktime)$/i.test(file.type);
  if(file&&!isImage&&!isVideo){newsToast('Формат не поддерживается','Выбери JPG, PNG, WEBP, GIF, MP4, WEBM или MOV.');return;}
  if(file&&file.size>(isVideo?50:5)*1024*1024){newsToast('Файл слишком большой',isVideo?'Максимальный размер видео — 50 МБ.':'Максимальный размер фото — 5 МБ.');return;}
  const nickname=(document.getElementById('profileNickname')?.value||user.user_metadata?.profile_nickname||'Аниме-фанат').trim().slice(0,32)||'Аниме-фанат';
