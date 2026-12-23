@@ -1423,8 +1423,35 @@ html body.sonee-holiday-enabled .poster-garland-edge::before{
 
 
 <style id="soneeplay-poster-holiday-trim">
-/* Decorations only: poster dimensions remain controlled by the original responsive layout. */
+/* Neon holiday trim only: never changes poster or frame dimensions. */
 html body .poster{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+html body .poster>.poster-garland-side,
+html body .poster>.poster-garland-edge{
+ display:block!important;position:absolute!important;z-index:9!important;overflow:hidden!important;
+ pointer-events:none!important;filter:drop-shadow(0 0 3px #00eaff) drop-shadow(0 0 7px #00bfff)!important;
+}
+html body .poster>.poster-garland-side{top:0!important;bottom:0!important;width:18px!important}
+html body .poster>.poster-garland-side.left{left:0!important}
+html body .poster>.poster-garland-side.right{right:0!important}
+html body .poster>.poster-garland-side::before{
+ content:""!important;position:absolute!important;width:400px!important;height:18px!important;
+ left:50%!important;top:50%!important;transform:translate(-50%,-50%) rotate(90deg)!important;
+ background-image:url("https://atuin.ru/blog/img/other/gir.png")!important;
+ background-repeat:repeat-x!important;background-size:70.8px 53.1px!important;
+ filter:saturate(2.2) brightness(1.22) contrast(1.12)!important;
+ animation:soneePosterGarlandFrames 60s steps(1,end) infinite!important;
+}
+html body .poster>.poster-garland-edge{left:0!important;right:0!important;height:20px!important}
+html body .poster>.poster-garland-edge.top{top:0!important}
+html body .poster>.poster-garland-edge.bottom{bottom:0!important;transform:rotate(180deg)!important}
+html body .poster>.poster-garland-edge::before{
+ content:""!important;position:absolute!important;inset:0!important;
+ background-image:url("https://atuin.ru/blog/img/other/gir.png")!important;
+ background-repeat:repeat-x!important;background-size:70.8px 53.1px!important;
+ background-position:center!important;
+ filter:saturate(2.2) brightness(1.22) contrast(1.12)!important;
+ animation:soneePosterGarlandFrames 60s steps(1,end) infinite!important;
+}
 html body .poster::before{
  content:""!important;position:absolute!important;z-index:10!important;top:5px!important;right:8px!important;
  width:36px!important;height:29px!important;pointer-events:none!important;transform:rotate(17deg)!important;
@@ -1432,21 +1459,7 @@ html body .poster::before{
  clip-path:polygon(0 100%,100% 100%,82% 10%,68% 0,58% 17%,43% 29%,25% 53%)!important;
  filter:drop-shadow(0 2px 3px #000b)!important;
 }
-html body .poster>.poster-garland-side{
- display:block!important;position:absolute!important;z-index:9!important;top:0!important;bottom:0!important;
- width:12px!important;overflow:hidden!important;pointer-events:none!important;
- filter:drop-shadow(0 1px 2px rgba(35,155,255,.55))!important;
-}
-html body .poster>.poster-garland-side.left{left:0!important}
-html body .poster>.poster-garland-side.right{right:0!important}
-html body .poster>.poster-garland-side::before{
- content:""!important;position:absolute!important;width:400px!important;height:12px!important;
- left:50%!important;top:50%!important;transform:translate(-50%,-50%) rotate(90deg)!important;
- background-image:url("https://atuin.ru/blog/img/other/gir.png")!important;
- background-repeat:repeat-x!important;background-size:47.2px 35.4px!important;
- animation:soneePosterGarlandFrames 60s steps(1,end) infinite!important;
-}
-@media(prefers-reduced-motion:reduce){html body .poster>.poster-garland-side::before{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html body .poster>.poster-garland-side::before,html body .poster>.poster-garland-edge::before{animation:none!important}}
 </style>
 
 
@@ -1675,7 +1688,7 @@ function render(){
    const genres=(x.genres||[]).slice(0,2).join(' · ');
    const score=Number(a.score||0);
    const rating=score>0?`<span class="anime-rating" title="Оценка Shikimori"><i>★</i> ${score.toFixed(2)}</span>`:'<span class="anime-rating unrated">Нет оценки</span>';
-   return `<article class="anime" data-id="${x.id}"><div class="poster catalog-poster" style="background:#171c2b url('${escapeHtml(poster)}') center/cover no-repeat"><span class="poster-garland-side left" aria-hidden="true"></span><span class="poster-garland-side right" aria-hidden="true"></span><small>${escapeHtml(a.status||'Аниме')}</small>${poster?'': '🎬'}</div><div class="anime-info"><b>${escapeHtml(name)}</b><span>${escapeHtml(year)} · ${escapeHtml(genres||'Аниме')}</span>${rating}</div><div class="anime-card-actions"><button type="button" class="chip catalog-details">Подробнее</button></div></article>`;
+   return `<article class="anime" data-id="${x.id}"><div class="poster catalog-poster" style="background:#171c2b url('${escapeHtml(poster)}') center/cover no-repeat"><span class="poster-garland-side left" aria-hidden="true"></span><span class="poster-garland-side right" aria-hidden="true"></span><span class="poster-garland-edge top" aria-hidden="true"></span><span class="poster-garland-edge bottom" aria-hidden="true"></span><small>${escapeHtml(a.status||'Аниме')}</small>${poster?'': '🎬'}</div><div class="anime-info"><b>${escapeHtml(name)}</b><span>${escapeHtml(year)} · ${escapeHtml(genres||'Аниме')}</span>${rating}</div><div class="anime-card-actions"><button type="button" class="chip catalog-details">Подробнее</button></div></article>`;
  }).join('');
  document.getElementById('empty').style.display=arr.length?'none':'block';
  document.getElementById('count').textContent=`${arr.length} тайтлов · каталог Shikimori`;
@@ -2115,7 +2128,7 @@ function reportCloudListError(error){
  console.error('SoneePlay cloud library sync:',error);
  if(typeof setAuthMessage==='function')setAuthMessage('Не удалось синхронизировать библиотеку с облаком. Локальная копия сохранена; попробуем снова при следующем входе.','error');
 }
- function listCard(item){const a=item.attributes||item;const name=a.canonicalTitle||a.titles?.en||a.name||'Аниме';const poster=a.posterImage?.medium||'';return `<article class="anime" data-library-id="${escapeHtml(item.id)}"><div class="poster catalog-poster" style="background:#171c2b ${poster?`url('${escapeHtml(poster)}') center/cover no-repeat`:''}"><span class="poster-garland-side left" aria-hidden="true"></span><span class="poster-garland-side right" aria-hidden="true"></span>${poster?'':'🎬'}</div><div class="anime-info"><b>${escapeHtml(name)}</b><span>${escapeHtml(a.startDate?.slice(0,4)||'')}</span></div><div style="padding:0 12px 12px"><button class="chip removeItem" data-id="${escapeHtml(item.id)}">Убрать</button></div></article>`}
+ function listCard(item){const a=item.attributes||item;const name=a.canonicalTitle||a.titles?.en||a.name||'Аниме';const poster=a.posterImage?.medium||'';return `<article class="anime" data-library-id="${escapeHtml(item.id)}"><div class="poster catalog-poster" style="background:#171c2b ${poster?`url('${escapeHtml(poster)}') center/cover no-repeat`:''}"><span class="poster-garland-side left" aria-hidden="true"></span><span class="poster-garland-side right" aria-hidden="true"></span><span class="poster-garland-edge top" aria-hidden="true"></span><span class="poster-garland-edge bottom" aria-hidden="true"></span>${poster?'':'🎬'}</div><div class="anime-info"><b>${escapeHtml(name)}</b><span>${escapeHtml(a.startDate?.slice(0,4)||'')}</span></div><div style="padding:0 12px 12px"><button class="chip removeItem" data-id="${escapeHtml(item.id)}">Убрать</button></div></article>`}
 function renderMyList(){const data=readLists();const arr=data[activeList]||[];document.getElementById('myGrid').innerHTML=arr.map(listCard).join('');document.getElementById('myEmpty').style.display=arr.length?'none':'block';}
 function renderPlayerPicker(listType){
  const panel=document.getElementById('playerAnimePicker'),grid=document.getElementById('playerPickerGrid'),empty=document.getElementById('playerPickerEmpty'),title=document.getElementById('playerPickerTitle');
@@ -2143,7 +2156,7 @@ function renderHistoryRecommendations(){
  if(!titles.length||!watched.length){host.innerHTML='';empty.style.display='block';return;}
  const weights=new Map();watched.forEach(item=>(item.genres||[]).forEach(g=>{const k=normalizeGenre(g);if(k)weights.set(k,(weights.get(k)||0)+1)}));
  const scored=titles.filter(x=>!watchedIds.has(String(x.id))).map(item=>({item,score:(item.genres||[]).reduce((n,g)=>n+(weights.get(normalizeGenre(g))||0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||Number(b.item.attributes?.score||0)-Number(a.item.attributes?.score||0)).slice(0,12);
- host.innerHTML=scored.map(({item})=>{const a=item.attributes||{},name=a.canonicalTitle||a.titles?.en||'Аниме',poster=a.posterImage?.large||a.posterImage?.medium||'',genres=(item.genres||[]).slice(0,2).join(' · '),year=a.startDate?.slice(0,4)||'Год неизвестен',score=Number(a.score||0),rating=score>0?'★ '+score.toFixed(2):'Оценка не указана';return '<article class="anime history-recommendation" data-id="'+escapeHtml(item.id)+'"><div class="poster catalog-poster" style="background:#171c2b '+(poster?"url('"+escapeHtml(poster)+"') center/cover no-repeat":'')+'"><span class="poster-garland-side left" aria-hidden="true"></span><span class="poster-garland-side right" aria-hidden="true"></span>'+(poster?'':'🎬')+'</div><div class="anime-info"><b>'+escapeHtml(name)+'</b><span>'+escapeHtml(year)+' · '+escapeHtml(genres||'Похоже на просмотренное тобой')+'</span><span class="anime-rating">'+escapeHtml(rating)+'</span><span class="history-match">✦ Подобрано по твоей истории</span></div></article>'}).join('');
+ host.innerHTML=scored.map(({item})=>{const a=item.attributes||{},name=a.canonicalTitle||a.titles?.en||'Аниме',poster=a.posterImage?.large||a.posterImage?.medium||'',genres=(item.genres||[]).slice(0,2).join(' · '),year=a.startDate?.slice(0,4)||'Год неизвестен',score=Number(a.score||0),rating=score>0?'★ '+score.toFixed(2):'Оценка не указана';return '<article class="anime history-recommendation" data-id="'+escapeHtml(item.id)+'"><div class="poster catalog-poster" style="background:#171c2b '+(poster?"url('"+escapeHtml(poster)+"') center/cover no-repeat":'')+'"><span class="poster-garland-side left" aria-hidden="true"></span><span class="poster-garland-side right" aria-hidden="true"></span><span class="poster-garland-edge top" aria-hidden="true"></span><span class="poster-garland-edge bottom" aria-hidden="true"></span>'+(poster?'':'🎬')+'</div><div class="anime-info"><b>'+escapeHtml(name)+'</b><span>'+escapeHtml(year)+' · '+escapeHtml(genres||'Похоже на просмотренное тобой')+'</span><span class="anime-rating">'+escapeHtml(rating)+'</span><span class="history-match">✦ Подобрано по твоей истории</span></div></article>'}).join('');
  empty.style.display=scored.length?'none':'block';if(!scored.length)empty.textContent='Пока не нашли похожие тайтлы. Добавь ещё несколько аниме в историю просмотра.';
 }
 function addToList(key,item){if(!item)return;const d=readLists();d[key]=d[key]||[];d[key]=[item,...d[key].filter(x=>String(x.id)!==String(item.id))].slice(0,300);saveLists(d);renderMyList();if(key==='history')renderHistoryRecommendations();if(cloudListTypes.includes(key))persistAnimeListItem(key,item).catch(reportCloudListError);}
