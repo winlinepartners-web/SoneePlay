@@ -2557,12 +2557,12 @@ function newsCommentTextAllowed(value){
  const text=normalizeNewsModerationText(value);
  if(!text.trim())return true;
  const patterns=[
-  /(^|[^а-яa-z0-9])(сука|бля[дт]?|пизд[а-я]*|хуй[а-я]*|ху[йеёя][а-я]*|еб[а-я]*|муд[а-я]*|долбо[её]б[а-я]*|дебил[а-я]*|идиот[а-я]*|урод[а-я]*|твар[а-я]*|мраз[а-я]*|чмо|гандон[а-я]*|пидор[а-я]*|fuck[a-z]*|shit[a-z]*|bitch[a-z]*|asshole[a-z]*|bastard[a-z]*|retard[a-z]*)(?=$|[^а-яa-z0-9])/i,
+  /(^|[^а-яa-z0-9])(сука|бля[дт]?|пизд[а-я]*|хуй[а-я]*|ху[йеёя][а-я]*|еб[а-я]*|муд[а-я]*|долбо[её]б[а-я]*|дебил[а-я]*|идиот[а-я]*|дурак[а-я]*|туп[а-я]*|урод[а-я]*|твар[а-я]*|мраз[а-я]*|ублюд[а-я]*|сволоч[а-я]*|скотин[а-я]*|гнид[а-я]*|падл[а-я]*|ничтож[а-я]*|чмо|лох|козел|гандон[а-я]*|пидор[а-я]*|fuck[a-z]*|shit[a-z]*|bitch[a-z]*|asshole[a-z]*|bastard[a-z]*|retard[a-z]*|moron|stupid|loser|dumbass)(?=$|[^а-яa-z0-9])/i,
   /(^|[^а-яa-z0-9])(kys|kill\s+yourself|убей\s+себя|сдохни|умри|я\s+тебя\s+убью|найду\s+и\s+убью)(?=$|[^а-яa-z0-9])/i
  ];
  if(patterns.some(pattern=>pattern.test(text)))return false;
  const compact=text.replace(/[^а-яa-z0-9]/g,'');
- return /(долбо[её]б|пошелнахуй|пошланахуй|идиот|дебил|мразь|уебок|пиздец|fuckyou|killyourself|убейсебя|сдохни|ятебяубью|suka|blyad|nahui|mudak|pidor)/i.test(compact);
+ return /(долбо[её]б|пошелнахуй|пошланахуй|идиот|дебил|мразь|уебок|пиздец|fuckyou|killyourself|убейсебя|сдохни|ятебяубью|suka|blyad|blyat|nahui|nahuy|mudak|pidor|dumbass)/i.test(compact);
 }
 async function submitNewsComment(form){
  const user=newsUser();
