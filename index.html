@@ -1479,6 +1479,15 @@ html body .poster[style*="background"]{
 .news-comment-sticker{transform:none!important;min-width:0!important;min-height:0!important;padding:7px!important;background:transparent!important;border:0!important;box-shadow:none!important}
 .news-comment-sticker .news-sticker-art{display:block;width:132px;height:132px;max-height:132px;object-fit:contain}
 .news-comment-image{width:auto;height:auto}
+#newsDiscussionForm .news-sticker-pack-category{
+ display:grid!important;place-items:center!important;width:100%!important;height:100%!important;
+ color:#e8f7ff!important;font-size:10px!important;font-weight:900!important;line-height:1!important;
+ letter-spacing:-.35px!important;text-align:center!important;white-space:nowrap!important;
+}
+#newsDiscussionForm .news-sticker-pack[data-news-sticker-pack="all"] .news-sticker-pack-category{font-size:12px!important;color:#9ff4ff!important}
+#newsDiscussionForm .news-sticker-pack[data-news-sticker-pack="gifs"] .news-sticker-pack-category{font-size:15px!important;color:#ff9be9!important;letter-spacing:0!important}
+#newsDiscussionForm .news-sticker-pack[data-news-sticker-pack="heroes"] .news-sticker-pack-category{font-size:9px!important}
+#newsDiscussionForm .news-sticker-pack[data-news-sticker-pack="stickers"] .news-sticker-pack-category{font-size:8px!important}
 </style><style id="soneeplay-sticker-chat-display-fix">
 #newsDiscussionForm .news-sticker-grid button{overflow:hidden!important;padding:0!important;border-radius:10px!important}
 #newsDiscussionForm .news-sticker-grid .news-sticker-art{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center!important;transform:scale(1.06)!important;border-radius:8px!important}
@@ -2418,9 +2427,12 @@ function renderNewsStickerPicker(query=''){
   packBar.setAttribute('tabindex','0');
   packBar.innerHTML=tabs.map(([id,label,count])=>{
    const first=newsStickerItems.find(item=>id==='all'?true:id==='stickers'?item.type!=='gif':id==='heroes'?!!item.character:id==='gifs'?item.type==='gif':item.series===id);
-   const visual=first
-    ?'<img src="'+escapeHtml(first.image)+'" alt="" loading="lazy" onerror="this.onerror=null;this.remove();this.parentElement.classList.add(\'is-empty\')">'
-    :'<span class="news-sticker-pack-empty" aria-hidden="true"></span>';
+   const categoryLabel=({all:'ВСЕ',stickers:'СТИКЕРЫ',heroes:'ГЕРОИ',gifs:'GIF'})[id];
+   const visual=categoryLabel
+    ?'<span class="news-sticker-pack-category" aria-hidden="true">'+categoryLabel+'</span>'
+    :first
+     ?'<img src="'+escapeHtml(first.image)+'" alt="" loading="lazy" onerror="this.onerror=null;this.remove();this.parentElement.classList.add(\\'is-empty\\')">'
+     :'<span class="news-sticker-pack-empty" aria-hidden="true"></span>';
    return '<button type="button" role="tab" aria-label="'+escapeHtml(label)+' — '+count+'" aria-selected="'+(newsStickerActivePack===id?'true':'false')+'" title="'+escapeHtml(label)+' · '+count+'" class="news-sticker-pack '+(newsStickerActivePack===id?'is-active':'')+'" data-news-sticker-pack="'+escapeHtml(id)+'">'+visual+'<i class="news-sticker-pack-count">'+count+'</i></button>';
   }).join('');
   const active=packBar.querySelector('.news-sticker-pack.is-active');
