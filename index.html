@@ -4869,92 +4869,8 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
 </style>
 
 
-<style id="soneeplay-newyear-global-ornaments">
-/* Global New Year ornament layer: below every page's text/cards/posters, outside the player. */
-body>.sonee-newyear-ornaments{
- position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
- z-index:0!important;overflow:hidden!important;pointer-events:none!important;contain:layout paint!important;
- display:none!important;
-}
-body.sonee-holiday-ornaments-enabled:not(.sonee-player-active):not(.auth-mode)>.sonee-newyear-ornaments{display:block!important}
-body>.sonee-newyear-ornaments img{
- position:absolute!important;display:block!important;width:var(--ornament-size,68px)!important;height:auto!important;
- max-width:20vw!important;max-height:22vh!important;object-fit:contain!important;
- background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
- opacity:var(--ornament-opacity,.62)!important;filter:drop-shadow(0 5px 10px #0009) drop-shadow(0 0 9px #f5d88a44)!important;
- pointer-events:none!important;transform-origin:50% 12%!important;
- animation:soneeNewYearOrnamentSway var(--ornament-duration,12s) ease-in-out var(--ornament-delay,0s) infinite!important;
-}
-body>.sonee-newyear-ornaments .o1{left:3%;top:7%;--ornament-size:88px;--ornament-delay:-3s}
-body>.sonee-newyear-ornaments .o2{left:24%;top:1%;--ornament-size:68px;--ornament-duration:14s;--ornament-delay:-7s}
-body>.sonee-newyear-ornaments .o3{right:4%;top:9%;--ornament-size:91px;--ornament-delay:-5s}
-body>.sonee-newyear-ornaments .o4{right:25%;top:3%;--ornament-size:74px;--ornament-duration:13s;--ornament-delay:-2s}
-body>.sonee-newyear-ornaments .o5{left:9%;top:34%;--ornament-size:76px;--ornament-delay:-8s}
-body>.sonee-newyear-ornaments .o6{left:40%;top:27%;--ornament-size:84px;--ornament-duration:15s;--ornament-delay:-4s}
-body>.sonee-newyear-ornaments .o7{right:8%;top:37%;--ornament-size:78px;--ornament-delay:-9s}
-body>.sonee-newyear-ornaments .o8{right:39%;top:49%;--ornament-size:62px;--ornament-duration:14s;--ornament-delay:-6s}
-body>.sonee-newyear-ornaments .o9{left:3%;top:65%;--ornament-size:84px;--ornament-delay:-1s}
-body>.sonee-newyear-ornaments .o10{left:29%;top:77%;--ornament-size:72px;--ornament-duration:15s;--ornament-delay:-10s}
-body>.sonee-newyear-ornaments .o11{right:4%;top:69%;--ornament-size:89px;--ornament-delay:-4s}
-body>.sonee-newyear-ornaments .o12{right:30%;top:84%;--ornament-size:69px;--ornament-duration:13s;--ornament-delay:-7s}
-body>.sonee-newyear-ornaments .o13{left:57%;top:63%;--ornament-size:58px;--ornament-delay:-2s}
-body>.sonee-newyear-ornaments .o14{left:16%;top:49%;--ornament-size:64px;--ornament-duration:16s;--ornament-delay:-11s}
-body>.sonee-newyear-ornaments .o15{right:15%;top:22%;--ornament-size:60px;--ornament-delay:-6s}
-body>.sonee-newyear-ornaments .o16{left:48%;top:91%;--ornament-size:70px;--ornament-duration:15s;--ornament-delay:-5s}
-@keyframes soneeNewYearOrnamentSway{0%,100%{transform:translate3d(0,0,0) rotate(-3deg)}50%{transform:translate3d(3px,8px,0) rotate(3deg)}}
-@media(max-width:600px){
- body>.sonee-newyear-ornaments img{max-width:19vw!important;max-height:17vh!important;opacity:.54!important}
- body>.sonee-newyear-ornaments .o1{--ornament-size:68px;left:1%;top:7%}
- body>.sonee-newyear-ornaments .o2{--ornament-size:52px;left:25%;top:1%}
- body>.sonee-newyear-ornaments .o3{--ornament-size:70px;right:0;top:10%}
- body>.sonee-newyear-ornaments .o4{--ornament-size:56px;right:23%;top:3%}
- body>.sonee-newyear-ornaments .o5{--ornament-size:58px;left:0;top:34%}
- body>.sonee-newyear-ornaments .o6{--ornament-size:63px;left:40%;top:27%}
- body>.sonee-newyear-ornaments .o7{--ornament-size:61px;right:0;top:37%}
- body>.sonee-newyear-ornaments .o8{--ornament-size:48px;right:38%;top:49%}
- body>.sonee-newyear-ornaments .o9{--ornament-size:64px;left:0;top:65%}
- body>.sonee-newyear-ornaments .o10{--ornament-size:55px;left:28%;top:77%}
- body>.sonee-newyear-ornaments .o11{--ornament-size:68px;right:0;top:69%}
- body>.sonee-newyear-ornaments .o12{--ornament-size:54px;right:28%;top:84%}
- body>.sonee-newyear-ornaments .o13{--ornament-size:46px;left:58%;top:63%}
- body>.sonee-newyear-ornaments .o14{--ornament-size:50px;left:14%;top:49%}
- body>.sonee-newyear-ornaments .o15{--ornament-size:47px;right:12%;top:22%}
- body>.sonee-newyear-ornaments .o16{--ornament-size:52px;left:47%;top:91%}
-}
-@media(prefers-reduced-motion:reduce){body>.sonee-newyear-ornaments img{animation:none!important}}
-/* Content stays above the decorative viewport layer. */
-header.top,main.wrap,body>.footer{position:relative;z-index:2}
-</style>
-<script id="soneeplay-newyear-global-ornaments-runtime">
-(()=>{
- const existing=document.querySelector('body>.sonee-newyear-ornaments');
- if(existing)existing.remove();
- const layer=document.createElement('div');
- layer.className='sonee-newyear-ornaments';
- layer.setAttribute('aria-hidden','true');
- // Build the baubles from CSS, not remote PNGs: no broken-image gaps or external dependencies.
- for(let i=0;i<14;i++){
-  const ornament=document.createElement('span');
-  ornament.className='sonee-hanging-bauble bauble-'+(i%7);
-  ornament.setAttribute('aria-hidden','true');
-  ornament.style.setProperty('--bauble-delay',(-i*0.83)+'s');
-  ornament.style.setProperty('--bauble-sway',(10+(i%4)*2)+'s');
-  ornament.style.setProperty('--bauble-drop',(18+(i%5)*9)+'px');
-  layer.appendChild(ornament);
- }
- document.body.appendChild(layer);
- const sync=()=>{
-  const player=document.getElementById('player');
-  document.body.classList.toggle('sonee-player-active',!!player&&!player.classList.contains('page-hidden'));
- };
- sync();
- document.addEventListener('click',e=>{if(e.target.closest('[data-page]'))requestAnimationFrame(sync);});
- window.addEventListener('hashchange',sync);
- const observer=new MutationObserver(sync);
- const player=document.getElementById('player');
- if(player)observer.observe(player,{attributes:true,attributeFilter:['class','style']});
-})();
-</script>
+
+
 
 <style id="soneeplay-remove-rainbow-effects-final">
 html body.sonee-animation-neon .catalog-intro:after,
@@ -4981,31 +4897,7 @@ html body .catalog-intro:after,html body .catalog-chips:before,html body .catalo
 .sonee-holiday-subtoggle input:focus-visible+i{outline:2px solid var(--accent2)!important;outline-offset:3px!important}
 </style>
 
-<style id="soneeplay-newyear-ornament-layer-final">
-body>.sonee-newyear-ornaments{position:fixed!important;inset:0!important;z-index:2!important;display:none!important;visibility:visible!important;overflow:hidden!important;pointer-events:none!important}
-body.sonee-holiday-ornaments-enabled:not(.sonee-player-active)>.sonee-newyear-ornaments{display:block!important}
-body>.sonee-newyear-ornaments img{position:absolute!important;display:block!important;width:var(--ornament-size,72px)!important;height:auto!important;max-width:18vw!important;object-fit:contain!important;opacity:.7!important;visibility:visible!important;pointer-events:none!important;background:none!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 4px 8px #0009)!important;animation:soneeNewYearOrnamentSway 13s ease-in-out var(--ornament-delay,0s) infinite!important}
-html body>header.top,html body>main.wrap,html body>#player,html body>.footer{position:relative!important;z-index:3!important}
-body>.sonee-newyear-ornaments .o1{left:2%;top:8%;--ornament-size:88px;--ornament-delay:-2s}
-body>.sonee-newyear-ornaments .o2{left:22%;top:3%;--ornament-size:72px;--ornament-delay:-6s}
-body>.sonee-newyear-ornaments .o3{right:3%;top:12%;--ornament-size:90px;--ornament-delay:-4s}
-body>.sonee-newyear-ornaments .o4{right:23%;top:5%;--ornament-size:78px;--ornament-delay:-8s}
-body>.sonee-newyear-ornaments .o5{left:8%;top:32%;--ornament-size:84px;--ornament-delay:-3s}
-body>.sonee-newyear-ornaments .o6{left:42%;top:25%;--ornament-size:80px;--ornament-delay:-7s}
-body>.sonee-newyear-ornaments .o7{right:7%;top:38%;--ornament-size:72px;--ornament-delay:-5s}
-body>.sonee-newyear-ornaments .o8{right:38%;top:48%;--ornament-size:76px;--ornament-delay:-9s}
-body>.sonee-newyear-ornaments .o9{left:1%;top:65%;--ornament-size:82px;--ornament-delay:-1s}
-body>.sonee-newyear-ornaments .o10{left:28%;top:76%;--ornament-size:74px;--ornament-delay:-10s}
-body>.sonee-newyear-ornaments .o11{right:2%;top:69%;--ornament-size:82px;--ornament-delay:-6s}
-body>.sonee-newyear-ornaments .o12{right:28%;top:84%;--ornament-size:72px;--ornament-delay:-4s}
-body>.sonee-newyear-ornaments .o13{left:57%;top:62%;--ornament-size:68px;--ornament-delay:-8s}
-body>.sonee-newyear-ornaments .o14{left:14%;top:48%;--ornament-size:78px;--ornament-delay:-2s}
-body>.sonee-newyear-ornaments .o15{right:14%;top:22%;--ornament-size:68px;--ornament-delay:-7s}
-body>.sonee-newyear-ornaments .o16{left:48%;top:91%;--ornament-size:72px;--ornament-delay:-5s}
-@keyframes soneeNewYearOrnamentSway{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(7px) rotate(2deg)}}
-@media(max-width:600px){body>.sonee-newyear-ornaments img{max-width:19vw!important;opacity:.56!important}}
-@media(prefers-reduced-motion:reduce){body>.sonee-newyear-ornaments img{animation:none!important}}
-</style>
+
 
 <style id="soneeplay-restore-catalog-title-rainbow-text">
 /* Restore the slow rainbow animation on the catalog heading text only. */
@@ -5055,163 +4947,109 @@ html body.sonee-animation-neon .genre-scroll-shell:after{
  content:none!important;display:none!important;animation:none!important;
  background:none!important;background-image:none!important;
 }
-body>.sonee-newyear-ornaments{
- position:fixed!important;inset:0 0 auto!important;width:100vw!important;height:1px!important;
- z-index:4!important;overflow:visible!important;pointer-events:none!important;contain:layout!important;
- display:none!important;
-}
-body.sonee-holiday-ornaments-enabled:not(.sonee-player-active)>.sonee-newyear-ornaments{display:block!important}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble{
- position:absolute!important;top:0!important;left:var(--bauble-x)!important;
- display:block!important;width:25px!important;height:var(--bauble-drop)!important;
- border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
- opacity:.96!important;pointer-events:none!important;transform-origin:50% 0!important;
- animation:soneeBaubleSwing var(--bauble-sway) ease-in-out var(--bauble-delay) infinite!important;
-}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:before{
- content:""!important;position:absolute!important;left:50%!important;top:0!important;
- width:1px!important;height:calc(100% - 12px)!important;background:linear-gradient(#d8c18a,#8c744b)!important;
- transform:translateX(-50%)!important;box-shadow:0 0 3px #f8d98b88!important;
-}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:after{
- content:""!important;position:absolute!important;left:50%!important;bottom:0!important;
- width:17px!important;height:17px!important;border-radius:50%!important;transform:translateX(-50%)!important;
- border:1px solid #ffffff99!important;
- background:radial-gradient(circle at 32% 24%,#ffffff 0 5%,transparent 17%),radial-gradient(ellipse at 35% 25%,#ffffff66,transparent 38%),linear-gradient(135deg,var(--bauble-light),var(--bauble-main) 52%,var(--bauble-dark))!important;
- box-shadow:inset -3px -4px 6px #0005,inset 2px 2px 4px #fff8,0 2px 8px var(--bauble-glow)!important;
-}
-body>.sonee-newyear-ornaments .bauble-0{--bauble-x:4%;--bauble-main:#f54263;--bauble-light:#ff9aaa;--bauble-dark:#8f102b;--bauble-glow:#ff315b99}
-body>.sonee-newyear-ornaments .bauble-1{--bauble-x:15%;--bauble-main:#27c9bd;--bauble-light:#a5fff0;--bauble-dark:#08756e;--bauble-glow:#21f4df99}
-body>.sonee-newyear-ornaments .bauble-2{--bauble-x:27%;--bauble-main:#f5c34d;--bauble-light:#fff0a6;--bauble-dark:#9a6410;--bauble-glow:#ffd35b99}
-body>.sonee-newyear-ornaments .bauble-3{--bauble-x:39%;--bauble-main:#8d70ed;--bauble-light:#d5caff;--bauble-dark:#44308c;--bauble-glow:#9d7aff99}
-body>.sonee-newyear-ornaments .bauble-4{--bauble-x:51%;--bauble-main:#e8edf5;--bauble-light:#fff;--bauble-dark:#8294ad;--bauble-glow:#d9efff99}
-body>.sonee-newyear-ornaments .bauble-5{--bauble-x:63%;--bauble-main:#ef873e;--bauble-light:#ffd0a0;--bauble-dark:#934116;--bauble-glow:#ff9a4c99}
-body>.sonee-newyear-ornaments .bauble-6{--bauble-x:75%;--bauble-main:#48a7f2;--bauble-light:#b9e4ff;--bauble-dark:#17548c;--bauble-glow:#53baff99}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(8){--bauble-x:87%}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(9){--bauble-x:94%}
-@keyframes soneeBaubleSwing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-@media(max-width:600px){
- body>.sonee-newyear-ornaments .sonee-hanging-bauble{width:19px!important}
- body>.sonee-newyear-ornaments .sonee-hanging-bauble:after{width:14px!important;height:14px!important}
- body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(n+11){display:none!important}
-}
-@media(prefers-reduced-motion:reduce){body>.sonee-newyear-ornaments .sonee-hanging-bauble{animation:none!important}}
 </style>
 
-<style id="soneeplay-bauble-garland-spacing">
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(1){--bauble-x:4%;--bauble-drop:25px}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(2){--bauble-x:11%;--bauble-drop:42px}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(3){--bauble-x:18%;--bauble-drop:31px}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(4){--bauble-x:25%;--bauble-drop:50px}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(5){--bauble-x:32%;--bauble-drop:35px}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(6){--bauble-x:39%;--bauble-drop:46px}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(7){--bauble-x:46%;--bauble-drop:28px}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(8){--bauble-x:53%;--bauble-drop:43px}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(9){--bauble-x:60%;--bauble-drop:32px}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(10){--bauble-x:67%;--bauble-drop:52px}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(11){--bauble-x:74%;--bauble-drop:34px}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(12){--bauble-x:81%;--bauble-drop:47px}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(13){--bauble-x:88%;--bauble-drop:29px}
-body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(14){--bauble-x:95%;--bauble-drop:42px}
-</style>
 
-<style id="soneeplay-expanded-bauble-scenes">
-/* Keep the ornament layer on the catalog background only, never on the title or search panels. */
-#catalog{position:relative!important;isolation:isolate!important}
+
+
+
+
+
+
+
+<style id="soneeplay-catalog-baubles-stable">
+/* Baubles exist only inside the catalog background. Header has its own independent animation. */
+body>.sonee-newyear-ornaments{display:none!important}
+#catalog{position:relative!important;isolation:isolate!important;overflow:visible!important}
 #catalog>.sonee-catalog-background-baubles{
- position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
- overflow:hidden!important;pointer-events:none!important;z-index:0!important;display:none!important;
+ position:absolute!important;left:0!important;right:0!important;top:0!important;
+ width:100%!important;height:var(--sonee-catalog-scene-height,100%)!important;
+ overflow:hidden!important;pointer-events:none!important;z-index:0!important;
+ display:none!important;background:transparent!important;
 }
 body.sonee-holiday-ornaments-enabled:not(.sonee-player-active) #catalog>.sonee-catalog-background-baubles{display:block!important}
 #catalog>:not(.sonee-catalog-background-baubles){position:relative;z-index:1}
-#catalog .catalog-intro,#catalog .catalog-toolbar{isolation:auto!important;overflow:visible!important}
-#catalog .catalog-intro>.sonee-bauble-scene,#catalog .catalog-toolbar>.sonee-bauble-scene,
-#catalog>.sonee-grid-bauble-scene{display:none!important}
-.sonee-catalog-background-baubles .sonee-scene-bauble{
+#catalog .catalog-intro,#catalog .catalog-filter-head,#catalog .genre-scroll-shell,#catalog>.grid,#catalog>.empty{background-color:transparent}
+#catalog .sonee-catalog-background-baubles .sonee-scene-bauble{
  position:absolute!important;left:var(--bx)!important;top:var(--by)!important;
- width:var(--bw,20px)!important;height:var(--bh,34px)!important;
- display:block!important;opacity:0!important;transform-origin:50% 0!important;
- animation:soneeBaubleSceneFall var(--bd,24s) ease-in-out var(--bdelay,0s) infinite!important;
+ width:var(--bw)!important;height:var(--bh)!important;display:block!important;
+ opacity:0;pointer-events:none!important;transform:translate3d(0,0,0) rotate(-10deg);
+ transform-origin:50% 0;will-change:transform,opacity;
+ animation:soneeCatalogBaubleFall var(--bd) linear var(--bdelay) infinite!important;
 }
-.sonee-catalog-background-baubles .sonee-scene-bauble:before{
+#catalog .sonee-catalog-background-baubles .sonee-scene-bauble:before{
  content:""!important;position:absolute!important;left:50%!important;top:0!important;
- height:calc(100% - 15px)!important;width:1px!important;transform:translateX(-50%)!important;
- background:linear-gradient(#fff8df,#b9c5d4)!important;box-shadow:0 0 4px #f8f5e8aa!important;
+ width:1px!important;height:calc(100% - 14px)!important;transform:translateX(-50%)!important;
+ background:linear-gradient(#fff,#c7d5e4)!important;box-shadow:0 0 4px #fff9!important;
 }
-.sonee-catalog-background-baubles .sonee-scene-bauble:after{
+#catalog .sonee-catalog-background-baubles .sonee-scene-bauble:after{
  content:""!important;position:absolute!important;left:50%!important;bottom:0!important;
- width:var(--bs,17px)!important;height:var(--bs,17px)!important;border-radius:50%!important;
- transform:translateX(-50%)!important;border:1px solid #ffffffc9!important;
- background:radial-gradient(circle at 30% 22%,#fff 0 7%,#ffffffb8 12%,transparent 27%),linear-gradient(135deg,var(--bl),var(--bm) 56%,var(--bdark))!important;
- box-shadow:inset -3px -4px 5px #0003,inset 2px 2px 4px #fff9,0 0 10px var(--bg)!important;
+ width:var(--bs)!important;height:var(--bs)!important;border-radius:50%!important;
+ transform:translateX(-50%)!important;border:1px solid #ffffffd9!important;
+ background:radial-gradient(circle at 30% 22%,#fff 0 8%,#ffffffb8 14%,transparent 29%),linear-gradient(135deg,var(--bl),var(--bm) 56%,var(--bdark))!important;
+ box-shadow:inset -3px -4px 5px #0002,inset 2px 2px 4px #fff9,0 0 11px var(--bg)!important;
 }
-.sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+1){--bm:#f4f5f7;--bl:#fff;--bdark:#b9c4d1;--bg:#fff9}
-.sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+2){--bm:#d9f2f2;--bl:#fff;--bdark:#9dc8ca;--bg:#d9ffffaa}
-.sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+3){--bm:#f8e9d4;--bl:#fffaf0;--bdark:#d4b995;--bg:#fff0d6aa}
-.sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+4){--bm:#e8e1f8;--bl:#fff;--bdark:#b6a8d8;--bg:#e6dcffaa}
-.sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+5){--bm:#dce9fa;--bl:#fff;--bdark:#a4bad8;--bg:#d9eaffaa}
-.sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n){--bm:#f7dfe7;--bl:#fff7fa;--bdark:#d5a9b8;--bg:#ffe4edaa}
-@keyframes soneeBaubleSceneFall{
- 0%{transform:translate3d(0,-55px,0) rotate(-14deg);opacity:0}
- 10%{opacity:.78}
- 48%{transform:translate3d(22px,48%,0) rotate(12deg);opacity:.72}
- 88%{opacity:.68}
- 100%{transform:translate3d(-17px,calc(100% + 65px),0) rotate(-13deg);opacity:0}
+#catalog .sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+1){--bm:#f4f5f7;--bl:#fff;--bdark:#b9c4d1;--bg:#fff9}
+#catalog .sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+2){--bm:#d9f2f2;--bl:#fff;--bdark:#9dc8ca;--bg:#d9ffffaa}
+#catalog .sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+3){--bm:#f8e9d4;--bl:#fffaf0;--bdark:#d4b995;--bg:#fff0d6aa}
+#catalog .sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+4){--bm:#e8e1f8;--bl:#fff;--bdark:#b6a8d8;--bg:#e6dcffaa}
+#catalog .sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+5){--bm:#dce9fa;--bl:#fff;--bdark:#a4bad8;--bg:#d9eaffaa}
+#catalog .sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n){--bm:#f7dfe7;--bl:#fff7fa;--bdark:#d5a9b8;--bg:#ffe4edaa}
+@keyframes soneeCatalogBaubleFall{
+ 0%{transform:translate3d(0,-35px,0) rotate(-12deg);opacity:0}
+ 7%{opacity:.8}
+ 50%{transform:translate3d(var(--sway,24px),calc(var(--fall-distance,100vh)*.52),0) rotate(12deg);opacity:.76}
+ 92%{opacity:.72}
+ 100%{transform:translate3d(calc(var(--sway,24px)*-0.7),var(--fall-distance,100vh),0) rotate(-12deg);opacity:0}
 }
 @media(max-width:600px){
- .sonee-catalog-background-baubles .sonee-scene-bauble{--bw:17px!important;--bh:29px!important;--bs:14px!important}
+ #catalog .sonee-catalog-background-baubles .sonee-scene-bauble{--bw:15px!important;--bh:26px!important;--bs:12px!important}
 }
 @media(prefers-reduced-motion:reduce){
- .sonee-catalog-background-baubles .sonee-scene-bauble{animation:none!important;opacity:.32!important;transform:none!important}
+ #catalog .sonee-catalog-background-baubles .sonee-scene-bauble{animation:none!important;opacity:.25!important;transform:none!important}
 }
 </style>
-
-<script id="soneeplay-expanded-bauble-scenes-runtime">
+<script id="soneeplay-catalog-baubles-stable-runtime">
 (()=>{
  const catalog=document.getElementById('catalog');
- if(!catalog||catalog.dataset.baubleScenesReady==='3')return;
- catalog.dataset.baubleScenesReady='3';
+ if(!catalog||catalog.dataset.catalogBaublesReady==='1')return;
+ catalog.dataset.catalogBaublesReady='1';
  const scene=document.createElement('div');
  scene.className='sonee-catalog-background-baubles';
  scene.setAttribute('aria-hidden','true');
- const fragment=document.createDocumentFragment();
+ const frag=document.createDocumentFragment();
  const count=180;
  for(let i=0;i<count;i++){
-  const b=document.createElement('span');
-  b.className='sonee-scene-bauble';
-  const x=((i*47+11)%96)+1;
-  const y=((i*31+9)%92);
-  b.style.setProperty('--bx',x+'%');
-  b.style.setProperty('--by',y+'%');
-  b.style.setProperty('--bd',(19+(i%9)*2.1)+'s');
-  b.style.setProperty('--bdelay',(-((i*1.73)%31))+'s');
-  b.style.setProperty('--bw',(16+(i%4)*3)+'px');
-  b.style.setProperty('--bh',(27+(i%5)*5)+'px');
-  b.style.setProperty('--bs',(13+(i%4)*2)+'px');
-  fragment.appendChild(b);
+  const item=document.createElement('span');
+  item.className='sonee-scene-bauble';
+  const random=(n)=>((i* n + 17)%997)/997;
+  item.style.setProperty('--bx',(random(379)*96+2).toFixed(2)+'%');
+  item.style.setProperty('--by',(random(613)*100).toFixed(1)+'%');
+  item.style.setProperty('--bw',(15+(i%4)*2)+'px');
+  item.style.setProperty('--bh',(27+(i%5)*4)+'px');
+  item.style.setProperty('--bs',(12+(i%4)*2)+'px');
+  item.style.setProperty('--bd',(30+(i%13)*2.4)+'s');
+  item.style.setProperty('--bdelay',(-random(229)*42).toFixed(2)+'s');
+  item.style.setProperty('--sway',(12+(i%7)*4)+'px');
+  frag.appendChild(item);
  }
- scene.appendChild(fragment);
+ scene.appendChild(frag);
  catalog.insertBefore(scene,catalog.firstChild);
+ let queued=false;
+ const measure=()=>{
+  queued=false;
+  const height=Math.max(catalog.scrollHeight,catalog.getBoundingClientRect().height,500);
+  scene.style.height=height+'px';
+  scene.style.setProperty('--sonee-catalog-scene-height',height+'px');
+  scene.querySelectorAll('.sonee-scene-bauble').forEach((item)=>{
+   item.style.setProperty('--fall-distance',(height+120)+'px');
+  });
+ };
+ const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(measure)};
+ measure();
+ if('ResizeObserver'in window){const ro=new ResizeObserver(schedule);ro.observe(catalog)}
+ const mo=new MutationObserver(schedule);mo.observe(catalog,{childList:true,subtree:true});
+ window.addEventListener('resize',schedule,{passive:true});
+ window.addEventListener('load',schedule,{once:true});
 })();
 </script>
-
-<style id="soneeplay-catalog-baubles-final-fix">
-/* The header already has its own animation: absolutely no baubles in the header layer. */
-body>.sonee-newyear-ornaments{display:none!important;visibility:hidden!important}
-body.sonee-holiday-ornaments-enabled:not(.sonee-player-active)>.sonee-newyear-ornaments{display:none!important;visibility:hidden!important}
-header.top{position:relative!important;z-index:20!important}
-#catalog{position:relative!important;isolation:isolate!important}
-#catalog>.sonee-catalog-background-baubles{
- position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
- z-index:0!important;overflow:hidden!important;pointer-events:none!important;
-}
-body.sonee-holiday-ornaments-enabled:not(.sonee-player-active) #catalog>.sonee-catalog-background-baubles{
- display:block!important;visibility:visible!important
-}
-#catalog>:not(.sonee-catalog-background-baubles){position:relative;z-index:1}
-#catalog .sonee-catalog-background-baubles .sonee-scene-bauble{will-change:transform,opacity}
-@media(max-width:600px){
- #catalog .sonee-catalog-background-baubles .sonee-scene-bauble{--bw:15px!important;--bh:26px!important;--bs:12px!important}
- #catalog .sonee-catalog-background-baubles .sonee-scene-bauble:after{filter:brightness(1.12)}
-}
-</style>
