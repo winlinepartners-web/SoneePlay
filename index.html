@@ -5349,6 +5349,29 @@ html body.sonee-animation-neon .genre-scroll-shell:after{
 #newsDiscussionMessages .news-comment-sticker .news-sticker-art{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important;filter:none!important;border:0!important;border-radius:0!important}
 #newsDiscussionMessages .news-comment-sticker .news-sticker-gif{width:100%!important;height:100%!important;object-fit:contain!important}
 </style>
+<style id="soneeplay-pack-clean-only-cover-count">
+/* Pack tiles: show only the cover (or category glyph) and the numeric count. */
+#newsDiscussionForm .news-sticker-packs .news-sticker-pack::before,
+#newsDiscussionForm .news-sticker-packs .news-sticker-pack::after{
+ content:none!important;display:none!important;background:none!important;box-shadow:none!important;
+}
+#newsDiscussionForm .news-sticker-packs .news-sticker-pack{
+ text-decoration:none!important;text-shadow:none!important;
+}
+#newsDiscussionForm .news-sticker-packs .news-sticker-pack > :not(img):not(.news-sticker-pack-count):not(.news-sticker-pack-symbol){
+ display:none!important;visibility:hidden!important;
+}
+#newsDiscussionForm .news-sticker-packs .news-sticker-pack > img{
+ position:absolute!important;inset:3px!important;width:calc(100% - 6px)!important;height:calc(100% - 6px)!important;
+ object-fit:cover!important;object-position:center!important;z-index:1!important;
+}
+#newsDiscussionForm .news-sticker-packs .news-sticker-pack > .news-sticker-pack-symbol{
+ position:absolute!important;inset:0!important;z-index:1!important;
+}
+#newsDiscussionForm .news-sticker-packs .news-sticker-pack > .news-sticker-pack-count{
+ position:absolute!important;right:1px!important;bottom:1px!important;z-index:3!important;
+}
+</style>
 
 <style id="soneeplay-chat-stickers-final-layout">
 /* Final authoritative chat layout: overrides older conflicting sticker styles. */
