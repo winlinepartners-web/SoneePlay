@@ -2578,7 +2578,6 @@ document.getElementById('newsGrid').addEventListener('click',async event=>{
  const button=event.target.closest('[data-news-action]');if(!button)return;
  const url=button.dataset.newsUrl;
  if(button.dataset.newsAction==='like'){button.disabled=true;try{await toggleNewsLike(url);}finally{button.disabled=false;}}
- if(button.dataset.newsAction==='share')await repostNews(url,button.dataset.newsTitle);
  if(button.dataset.newsAction==='favorite'){button.disabled=true;try{await toggleNewsFavorite(url);}finally{button.disabled=false;}}
  if(button.dataset.newsAction==='discussion')openNewsDiscussion(url);
 });
@@ -5349,4 +5348,14 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
 .news-comment-sticker{font-size:48px;line-height:1.2;margin-top:6px}
 .news-social{align-items:center!important;gap:18px!important}
 @media(max-width:600px){.news-views{gap:4px}.news-views small{font-size:9px}.news-social{gap:12px!important}}
+
+/* TikTok-like vertical social actions on news cards */
+.news-social-btn{appearance:none!important;-webkit-appearance:none!important;display:flex!important;flex:0 0 42px!important;width:42px!important;height:auto!important;min-height:52px!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;padding:2px 0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#f4f4f5!important;box-shadow:none!important;flex-direction:column!important;cursor:pointer;transition:transform .16s ease,color .16s ease!important}
+.news-social-btn:active{transform:scale(.88)}
+.news-social-btn>svg{display:block;width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.news-social-btn>b{display:block!important;color:#e8e8ec!important;font-size:11px!important;font-weight:600!important;line-height:1.1!important}
+.news-social-btn.is-liked,.news-social-btn.is-liked>b{color:#ff3158!important}
+.news-social-btn.is-liked>svg{fill:#ff3158!important;stroke:#ff3158!important}
+.news-social-btn.is-favorited,.news-social-btn.is-favorited>b{color:#ffd34e!important}
+.news-social-btn.is-favorited>svg{fill:#ffd34e22!important;stroke:#ffd34e!important}
 </style>
