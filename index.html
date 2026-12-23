@@ -2562,7 +2562,7 @@ function newsCommentTextAllowed(value){
  ];
  if(patterns.some(pattern=>pattern.test(text)))return false;
  const compact=text.replace(/[^а-яa-z0-9]/g,'');
- return /(долбо[её]б|пошелнахуй|пошланахуй|идиот|дебил|мразь|уебок|пиздец|fuckyou|killyourself|убейсебя|сдохни|ятебяубью|suka|blyad|blyat|nahui|nahuy|mudak|pidor|dumbass)/i.test(compact);
+ return /(долбо[её]б|пошелнахуй|пошланахуй|идиот|дебил|дурак|тупой|тупая|тупые|мразь|ублюд|сволоч|скотин|гнид|падл|ничтож|уебок|пиздец|fuckyou|killyourself|убейсебя|сдохни|ятебяубью|suka|blyad|blyat|nahui|nahuy|mudak|pidor|dumbass)/i.test(compact);
 }
 async function submitNewsComment(form){
  const user=newsUser();
