@@ -1359,17 +1359,15 @@ html body.sonee-animation-neon .genre-scroll-shell>.catalog-chips>.chip.active{
 
 
 <style id="soneeplay-holiday-2026">
-/* New Year details: lightweight CSS decorations, no external images or scripts. */
-html body header.top{position:sticky}
+/* Real evergreen holiday garland artwork with warm lights, pinecones, berries and gold ribbon. */
+html body header.top{position:sticky;isolation:isolate}
 html body.sonee-holiday-enabled header.top::before{
- content:"";position:absolute;left:0;right:0;top:0;height:13px;z-index:8;pointer-events:none;
- background:
-  radial-gradient(circle at 7px 8px,#fff7c9 0 2px,transparent 3.5px) 0 0/38px 13px repeat-x,
-  radial-gradient(circle at 7px 8px,#e83b52 0 3px,transparent 4.5px) 19px 0/38px 13px repeat-x;
- border-top:1px solid #e8c86a88;
- filter:drop-shadow(0 1px 5px #e8c86a66);
- animation:soneeHolidayLights var(--sonee-holiday-glow-duration,7.5s) ease-in-out infinite alternate;
+ content:"";position:absolute;left:0;right:0;top:0;height:76px;z-index:0;pointer-events:none;
+ background-image:url("https://img.mistjar.com/a/set129/pine-garland-1024.webp?v=228d416189");
+ background-repeat:no-repeat;background-position:center 43%;background-size:100% auto;
+ filter:drop-shadow(0 3px 8px rgba(255,190,65,.32));
 }
+html body header.top>*{position:relative;z-index:1}
 html body .poster{isolation:isolate;overflow:hidden}
 html body.sonee-holiday-enabled.sonee-holiday-hats .poster::before{
  content:"";position:absolute;z-index:4;top:7px;right:10px;width:34px;height:27px;
@@ -1386,17 +1384,14 @@ html body.sonee-holiday-enabled .poster::after{
  box-shadow:inset 0 0 0 2px #16784e, inset 0 0 12px #e22e4b66,0 0 8px #f5d77b66;
  animation:soneeHolidayGarland var(--sonee-holiday-glow-duration,7.5s) ease-in-out infinite alternate;
 }
-@keyframes soneeHolidayLights{
- 0%,100%{opacity:.82;filter:drop-shadow(0 1px 3px #e8c86a55)}
- 50%{opacity:1;filter:drop-shadow(0 1px 8px #f4dc8baa)}
-}
 @keyframes soneeHolidayGarland{
  0%,100%{border-color:#f4d77d;box-shadow:inset 0 0 0 2px #16784e,inset 0 0 12px #e22e4b55,0 0 7px #f5d77b55}
  50%{border-color:#f7f1c9;box-shadow:inset 0 0 0 2px #c32e4b,inset 0 0 15px #16784e66,0 0 12px #f5d77baa}
 }
-@media(prefers-reduced-motion:reduce){
- html body header.top::before,html body .poster::after{animation:none!important}
+@media(max-width:600px){
+ html body.sonee-holiday-enabled header.top::before{height:70px;background-position:center 43%;background-size:auto 220px}
 }
+@media(prefers-reduced-motion:reduce){html body .poster::after{animation:none!important}}
 </style>
 
 </head>
