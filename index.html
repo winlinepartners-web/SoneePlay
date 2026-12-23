@@ -5212,6 +5212,10 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
  .catalog-page>.catalog-bg-ornaments .toy-glitter{width:49px!important;left:65%;top:91%}
 }
 @media(prefers-reduced-motion:reduce){.catalog-page>.catalog-bg-ornaments .toy{animation:none!important}}
+/* Legacy rainbow pseudo-stripes existed outside neon mode too; remove them unconditionally. */
+.catalog-intro:after,.catalog-chips:before,.catalog-page .grid:before{content:none!important;display:none!important;background:none!important;animation:none!important}
+.catalog-toolbar:after{content:none!important;display:none!important;background:none!important;animation:none!important}
+.catalog-intro h2{animation:none!important}
 /* Remove every moving rainbow stripe/dust layer from the catalog and genre area. */
 body.sonee-animation-neon .catalog-page{animation:none!important}
 body.sonee-animation-neon .catalog-page:before,
