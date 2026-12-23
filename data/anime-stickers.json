@@ -1,6 +1,6 @@
 {
-  "version": 10,
-  "total": 192,
+  "version": 11,
+  "total": 272,
   "packs": [
     {
       "id": "anime-mix",
@@ -30,13 +30,13 @@
       "id": "series-cowboy",
       "title": "Ковбой Бибоп",
       "source": "https://stickers.wiki/telegram/cowboybebop/",
-      "items": 11
+      "items": 10
     },
     {
       "id": "series-demon-slayer",
       "title": "Клинок, рассекающий демонов",
       "source": "https://stickers.wiki/telegram/knyanime/",
-      "items": 12
+      "items": 33
     },
     {
       "id": "series-black-clover",
@@ -48,13 +48,13 @@
       "id": "series-mob",
       "title": "Моб Психо 100",
       "source": "https://stickers.wiki/telegram/mobps100/",
-      "items": 6
+      "items": 33
     },
     {
       "id": "series-death-note",
       "title": "Тетрадь смерти",
       "source": "https://stickers.wiki/telegram/death_is_note/",
-      "items": 12
+      "items": 40
     }
   ],
   "items": [
@@ -2047,6 +2047,726 @@
       "source": "https://giphy.com/gifs/NBOm8eqZgbUbndyAXa",
       "index": 23,
       "tags": "yami black clover laugh reaction gif"
+    },
+    {
+      "id": "series-mob-extra-5",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/bbe0692501bd36c7086271260582800e.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 5,
+      "tags": "моб mob psycho 100 шок взгляд"
+    },
+    {
+      "id": "series-mob-extra-6",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/8acd82dc12cb8c13c5532634aedd06e4.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 6,
+      "tags": "рейген reigen arataka mob psycho 100 паника"
+    },
+    {
+      "id": "series-mob-extra-7",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/ef0b46259391d4939d76bfdf5cdb51cd.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 7,
+      "tags": "мезато mezato mob psycho 100 реакция"
+    },
+    {
+      "id": "series-mob-extra-8",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/d86c5d050687b28fa0e2b8976d5c4e5b.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 8,
+      "tags": "цубоми tsubomi mob psycho 100 привет"
+    },
+    {
+      "id": "series-mob-extra-9",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/9a8835482c3c7a3a9104044b62158d5a.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 9,
+      "tags": "рейген reigen mob psycho 100 тёмный взгляд"
+    },
+    {
+      "id": "series-mob-extra-10",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/69dab166acd19dc91743fc54f5c2d334.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 10,
+      "tags": "моб mob psycho 100 чиби"
+    },
+    {
+      "id": "series-mob-extra-11",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/08ad83cdb14f2a65460a2fb7081ec42d.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 11,
+      "tags": "моб mob psycho 100 падает мем"
+    },
+    {
+      "id": "series-mob-extra-12",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/56443b2336dcefa9ebb54b0bf0f0c38f.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 12,
+      "tags": "моб mob psycho 100 читает"
+    },
+    {
+      "id": "series-mob-extra-13",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/755c69ea53e6bdadc824db63d0b35b4a.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 13,
+      "tags": "цубоми tsubomi mob psycho 100 читает"
+    },
+    {
+      "id": "series-mob-extra-14",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/c10fa9341aa3698de3c2c849118b6afa.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 14,
+      "tags": "моб mob psycho 100 тёмная форма"
+    },
+    {
+      "id": "series-mob-extra-15",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/17fffbcc1f43985590494ab61ff7827d.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 15,
+      "tags": "рейген reigen mob psycho 100 думает"
+    },
+    {
+      "id": "series-mob-extra-16",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/b57d702de025c12a750f3017b7e0ba42.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 16,
+      "tags": "рейген reigen mob psycho 100 подозрение"
+    },
+    {
+      "id": "series-mob-extra-17",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/084f7eb20875fdf735d429c23ef50dc0.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 17,
+      "tags": "моб mob psycho 100 серьёзный"
+    },
+    {
+      "id": "series-mob-extra-18",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/3edb4e19dcea4631b748f37bfb30c58a.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 18,
+      "tags": "моб mob psycho 100 жест рукой"
+    },
+    {
+      "id": "series-mob-extra-19",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/c34e7e82374952423fbee584b767f255.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 19,
+      "tags": "моб psycho 100 мем гримаса"
+    },
+    {
+      "id": "series-mob-extra-20",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/f92a07556fabb1403525f7c5f6660fad.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 20,
+      "tags": "рейген reigen mob psycho 100 нервничает"
+    },
+    {
+      "id": "series-mob-extra-21",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/0704a3ea00befbfee4d869d8b033bcd6.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 21,
+      "tags": "рейген reigen mob psycho 100 мем пальцы"
+    },
+    {
+      "id": "series-mob-extra-22",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/c193c97cd18a0fd7f9c4bb10a02edc77.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 22,
+      "tags": "моб mob psycho 100 смущён"
+    },
+    {
+      "id": "series-mob-extra-23",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/2fa841cf32ebfa3361b88482f7b47958.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 23,
+      "tags": "моб mob psycho 100 улыбка"
+    },
+    {
+      "id": "series-mob-extra-24",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/38a0160ccaf12ea1b535a9944f3621ed.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 24,
+      "tags": "рейген reigen mob psycho 100 самодовольный"
+    },
+    {
+      "id": "series-mob-extra-25",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/0a4b1d44d964b29dd6e21bd300bff4e8.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 25,
+      "tags": "моб mob psycho 100 улыбка"
+    },
+    {
+      "id": "series-mob-extra-26",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/783024e0df4faa75d0def97c28fbb045.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 26,
+      "tags": "моб mob psycho 100 проснулся"
+    },
+    {
+      "id": "series-mob-extra-27",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/d7117de5d052ac1a823bc973c2e25c84.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 27,
+      "tags": "моб mob psycho 100 устал"
+    },
+    {
+      "id": "series-mob-extra-28",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/153c7df19129eb98e03f0c7c27f25849.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 28,
+      "tags": "моб mob psycho 100 пишет"
+    },
+    {
+      "id": "series-mob-extra-29",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/a1dfe29b7d125c322c8afd42abd9db92.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 29,
+      "tags": "моб mob psycho 100 плачет"
+    },
+    {
+      "id": "series-mob-extra-30",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/da1a92219e4c39835c643cada8f401ba.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 30,
+      "tags": "рейген reigen mob psycho 100 сила"
+    },
+    {
+      "id": "series-mob-extra-31",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/5e4a7dcb9ba4738c8254e08cd7209d0f.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 31,
+      "tags": "мезато mob psycho 100 мем"
+    },
+    {
+      "id": "series-mob-extra-32",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/ceaea7f42dabc3576b5bdcf4a97d47c3.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 32,
+      "tags": "рейген reigen mob psycho 100 задумался"
+    },
+    {
+      "id": "series-mob-extra-33",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/94bc2cd1b73b3aae9d2fd20d6933f8e5.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 33,
+      "tags": "моб mob psycho 100 пристальный взгляд"
+    },
+    {
+      "id": "series-death-note-extra-12",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/05d2b9db92b2267851f95c177b4bc17b.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 12,
+      "tags": "рюк ryuk death note улыбка"
+    },
+    {
+      "id": "series-death-note-extra-13",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/3829da574581121e1032a2c6f3bbae9f.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 13,
+      "tags": "рюк ryuk death note ухмылка"
+    },
+    {
+      "id": "series-death-note-extra-14",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/73853bc40256eefa5c832c2ba7a67b3d.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 14,
+      "tags": "рюк ryuk death note удивление"
+    },
+    {
+      "id": "series-death-note-extra-15",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/10328cf5df8911952345eedcd71ffaaa.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 15,
+      "tags": "рюк ryuk death note взгляд"
+    },
+    {
+      "id": "series-death-note-extra-16",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/935f7d484782f4ba4a9f18243ed034ff.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 16,
+      "tags": "рюк ryuk death note смеётся"
+    },
+    {
+      "id": "series-death-note-extra-17",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/6ef6a67dc5cb9e07758779a405f7f923.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 17,
+      "tags": "рюк ryuk death note гримаса"
+    },
+    {
+      "id": "series-death-note-extra-18",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/28c14371a61aff4736aaa50b3d36e3b8.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 18,
+      "tags": "рюк ryuk death note крупный план"
+    },
+    {
+      "id": "series-death-note-extra-19",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/a78190720e01c09e4837d7e101f086f7.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 19,
+      "tags": "рюк ryuk death note ухмылка"
+    },
+    {
+      "id": "series-death-note-extra-20",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/0b2bfa199b6957fa07c1da091c6b5a1a.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 20,
+      "tags": "рюк ryuk death note удивлён"
+    },
+    {
+      "id": "series-death-note-extra-21",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/c8317593df34a62dc6edd302d2964f3e.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 21,
+      "tags": "рюк ryuk death note ползёт"
+    },
+    {
+      "id": "series-death-note-extra-22",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/137993649559206cb5bf51b6323d9820.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 22,
+      "tags": "рюк ryuk death note улыбается"
+    },
+    {
+      "id": "series-death-note-extra-23",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/8ddc0e1065e7b862fe6215a3c32cd568.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 23,
+      "tags": "рюк ryuk death note хитрый"
+    },
+    {
+      "id": "series-death-note-extra-24",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/e5c8c92a6cf6ab9069276012b55014eb.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 24,
+      "tags": "рюк ryuk death note смеётся"
+    },
+    {
+      "id": "series-death-note-extra-25",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/c31023e379ec0872ed2be47327da7d0c.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 25,
+      "tags": "рюк ryuk death note ухмыляется"
+    },
+    {
+      "id": "series-death-note-extra-26",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/956e99157487ed5e9139e27efd40988e.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 26,
+      "tags": "рюк ryuk death note злой взгляд"
+    },
+    {
+      "id": "series-death-note-extra-27",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/f84c977ded4c795540ee1e24f5cc8ae0.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 27,
+      "tags": "рюк ryuk death note бежит"
+    },
+    {
+      "id": "series-death-note-extra-28",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/f9f1bf1f6edf72797639e3079c7762c0.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 28,
+      "tags": "рюк ryuk death note удивление"
+    },
+    {
+      "id": "series-death-note-extra-29",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/d9a537347c7ed865bf7751c3a34304f0.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 29,
+      "tags": "рюк ryuk death note серьёзный"
+    },
+    {
+      "id": "series-death-note-extra-30",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/bc3e2d6579820f751b762eca8ec7fa1f.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 30,
+      "tags": "рюк ryuk death note улыбка"
+    },
+    {
+      "id": "series-death-note-extra-31",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/714ebce7f08fb63cf1e41c88a1557695.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 31,
+      "tags": "рюк ryuk death note крупный план"
+    },
+    {
+      "id": "series-death-note-extra-32",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/fa1c04223ff1899beda3e2903afc1c20.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 32,
+      "tags": "рюк ryuk death note широко открыл рот"
+    },
+    {
+      "id": "series-death-note-extra-33",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/5f394c2554bbaed58d06075031aa0407.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 33,
+      "tags": "рюк ryuk death note удивление"
+    },
+    {
+      "id": "series-death-note-extra-34",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/ea6e3c689191b0679f6df52e52760db1.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 34,
+      "tags": "лайт light yagami death note грусть"
+    },
+    {
+      "id": "series-death-note-extra-35",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/082c5aa14e02938227ca82f6201be58f.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 35,
+      "tags": "лайт light yagami death note ухмылка"
+    },
+    {
+      "id": "series-death-note-extra-36",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/01cc2a73dee883dabbae0eca5bc60a01.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 36,
+      "tags": "лайт light yagami death note думает"
+    },
+    {
+      "id": "series-death-note-extra-37",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/03a3587963333f875ee9c17fd4a43c25.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 37,
+      "tags": "лайт light yagami death note взгляд"
+    },
+    {
+      "id": "series-death-note-extra-38",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/415158610a22cdab4ecd9d60a9aeb817.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 38,
+      "tags": "лайт light yagami death note улыбка"
+    },
+    {
+      "id": "series-death-note-extra-39",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/20494469bbdbe548a1be957dda1aa6f3.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 39,
+      "tags": "лайт light yagami death note спокойный"
+    },
+    {
+      "id": "series-death-note-extra-40",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "image": "https://assets.stickers.wiki/img/e67c565eb99b54e479fca3d1693d4bad.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "index": 40,
+      "tags": "лайт light yagami death note улыбается"
+    },
+    {
+      "id": "series-demon-slayer-extra-12",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/81cd1c04af922aa3c2c7eb04ed1f85d4.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 12,
+      "tags": "танджиро tanjiro demon slayer спасибо"
+    },
+    {
+      "id": "series-demon-slayer-extra-13",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/c8c9e67549e6b0d1dbbbd0f1e5f326ad.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 13,
+      "tags": "муичиро muichiro demon slayer спокойствие"
+    },
+    {
+      "id": "series-demon-slayer-extra-14",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/e2ba15dad343cfc2708ce4040d8323f5.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 14,
+      "tags": "иноске inosuke demon slayer крик"
+    },
+    {
+      "id": "series-demon-slayer-extra-15",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/7fcc526102180115bd1bdfcd78e683be.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 15,
+      "tags": "танджиро tanjiro demon slayer ok"
+    },
+    {
+      "id": "series-demon-slayer-extra-16",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/a4430aeabeca262a313fd1f8cc5506d7.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 16,
+      "tags": "тэнгэн tengen uzui demon slayer мем"
+    },
+    {
+      "id": "series-demon-slayer-extra-17",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/8637bff818c4af5737b9b27f116a9d65.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 17,
+      "tags": "зеницу zenitsu demon slayer удивление"
+    },
+    {
+      "id": "series-demon-slayer-extra-18",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/bee42fdb649080ac61b432723035e45a.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 18,
+      "tags": "девушки демон слейер поздравление"
+    },
+    {
+      "id": "series-demon-slayer-extra-19",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/244b40d910dd8cde7333a3b6b7376302.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 19,
+      "tags": "мудзан muzan demon slayer улыбка"
+    },
+    {
+      "id": "series-demon-slayer-extra-20",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/c8c35f1ba325b5936801b9ece4e0b064.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 20,
+      "tags": "санеми sanemi demon slayer улыбка"
+    },
+    {
+      "id": "series-demon-slayer-extra-21",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/6f4166469666d43fce18ba66bc9ced94.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 21,
+      "tags": "канао kanao demon slayer думает"
+    },
+    {
+      "id": "series-demon-slayer-extra-22",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/6625f14cde7fe5209d823074991f2632.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 22,
+      "tags": "танджиро tanjiro demon slayer удивление"
+    },
+    {
+      "id": "series-demon-slayer-extra-23",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/beb4496a22f71523146ea082dad10cf3.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 23,
+      "tags": "тамайо tamayo demon slayer привет"
+    },
+    {
+      "id": "series-demon-slayer-extra-24",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/3ce43e391dbbedb8538351dbe52afc51.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 24,
+      "tags": "зеницу zenitsu demon slayer подожди"
+    },
+    {
+      "id": "series-demon-slayer-extra-25",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/f3ced4a89ae503f7b6c0a69709c85eb2.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 25,
+      "tags": "геня genya demon slayer крик"
+    },
+    {
+      "id": "series-demon-slayer-extra-26",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/b1015f79c90e11d6b52531a1ba9d2392.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 26,
+      "tags": "зеницу zenitsu demon slayer злость"
+    },
+    {
+      "id": "series-demon-slayer-extra-27",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/c86bfe91f691a0e57d178e9d8dd73672.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 27,
+      "tags": "танджиро tanjiro demon slayer смущение"
+    },
+    {
+      "id": "series-demon-slayer-extra-28",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/dbc90a4b08ec8807d875f259592b9f2e.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 28,
+      "tags": "зеницу zenitsu demon slayer no meme"
+    },
+    {
+      "id": "series-demon-slayer-extra-29",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/59211a9804a3a3583efeb394e981c351.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 29,
+      "tags": "танджиро tanjiro demon slayer мотивация"
+    },
+    {
+      "id": "series-demon-slayer-extra-30",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/7ba88268af614e00474e3ad3210d8db7.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 30,
+      "tags": "аой aoi demon slayer привет"
+    },
+    {
+      "id": "series-demon-slayer-extra-31",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/20f685b92b832ffc83bd18ec5f5f3eb8.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 31,
+      "tags": "мудзан muzan demon slayer вопрос"
+    },
+    {
+      "id": "series-demon-slayer-extra-32",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/4aee28b10eff084bf38ab66c21e6ef2b.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 32,
+      "tags": "синобу shinobu demon slayer улыбка"
+    },
+    {
+      "id": "series-demon-slayer-extra-33",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/431830view0.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "index": 33,
+      "tags": "tanjirou"
     }
   ]
 }
