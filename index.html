@@ -4920,3 +4920,30 @@ body.sonee-animation-neon .genre-scroll-shell:before{
  filter:blur(8px)!important;
 }
 </style>
+
+
+<style id="soneeplay-news-header-final-layout">
+/* Keep the news shortcut immediately to the left of the notification bell on every layout. */
+@media (min-width:1101px){
+ html body header.top{display:grid!important;grid-template-columns:132px minmax(0,1fr) 34px 34px 158px!important;grid-template-rows:68px!important;column-gap:12px!important}
+ html body header.top>.logo{grid-column:1!important;grid-row:1!important}
+ html body header.top>nav{grid-column:2!important;grid-row:1!important}
+ html body header.top>.header-news-icon{grid-column:3!important;grid-row:1!important;display:grid!important;justify-self:center!important;margin:0 1px 0 0!important}
+ html body header.top>.header-notifications{grid-column:4!important;grid-row:1!important;display:grid!important;justify-self:center!important;margin:0!important}
+ html body header.top>.profile-entry{grid-column:5!important;grid-row:1!important}
+}
+@media (max-width:850px),(pointer:coarse) and (hover:none) and (max-width:1400px){
+ html body header.top{grid-template-columns:28px minmax(0,1fr) 34px 34px minmax(90px,124px)!important;column-gap:1px!important}
+ html body header.top>.menu-toggle{grid-column:1!important;grid-row:1!important}
+ html body header.top>.logo{grid-column:2!important;grid-row:1!important}
+ html body header.top>.header-news-icon{grid-column:3!important;grid-row:1!important;display:grid!important;width:34px!important;min-width:34px!important;height:34px!important;justify-self:end!important;margin:0 1px 0 0!important;z-index:3!important}
+ html body header.top>.header-notifications{grid-column:4!important;grid-row:1!important;display:grid!important;width:34px!important;min-width:34px!important;height:34px!important;justify-self:end!important;margin:0!important}
+ html body header.top>.profile-entry{grid-column:5!important;grid-row:1!important}
+ html body header.top>.header-anime-copy{grid-column:2/6!important;grid-row:2!important}
+}
+@media screen and (max-width:370px){
+ html body header.top{grid-template-columns:26px minmax(0,1fr) 34px 34px minmax(90px,112px)!important}
+ html body header.top>.menu-toggle{width:26px!important;min-width:26px!important}
+ html body header.top>.profile-entry{max-width:112px!important}
+}
+</style>
