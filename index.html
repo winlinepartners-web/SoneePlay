@@ -5207,9 +5207,11 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
 
 
 <style id="soneeplay-profile-bubble-shift-right-1px">
-html body header.top>#accountBtn.profile-entry{
- position:relative!important;
- left:1px!important;
- transform:none!important;
+@media screen and (max-width:850px), (pointer:coarse) and (hover:none) and (max-width:1400px){
+ html body header.top>#accountBtn.profile-entry{
+  position:relative!important;
+  left:0!important;
+  transform:translateX(2px)!important;
+ }
 }
 </style>
