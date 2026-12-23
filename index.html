@@ -3985,8 +3985,8 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
   holidayOrnamentsToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayOrnamentsToggle.checked);
   holidayHatsToggle.addEventListener('change',()=>{draftHoliday.hats=holidayHatsToggle.checked;holidayHatsToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayHatsToggle.checked);markChanged();});
   holidayOrnamentsToggle.addEventListener('change',()=>{draftHoliday.ornaments=holidayOrnamentsToggle.checked;holidayOrnamentsToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayOrnamentsToggle.checked);markChanged();});
-  updateHolidayHats();
-  holidayHatsButton.addEventListener('click',()=>{draftHoliday.hats=!draftHoliday.hats;updateHolidayHats();markChanged();});
+  // Holiday hats are controlled by the checkbox above; remove the obsolete
+  // legacy button handler (its button/function no longer exist in this modal).
   const updateHolidaySpeed=value=>{draftHoliday.speed=Math.max(1,Math.min(10,Math.round(Number(value)||1)));holidaySpeed.value=String(draftHoliday.speed);holidaySpeedOutput.textContent=draftHoliday.speed+'/10';markChanged();};
   holidaySpeed.addEventListener('input',()=>updateHolidaySpeed(holidaySpeed.value));
   modal.querySelectorAll('[data-holiday-speed-step]').forEach(button=>button.addEventListener('click',()=>updateHolidaySpeed(draftHoliday.speed+Number(button.dataset.holidaySpeedStep))));
