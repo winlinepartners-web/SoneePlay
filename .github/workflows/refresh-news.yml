@@ -9,6 +9,10 @@ on:
       - 'scripts/update-news.py'
       - '.github/workflows/refresh-news.yml'
 
+concurrency:
+  group: refresh-anime-news
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -18,20 +22,32 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Collect anime news and article images
-        run: python3 scripts/update-news.py
-      - name: Commit updated news feed
+      - name: Refresh news safely against the latest main branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/anime-news.json
-          if git diff --cached --quiet; then
-            echo "News feed is unchanged."
-          else
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 scripts/update-news.py
+            git add data/anime-news.json
+            if git diff --cached --quiet; then
+              echo "News feed is unchanged."
+              exit 0
+            fi
             git commit -m "Refresh daily anime news"
-            git push
-          fi
+            if git push origin HEAD:main; then
+              echo "News feed published."
+              exit 0
+            fi
+            echo "Concurrent update detected; retrying from latest main (attempt $attempt)."
+            sleep $((attempt * 3))
+          done
+          echo "Could not publish news after five attempts."
+          exit 1
