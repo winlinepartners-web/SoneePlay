@@ -1330,6 +1330,12 @@ html body .poster[style*="background"]{
 .news-chat-send{min-width:42px;height:40px;padding:10px 12px!important;border-radius:12px!important}
 .news-chat-sticker-picker{display:block;width:100%;max-height:390px;overflow:auto;padding:10px;border:1px solid #35445b;border-radius:14px;background:#111b2a}
 .news-chat-sticker-picker[hidden]{display:none}
+.news-gif-quick-search{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+.news-gif-quick-search a,.news-gif-search-link{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #40536c;border-radius:999px;background:#1a2940;color:#dcecff;text-decoration:none;font-size:11px;font-weight:700}
+.news-gif-search-link{margin:0 0 10px;border-color:#49d9ee77;color:#72e7f3}
+.news-gif-picker [data-news-gif-use]{margin:0 0 8px}
+.news-gif-picker .news-chat-hint{font-size:10px;line-height:1.45;color:#9eafc7}
+
 .news-sticker-packs{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:2px 1px 9px}
 .news-sticker-pack-label{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:9px;background:#1d2b40;color:#a9bdd8;font-size:11px}
 .news-sticker-search{display:block;width:100%;margin:0 0 9px;padding:10px 12px;border:1px solid #394b64;border-radius:10px;background:#0b1422;color:#fff;font:inherit;font-size:12px;outline:none}
@@ -1411,12 +1417,32 @@ html body .poster[style*="background"]{
    <textarea maxlength="1200" rows="3" placeholder="Напиши своё мнение…" aria-label="Сообщение для обсуждения"></textarea>
    <div class="news-chat-tools">
     <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" data-news-photo-input hidden>
-    <button type="button" class="news-chat-tool news-chat-icon" data-news-gif aria-label="Добавить GIF" title="GIF">GIF</button>
+    <button type="button" class="news-chat-tool news-chat-icon" data-news-gif aria-label="Открыть GIF-поиск" title="Аниме GIF">GIF</button>
     <button type="button" class="news-chat-tool news-chat-icon" data-news-stickers-toggle aria-label="Добавить стикер" title="Стикеры">☺</button>
     <button type="button" class="news-chat-tool news-chat-icon" data-news-attach aria-label="Прикрепить фото или видео" title="Фото и видео">＋</button>
     <button type="submit" class="news-chat-send" aria-label="Отправить сообщение" title="Отправить">➤</button>
    </div>
    <div class="news-chat-attachment-preview" data-news-attachment-preview></div>
+   <div class="news-chat-sticker-picker news-gif-picker" data-news-gif-picker hidden>
+    <div class="news-sticker-pack-label">Аниме-GIF из Tenor</div>
+    <input class="news-sticker-search" type="search" data-news-gif-search placeholder="Поиск: Gojo reaction, Luffy laugh…" autocomplete="off">
+    <div class="news-gif-quick-search">
+     <a href="https://tenor.com/search/gojo-reaction-gifs" target="_blank" rel="noopener">Годжо</a>
+     <a href="https://tenor.com/search/luffy-reaction-gifs" target="_blank" rel="noopener">Луффи</a>
+     <a href="https://tenor.com/search/naruto-reaction-gifs" target="_blank" rel="noopener">Наруто</a>
+     <a href="https://tenor.com/search/goku-reaction-gifs" target="_blank" rel="noopener">Гоку</a>
+     <a href="https://tenor.com/search/denji-reaction-gifs" target="_blank" rel="noopener">Дэндзи</a>
+     <a href="https://tenor.com/search/frieren-reaction-gifs" target="_blank" rel="noopener">Фрирен</a>
+     <a href="https://tenor.com/search/anya-forger-reaction-gifs" target="_blank" rel="noopener">Аня</a>
+     <a href="https://tenor.com/search/sukuna-reaction-gifs" target="_blank" rel="noopener">Сукуна</a>
+     <a href="https://tenor.com/search/levi-ackerman-reaction-gifs" target="_blank" rel="noopener">Леви</a>
+     <a href="https://tenor.com/search/maomao-reaction-gifs" target="_blank" rel="noopener">Маомао</a>
+    </div>
+    <a class="news-gif-search-link" data-news-gif-search-link href="https://tenor.com/search/anime-reaction-gifs" target="_blank" rel="noopener">Открыть актуальные аниме-GIF в Tenor ↗</a>
+    <input class="news-sticker-search" type="url" data-news-gif-url placeholder="Вставь прямую GIF-ссылку media.tenor.com…" autocomplete="off">
+    <button type="button" class="news-chat-tool" data-news-gif-use>Добавить GIF в сообщение</button>
+    <p class="news-chat-hint">Выбери GIF в Tenor, скопируй прямую ссылку на файл .gif и вставь сюда. Ссылка сохранится в сообщении.</p>
+   </div>
    <div class="news-chat-sticker-picker" data-news-sticker-picker hidden>
     <input class="news-sticker-search" type="search" data-news-sticker-search placeholder="Поиск стикеров" autocomplete="off">
     <div class="news-sticker-packs" data-news-sticker-packs aria-label="Наборы стикеров"></div>
