@@ -2364,6 +2364,15 @@ function newsYearMatches(item,year){
 let newsEngagement=Object.create(null),newsMyLikes=new Set(),newsRealtimeChannel=null,newsActiveDiscussion='';
 function newsUser(){return profileState?.user||null;}
 function newsToast(title,message){if(typeof showAccountToast==='function')showAccountToast(title,message);else if(typeof showToast==='function')showToast(message);}
+function updateNewsSocialCounts(){
+ document.querySelectorAll('#newsGrid .news-card').forEach(card=>{
+  const url=card.dataset.newsCard,stats=newsEngagement[url]||{likes:0,comments:0,shares:0};
+  const like=card.querySelector('[data-news-action="like"]'),share=card.querySelector('[data-news-action="share"]'),discussion=card.querySelector('[data-news-action="discussion"]');
+  if(like){like.querySelector('b').textContent=stats.likes;like.classList.toggle('is-liked',newsMyLikes.has(url));like.setAttribute('aria-pressed',newsMyLikes.has(url)?'true':'false');}
+  if(share)share.querySelector('b').textContent=stats.shares;
+  if(discussion)discussion.querySelector('b').textContent=stats.comments;
+ });
+}
 async function refreshNewsEngagement(){
  if(!supabaseClient||!animeNewsItems.length)return;
  const [counts,myLikes]=await Promise.all([
@@ -2374,7 +2383,7 @@ async function refreshNewsEngagement(){
  for(const row of counts.data||[])next[row.news_url]={likes:Number(row.like_count)||0,comments:Number(row.comment_count)||0,shares:Number(row.share_count)||0};
  newsEngagement=next;
  newsMyLikes=new Set((myLikes.data||[]).map(row=>row.news_url));
- renderAnimeNews();
+ updateNewsSocialCounts();
 }
 function ensureNewsRealtime(){
  if(!supabaseClient||newsRealtimeChannel)return;
