@@ -1522,6 +1522,19 @@ html body .poster::before{content:none!important;display:none!important}
 .news-comment-meta b{font-size:10px;color:#7feaff}
 .news-comment-meta time{font-size:9px;color:#8292a9}
 .news-comment-content p{margin:5px 0 0;min-height:0;font-size:11px;line-height:1.55;color:#e0e5ef;white-space:pre-wrap;overflow-wrap:anywhere}
+.news-comment-image,.news-comment-video{display:block;max-width:min(100%,360px);max-height:320px;margin-top:8px;border-radius:12px;object-fit:contain;background:#080d18}
+.news-comment-sticker{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:94px;min-height:84px;margin-top:8px;padding:9px 13px;border:1px solid #8d70ff88;border-radius:18px;background:radial-gradient(circle at 50% 15%,#6c4fff66,#11152b 72%);box-shadow:0 5px 18px #6c4fff22;transform:rotate(-2deg)}
+.news-comment-sticker-emoji{font-size:36px;line-height:1.1;filter:drop-shadow(0 3px 4px #0008)}
+.news-comment-sticker b{font-size:10px;letter-spacing:.5px;color:#fff;text-transform:uppercase;text-shadow:0 1px 5px #9a70ff}
+.news-chat-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.news-chat-tool{padding:9px 10px!important;border:1px solid #6d64a8!important;border-radius:11px!important;background:#1b1c37!important;color:#e9e4ff!important;font-size:11px!important}
+.news-chat-send{min-width:40px;padding:10px 12px!important}
+.news-chat-sticker-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:100%;padding:10px;border:1px solid #51416d;border-radius:14px;background:#101326}
+.news-chat-sticker-picker[hidden]{display:none}
+.news-chat-sticker-picker button{display:flex;min-height:76px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px!important;border:1px solid #ffffff1a!important;border-radius:12px!important;background:linear-gradient(145deg,#252344,#131b30)!important;color:#fff!important;font-size:10px!important;white-space:normal!important}
+.news-chat-sticker-picker button span{font-size:26px;line-height:1.1}
+.news-chat-attachment-preview{width:100%;font-size:10px;color:#9fb1cb;overflow-wrap:anywhere}
+.news-chat-attachment-preview img,.news-chat-attachment-preview video{display:block;max-width:140px;max-height:100px;margin-top:5px;border-radius:8px}
 .news-chat-form{display:flex;align-items:flex-end;gap:7px;padding-top:9px;border-top:1px solid #ffffff12}
 .news-chat-form textarea{flex:1;min-width:0;resize:vertical;min-height:42px;max-height:110px;padding:10px;border:1px solid #3e4861;border-radius:10px;background:#10182a;color:#fff;font:inherit;font-size:11px;outline:none}
 .news-chat-form textarea:focus{border-color:#48dff1;box-shadow:0 0 0 2px #48dff122}
@@ -1588,14 +1601,14 @@ html body .poster::before{content:none!important;display:none!important}
   <form class="news-chat-form" id="newsDiscussionForm">
    <textarea maxlength="1200" rows="3" placeholder="Напиши своё мнение…" aria-label="Сообщение для обсуждения"></textarea>
    <div class="news-chat-tools">
-    <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-news-photo-input hidden>
-    <button type="button" class="news-chat-tool" data-news-attach aria-label="Прикрепить фотографию">＋ Фото</button>
+    <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" data-news-photo-input hidden>
+    <button type="button" class="news-chat-tool" data-news-attach aria-label="Прикрепить фото или видео">＋ Фото / видео</button>
     <button type="button" class="news-chat-tool" data-news-stickers-toggle aria-label="Добавить стикер">☺ Стикеры</button>
     <button type="submit" class="news-chat-send" aria-label="Отправить сообщение" title="Отправить">➤</button>
    </div>
    <div class="news-chat-attachment-preview" data-news-attachment-preview></div>
    <div class="news-chat-sticker-picker" data-news-sticker-picker hidden>
-    <button type="button" data-news-sticker="🥰">🥰</button><button type="button" data-news-sticker="😂">😂</button><button type="button" data-news-sticker="😭">😭</button><button type="button" data-news-sticker="🔥">🔥</button><button type="button" data-news-sticker="❤️">❤️</button><button type="button" data-news-sticker="✨">✨</button><button type="button" data-news-sticker="😍">😍</button><button type="button" data-news-sticker="😎">😎</button><button type="button" data-news-sticker="🤩">🤩</button><button type="button" data-news-sticker="💜">💜</button><button type="button" data-news-sticker="👍">👍</button><button type="button" data-news-sticker="🎉">🎉</button>
+    <button type="button" data-news-sticker="sp-hype"><span>🔥</span><b>ЭТО ИМБА</b></button><button type="button" data-news-sticker="sp-peak"><span>👑</span><b>ШЕДЕВР</b></button><button type="button" data-news-sticker="sp-shock"><span>😱</span><b>ЧТО?!</b></button><button type="button" data-news-sticker="sp-cry"><span>😭</span><b>Я ПЛАЧУ</b></button><button type="button" data-news-sticker="sp-wait"><span>👀</span><b>ЖДУ ПРОДЫ</b></button><button type="button" data-news-sticker="sp-love"><span>💖</span><b>В САМОЕ СЕРДЦЕ</b></button><button type="button" data-news-sticker="sp-chaos"><span>🤯</span><b>МОЙ МОЗГ</b></button><button type="button" data-news-sticker="sp-cool"><span>😎</span><b>ВОТ ЭТО ДА</b></button><button type="button" data-news-sticker="sp-rage"><span>💢</span><b>НУ ПОЧЕМУ?!</b></button><button type="button" data-news-sticker="sp-ship"><span>🫶</span><b>ЭТО ПАРА!</b></button><button type="button" data-news-sticker="sp-lol"><span>🤣</span><b>ОРУ</b></button><button type="button" data-news-sticker="sp-sonee"><span>✦</span><b>SONEEPLAY</b></button>
    </div>
   </form>
   <p class="news-chat-hint">Сообщения видны другим пользователям SoneePlay.</p>
@@ -2478,16 +2491,19 @@ function renderNewsComments(comments,url){
   const avatar=avatarMarkup(avatarId),date=new Date(comment.created_at);
   const stamp=Number.isNaN(date.getTime())?'':date.toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
   const imageUrl=/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/news-comments-media\//i.test(comment.image_url||'')?'<img class="news-comment-image" src="'+escapeHtml(comment.image_url)+'" alt="Фото к сообщению" loading="lazy">':'';
-  const sticker=comment.sticker?'<div class="news-comment-sticker" aria-label="Стикер">'+escapeHtml(comment.sticker)+'</div>':'';
+  const stickerLabels={'sp-hype':['🔥','ЭТО ИМБА'],'sp-peak':['👑','ШЕДЕВР'],'sp-shock':['😱','ЧТО?!'],'sp-cry':['😭','Я ПЛАЧУ'],'sp-wait':['👀','ЖДУ ПРОДЫ'],'sp-love':['💖','В САМОЕ СЕРДЦЕ'],'sp-chaos':['🤯','МОЙ МОЗГ'],'sp-cool':['😎','ВОТ ЭТО ДА'],'sp-rage':['💢','НУ ПОЧЕМУ?!'],'sp-ship':['🫶','ЭТО ПАРА!'],'sp-lol':['🤣','ОРУ'],'sp-sonee':['✦','SONEEPLAY']};
+  const stickerData=stickerLabels[comment.sticker];
+  const sticker=stickerData?'<div class="news-comment-sticker" aria-label="Стикер"><span class="news-comment-sticker-emoji">'+stickerData[0]+'</span><b>'+stickerData[1]+'</b></div>':comment.sticker?'<div class="news-comment-sticker" aria-label="Стикер">'+escapeHtml(comment.sticker)+'</div>':'';
   const body=comment.body?'<p>'+escapeHtml(comment.body)+'</p>':'';
-  return '<article class="news-comment"><div class="news-comment-avatar">'+avatar+'</div><div class="news-comment-content"><div class="news-comment-meta"><b>'+escapeHtml(comment.author_name||'Аниме-фанат')+'</b><time>'+escapeHtml(stamp)+'</time></div>'+body+imageUrl+sticker+'</div></article>';
+  const videoUrl=/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/news-comments-media\//i.test(comment.video_url||'')?'<video class="news-comment-video" src="'+escapeHtml(comment.video_url)+'" controls playsinline preload="metadata"></video>':'';
+  return '<article class="news-comment"><div class="news-comment-avatar">'+avatar+'</div><div class="news-comment-content"><div class="news-comment-meta"><b>'+escapeHtml(comment.author_name||'Аниме-фанат')+'</b><time>'+escapeHtml(stamp)+'</time></div>'+body+imageUrl+videoUrl+sticker+'</div></article>';
  }).join('')||'<div class="news-chat-empty">Пока тихо. Начни обсуждение первым!</div>';
 }
 async function loadNewsComments(url,panel){
  const host=panel.querySelector('.news-chat-messages');
  if(!host||!supabaseClient){if(host)host.innerHTML='<div class="news-chat-empty">Обсуждения временно недоступны.</div>';return;}
  host.innerHTML='<div class="news-chat-empty">Загружаем обсуждение…</div>';
- const {data,error}=await supabaseClient.from('news_comments').select('id,news_url,author_name,avatar_key,body,image_url,sticker,created_at').eq('news_url',url).order('created_at',{ascending:true}).limit(100);
+ const {data,error}=await supabaseClient.from('news_comments').select('id,news_url,author_name,avatar_key,body,image_url,video_url,sticker,created_at').eq('news_url',url).order('created_at',{ascending:true}).limit(100);
  if(error){host.innerHTML='<div class="news-chat-empty">Не удалось загрузить сообщения. Попробуй ещё раз.</div>';return;}
  host.innerHTML=renderNewsComments(data||[],url);
  host.scrollTop=host.scrollHeight;
@@ -2499,19 +2515,22 @@ async function submitNewsComment(form){
  const fileInput=form.querySelector('[data-news-photo-input]'),file=fileInput?.files?.[0]||null,sticker=form.dataset.newsSticker||'';
  if(!body&&!file&&!sticker)return;
  if(body.length>1200){newsToast('Сообщение слишком длинное','Максимум — 1200 символов.');return;}
- if(file&&(!/^image\/(jpeg|png|webp|gif)$/i.test(file.type)||file.size>5*1024*1024)){newsToast('Не подходит фотография','Выбери JPG, PNG, WEBP или GIF размером до 5 МБ.');return;}
+ const isImage=file&&/^image\\/(jpeg|png|webp|gif)$/i.test(file.type),isVideo=file&&/^video\\/(mp4|webm|quicktime)$/i.test(file.type);
+ if(file&&!isImage&&!isVideo){newsToast('Формат не поддерживается','Выбери JPG, PNG, WEBP, GIF, MP4, WEBM или MOV.');return;}
+ if(file&&file.size>(isVideo?50:5)*1024*1024){newsToast('Файл слишком большой',isVideo?'Максимальный размер видео — 50 МБ.':'Максимальный размер фото — 5 МБ.');return;}
  const nickname=(document.getElementById('profileNickname')?.value||user.user_metadata?.profile_nickname||'Аниме-фанат').trim().slice(0,32)||'Аниме-фанат';
  const avatar=avatarCatalog?.some(item=>item.id===profileState.avatar)?profileState.avatar:'gojo';
  const send=form.querySelector('button[type="submit"]');if(send)send.disabled=true;
- let image_url=null;
+ let image_url=null,video_url=null;
  if(file){
-  const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'})[file.type]||'img';
+  const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'})[file.type]||'media';
   const path=user.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.'+ext;
   const upload=await supabaseClient.storage.from('news-comments-media').upload(path,file,{contentType:file.type,upsert:false});
-  if(upload.error){if(send)send.disabled=false;newsToast('Не удалось приложить фото','Попробуй выбрать другое изображение.');return;}
-  image_url=supabaseClient.storage.from('news-comments-media').getPublicUrl(path).data.publicUrl;
+  if(upload.error){if(send)send.disabled=false;newsToast('Не удалось приложить файл','Проверь формат и размер файла, затем попробуй снова.');return;}
+  const publicUrl=supabaseClient.storage.from('news-comments-media').getPublicUrl(path).data.publicUrl;
+  if(isVideo)video_url=publicUrl;else image_url=publicUrl;
  }
- const {error}=await supabaseClient.from('news_comments').insert({news_url:url,user_id:user.id,author_name:nickname,avatar_key:avatar,body,image_url,sticker:sticker||null});
+ const {error}=await supabaseClient.from('news_comments').insert({news_url:url,user_id:user.id,author_name:nickname,avatar_key:avatar,body,image_url,video_url,sticker:sticker||null});
  if(send)send.disabled=false;
  if(error){newsToast('Не удалось отправить сообщение','Проверь подключение к интернету и попробуй снова.');return;}
  if(field)field.value='';
@@ -2596,7 +2615,8 @@ newsCommentForm.addEventListener('click',event=>{
 });
 newsCommentForm.querySelector('[data-news-photo-input]').addEventListener('change',event=>{
  const file=event.target.files?.[0],preview=newsCommentForm.querySelector('[data-news-attachment-preview]');
- preview.textContent=file?'Прикреплено: '+file.name:'';
+ preview.innerHTML='';
+ if(file){const label=document.createElement('span');label.textContent='Прикреплено: '+file.name;preview.appendChild(label);const media=document.createElement(file.type.startsWith('video/')?'video':'img');media.src=URL.createObjectURL(file);if(media.tagName==='VIDEO'){media.controls=true;media.muted=true;}preview.appendChild(media);}
 });
 
 async function loadAnimeNews(force=false){
