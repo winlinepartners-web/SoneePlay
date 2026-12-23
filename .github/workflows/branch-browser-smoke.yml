@@ -1,0 +1,66 @@
+name: SoneePlay branch browser smoke tests
+
+on:
+  push:
+    branches:
+      - work/soneeplay-staged-improvements-20261223
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test runner
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Start local site
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/soneeplay-http.log 2>&1 &
+          echo $! >/tmp/soneeplay-http.pid
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/soneeplay-http.log
+          exit 1
+      - name: Check first load and full-page refresh cover
+        run: |
+          node <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            await page.route('**/*', async route => {
+              if (route.request().resourceType() === 'image') {
+                await new Promise(resolve => setTimeout(resolve, 1200));
+              }
+              await route.continue();
+            });
+            await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+            const firstLoadVisible = await page.locator('#authLoading').isVisible().catch(() => false);
+            if (firstLoadVisible) throw new Error('Refresh cover must not remain visible on a normal first visit');
+            await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
+            const cover = page.locator('#authLoading[data-loading-kind="refresh"]');
+            await cover.waitFor({ state: 'visible', timeout: 5000 });
+            const background = await cover.evaluate(node => getComputedStyle(node).backgroundColor);
+            if (background !== 'rgb(5, 7, 15)') throw new Error('Refresh cover is not opaque: ' + background);
+            const zIndex = await cover.evaluate(node => Number(getComputedStyle(node).zIndex));
+            if (zIndex < 1000) throw new Error('Refresh cover does not cover the page');
+            await page.waitForLoadState('load', { timeout: 60000 });
+            await cover.waitFor({ state: 'hidden', timeout: 5000 });
+            if (errors.length) throw new Error('Browser errors: ' + errors.join(' | '));
+            console.log('PASS: first visit, opaque reload cover, and cover dismissal after load');
+            await browser.close();
+          })().catch(error => { console.error(error); process.exit(1); });
+          JS
