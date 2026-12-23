@@ -1,0 +1,37 @@
+name: Refresh anime news
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/update-news.py'
+      - '.github/workflows/refresh-news.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Collect anime news and article images
+        run: python3 scripts/update-news.py
+      - name: Commit updated news feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/anime-news.json
+          if git diff --cached --quiet; then
+            echo "News feed is unchanged."
+          else
+            git commit -m "Refresh daily anime news"
+            git push
+          fi
