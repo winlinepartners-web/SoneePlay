@@ -2407,12 +2407,12 @@ function newsUser(){return profileState?.user||null;}
 function newsToast(title,message){if(typeof showAccountToast==='function')showAccountToast(title,message);else if(typeof showToast==='function')showToast(message);}
 function updateNewsSocialCounts(){
  document.querySelectorAll('#newsGrid .news-card').forEach(card=>{
-  const url=card.dataset.newsCard,stats=newsEngagement[url]||{likes:0,comments:0,shares:0};
-  const like=card.querySelector('[data-news-action="like"]'),favorite=card.querySelector('[data-news-action="favorite"]'),discussion=card.querySelector('[data-news-action="discussion"]');
+  const url=card.dataset.newsCard,stats=newsEngagement[url]||{likes:0,comments:0,favorites:0,views:0};
+  const like=card.querySelector('[data-news-action="like"]'),favorite=card.querySelector('[data-news-action="favorite"]'),discussion=card.querySelector('[data-news-action="discussion"]'),views=card.querySelector('[data-news-views]');
   if(like){like.querySelector('b').textContent=stats.likes;like.classList.toggle('is-liked',newsMyLikes.has(url));like.setAttribute('aria-pressed',newsMyLikes.has(url)?'true':'false');}
-  
-  if(favorite){favorite.classList.toggle('is-favorited',newsMyFavorites.has(url));favorite.setAttribute('aria-pressed',newsMyFavorites.has(url)?'true':'false');}
+  if(favorite){favorite.querySelector('b').textContent=stats.favorites;favorite.classList.toggle('is-favorited',newsMyFavorites.has(url));favorite.setAttribute('aria-pressed',newsMyFavorites.has(url)?'true':'false');}
   if(discussion)discussion.querySelector('b').textContent=stats.comments;
+  if(views)views.textContent=stats.views;
  });
 }
 async function refreshNewsEngagement(){
@@ -2512,6 +2512,27 @@ async function toggleNewsLike(url){
  if(result.error){newsToast('Ошибка','Не удалось сохранить отметку «Нравится». Попробуй ещё раз.');return;}
  await refreshNewsEngagement();
 }
+
+let newsViewerKeyCache='';
+function getNewsViewerKey(){
+ if(newsViewerKeyCache)return newsViewerKeyCache;
+ try{newsViewerKeyCache=localStorage.getItem('soneeplay-news-viewer-key')||'';if(!newsViewerKeyCache){newsViewerKeyCache=(crypto.randomUUID?crypto.randomUUID():'viewer-'+Date.now()+'-'+Math.random().toString(36).slice(2));localStorage.setItem('soneeplay-news-viewer-key',newsViewerKeyCache);}}catch(error){newsViewerKeyCache='session-'+Date.now()+'-'+Math.random().toString(36).slice(2);}
+ return newsViewerKeyCache;
+}
+async function recordNewsView(url){
+ if(!supabaseClient||!url||url==='#')return;
+ const {error}=await supabaseClient.from('news_views').insert({news_url:url,viewer_key:getNewsViewerKey()});
+ if(error&&error.code!=='23505')console.warn('News view could not be recorded',error.message);
+}
+function observeNewsCardViews(){
+ const cards=[...document.querySelectorAll('#newsGrid .news-card:not([data-view-observed])')];
+ if(!cards.length)return;
+ if(!('IntersectionObserver' in window)){cards.forEach(card=>{card.dataset.viewObserved='1';recordNewsView(card.dataset.newsCard).then(refreshNewsEngagement).catch(()=>{});});return;}
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting&&entry.intersectionRatio>=0.5){const card=entry.target;observer.unobserve(card);card.dataset.viewObserved='1';recordNewsView(card.dataset.newsCard).then(refreshNewsEngagement).catch(()=>{});}});
+ },{threshold:[0.5]});
+ cards.forEach(card=>observer.observe(card));
+}
 function renderAnimeNews(){
  const host=document.getElementById('newsGrid');if(!host)return;
  const rows=animeNewsFilter==='all'?animeNewsItems:animeNewsItems.filter(item=>newsYearMatches(item,animeNewsFilter));
@@ -2526,9 +2547,10 @@ function renderAnimeNews(){
   const image=/^https?:\/\//i.test(item.image||'')?'<img src="'+escapeHtml(item.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<div class="news-card-placeholder">SONEEPLAY <span>✦</span></div>';
   const stats=newsEngagement[url]||{likes:0,comments:0,shares:0,favorites:0,views:0};
   const liked=newsMyLikes.has(url),favorited=newsMyFavorites.has(url);
-  return '<article class="news-card" data-news-card="'+safeUrl+'"><a class="news-image" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+image+'</a><div class="news-card-body"><div class="news-card-meta"><span>'+source+'</span><time>'+dateLabel+'</time></div><h3><a href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+title+'</a></h3><p>'+summary+'</p><a class="news-read" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">Читать новость <span>↗</span></a><div class="news-social"><button type="button" class="news-social-btn'+(liked?' is-liked':'')+'" data-news-action="like" data-news-url="'+safeUrl+'" aria-label="Нравится" title="Нравится" aria-pressed="'+(liked?'true':'false')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/></svg><b>'+stats.likes+'</b></button><button type="button" class="news-social-btn'+(favorited?' is-favorited':'')+'" data-news-action="favorite" data-news-url="'+safeUrl+'" aria-label="В избранное" title="В избранное" aria-pressed="'+(favorited?'true':'false')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8h12a2 2 0 0 1 2 2v14.4l-8-4.1-8 4.1V5.8a2 2 0 0 1 2-2Z"/></svg></button><button type="button" class="news-social-btn" data-news-action="discussion" data-news-url="'+safeUrl+'" aria-label="Обсуждение" title="Обсуждение"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5.5 4v-4.4A2.5 2.5 0 0 1 4 13.5Z"/></svg><b>'+stats.comments+'</b></button></div></div></article>';
+  return '<article class="news-card" data-news-card="'+safeUrl+'"><a class="news-image" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+image+'</a><div class="news-card-body"><div class="news-card-meta"><span>'+source+'</span><time>'+dateLabel+'</time></div><h3><a href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+title+'</a></h3><p>'+summary+'</p><a class="news-read" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">Читать новость <span>↗</span></a><div class="news-social"><button type="button" class="news-social-btn'+(liked?' is-liked':'')+'" data-news-action="like" data-news-url="'+safeUrl+'" aria-label="Нравится" title="Нравится" aria-pressed="'+(liked?'true':'false')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/></svg><b>'+stats.likes+'</b></button><button type="button" class="news-social-btn'+(favorited?' is-favorited':'')+'" data-news-action="favorite" data-news-url="'+safeUrl+'" aria-label="В избранное" title="В избранное" aria-pressed="'+(favorited?'true':'false')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8h12a2 2 0 0 1 2 2v14.4l-8-4.1-8 4.1V5.8a2 2 0 0 1 2-2Z"/></svg><b>'+stats.favorites+'</b></button><button type="button" class="news-social-btn" data-news-action="discussion" data-news-url="'+safeUrl+'" aria-label="Обсуждение" title="Обсуждение"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5.5 4v-4.4A2.5 2.5 0 0 1 4 13.5Z"/></svg><b>'+stats.comments+'</b></button><span class="news-views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg><b data-news-views>'+stats.views+'</b><small>просмотров</small></span></div></div></article>';
  }).join('');
  document.getElementById('newsEmpty').hidden=rows.length>0;
+ observeNewsCardViews();
 }
 document.getElementById('newsGrid').addEventListener('click',async event=>{
  const button=event.target.closest('[data-news-action]');if(!button)return;
