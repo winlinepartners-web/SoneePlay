@@ -1,30 +1,18 @@
 {
-  "version": 2,
-  "total": 44,
+  "version": 3,
+  "total": 60,
   "packs": [
     {
-      "id": "anime-reactions-1",
+      "id": "anime-mix",
       "title": "Anime reactions",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
-      "items": 24
-    },
-    {
-      "id": "demon-slayer",
-      "title": "Клинок, рассекающий демонов",
-      "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
-      "items": 10
-    },
-    {
-      "id": "jujutsu-kaisen",
-      "title": "Магическая битва",
-      "source": "https://stickers.wiki/telegram/jjkstickerss/",
-      "items": 10
+      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "items": 60
     }
   ],
   "items": [
     {
       "id": "tg-anime-001",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFB2UEWf08s9t2_xieXLRzwhAAJMCAACxlHGFW8bR8af_ilXPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -33,7 +21,7 @@
     },
     {
       "id": "tg-anime-002",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFC6ZBgzPMjAo7hs-QzDuo59AAJcCAACxlHGFeK2DD2aIc5VPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -42,7 +30,7 @@
     },
     {
       "id": "tg-anime-003",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFAu4Lct4BEYrQ4cXgljT3P6AAJCBQACxlHGFQH0UX9-z1R_PQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -51,7 +39,7 @@
     },
     {
       "id": "tg-anime-004",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFC6imse0t48_Y3VrmPf31RQAAI8BQACxlHGFbao1gTTR7h8PQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -60,7 +48,7 @@
     },
     {
       "id": "tg-anime-005",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFDW7UiD4kvxNGSesO1Pe5glAAJcFAACxlHGFdb9LA3WF5wQPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -69,7 +57,7 @@
     },
     {
       "id": "tg-anime-006",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFA4FjoTGZGK2GFTJFUiveO6AAJNCAACxlHGFQhHz_3E4GzRPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -78,7 +66,7 @@
     },
     {
       "id": "tg-anime-007",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFAgSe7rFSc8fQhyhFYF4lufAAJQEgACxlHGFZg8PJzlDRBdPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -87,7 +75,7 @@
     },
     {
       "id": "tg-anime-008",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFB_U3aybTQiLlSOcpSBMtDOAAL-BgACxlHGFcQV-12SnMrAPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -96,7 +84,7 @@
     },
     {
       "id": "tg-anime-009",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFAyEcHoG_ZbZSKcFGHBogSBAAJ4BQACxlHGFZPfax1uB-KkPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -105,7 +93,7 @@
     },
     {
       "id": "tg-anime-010",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFCuDhBXk9D5B7RCGNcEqhE8AAJEFAACxlHGFaQa9C0Y-UVUPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -114,7 +102,7 @@
     },
     {
       "id": "tg-anime-011",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFDjpJGBsmCYFts5CK_g1Po4AAIDGAACxlHGFaUcT9qjGxRtPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -123,7 +111,7 @@
     },
     {
       "id": "tg-anime-012",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFDVsATeYcHNoIWHaPhdcQexAAJdFAACxlHGFaWPI7M_xrWSPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -132,7 +120,7 @@
     },
     {
       "id": "tg-anime-013",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFD9dieHceGfxspctjH2OPuWAAIWCgACxlHGFXPMj4l4-DnZPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -141,7 +129,7 @@
     },
     {
       "id": "tg-anime-014",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFDiMc2fbeIcfrbWCof6HcHqAAJqEwACxlHGFeqOoZfqKrC5PQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -150,7 +138,7 @@
     },
     {
       "id": "tg-anime-015",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFCgJWEWpqCAB_I2z-GwAv4CAAJBBQACxlHGFYi29yWsPcUHPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -159,7 +147,7 @@
     },
     {
       "id": "tg-anime-016",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFDrFNwk1epkRL__fOv7ew7HAAKMBQACxlHGFeZBG8fzk0IePQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -168,7 +156,7 @@
     },
     {
       "id": "tg-anime-017",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFAsRfNJwYDu9Irpaq-KhjQ2AAKaBQACxlHGFQZ0ifBSxH06PQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -177,7 +165,7 @@
     },
     {
       "id": "tg-anime-018",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFAxDybtPvifOO3dvJDaw-nMAALzFwACxlHGFRc29giRnc3DPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -186,7 +174,7 @@
     },
     {
       "id": "tg-anime-019",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFDRvJQX8FK7Xws29aGB9kqCAAKZBQACxlHGFY1OMXwnpdrRPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -195,7 +183,7 @@
     },
     {
       "id": "tg-anime-020",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFCw4-8PppnuDOKoW63SeDK1AAKfBQACxlHGFWfvtbhT5-R1PQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -204,7 +192,7 @@
     },
     {
       "id": "tg-anime-021",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFDfTcd_LxzbSyRSd8q5R6kDAAK4BQACxlHGFeiBJnH3WDnSPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -213,7 +201,7 @@
     },
     {
       "id": "tg-anime-022",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFBOy37jgcjPxLATbkk3abxCAAISHgACxlHGFdmMXfDDRhJnPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -222,7 +210,7 @@
     },
     {
       "id": "tg-anime-023",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFB7X5WdUCcvjei1Tr7iJv2kAAJ9HAACxlHGFQy0yGMaIThAPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -231,7 +219,7 @@
     },
     {
       "id": "tg-anime-024",
-      "pack": "anime-reactions-1",
+      "pack": "anime-mix",
       "packTitle": "Anime reactions",
       "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFAzkYHnSzulaRyEYG7V_NqYAALqBgACxlHGFU-vanCi4x-MPQQ/sticker.webp",
       "source": "https://fstik.app/stickerSet/AnimuReaction1",
@@ -240,8 +228,8 @@
     },
     {
       "id": "demon-slayer-001",
-      "pack": "demon-slayer",
-      "packTitle": "Клинок, рассекающий демонов",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/d3a5841c.thumb.webp",
       "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
       "index": 1,
@@ -249,8 +237,8 @@
     },
     {
       "id": "demon-slayer-002",
-      "pack": "demon-slayer",
-      "packTitle": "Клинок, рассекающий демонов",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/cfdddd97.thumb.webp",
       "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
       "index": 2,
@@ -258,8 +246,8 @@
     },
     {
       "id": "demon-slayer-003",
-      "pack": "demon-slayer",
-      "packTitle": "Клинок, рассекающий демонов",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/d5fa22dc.thumb.webp",
       "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
       "index": 3,
@@ -267,8 +255,8 @@
     },
     {
       "id": "demon-slayer-004",
-      "pack": "demon-slayer",
-      "packTitle": "Клинок, рассекающий демонов",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/22f8b67f.thumb.webp",
       "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
       "index": 4,
@@ -276,8 +264,8 @@
     },
     {
       "id": "demon-slayer-005",
-      "pack": "demon-slayer",
-      "packTitle": "Клинок, рассекающий демонов",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/fc731d34.thumb.webp",
       "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
       "index": 5,
@@ -285,8 +273,8 @@
     },
     {
       "id": "demon-slayer-006",
-      "pack": "demon-slayer",
-      "packTitle": "Клинок, рассекающий демонов",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/1e1cc4ac.thumb.webp",
       "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
       "index": 6,
@@ -294,8 +282,8 @@
     },
     {
       "id": "demon-slayer-007",
-      "pack": "demon-slayer",
-      "packTitle": "Клинок, рассекающий демонов",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/e6aa69d8.thumb.webp",
       "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
       "index": 7,
@@ -303,8 +291,8 @@
     },
     {
       "id": "demon-slayer-008",
-      "pack": "demon-slayer",
-      "packTitle": "Клинок, рассекающий демонов",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/a5523e0c.thumb.webp",
       "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
       "index": 8,
@@ -312,8 +300,8 @@
     },
     {
       "id": "demon-slayer-009",
-      "pack": "demon-slayer",
-      "packTitle": "Клинок, рассекающий демонов",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/5154cc6f.thumb.webp",
       "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
       "index": 9,
@@ -321,8 +309,8 @@
     },
     {
       "id": "demon-slayer-010",
-      "pack": "demon-slayer",
-      "packTitle": "Клинок, рассекающий демонов",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/f95adc39.thumb.webp",
       "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
       "index": 10,
@@ -330,8 +318,8 @@
     },
     {
       "id": "jujutsu-kaisen-001",
-      "pack": "jujutsu-kaisen",
-      "packTitle": "Магическая битва",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/jjkstickerss/33fcacac.thumb.webp",
       "source": "https://stickers.wiki/telegram/jjkstickerss/",
       "index": 1,
@@ -339,8 +327,8 @@
     },
     {
       "id": "jujutsu-kaisen-002",
-      "pack": "jujutsu-kaisen",
-      "packTitle": "Магическая битва",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/jjkstickerss/28514a16.thumb.webp",
       "source": "https://stickers.wiki/telegram/jjkstickerss/",
       "index": 2,
@@ -348,8 +336,8 @@
     },
     {
       "id": "jujutsu-kaisen-003",
-      "pack": "jujutsu-kaisen",
-      "packTitle": "Магическая битва",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/jjkstickerss/dcc69293.thumb.webp",
       "source": "https://stickers.wiki/telegram/jjkstickerss/",
       "index": 3,
@@ -357,8 +345,8 @@
     },
     {
       "id": "jujutsu-kaisen-004",
-      "pack": "jujutsu-kaisen",
-      "packTitle": "Магическая битва",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/jjkstickerss/0a000714.thumb.webp",
       "source": "https://stickers.wiki/telegram/jjkstickerss/",
       "index": 4,
@@ -366,8 +354,8 @@
     },
     {
       "id": "jujutsu-kaisen-005",
-      "pack": "jujutsu-kaisen",
-      "packTitle": "Магическая битва",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/jjkstickerss/2ff7102d.thumb.webp",
       "source": "https://stickers.wiki/telegram/jjkstickerss/",
       "index": 5,
@@ -375,8 +363,8 @@
     },
     {
       "id": "jujutsu-kaisen-006",
-      "pack": "jujutsu-kaisen",
-      "packTitle": "Магическая битва",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/jjkstickerss/a4851d84.thumb.webp",
       "source": "https://stickers.wiki/telegram/jjkstickerss/",
       "index": 6,
@@ -384,8 +372,8 @@
     },
     {
       "id": "jujutsu-kaisen-007",
-      "pack": "jujutsu-kaisen",
-      "packTitle": "Магическая битва",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/jjkstickerss/cbb2309a.thumb.webp",
       "source": "https://stickers.wiki/telegram/jjkstickerss/",
       "index": 7,
@@ -393,8 +381,8 @@
     },
     {
       "id": "jujutsu-kaisen-008",
-      "pack": "jujutsu-kaisen",
-      "packTitle": "Магическая битва",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/jjkstickerss/9d6a56a9.thumb.webp",
       "source": "https://stickers.wiki/telegram/jjkstickerss/",
       "index": 8,
@@ -402,8 +390,8 @@
     },
     {
       "id": "jujutsu-kaisen-009",
-      "pack": "jujutsu-kaisen",
-      "packTitle": "Магическая битва",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/jjkstickerss/2bc79c79.thumb.webp",
       "source": "https://stickers.wiki/telegram/jjkstickerss/",
       "index": 9,
@@ -411,12 +399,156 @@
     },
     {
       "id": "jujutsu-kaisen-010",
-      "pack": "jujutsu-kaisen",
-      "packTitle": "Магическая битва",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
       "image": "https://assets.stickerswiki.app/s/jjkstickerss/bed79561.thumb.webp",
       "source": "https://stickers.wiki/telegram/jjkstickerss/",
       "index": 10,
       "tags": "jujutsu kaisen магическая битва годжо сатору сукуна нанами инумаки"
+    },
+    {
+      "id": "anime-mix-001",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
+      "image": "https://assets.stickers.wiki/img/795105ae57387081ba278f895263a419.thumb.webp",
+      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "index": 45,
+      "tags": "wink anime girl"
+    },
+    {
+      "id": "anime-mix-002",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
+      "image": "https://assets.stickers.wiki/img/9ee8da007744139c33c6ff2f32f0e3a7.thumb.webp",
+      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "index": 46,
+      "tags": "gendo ikari evangelion thinking coffee"
+    },
+    {
+      "id": "anime-mix-003",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
+      "image": "https://assets.stickers.wiki/img/3016b76cd91ad9236752fb2168a15015.thumb.webp",
+      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "index": 47,
+      "tags": "pikachu pokemon heart"
+    },
+    {
+      "id": "anime-mix-004",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
+      "image": "https://assets.stickers.wiki/img/b38a118571340db5ab1e585eb4bed972.thumb.webp",
+      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "index": 48,
+      "tags": "aqua konosuba crying"
+    },
+    {
+      "id": "anime-mix-005",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
+      "image": "https://assets.stickers.wiki/img/65ace4cdcb180a3c9a855aeefba9eb71.thumb.webp",
+      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "index": 49,
+      "tags": "aqua konosuba laughing"
+    },
+    {
+      "id": "anime-mix-006",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
+      "image": "https://assets.stickers.wiki/img/579aaf32a693ebce52b31cc2c5e2f96f.thumb.webp",
+      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "index": 50,
+      "tags": "reimu touhou smug"
+    },
+    {
+      "id": "anime-mix-007",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
+      "image": "https://assets.stickers.wiki/img/a0f3a2ecbeffd145b1ccfbcc3a3cc148.thumb.webp",
+      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "index": 51,
+      "tags": "ash pokemon shocked"
+    },
+    {
+      "id": "anime-mix-008",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
+      "image": "https://assets.stickers.wiki/img/95badc29d9fc3d1507dec9eb88405c84.thumb.webp",
+      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "index": 52,
+      "tags": "sailor moon funny"
+    },
+    {
+      "id": "anime-mix-009",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
+      "image": "https://assets.stickers.wiki/img/28ff57251ea020c1140735b766c72c4e.thumb.webp",
+      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "index": 53,
+      "tags": "ryuko kill la kill shocked"
+    },
+    {
+      "id": "anime-mix-010",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
+      "image": "https://assets.stickers.wiki/img/ca4575d550069bad409bfb49f620dbe9.thumb.webp",
+      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "index": 54,
+      "tags": "akko little witch academia confused"
+    },
+    {
+      "id": "anime-mix-011",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
+      "image": "https://assets.stickers.wiki/img/c5c7edca87c622d44b8ecd3a5227b284.thumb.webp",
+      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "index": 55,
+      "tags": "shinji evangelion nervous"
+    },
+    {
+      "id": "anime-mix-012",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
+      "image": "https://assets.stickers.wiki/img/9f17c5dd746629b7a3430bb53ad37c53.thumb.webp",
+      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "index": 56,
+      "tags": "shinji evangelion shocked"
+    },
+    {
+      "id": "anime-mix-013",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
+      "image": "https://assets.stickers.wiki/img/d1b4d79d52fdd36eabc0c9f55ff32f44.thumb.webp",
+      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "index": 57,
+      "tags": "shinobu monogatari happy"
+    },
+    {
+      "id": "anime-mix-014",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
+      "image": "https://assets.stickers.wiki/img/4c05099106cf05957f2112812c2c0f21.thumb.webp",
+      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "index": 58,
+      "tags": "victor yuri on ice happy"
+    },
+    {
+      "id": "anime-mix-015",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
+      "image": "https://assets.stickers.wiki/img/606308956ec5633d620149e4ad16dd1b.thumb.webp",
+      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "index": 59,
+      "tags": "naruto crying"
+    },
+    {
+      "id": "anime-mix-016",
+      "pack": "anime-mix",
+      "packTitle": "Anime reactions",
+      "image": "https://assets.stickers.wiki/img/43f815c22b85dd93da7f855e1d8520c2.thumb.webp",
+      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "index": 60,
+      "tags": "saitama one punch man ok"
     }
   ]
 }
