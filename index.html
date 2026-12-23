@@ -5176,10 +5176,10 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
  position:absolute!important;display:block!important;height:auto!important;width:auto!important;
  max-width:none!important;object-fit:contain!important;object-position:center!important;
  background:transparent!important;border:0!important;border-radius:0!important;
- box-shadow:none!important;opacity:.64!important;pointer-events:none!important;
+ box-shadow:none!important;opacity:.64!important;visibility:visible!important;pointer-events:none!important;
  filter:drop-shadow(0 5px 9px #0009) drop-shadow(0 0 8px #d8edff55)!important;
  transform-origin:50% 12%!important;
- animation:catalogRealToyFloat 11s ease-in-out infinite!important;
+ animation:catalogRealToyFloat 11s ease-in-out infinite!important;animation-fill-mode:both!important;
 }
 .catalog-page>.catalog-bg-ornaments .toy-blue{width:82px!important;left:5%;top:5%;animation-delay:-2s!important}
 .catalog-page>.catalog-bg-ornaments .toy-icicle{width:57px!important;left:31%;top:3%;animation-delay:-6s!important}
@@ -5241,3 +5241,49 @@ body.sonee-animation-neon .genre-scrollbar-thumb{background:#8ca9c4!important;bo
  html body header.top>.logo{margin-left:2px!important}
 }
 </style>
+<script id="soneeplay-catalog-ornaments-persistence">
+/* Keep the decorative layer alive if the catalog UI is rebuilt by client-side scripts. */
+(function(){
+ const layerHTML='<div class="catalog-bg-ornaments" aria-hidden="true">'+
+ '<img class="toy toy-blue" src="https://mint.gg/free-3d-models/png/blue-christmas-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
+ '<img class="toy toy-icicle" src="https://mint.gg/free-3d-models/png/glass-icicle-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
+ '<img class="toy toy-pinecone" src="https://mint.gg/free-3d-models/png/glass-pinecone-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
+ '<img class="toy toy-gold" src="https://mint.gg/free-3d-models/png/gold-christmas-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
+ '<img class="toy toy-star" src="https://mint.gg/free-3d-models/png/star-christmas-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
+ '<img class="toy toy-striped" src="https://mint.gg/free-3d-models/png/striped-christmas-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
+ '<img class="toy toy-drop" src="https://mint.gg/free-3d-models/png/teardrop-christmas-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
+ '<img class="toy toy-silver" src="https://mint.gg/free-3d-models/png/silver-christmas-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
+ '<img class="toy toy-snowflake" src="https://mint.gg/free-3d-models/png/snowflake.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
+ '<img class="toy toy-candy" src="https://mint.gg/free-3d-models/png/candy-cane-bundle.png?v=2026-12-08" alt="" loading="eager" decoding="async">'+
+ '<img class="toy toy-lantern" src="https://mint.gg/free-3d-models/png/christmas-candle-lantern.png?v=2026-12-02" alt="" loading="eager" decoding="async">'+
+ '<img class="toy toy-glitter" src="https://mint.gg/free-3d-models/png/glitter-christmas-ornament.png?v=2026-12-08" alt="" loading="eager" decoding="async"></div>';
+ function ensure(){
+  const catalog=document.getElementById('catalog');
+  if(!catalog)return;
+  if(!catalog.querySelector(':scope > .catalog-bg-ornaments')){
+   catalog.insertAdjacentHTML('afterbegin',layerHTML);
+  }
+  const layer=catalog.querySelector(':scope > .catalog-bg-ornaments');
+  if(layer){
+   layer.setAttribute('aria-hidden','true');
+   layer.style.setProperty('display','block','important');
+   layer.style.setProperty('visibility','visible','important');
+   layer.style.setProperty('opacity','1','important');
+   layer.querySelectorAll('img').forEach(img=>{
+    img.loading='eager';
+    img.style.setProperty('visibility','visible','important');
+   });
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensure,{once:true});
+ else ensure();
+ let queued=false;
+ const observer=new MutationObserver(()=>{
+  if(queued)return;
+  queued=true;
+  requestAnimationFrame(()=>{queued=false;ensure();});
+ });
+ const start=()=>{if(document.body)observer.observe(document.body,{childList:true,subtree:true});ensure();};
+ if(document.body)start();else document.addEventListener('DOMContentLoaded',start,{once:true});
+})();
+</script>
