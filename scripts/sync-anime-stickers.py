@@ -31,7 +31,7 @@ PACKS = [
     ("jojo", "Невероятные приключения ДжоДжо", "https://stickers.wiki/telegram/jojo_achub/"),
     ("hunter-x-hunter", "Охотник × Охотник", "https://stickers.wiki/telegram/hunterhunteron/"),
     ("re-zero", "Re:Zero", "https://stickers.wiki/telegram/rezerokara/"),
-    ("my-hero-academia", "Моя геройская академия", "https://stickers.wiki/telegram/dekus5/"),
+    ("my-hero-academia", "Моя геройская академия", "https://stickers.wiki/telegram/chibi_bnha/"),
     ("dragon-ball", "Жемчуг дракона", "https://stickers.wiki/telegram/dragon_ball_line/"),
     ("evangelion", "Евангелион", "https://stickers.wiki/telegram/evamoodpack/"),
 ]
@@ -117,6 +117,7 @@ def main() -> int:
             if len(selected) < 40:
                 failures.append(f"{title}: found only {len(selected)} unique CDN images (need 40)")
                 continue
+            existing_urls.update(url for url, _ in selected)
             for index, (image, alt) in enumerate(selected, 1):
                 generated.append({
                     "id": f"scraped-{series_id}-{index:02d}",
