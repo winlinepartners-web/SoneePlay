@@ -270,6 +270,9 @@ def main():
             row["image"] = scrape_open_graph(row["url"])
             time.sleep(0.12)
     print(f"Russian translations: {translated_count} new, {reused_count} reused")
+    if TRANSLATION_UNAVAILABLE:
+        print("Translation service is unavailable; keeping the previous news snapshot instead of publishing English text.")
+        return
 
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
