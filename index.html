@@ -4998,7 +4998,7 @@ body.sonee-holiday-ornaments-enabled:not(.sonee-player-active) #catalog>.sonee-c
 @keyframes soneeCatalogBaubleFall{
  0%{transform:translate3d(0,-35px,0) rotate(-12deg);opacity:0}
  7%{opacity:.8}
- 50%{transform:translate3d(var(--sway,24px),calc(var(--fall-distance,100vh)*.52),0) rotate(12deg);opacity:.76}
+ 50%{transform:translate3d(var(--sway,24px),var(--fall-mid-distance,50vh),0) rotate(12deg);opacity:.76}
  92%{opacity:.72}
  100%{transform:translate3d(calc(var(--sway,24px)*-0.7),var(--fall-distance,100vh),0) rotate(-12deg);opacity:0}
 }
@@ -5043,6 +5043,7 @@ body.sonee-holiday-ornaments-enabled:not(.sonee-player-active) #catalog>.sonee-c
   scene.style.setProperty('--sonee-catalog-scene-height',height+'px');
   scene.querySelectorAll('.sonee-scene-bauble').forEach((item)=>{
    item.style.setProperty('--fall-distance',(height+120)+'px');
+   item.style.setProperty('--fall-mid-distance',((height+120)/2)+'px');
   });
  };
  const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(measure)};
