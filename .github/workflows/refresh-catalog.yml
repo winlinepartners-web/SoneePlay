@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'scripts/update-catalog.mjs'
+      - '.github/workflows/refresh-catalog.yml'
   workflow_dispatch:
   schedule:
     - cron: '17 */6 * * *'
@@ -11,9 +12,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: refresh-anime-catalog
+  cancel-in-progress: true
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -23,14 +29,27 @@ jobs:
           node-version: '22'
       - name: Download catalog from Shikimori
         run: node scripts/update-catalog.mjs
-      - name: Commit catalog snapshot
+      - name: Commit catalog snapshot safely
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/catalog.json
-          if git diff --cached --quiet; then
-            echo "Catalog unchanged"
-          else
+          cp data/catalog.json /tmp/catalog.json
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/catalog.json data/catalog.json
+            git add data/catalog.json
+            if git diff --cached --quiet; then
+              echo "Catalog unchanged."
+              exit 0
+            fi
             git commit -m "Refresh anime catalog data"
-            git push
-          fi
+            if git push origin HEAD:main; then
+              echo "Catalog published."
+              exit 0
+            fi
+            echo "Concurrent update detected; retrying from latest main (attempt $attempt)."
+            sleep $((attempt * 3))
+          done
+          echo "Could not publish catalog after five attempts."
+          exit 1
