@@ -1567,12 +1567,30 @@ html body .poster::before{content:none!important;display:none!important}
  <p class="upcoming-footnote">Даты предварительные и могут изменяться студиями и правообладателями. Если точный день ещё не объявлен, будет показан месяц или статус «Дата уточняется». Обложки тестируются через <a href="https://api.hiyori.tv/" target="_blank" rel="noopener noreferrer">Hiyori API</a>.</p>
 </section>
 <section id="news" class="news-page page-hidden">
- <div class="news-hero"><div><span class="catalog-eyebrow">SONEEPLAY / ANIME NEWS 2026—2027</span><h2>Новости аниме</h2><p>Анонсы, премьеры, продолжения и главные события аниме-индустрии 2026–2027 годов.</p></div><div class="news-mark" aria-hidden="true">▤</div></div>
+ <div class="news-hero"><div><span class="catalog-eyebrow">SONEEPLAY / НОВОСТИ АНИМЕ 2026—2027</span><h2>Новости аниме</h2><p>Анонсы, премьеры, продолжения и главные события аниме-индустрии 2026–2027 годов.</p></div><div class="news-mark" aria-hidden="true">▤</div></div>
  <div class="news-toolbar"><div class="news-filters" role="group" aria-label="Фильтр новостей"><button class="chip active" type="button" data-news-filter="all">Все новости</button><button class="chip" type="button" data-news-filter="2026">2026</button><button class="chip" type="button" data-news-filter="2027">2027</button></div><div class="news-refresh-wrap"><span id="newsUpdated" class="muted">Обновление каждый день</span><button class="chip" id="newsRefresh" type="button">↻ Обновить</button></div></div>
  <div class="news-status" id="newsStatus" role="status" aria-live="polite">Загружаем свежие новости…</div>
  <div class="news-grid" id="newsGrid"></div>
  <div class="news-empty" id="newsEmpty" hidden>Пока нет новостей для выбранного периода. Попробуй другой фильтр.</div>
- <p class="news-footnote">Новости поступают из Anime News Network, Crunchyroll и Anime Corner. Нажми на публикацию, чтобы открыть оригинал у источника.</p>
+ <p class="news-footnote">Новости собираются из международных аниме-изданий и переводятся на русский язык. Оригинал публикации доступен по ссылке «Читать новость».</p>
+</section>
+<section id="news-discussion" class="news-discussion-page page-hidden">
+ <div class="news-discussion-hero">
+  <button class="chip" id="newsDiscussionBack" type="button" aria-label="Вернуться к новостям">← К новостям</button>
+  <span class="catalog-eyebrow">SONEEPLAY / ОБСУЖДЕНИЕ НОВОСТИ</span>
+  <h2 id="newsDiscussionTitle">Обсуждение новости</h2>
+  <p id="newsDiscussionSummary"></p>
+  <a id="newsDiscussionOriginal" class="news-read" href="#" target="_blank" rel="noopener noreferrer">Открыть оригинал у источника ↗</a>
+ </div>
+ <article class="news-discussion-page-card">
+  <div class="news-chat-heading"><b>Комментарии</b><span>Общение в реальном времени</span></div>
+  <div class="news-chat-messages" id="newsDiscussionMessages"></div>
+  <form class="news-chat-form" id="newsDiscussionForm">
+   <textarea maxlength="1200" rows="3" placeholder="Напиши своё мнение…" aria-label="Сообщение для обсуждения"></textarea>
+   <button type="submit">Отправить</button>
+  </form>
+  <p class="news-chat-hint">Сообщения видны другим пользователям SoneePlay.</p>
+ </article>
 </section>
 <section id="notifications" class="notifications-page">
  <div class="notifications-hero"><div><span class="catalog-eyebrow">SONEEPLAY / YOUR ACTIVITY</span><h2>Уведомления</h2><p>Премьеры, события профиля и твоя история в SoneePlay.</p></div><div class="notifications-actions"><button class="chip" id="notificationsBack" type="button">← Выйти из уведомлений</button><button class="chip" id="markNotificationsRead" type="button">Прочитать все</button><button class="chip danger" id="clearNotifications" type="button">Удалить все</button></div></div>
@@ -2402,6 +2420,27 @@ function ensureNewsRealtime(){
   .on('postgres_changes',{event:'*',schema:'public',table:'news_engagement_counts'},()=>refreshNewsEngagement().catch(()=>{}))
   .subscribe();
 }
+function openNewsDiscussion(url){
+ newsActiveDiscussion=url;
+ showPage('news-discussion');
+}
+async function loadNewsDiscussionPage(url){
+ const item=animeNewsItems.find(row=>row.url===url);
+ const title=item?.title_ru||item?.title||'Обсуждение новости';
+ const summary=item?.summary_ru||item?.summary||'';
+ const titleNode=document.getElementById('newsDiscussionTitle');
+ const summaryNode=document.getElementById('newsDiscussionSummary');
+ const original=document.getElementById('newsDiscussionOriginal');
+ if(titleNode)titleNode.textContent=title;
+ if(summaryNode)summaryNode.textContent=summary;
+ if(original){original.href=/^https?:\/\//i.test(url||'')?url:'#';original.hidden=!/^https?:\/\//i.test(url||'');}
+ const panel=document.getElementById('newsDiscussion');
+ if(panel)panel.dataset.newsUrl=url||'';
+ const host=document.getElementById('newsDiscussionMessages');
+ if(!url||!host){if(host)host.innerHTML='<div class="news-chat-empty">Не удалось найти эту новость.</div>';return;}
+ const panel={querySelector(selector){return selector==='.news-chat-messages'?host:null;}};
+ await loadNewsComments(url,panel);
+}
 function renderNewsComments(comments,url){
  const safeUrl=escapeHtml(url);
  return comments.map(comment=>{
@@ -2436,7 +2475,7 @@ async function submitNewsComment(form){
  if(send)send.disabled=false;
  if(error){newsToast('Не удалось отправить','Проверь соединение и попробуй снова.');return;}
  if(field)field.value='';
- const panel=form.closest('[data-news-discussion]');
+ const panel=form.closest('[data-news-discussion]')||document.getElementById('newsDiscussion');
  if(panel)await loadNewsComments(url,panel);
  await refreshNewsEngagement();
 }
@@ -2467,17 +2506,17 @@ function renderAnimeNews(){
  const host=document.getElementById('newsGrid');if(!host)return;
  const rows=animeNewsFilter==='all'?animeNewsItems:animeNewsItems.filter(item=>newsYearMatches(item,animeNewsFilter));
  host.innerHTML=rows.map(item=>{
-  const title=escapeHtml(item.title||'Новости аниме');
+  const title=escapeHtml(item.title_ru||item.title||'Новости аниме');
   const url=/^https?:\/\//i.test(item.url||'')?item.url:'#';
   const safeUrl=escapeHtml(url);
-  const summary=escapeHtml(String(item.summary||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,360));
-  const source=escapeHtml(item.source||'Источник');
+  const summary=escapeHtml(String(item.summary_ru||item.summary||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,360));
+  const source=escapeHtml(({ 'Anime News Network':'Новости Anime News Network','Crunchyroll News':'Новости Crunchyroll','Anime Corner':'Новости Anime Corner' })[item.source]||item.source_ru||item.source||'Источник');
   const date=item.published_at?new Date(item.published_at):null;
   const dateLabel=date&&!Number.isNaN(date.getTime())?escapeHtml(date.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})):'Дата не указана';
   const image=/^https?:\/\//i.test(item.image||'')?'<img src="'+escapeHtml(item.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<div class="news-card-placeholder">SONEEPLAY <span>✦</span></div>';
   const stats=newsEngagement[url]||{likes:0,comments:0,shares:0};
   const liked=newsMyLikes.has(url),favorited=newsMyFavorites.has(url);
-  return '<article class="news-card" data-news-card="'+safeUrl+'"><a class="news-image" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+image+'</a><div class="news-card-body"><div class="news-card-meta"><span>'+source+'</span><time>'+dateLabel+'</time></div><h3><a href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+title+'</a></h3><p>'+summary+'</p><a class="news-read" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">Читать новость <span>↗</span></a><div class="news-social"><button type="button" class="news-social-btn'+(liked?' is-liked':'')+'" data-news-action="like" data-news-url="'+safeUrl+'" aria-pressed="'+(liked?'true':'false')+'"><span>♥</span><b>'+stats.likes+'</b><small>Лайк</small></button><button type="button" class="news-social-btn" data-news-action="share" data-news-url="'+safeUrl+'" data-news-title="'+title+'"><span>↗</span><b>'+stats.shares+'</b><small>Репост</small></button><button type="button" class="news-social-btn'+(favorited?' is-favorited':'')+'" data-news-action="favorite" data-news-url="'+safeUrl+'" aria-pressed="'+(favorited?'true':'false')+'"><span>▣</span><b> </b><small>Избранное</small></button><button type="button" class="news-social-btn" data-news-action="discussion" data-news-url="'+safeUrl+'"><span>▤</span><b>'+stats.comments+'</b><small>Обсудить</small></button></div><section class="news-discussion" data-news-discussion data-news-url="'+safeUrl+'" hidden><div class="news-chat-heading"><b>Обсуждение новости</b><span>Чат в реальном времени</span></div><div class="news-chat-messages"></div><form class="news-chat-form" data-news-form data-news-url="'+safeUrl+'"><textarea maxlength="1200" rows="2" placeholder="Напиши своё мнение…" aria-label="Сообщение для обсуждения"></textarea><button type="submit">Отправить</button></form><p class="news-chat-hint">Сообщения видны другим пользователям SoneePlay.</p></section></div></article>';
+  return '<article class="news-card" data-news-card="'+safeUrl+'"><a class="news-image" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+image+'</a><div class="news-card-body"><div class="news-card-meta"><span>'+source+'</span><time>'+dateLabel+'</time></div><h3><a href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+title+'</a></h3><p>'+summary+'</p><a class="news-read" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">Читать новость <span>↗</span></a><div class="news-social"><button type="button" class="news-social-btn'+(liked?' is-liked':'')+'" data-news-action="like" data-news-url="'+safeUrl+'" aria-label="Нравится" title="Нравится" aria-pressed="'+(liked?'true':'false')+'"><span>♥</span><b>'+stats.likes+'</b></button><button type="button" class="news-social-btn" data-news-action="share" data-news-url="'+safeUrl+'" data-news-title="'+title+'" aria-label="Поделиться" title="Поделиться"><span>↗</span><b>'+stats.shares+'</b></button><button type="button" class="news-social-btn'+(favorited?' is-favorited':'')+'" data-news-action="favorite" data-news-url="'+safeUrl+'" aria-label="В избранное" title="В избранное" aria-pressed="'+(favorited?'true':'false')+'"><span>▣</span></button><button type="button" class="news-social-btn" data-news-action="discussion" data-news-url="'+safeUrl+'" aria-label="Обсуждение" title="Обсуждение"><span>▤</span><b>'+stats.comments+'</b></button></div></div></article>';
  }).join('');
  document.getElementById('newsEmpty').hidden=rows.length>0;
 }
@@ -2487,24 +2526,22 @@ document.getElementById('newsGrid').addEventListener('click',async event=>{
  if(button.dataset.newsAction==='like'){button.disabled=true;try{await toggleNewsLike(url);}finally{button.disabled=false;}}
  if(button.dataset.newsAction==='share')await repostNews(url,button.dataset.newsTitle);
  if(button.dataset.newsAction==='favorite'){button.disabled=true;try{await toggleNewsFavorite(url);}finally{button.disabled=false;}}
- if(button.dataset.newsAction==='discussion'){
-  const card=button.closest('.news-card'),panel=card?.querySelector('[data-news-discussion]');
-  if(!panel)return;
-  const opening=panel.hidden;panel.hidden=!opening;
-  if(opening){newsActiveDiscussion=url;ensureNewsRealtime();await loadNewsComments(url,panel);panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
-  else if(newsActiveDiscussion===url)newsActiveDiscussion='';
- }
+ if(button.dataset.newsAction==='discussion')openNewsDiscussion(url);
 });
-document.getElementById('newsGrid').addEventListener('submit',event=>{
- const form=event.target.closest('[data-news-form]');if(!form)return;
- event.preventDefault();submitNewsComment(form);
+document.getElementById('newsDiscussionBack').addEventListener('click',()=>showPage('news'));
+document.getElementById('newsDiscussionForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const form=event.currentTarget;
+ form.dataset.newsUrl=newsActiveDiscussion;
+ submitNewsComment(form);
 });
+
 async function loadAnimeNews(force=false){
  if(animeNewsBusy)return;
  animeNewsBusy=true;
  const status=document.getElementById('newsStatus'),button=document.getElementById('newsRefresh');
- if(button){button.disabled=true;button.textContent='↻ Загружаем…';}
- if(status)status.textContent='Получаем последние публикации…';
+ if(button){button.disabled=true;button.textContent='↻ Загрузка…';}
+ if(status)status.textContent='Загружаем последние новости…';
  try{
   const response=await fetch('data/anime-news.json?v='+(force?Date.now():Math.floor(Date.now()/60000)),{cache:'no-store'});
   if(!response.ok)throw new Error('Файл новостей пока недоступен ('+response.status+').');
@@ -2515,7 +2552,7 @@ async function loadAnimeNews(force=false){
   refreshNewsEngagement().catch(()=>{});
   const updated=payload.generated_at?new Date(payload.generated_at):null;
   document.getElementById('newsUpdated').textContent=updated&&!Number.isNaN(updated.getTime())?'Обновлено: '+updated.toLocaleString('ru-RU'):'Автообновление каждый день';
-  if(status)status.textContent=animeNewsItems.length?'Найдено новостей: '+animeNewsItems.length+' · Лента обновляется автоматически каждый день.':'Лента пока пуста. Новости появятся после первого обновления.';
+  if(status)status.textContent=animeNewsItems.length?'Новостей: '+animeNewsItems.length+' · Лента обновляется автоматически каждый день.':'Лента пока пуста. Новости появятся после первого обновления.';
  }catch(error){
   if(status)status.textContent=error.message||'Не удалось загрузить новости. Попробуй ещё раз.';
   if(!animeNewsLoaded)document.getElementById('newsEmpty').hidden=false;
@@ -3034,17 +3071,19 @@ function showPageNow(page){
  const main=document.querySelector('main.wrap');
  const top=document.querySelector('.top');
  const ad=document.getElementById('topAd');
- const showIds={home:['discover'],catalog:['catalog'],upcoming:['upcoming'],news:['news'],notifications:['notifications'],library:['myspace'],player:['player'],profile:['profile'],settings:['settings'],advertising:['advertising'],account:['account']};
+ const showIds={home:['discover'],catalog:['catalog'],upcoming:['upcoming'],news:['news'], 'news-discussion':['news-discussion'],notifications:['notifications'],library:['myspace'],player:['player'],profile:['profile'],settings:['settings'],advertising:['advertising'],account:['account']};
  [...main.children].forEach(el=>el.classList.add('page-hidden'));
  (showIds[page]||showIds.catalog).forEach(id=>{const el=document.getElementById(id);if(el){el.classList.remove('page-hidden');if(id==='account')el.style.display='block';}});
  if(page==='upcoming')loadUpcoming();
  if(page==='notifications')renderNotifications();
  if(page==='news'){loadAnimeNews();ensureNewsRealtime();}
+ if(page==='news-discussion'){loadNewsDiscussionPage(newsActiveDiscussion);ensureNewsRealtime();}
  if(page==='home'){const hero=main.querySelector('.hero');if(hero)hero.classList.remove('page-hidden');if(ad)ad.classList.remove('page-hidden');}
  top.classList.toggle('page-catalog',page==='catalog');
  top.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===page));
  window.scrollTo({top:0,behavior:'smooth'});
- if(location.hash!=='#'+page)history.replaceState(null,'','#'+page);
+ const nextHash=page==='news-discussion'?'#news-discussion?url='+encodeURIComponent(newsActiveDiscussion):'#'+page;
+ if(location.hash!==nextHash)history.replaceState(null,'',nextHash);
 }
 let pageTransitionTimer=null,pageTransitionToken=0;
 function showPage(page,skipTransition=false){
@@ -3070,7 +3109,7 @@ function showAccountToast(title,message){
  toast.classList.add('visible');toast.querySelector('button').onclick=()=>toast.classList.remove('visible');
  clearTimeout(window.soneeToastTimer);window.soneeToastTimer=setTimeout(()=>toast.classList.remove('visible'),6500);
 }
-function getPageFromHash(){const key=(location.hash||'').replace(/^#/,'').split('?')[0];const allowed=['home','catalog','upcoming','news','notifications','library','player','profile','settings','advertising','account'];if(key==='discover')return 'home';if(key==='myspace')return 'library';return allowed.includes(key)?key:null;}
+function getPageFromHash(){const key=(location.hash||'').replace(/^#/,'').split('?')[0];const allowed=['home','catalog','upcoming','news','news-discussion','notifications','library','player','profile','settings','advertising','account'];if(key==='discover')return 'home';if(key==='myspace')return 'library';return allowed.includes(key)?key:null;}
 function updateAuthUI(session,eventType='INITIAL_SESSION'){
  document.body.classList.remove('auth-pending');
  hideAuthLoading();
@@ -5099,4 +5138,24 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
  html body header.top>#accountBtn.profile-entry .header-avatar{width:29px!important;min-width:29px!important;height:29px!important;flex-basis:29px!important}
  html body header.top>#accountBtn.profile-entry .header-nickname{font-size:10px!important}
 }
+</style>
+
+<style id="soneeplay-news-icons-and-discussion-page">
+.news-social{gap:8px}
+.news-social-btn{flex:0 0 42px;width:42px;height:40px;padding:0;gap:3px;flex-direction:column;background:#ffffff08}
+.news-social-btn>span{font-size:19px;line-height:1}
+.news-social-btn>b{font-size:10px;line-height:1}
+.news-social-btn>small{display:none!important}
+.news-social-btn.is-liked{color:#ff334f!important;border-color:#ff334f88!important;background:#ff263b20!important;box-shadow:0 0 12px #ff263b25}
+.news-social-btn.is-favorited{color:#ffd76a!important;border-color:#ffd76a88!important;background:#ffd76a15!important}
+.news-discussion-page{min-height:60vh;margin-top:26px}
+.news-discussion-hero{padding:22px 24px;border:1px solid #51416d;border-radius:20px;background:linear-gradient(125deg,#17152f,#102b3c 70%,#25142f);box-shadow:0 12px 35px #0004}
+.news-discussion-hero .chip{margin-bottom:18px}
+.news-discussion-hero h2{margin:10px 0;font-size:clamp(22px,4vw,34px);line-height:1.3}
+.news-discussion-hero p{color:#bac6d8;line-height:1.65;white-space:pre-wrap}
+.news-discussion-page-card{margin-top:18px;padding:18px;border:1px solid #4c3c66;border-radius:18px;background:linear-gradient(145deg,#171528,#101a29)}
+.news-discussion-page-card .news-chat-messages{max-height:none;min-height:180px;max-height:55vh;overflow:auto}
+.news-discussion-page-card .news-chat-form textarea{font-size:14px}
+.news-discussion-page-card .news-chat-form button{font-size:13px}
+@media(max-width:600px){.news-social{gap:7px}.news-social-btn{flex-basis:38px;width:38px;height:38px}.news-discussion-hero{padding:17px}.news-discussion-page-card{padding:13px}}
 </style>
