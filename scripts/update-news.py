@@ -5,7 +5,7 @@ from email.utils import parsedate_to_datetime
 from html import unescape
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlencode
 from xml.etree import ElementTree as ET
 from pathlib import Path
 import json
@@ -138,6 +138,56 @@ def read_feed(source, url):
         })
     return rows
 
+def translate_to_russian(value):
+    """Translate short news text to Russian using Google's public translation endpoint."""
+    value = (value or "").strip()
+    if not value:
+        return ""
+    cyrillic = len(re.findall(r"[А-Яа-яЁё]", value))
+    letters = len(re.findall(r"[A-Za-zА-Яа-яЁё]", value))
+    if letters and cyrillic / letters > 0.35:
+        return value
+    query = urlencode({
+        "client": "gtx",
+        "sl": "auto",
+        "tl": "ru",
+        "dt": "t",
+        "q": value,
+    })
+    endpoint = "https://translate.googleapis.com/translate_a/single?" + query
+    for attempt in range(2):
+        try:
+            data = json.loads(request_bytes(endpoint, 1_000_000).decode("utf-8", "replace"))
+            translated = "".join(
+                segment[0] for segment in (data[0] or [])
+                if isinstance(segment, list) and segment and segment[0]
+            ).strip()
+            if translated:
+                return translated
+        except Exception as exc:
+            print(f"Translation attempt {attempt + 1} failed: {type(exc).__name__}")
+            time.sleep(0.4 * (attempt + 1))
+    return value
+
+def translate_news_item(row):
+    title = row.get("title", "")
+    summary = row.get("summary", "")
+    marker = " ⟪SONEEPLAY_SPLIT⟫ "
+    translated = translate_to_russian(title + (marker + summary if summary else ""))
+    if marker in translated:
+        title_ru, summary_ru = translated.split(marker, 1)
+    else:
+        title_ru = translate_to_russian(title)
+        summary_ru = translate_to_russian(summary)
+    row["title_ru"] = title_ru.strip() or title
+    row["summary_ru"] = summary_ru.strip() or summary
+    row["source_ru"] = {
+        "Anime News Network": "Новости Anime News Network",
+        "Crunchyroll News": "Новости Crunchyroll",
+        "Anime Corner": "Новости Anime Corner",
+    }.get(row.get("source", ""), row.get("source", "Источник"))
+    return row
+
 def main():
     gathered = []
     errors = []
@@ -158,6 +208,8 @@ def main():
 
     ordered = sorted(unique.values(), key=lambda row: row["published_at"], reverse=True)
     for row in ordered[:MAX_ITEMS]:
+        translate_news_item(row)
+        time.sleep(0.08)
         if not row["image"]:
             row["image"] = scrape_open_graph(row["url"])
             time.sleep(0.12)
