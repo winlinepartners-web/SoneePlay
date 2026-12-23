@@ -153,7 +153,7 @@ def translate_to_russian(value):
     endpoints = [
         ("google", "https://translate.google.com/translate_a/single?" + urlencode(params)),
         ("google-api", "https://translate.googleapis.com/translate_a/single?" + urlencode(params)),
-        ("chrome", "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=en&tl=ru&q=" + urlencode({"q": value})["q"]),
+        ("chrome", "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=en&tl=ru&" + urlencode({"q": value})),
         ("mymemory", "https://api.mymemory.translated.net/get?" + urlencode({"q": value, "langpair": "en|ru"})),
     ]
     headers = {
