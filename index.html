@@ -5548,26 +5548,30 @@ html body.sonee-animation-neon .genre-scroll-shell:after{
 </style>
 <script id="soneeplay-refresh-loader-init">
 (function(){
- const overlay=document.getElementById('authLoading');
- if(!overlay)return;
- let hidden=false;
- const finish=()=>{
-  if(hidden)return;
-  hidden=true;
-  window.soneeRefreshLoaderFinished=true;
-  overlay.classList.remove('show');
-  overlay.setAttribute('aria-hidden','true');
-  document.documentElement.classList.remove('sonee-hard-reload');
-  document.documentElement.classList.remove('sonee-refresh-lock');
-  document.body&&document.body.classList.remove('sonee-refresh-lock');
- };
- // The early <head> detector and CSS display the cover on the first paint
- // of a real reload. Remove it shortly after the browser's load event, not
- // after an arbitrary long timer or an auth callback.
- if(!window.soneeIsHardReload){finish();return;}
- if(document.readyState==='complete')requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(finish,140)));
- else window.addEventListener('load',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(finish,140))),{once:true});
- // Keep the opaque cover visible until the document load event completes.
- window.addEventListener('pageshow',event=>{if(event.persisted)finish();});
+ function initRefreshLoader(){
+  const overlay=document.getElementById('authLoading');
+  if(!overlay)return;
+  let hidden=false;
+  const finish=()=>{
+   if(hidden)return;
+   hidden=true;
+   window.soneeRefreshLoaderFinished=true;
+   overlay.classList.remove('show');
+   overlay.setAttribute('aria-hidden','true');
+   document.documentElement.classList.remove('sonee-hard-reload','sonee-refresh-lock');
+   document.body&&document.body.classList.remove('sonee-refresh-lock');
+  };
+  if(!window.soneeIsHardReload){finish();return;}
+  const afterLoad=()=>{
+   requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(finish,140)));
+  };
+  if(document.readyState==='complete')afterLoad();
+  else window.addEventListener('load',afterLoad,{once:true});
+  window.addEventListener('pageshow',event=>{if(event.persisted)finish();});
+ }
+ // This script is in <head>; the overlay itself is the first element in <body>.
+ // Wait until the DOM exists before looking it up.
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initRefreshLoader,{once:true});
+ else initRefreshLoader();
 })();
 </script>
