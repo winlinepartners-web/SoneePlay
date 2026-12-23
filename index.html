@@ -1526,19 +1526,19 @@ html body .poster::before{content:none!important;display:none!important}
 .news-comment-sticker{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:94px;min-height:84px;margin-top:8px;padding:9px 13px;border:1px solid #8d70ff88;border-radius:18px;background:radial-gradient(circle at 50% 15%,#6c4fff66,#11152b 72%);box-shadow:0 5px 18px #6c4fff22;transform:rotate(-2deg)}
 .news-comment-sticker-emoji{font-size:36px;line-height:1.1;filter:drop-shadow(0 3px 4px #0008)}
 .news-comment-sticker b{font-size:10px;letter-spacing:.5px;color:#fff;text-transform:uppercase;text-shadow:0 1px 5px #9a70ff}
-.news-chat-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.news-chat-tool{padding:9px 10px!important;border:1px solid #6d64a8!important;border-radius:11px!important;background:#1b1c37!important;color:#e9e4ff!important;font-size:11px!important}
-.news-chat-send{min-width:40px;padding:10px 12px!important}
-.news-chat-sticker-picker{display:block;width:100%;max-height:390px;overflow:auto;padding:10px;border:1px solid #51416d;border-radius:14px;background:#101326}
+.news-chat-tools{display:flex;align-items:center;gap:7px;flex-wrap:nowrap}
+.news-chat-tool{padding:9px 11px!important;border:1px solid #39465c!important;border-radius:12px!important;background:#172235!important;color:#d9e7ff!important;font-size:12px!important}
+.news-chat-icon{display:grid;place-items:center;min-width:40px;height:40px;padding:0!important;font-weight:800}
+.news-chat-send{min-width:42px;height:40px;padding:10px 12px!important;border-radius:12px!important}
+.news-chat-sticker-picker{display:block;width:100%;max-height:390px;overflow:auto;padding:10px;border:1px solid #35445b;border-radius:14px;background:#111b2a}
 .news-chat-sticker-picker[hidden]{display:none}
-.news-sticker-packs{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 9px;scrollbar-width:thin}
-.news-sticker-pack{flex:0 0 42px;width:42px;height:42px;padding:3px!important;border:1px solid #ffffff22!important;border-radius:12px!important;background:#1b1c37!important}
-.news-sticker-pack img{width:100%;height:100%;object-fit:contain;border-radius:9px}
-.news-sticker-pack.is-active{border-color:#71e6ff!important;box-shadow:0 0 0 2px #71e6ff33}
-.news-sticker-search{display:block;width:100%;margin:0 0 9px;padding:10px 12px;border:1px solid #45415f;border-radius:10px;background:#0b1020;color:#fff;font:inherit;font-size:12px;outline:none}
-.news-sticker-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.news-sticker-packs{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:2px 1px 9px}
+.news-sticker-pack-label{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:9px;background:#1d2b40;color:#a9bdd8;font-size:11px}
+.news-sticker-search{display:block;width:100%;margin:0 0 9px;padding:10px 12px;border:1px solid #394b64;border-radius:10px;background:#0b1422;color:#fff;font:inherit;font-size:12px;outline:none}
+.news-sticker-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
 .news-sticker-grid button{display:flex;align-items:center;justify-content:center;min-width:0;aspect-ratio:1;padding:5px!important;border:0!important;border-radius:12px!important;background:transparent!important}
-.news-sticker-art{display:block;width:100%;height:100%;max-height:86px;object-fit:cover;border:4px solid #fff;border-radius:19px;box-shadow:0 3px 12px #0009;filter:drop-shadow(0 0 4px #bdaaff88)}
+.news-sticker-art{display:block;width:100%;height:100%;max-height:92px;object-fit:contain;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important}
+.news-comment-sticker .news-sticker-art{width:132px;height:132px;max-height:132px;object-fit:contain;border:0!important;box-shadow:none!important;filter:none!important}
 .news-sticker-grid button[data-variant="1"] .news-sticker-art{transform:rotate(5deg) scale(.94);filter:drop-shadow(0 0 5px #ff9ac988) saturate(1.2)}
 .news-sticker-grid button[data-variant="0"] .news-sticker-art{transform:rotate(-3deg);filter:drop-shadow(0 0 5px #8ceeff99) saturate(1.12)}
 .news-comment-sticker{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;padding:3px;border:0;border-radius:18px;background:transparent;box-shadow:none;transform:rotate(-2deg)}
@@ -1613,13 +1613,14 @@ html body .poster::before{content:none!important;display:none!important}
    <textarea maxlength="1200" rows="3" placeholder="Напиши своё мнение…" aria-label="Сообщение для обсуждения"></textarea>
    <div class="news-chat-tools">
     <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" data-news-photo-input hidden>
-    <button type="button" class="news-chat-tool" data-news-attach aria-label="Прикрепить фото или видео">＋ Фото / видео</button>
-    <button type="button" class="news-chat-tool" data-news-stickers-toggle aria-label="Добавить стикер">☺ Стикеры</button>
+    <button type="button" class="news-chat-tool news-chat-icon" data-news-gif aria-label="Добавить GIF" title="GIF">GIF</button>
+    <button type="button" class="news-chat-tool news-chat-icon" data-news-stickers-toggle aria-label="Добавить стикер" title="Стикеры">☺</button>
+    <button type="button" class="news-chat-tool news-chat-icon" data-news-attach aria-label="Прикрепить фото или видео" title="Фото и видео">＋</button>
     <button type="submit" class="news-chat-send" aria-label="Отправить сообщение" title="Отправить">➤</button>
    </div>
    <div class="news-chat-attachment-preview" data-news-attachment-preview></div>
    <div class="news-chat-sticker-picker" data-news-sticker-picker hidden>
-    <input class="news-sticker-search" type="search" data-news-sticker-search placeholder="Поиск по аниме или реакции" autocomplete="off">
+    <input class="news-sticker-search" type="search" data-news-sticker-search placeholder="Поиск стикеров" autocomplete="off">
     <div class="news-sticker-packs" data-news-sticker-packs aria-label="Наборы стикеров"></div>
     <div class="news-sticker-grid" data-news-sticker-grid></div>
    </div>
@@ -2451,18 +2452,15 @@ async function loadNewsStickerLibrary(){
  }catch(error){newsStickerItems=[];}
  return newsStickerItems;
 }
-let newsStickerActivePack='all';
+let newsStickerActivePack='anime-mix';
 function renderNewsStickerPicker(query=''){
  const grid=newsCommentForm.querySelector('[data-news-sticker-grid]');
  if(!grid)return;
  const q=String(query||'').trim().toLocaleLowerCase('ru');
- const packs=[...new Map(newsStickerItems.map(item=>[item.pack,item])).values()];
  const packBar=newsCommentForm.querySelector('[data-news-sticker-packs]');
- if(packBar){
-  packBar.innerHTML='<button type="button" class="news-sticker-pack'+(newsStickerActivePack==='all'?' is-active':'')+'" data-news-sticker-pack="all" aria-label="Все наборы">✦</button>'+packs.map(item=>'<button type="button" class="news-sticker-pack'+(newsStickerActivePack===item.pack?' is-active':'')+'" data-news-sticker-pack="'+item.pack+'" aria-label="'+escapeHtml(item.packTitle)+'" title="'+escapeHtml(item.packTitle)+'"><img src="'+escapeHtml(item.image)+'" alt="" loading="lazy"></button>').join('');
- }
- const matches=newsStickerItems.filter(item=>(newsStickerActivePack==='all'||item.pack===newsStickerActivePack)&&(!q||[item.packTitle,item.tags,item.emotion].join(' ').toLocaleLowerCase('ru').includes(q)));
- grid.innerHTML=matches.map(item=>'<button type="button" data-news-sticker="'+item.id+'" aria-label="'+escapeHtml(item.packTitle)+' — стикер '+item.index+'"><img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy"></button>').join('');
+ if(packBar)packBar.innerHTML='<span class="news-sticker-pack-label">Аниме-реакции</span>';
+ const matches=newsStickerItems.filter(item=>!q||[item.tags,item.emotion].join(' ').toLocaleLowerCase('ru').includes(q));
+ grid.innerHTML=matches.map(item=>'<button type="button" data-news-sticker="'+item.id+'" aria-label="Аниме-стикер '+item.index+'"><img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy"></button>').join('');
 }
 function newsUser(){return profileState?.user||null;}
 function newsToast(title,message){if(typeof showAccountToast==='function')showAccountToast(title,message);else if(typeof showToast==='function')showToast(message);}
@@ -2647,16 +2645,13 @@ newsCommentForm.addEventListener('submit',event=>{
  submitNewsComment(newsCommentForm);
 });
 newsCommentForm.addEventListener('click',async event=>{
- const attach=event.target.closest('[data-news-attach]'),toggle=event.target.closest('[data-news-stickers-toggle]'),stickerButton=event.target.closest('[data-news-sticker]'),packButton=event.target.closest('[data-news-sticker-pack]');
- if(attach)newsCommentForm.querySelector('[data-news-photo-input]').click();
+ const attach=event.target.closest('[data-news-attach]'),gif=event.target.closest('[data-news-gif]'),toggle=event.target.closest('[data-news-stickers-toggle]'),stickerButton=event.target.closest('[data-news-sticker]');
+ if(attach){const input=newsCommentForm.querySelector('[data-news-photo-input]');input.accept='image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime';input.click();}
+ if(gif){const input=newsCommentForm.querySelector('[data-news-photo-input]');input.accept='image/gif';input.click();}
  if(toggle){
   const picker=newsCommentForm.querySelector('[data-news-sticker-picker]');
   picker.hidden=!picker.hidden;
   if(!picker.hidden){await loadNewsStickerLibrary();renderNewsStickerPicker(newsCommentForm.querySelector('[data-news-sticker-search]')?.value||'');}
- }
- if(packButton){
-  newsStickerActivePack=packButton.dataset.newsStickerPack;
-  renderNewsStickerPicker(newsCommentForm.querySelector('[data-news-sticker-search]')?.value||'');
  }
  if(stickerButton){
   newsCommentForm.dataset.newsSticker=stickerButton.dataset.newsSticker;
@@ -2673,6 +2668,7 @@ if(newsStickerPackBar)newsStickerPackBar.addEventListener('wheel',event=>{
 },{passive:false});
 newsCommentForm.querySelector('[data-news-photo-input]').addEventListener('change',event=>{
  const file=event.target.files?.[0],preview=newsCommentForm.querySelector('[data-news-attachment-preview]');
+ event.target.accept='image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime';
  preview.innerHTML='';
  if(file){const label=document.createElement('span');label.textContent='Прикреплено: '+file.name;preview.appendChild(label);const media=document.createElement(file.type.startsWith('video/')?'video':'img');media.src=URL.createObjectURL(file);if(media.tagName==='VIDEO'){media.controls=true;media.muted=true;}preview.appendChild(media);}
 });
@@ -5448,4 +5444,16 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
 .news-sticker-grid button{display:grid;place-items:center;min-width:0;aspect-ratio:1;border:1px solid #ffffff12!important;border-radius:11px!important;background:#ffffff08!important;padding:5px!important}
 .news-sticker-grid .news-sticker-art{width:100%;height:100%;object-fit:contain}
 @media(max-width:600px){.news-sticker-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:260px}.news-sticker-pack{flex-basis:40px!important;width:40px!important;height:40px!important}}
+</style>
+
+<style id="soneeplay-telegram-chat-polish">
+.news-comment{align-items:flex-start;gap:9px}
+.news-comment-content{max-width:min(82%,560px);padding:10px 12px;border:1px solid #27364a;border-radius:4px 15px 15px 15px;background:#172334}
+.news-comment-meta{display:flex;align-items:center;gap:9px}
+.news-comment-meta b{color:#8fdcff}
+.news-comment-content p{font-size:13px;line-height:1.45;color:#edf4ff}
+.news-comment-image,.news-comment-video{max-width:min(100%,380px);border-radius:12px}
+.news-comment-sticker{margin-top:5px;padding:0;border:0;background:transparent;box-shadow:none;transform:none}
+.news-chat-form textarea{min-height:46px;max-height:140px;border-radius:14px}
+@media(max-width:430px){.news-sticker-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.news-sticker-grid button{min-height:64px}.news-sticker-art{max-height:78px}}
 </style>
