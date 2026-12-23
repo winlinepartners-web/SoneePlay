@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "total": 323,
   "packs": [
     {
@@ -1193,32 +1193,6 @@
       "tags": "теру teruki hanazawa mob psycho 100",
       "type": "sticker",
       "index": 114
-    },
-    {
-      "id": "series-black-clover-9",
-      "pack": "series-black-clover",
-      "packTitle": "Чёрный клевер",
-      "series": "black-clover",
-      "seriesTitle": "Чёрный клевер",
-      "character": "Аста",
-      "image": "https://assets.stickerswiki.app/s/blackclover52/c6799a07.thumb.webp",
-      "source": "https://stickers.wiki/telegram/blackclover52/",
-      "tags": "аста asta black clover магия",
-      "type": "sticker",
-      "index": 115
-    },
-    {
-      "id": "series-black-clover-10",
-      "pack": "series-black-clover",
-      "packTitle": "Чёрный клевер",
-      "series": "black-clover",
-      "seriesTitle": "Чёрный клевер",
-      "character": "Аста — удивление",
-      "image": "https://assets.stickerswiki.app/s/blackclover52/e17afa09.thumb.webp",
-      "source": "https://stickers.wiki/telegram/blackclover52/",
-      "tags": "аста asta black clover удивление реакция",
-      "type": "sticker",
-      "index": 116
     },
     {
       "id": "series-black-clover-11",
@@ -3226,6 +3200,24 @@
       "source": "https://giphy.com/gifs/FR1ulcbefUsP6",
       "index": 30,
       "tags": "anime guy screaming shocked reaction gif"
+    },
+    {
+      "id": "series-black-clover-fixed-0c0f50ac",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/0c0f50ac0408d1a4cd389874cf588a5f.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 39,
+      "tags": "мимоза mimosa vermillion black clover улыбка"
+    },
+    {
+      "id": "series-black-clover-fixed-631df278",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/631df27852f563e85ed72f0748ecc084.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 40,
+      "tags": "ноэль noelle silva black clover напиток"
     }
   ]
 }
