@@ -1261,6 +1261,7 @@ html body .poster[style*="background"]{
 .news-mark{display:grid;place-items:center;flex:0 0 82px;width:82px;height:82px;border:1px solid #ff5bdc88;border-radius:24px;background:#ff36c51b;color:#ff8be7;font-size:43px;box-shadow:0 0 35px #ff36c533}
 .news-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:20px 0 13px}
 .news-filters{display:flex;gap:8px;flex-wrap:wrap}
+.news-toolbar-main{display:grid;gap:10px;flex:1;min-width:0}.news-category-tag{display:inline-flex;align-items:center;margin-top:8px;padding:3px 8px;border:1px solid #4c5976;border-radius:999px;color:#b9d7ef;background:#18263a;font-size:10px;font-weight:800;letter-spacing:.2px}
 .news-refresh-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .news-refresh-wrap .muted{font-size:12px}
 .news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
@@ -1563,7 +1564,7 @@ html body .poster[style*="background"]{
 </section>
 <section id="news" class="news-page page-hidden">
  <div class="news-hero"><div><span class="catalog-eyebrow">SONEEPLAY / НОВОСТИ АНИМЕ 2026—2027</span><h2>Новости аниме</h2><p>Анонсы, премьеры, продолжения и главные события аниме-индустрии 2026–2027 годов.</p></div><div class="news-mark" aria-hidden="true">▤</div></div>
- <div class="news-toolbar"><div class="news-filters" role="group" aria-label="Фильтр новостей"><button class="chip active" type="button" data-news-filter="all">Все новости</button><button class="chip" type="button" data-news-filter="2026">2026</button><button class="chip" type="button" data-news-filter="2027">2027</button></div><div class="news-refresh-wrap"><span id="newsUpdated" class="muted">Обновление каждый день</span><button class="chip" id="newsRefresh" type="button">↻ Обновить</button></div></div>
+ <div class="news-toolbar"><div class="news-toolbar-main"><div class="news-filters" role="group" aria-label="Тип новостей"><button class="chip active" type="button" data-news-mode="fresh">Свежие</button><button class="chip" type="button" data-news-mode="info">Информационные</button></div><div class="news-filters" role="group" aria-label="Категории новостей"><button class="chip active" type="button" data-news-category="all">Все темы</button><button class="chip" type="button" data-news-category="announcements">Анонсы</button><button class="chip" type="button" data-news-category="premieres">Премьеры</button><button class="chip" type="button" data-news-category="industry">Индустрия</button><button class="chip" type="button" data-news-category="manga">Манга</button><button class="chip" type="button" data-news-category="games">Игры</button><button class="chip" type="button" data-news-category="funny">Забавно</button><button class="chip" type="button" data-news-category="sad">Грустно</button></div><div class="news-filters" role="group" aria-label="Год публикации"><button class="chip active" type="button" data-news-filter="all">Все годы</button><button class="chip" type="button" data-news-filter="2026">2026</button><button class="chip" type="button" data-news-filter="2027">2027</button></div></div><div class="news-refresh-wrap"><span id="newsUpdated" class="muted">Обновление каждый день</span><button class="chip" id="newsRefresh" type="button">↻ Обновить</button></div></div>
  <div class="news-status" id="newsStatus" role="status" aria-live="polite">Загружаем свежие новости…</div>
  <div class="news-grid" id="newsGrid"></div>
  <div class="news-empty" id="newsEmpty" hidden>Пока нет новостей для выбранного периода. Попробуй другой фильтр.</div>
@@ -2408,7 +2409,7 @@ document.getElementById('clearNotifications').addEventListener('click',()=>saveN
 document.getElementById('notificationList').addEventListener('click',e=>{const btn=e.target.closest('[data-delete-notification]');if(!btn)return;const id=btn.dataset.deleteNotification;saveNotifications(readNotifications().filter(x=>x.id!==id));});
 document.getElementById('headerNews').addEventListener('click',()=>showPage('news'));
 document.getElementById('headerNotifications').addEventListener('click',()=>showPage('notifications'));
-let animeNewsItems=[],animeNewsFilter='all',animeNewsBusy=false,animeNewsLoaded=false;
+let animeNewsItems=[],animeNewsFilter='all',animeNewsMode='fresh',animeNewsCategory='all',animeNewsBusy=false,animeNewsLoaded=false;
 function newsYearMatches(item,year){
  const text=String(item.title||'')+' '+String(item.summary||'');
  if(year==='2027')return /2027|winter 27|spring 27|summer 27|fall 27|autumn 27/i.test(text);
@@ -2823,21 +2824,43 @@ function observeNewsCardViews(){
  },{threshold:[0.5]});
  cards.forEach(card=>observer.observe(card));
 }
+function newsItemCategory(item){
+ const value=[item.title,item.summary,item.title_ru,item.summary_ru].filter(Boolean).join(' ').toLocaleLowerCase('ru');
+ const matches=(pattern)=>pattern.test(value);
+ if(matches(/\\b(funny|comedy|humou?r|parody|meme|joke)\\b|забавн|смешн|юмор|пароди|мем/))return 'funny';
+ if(matches(/\\b(death|passed away|memorial|tribute|tragedy|cancelled|canceled)\\b|скончал|умер|погиб|траур|памяти|трагеди|отмен[а-я]*/))return 'sad';
+ if(matches(/\\b(manga|mangaka|chapter|volume|comic)\\b|манг[а-я]*|том[а-я]*|глав[а-я]*/))return 'manga';
+ if(matches(/\\b(video game|gaming|game|console)\\b|видеоигр[а-я]*|игр[а-я]*|гейминг/))return 'games';
+ if(matches(/\\b(premiere|premieres|release date|debut|airing|broadcast|streaming|episode|season)\\b|премьер[а-я]*|релиз[а-я]*|выход[а-я]*|эфир[а-я]*|сер[ия][а-я]*|сезон[а-я]*/))return 'premieres';
+ if(matches(/\\b(announce|announced|announcement|reveal|reveals|confirmed|greenlit|new anime|production begins)\\b|анонс[а-я]*|объяв[а-я]*|подтвержд[а-я]*|аним[еэ]-проект/))return 'announcements';
+ return 'industry';
+}
+const newsCategoryLabels={announcements:'Анонсы',premieres:'Премьеры',industry:'Индустрия',manga:'Манга',games:'Игры',funny:'Забавно',sad:'Грустно'};
 function renderAnimeNews(){
  const host=document.getElementById('newsGrid');if(!host)return;
- const rows=animeNewsFilter==='all'?animeNewsItems:animeNewsItems.filter(item=>newsYearMatches(item,animeNewsFilter));
+ const now=Date.now(),week=7*24*60*60*1000;
+ const rows=animeNewsItems.filter(item=>{
+  if(animeNewsFilter!=='all'&&!newsYearMatches(item,animeNewsFilter))return false;
+  const published=Date.parse(item.published_at||'');
+  const age=Number.isFinite(published)?now-published:Infinity;
+  if(animeNewsMode==='fresh'&&age>week)return false;
+  if(animeNewsMode==='info'&&age<=week)return false;
+  if(animeNewsCategory!=='all'&&newsItemCategory(item)!==animeNewsCategory)return false;
+  return true;
+ });
  host.innerHTML=rows.map(item=>{
   const title=escapeHtml(item.title_ru||item.title||'Новости аниме');
-  const url=/^https?:\/\//i.test(item.url||'')?item.url:'#';
+  const url=/^https?:\\/\\//i.test(item.url||'')?item.url:'#';
   const safeUrl=escapeHtml(url);
-  const summary=escapeHtml(String(item.summary_ru||item.summary||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,360));
+  const summary=escapeHtml(String(item.summary_ru||item.summary||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim().slice(0,360));
   const source=escapeHtml(({ 'Anime News Network':'Новости Anime News Network','Crunchyroll News':'Новости Crunchyroll','Anime Corner':'Новости Anime Corner' })[item.source]||item.source_ru||item.source||'Источник');
   const date=item.published_at?new Date(item.published_at):null;
   const dateLabel=date&&!Number.isNaN(date.getTime())?escapeHtml(date.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})):'Дата не указана';
-  const image=/^https?:\/\//i.test(item.image||'')?'<img src="'+escapeHtml(item.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<div class="news-card-placeholder">SONEEPLAY <span>✦</span></div>';
+  const image=/^https?:\\/\\//i.test(item.image||'')?'<img src="'+escapeHtml(item.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<div class="news-card-placeholder">SONEEPLAY <span>✦</span></div>';
   const stats=newsEngagement[url]||{likes:0,comments:0,shares:0,favorites:0,views:0};
   const liked=newsMyLikes.has(url),favorited=newsMyFavorites.has(url);
-  return '<article class="news-card" data-news-card="'+safeUrl+'"><a class="news-image" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+image+'</a><div class="news-card-body"><div class="news-card-meta"><span>'+source+'</span><time>'+dateLabel+'</time></div><h3><a href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+title+'</a></h3><p>'+summary+'</p><a class="news-read" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">Читать новость <span>↗</span></a><div class="news-social"><button type="button" class="news-social-btn'+(liked?' is-liked':'')+'" data-news-action="like" data-news-url="'+safeUrl+'" aria-label="Нравится" title="Нравится" aria-pressed="'+(liked?'true':'false')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/></svg><b>'+stats.likes+'</b></button><button type="button" class="news-social-btn'+(favorited?' is-favorited':'')+'" data-news-action="favorite" data-news-url="'+safeUrl+'" aria-label="В избранное" title="В избранное" aria-pressed="'+(favorited?'true':'false')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8h12a2 2 0 0 1 2 2v14.4l-8-4.1-8 4.1V5.8a2 2 0 0 1 2-2Z"/></svg><b>'+stats.favorites+'</b></button><button type="button" class="news-social-btn" data-news-action="discussion" data-news-url="'+safeUrl+'" aria-label="Обсуждение" title="Обсуждение"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5.5 4v-4.4A2.5 2.5 0 0 1 4 13.5Z"/></svg><b>'+stats.comments+'</b></button><span class="news-views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg><b data-news-views>'+stats.views+'</b><small>просмотров</small></span></div></div></article>';
+  const category=escapeHtml(newsCategoryLabels[newsItemCategory(item)]||'Индустрия');
+  return '<article class="news-card" data-news-card="'+safeUrl+'"><a class="news-image" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+image+'</a><div class="news-card-body"><div class="news-card-meta"><span>'+source+'</span><time>'+dateLabel+'</time></div><span class="news-category-tag">'+category+'</span><h3><a href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+title+'</a></h3><p>'+summary+'</p><a class="news-read" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">Читать новость <span>↗</span></a><div class="news-social"><button type="button" class="news-social-btn'+(liked?' is-liked':'')+'" data-news-action="like" data-news-url="'+safeUrl+'" aria-label="Нравится" title="Нравится" aria-pressed="'+(liked?'true':'false')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/></svg><b>'+stats.likes+'</b></button><button type="button" class="news-social-btn'+(favorited?' is-favorited':'')+'" data-news-action="favorite" data-news-url="'+safeUrl+'" aria-label="В избранное" title="В избранное" aria-pressed="'+(favorited?'true':'false')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8h12a2 2 0 0 1 2 2v14.4l-8-4.1-8 4.1V5.8a2 2 0 0 1 2-2Z"/></svg><b>'+stats.favorites+'</b></button><button type="button" class="news-social-btn" data-news-action="discussion" data-news-url="'+safeUrl+'" aria-label="Обсуждение" title="Обсуждение"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5.5 4v-4.4A2.5 2.5 0 0 1 4 13.5Z"/></svg><b>'+stats.comments+'</b></button><span class="news-views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg><b data-news-views>'+stats.views+'</b><small>просмотров</small></span></div></div></article>';
  }).join('');
  document.getElementById('newsEmpty').hidden=rows.length>0;
  observeNewsCardViews();
@@ -2973,6 +2996,16 @@ document.getElementById('newsRefresh').addEventListener('click',()=>loadAnimeNew
 document.querySelectorAll('[data-news-filter]').forEach(button=>button.addEventListener('click',()=>{
  animeNewsFilter=button.dataset.newsFilter;
  document.querySelectorAll('[data-news-filter]').forEach(item=>item.classList.toggle('active',item===button));
+ renderAnimeNews();
+}));
+document.querySelectorAll('[data-news-mode]').forEach(button=>button.addEventListener('click',()=>{
+ animeNewsMode=button.dataset.newsMode;
+ document.querySelectorAll('[data-news-mode]').forEach(item=>item.classList.toggle('active',item===button));
+ renderAnimeNews();
+}));
+document.querySelectorAll('[data-news-category]').forEach(button=>button.addEventListener('click',()=>{
+ animeNewsCategory=button.dataset.newsCategory;
+ document.querySelectorAll('[data-news-category]').forEach(item=>item.classList.toggle('active',item===button));
  renderAnimeNews();
 }));
 function syncUpcomingNotifications(items){
