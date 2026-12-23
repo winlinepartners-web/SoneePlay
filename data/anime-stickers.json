@@ -1,6 +1,6 @@
 {
-  "version": 7,
-  "total": 134,
+  "version": 8,
+  "total": 138,
   "packs": [
     {
       "id": "anime-mix",
@@ -30,13 +30,13 @@
       "id": "series-cowboy",
       "title": "Ковбой Бибоп",
       "source": "https://stickers.wiki/telegram/cowboybebop/",
-      "items": 5
+      "items": 6
     },
     {
       "id": "series-demon-slayer",
       "title": "Клинок, рассекающий демонов",
       "source": "https://stickers.wiki/telegram/knyanime/",
-      "items": 7
+      "items": 8
     },
     {
       "id": "series-black-clover",
@@ -54,7 +54,7 @@
       "id": "series-death-note",
       "title": "Тетрадь смерти",
       "source": "https://stickers.wiki/telegram/death_is_note/",
-      "items": 5
+      "items": 7
     }
   ],
   "items": [
@@ -1453,6 +1453,58 @@
       "tags": "mob psycho 100 reigen arataka reaction gif",
       "type": "gif",
       "index": 134
+    },
+    {
+      "id": "series-extra-cowboy-1",
+      "pack": "series-cowboy",
+      "packTitle": "Ковбой Бибоп",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "Спайк — задумался",
+      "image": "https://assets.stickers.wiki/img/555b3c06e8c5ee7d80969fcd8b781073.webp",
+      "source": "https://stickers.wiki/telegram/cowboybebop/",
+      "tags": "спайк spike spiegel cowboy bebop thinking",
+      "type": "sticker",
+      "index": 135
+    },
+    {
+      "id": "series-extra-death-note-2",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "Рюк — улыбка",
+      "image": "https://assets.stickers.wiki/img/dfae42033e76d044018a89cff159e85f.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "tags": "рюк ryuk death note smile",
+      "type": "sticker",
+      "index": 136
+    },
+    {
+      "id": "series-extra-death-note-3",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "L — задумался",
+      "image": "https://assets.stickers.wiki/img/1d0e3d78dfc9a7a432f0a572db50b0d1.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "tags": "L lawliet death note thinking",
+      "type": "sticker",
+      "index": 137
+    },
+    {
+      "id": "series-extra-demon-slayer-4",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "Мицури — мило",
+      "image": "https://assets.stickers.wiki/img/c3c65f4c8e572930dc99dc4963bdc6a5.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "tags": "мицури mitsuri kanroji demon slayer cute",
+      "type": "sticker",
+      "index": 138
     }
   ]
 }
