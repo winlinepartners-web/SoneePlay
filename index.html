@@ -1531,6 +1531,10 @@ html body .poster::before{content:none!important;display:none!important}
 .news-chat-send{min-width:40px;padding:10px 12px!important}
 .news-chat-sticker-picker{display:block;width:100%;max-height:390px;overflow:auto;padding:10px;border:1px solid #51416d;border-radius:14px;background:#101326}
 .news-chat-sticker-picker[hidden]{display:none}
+.news-sticker-packs{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 9px;scrollbar-width:thin}
+.news-sticker-pack{flex:0 0 42px;width:42px;height:42px;padding:3px!important;border:1px solid #ffffff22!important;border-radius:12px!important;background:#1b1c37!important}
+.news-sticker-pack img{width:100%;height:100%;object-fit:contain;border-radius:9px}
+.news-sticker-pack.is-active{border-color:#71e6ff!important;box-shadow:0 0 0 2px #71e6ff33}
 .news-sticker-search{display:block;width:100%;margin:0 0 9px;padding:10px 12px;border:1px solid #45415f;border-radius:10px;background:#0b1020;color:#fff;font:inherit;font-size:12px;outline:none}
 .news-sticker-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
 .news-sticker-grid button{display:flex;align-items:center;justify-content:center;min-width:0;aspect-ratio:1;padding:5px!important;border:0!important;border-radius:12px!important;background:transparent!important}
@@ -2450,8 +2454,10 @@ function renderNewsStickerPicker(query=''){
  const grid=newsCommentForm.querySelector('[data-news-sticker-grid]');
  if(!grid)return;
  const q=String(query||'').trim().toLocaleLowerCase('ru');
- const matches=newsStickerItems.filter(item=>!q||[item.title,item.tags,item.emotion].join(' ').toLocaleLowerCase('ru').includes(q));
- grid.innerHTML=matches.map(item=>'<button type="button" data-news-sticker="'+item.id+'" data-variant="'+item.variant+'" aria-label="'+escapeHtml(item.title+' · '+item.tags)+'"><img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy"></button>').join('');
+ const matches=newsStickerItems.filter(item=>!q||[item.packTitle,item.tags,item.emotion].join(' ').toLocaleLowerCase('ru').includes(q));
+ const packBar=newsCommentForm.querySelector('[data-news-sticker-packs]');
+ if(packBar)packBar.innerHTML='<button type="button" class="news-sticker-pack is-active" data-news-sticker-pack="all" aria-label="Все стикеры">✦</button>'+[...new Map(newsStickerItems.map(item=>[item.pack,item])).values()].map(item=>'<button type="button" class="news-sticker-pack" data-news-sticker-pack="'+item.pack+'" aria-label="'+escapeHtml(item.packTitle)+'"><img src="'+escapeHtml(item.image)+'" alt="" loading="lazy"></button>').join('');
+ grid.innerHTML=matches.map(item=>'<button type="button" data-news-sticker="'+item.id+'" aria-label="Стикер '+item.index+'"><img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy"></button>').join('');
 }
 function newsUser(){return profileState?.user||null;}
 function newsToast(title,message){if(typeof showAccountToast==='function')showAccountToast(title,message);else if(typeof showToast==='function')showToast(message);}
@@ -2519,14 +2525,15 @@ function renderNewsComments(comments,url){
   const avatar=avatarMarkup(avatarId),date=new Date(comment.created_at);
   const stamp=Number.isNaN(date.getTime())?'':date.toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
   const imageUrl=/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/news-comments-media\//i.test(comment.image_url||'')?'<img class="news-comment-image" src="'+escapeHtml(comment.image_url)+'" alt="Фото к сообщению" loading="lazy">':'';
-  const stickerMatch=/^a(\d+)[ab]$/.exec(comment.sticker||'');
-  const sticker=stickerMatch?'<div class="news-comment-sticker" aria-label="Аниме-стикер"><img class="news-sticker-art" src="https://shikimori.io/system/animes/original/'+stickerMatch[1]+'.jpg" alt="" loading="lazy"></div>':'';
+  const stickerData=newsStickerItems.find(item=>item.id===comment.sticker);
+  const sticker=stickerData?'<div class="news-comment-sticker" aria-label="Аниме-стикер"><img class="news-sticker-art" src="'+escapeHtml(stickerData.image)+'" alt="" loading="lazy"></div>':'';
   const body=comment.body?'<p>'+escapeHtml(comment.body)+'</p>':'';
   const videoUrl=/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/news-comments-media\//i.test(comment.video_url||'')?'<video class="news-comment-video" src="'+escapeHtml(comment.video_url)+'" controls playsinline preload="metadata"></video>':'';
   return '<article class="news-comment"><div class="news-comment-avatar">'+avatar+'</div><div class="news-comment-content"><div class="news-comment-meta"><b>'+escapeHtml(comment.author_name||'Аниме-фанат')+'</b><time>'+escapeHtml(stamp)+'</time></div>'+body+imageUrl+videoUrl+sticker+'</div></article>';
  }).join('')||'<div class="news-chat-empty">Пока тихо. Начни обсуждение первым!</div>';
 }
 async function loadNewsComments(url,panel){
+ await loadNewsStickerLibrary();
  const host=panel.querySelector('.news-chat-messages');
  if(!host||!supabaseClient){if(host)host.innerHTML='<div class="news-chat-empty">Обсуждения временно недоступны.</div>';return;}
  host.innerHTML='<div class="news-chat-empty">Загружаем обсуждение…</div>';
@@ -2635,12 +2642,20 @@ newsCommentForm.addEventListener('submit',event=>{
  submitNewsComment(newsCommentForm);
 });
 newsCommentForm.addEventListener('click',async event=>{
- const attach=event.target.closest('[data-news-attach]'),toggle=event.target.closest('[data-news-stickers-toggle]'),stickerButton=event.target.closest('[data-news-sticker]');
+ const attach=event.target.closest('[data-news-attach]'),toggle=event.target.closest('[data-news-stickers-toggle]'),stickerButton=event.target.closest('[data-news-sticker]'),packButton=event.target.closest('[data-news-sticker-pack]');
  if(attach)newsCommentForm.querySelector('[data-news-photo-input]').click();
  if(toggle){
   const picker=newsCommentForm.querySelector('[data-news-sticker-picker]');
   picker.hidden=!picker.hidden;
   if(!picker.hidden){await loadNewsStickerLibrary();renderNewsStickerPicker(newsCommentForm.querySelector('[data-news-sticker-search]')?.value||'');}
+ }
+ if(packButton){
+  newsCommentForm.querySelectorAll('[data-news-sticker-pack]').forEach(button=>button.classList.toggle('is-active',button===packButton));
+  const pack=packButton.dataset.newsStickerPack;
+  const grid=newsCommentForm.querySelector('[data-news-sticker-grid]');
+  const q=newsCommentForm.querySelector('[data-news-sticker-search]')?.value||'';
+  const matches=newsStickerItems.filter(item=>(pack==='all'||item.pack===pack)&&(!q||[item.packTitle,item.tags,item.emotion].join(' ').toLocaleLowerCase('ru').includes(q)));
+  grid.innerHTML=matches.map(item=>'<button type="button" data-news-sticker="'+item.id+'" aria-label="Стикер '+item.index+'"><img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy"></button>').join('');
  }
  if(stickerButton){
   newsCommentForm.dataset.newsSticker=stickerButton.dataset.newsSticker;
