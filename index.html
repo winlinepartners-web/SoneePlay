@@ -2410,7 +2410,7 @@ function updateNewsSocialCounts(){
   const url=card.dataset.newsCard,stats=newsEngagement[url]||{likes:0,comments:0,shares:0};
   const like=card.querySelector('[data-news-action="like"]'),favorite=card.querySelector('[data-news-action="favorite"]'),discussion=card.querySelector('[data-news-action="discussion"]');
   if(like){like.querySelector('b').textContent=stats.likes;like.classList.toggle('is-liked',newsMyLikes.has(url));like.setAttribute('aria-pressed',newsMyLikes.has(url)?'true':'false');}
-  if(share)share.querySelector('b').textContent=stats.shares;
+  
   if(favorite){favorite.classList.toggle('is-favorited',newsMyFavorites.has(url));favorite.setAttribute('aria-pressed',newsMyFavorites.has(url)?'true':'false');}
   if(discussion)discussion.querySelector('b').textContent=stats.comments;
  });
@@ -2418,12 +2418,12 @@ function updateNewsSocialCounts(){
 async function refreshNewsEngagement(){
  if(!supabaseClient||!animeNewsItems.length)return;
  const [counts,myLikes,myFavorites]=await Promise.all([
-  supabaseClient.from('news_engagement_counts').select('news_url,like_count,comment_count,share_count'),
+  supabaseClient.from('news_engagement_counts').select('news_url,like_count,comment_count,share_count,favorite_count,view_count'),
   newsUser()?supabaseClient.from('news_likes').select('news_url').eq('user_id',newsUser().id):Promise.resolve({data:[],error:null}),
   newsUser()?supabaseClient.from('news_favorites').select('news_url').eq('user_id',newsUser().id):Promise.resolve({data:[],error:null})
  ]);
  const next=Object.create(null);
- for(const row of counts.data||[])next[row.news_url]={likes:Number(row.like_count)||0,comments:Number(row.comment_count)||0,shares:Number(row.share_count)||0};
+ for(const row of counts.data||[])next[row.news_url]={likes:Number(row.like_count)||0,comments:Number(row.comment_count)||0,shares:Number(row.share_count)||0,favorites:Number(row.favorite_count)||0,views:Number(row.view_count)||0};
  newsEngagement=next;
  newsMyLikes=new Set((myLikes.data||[]).map(row=>row.news_url));
  newsMyFavorites=new Set((myFavorites.data||[]).map(row=>row.news_url));
@@ -2524,7 +2524,7 @@ function renderAnimeNews(){
   const date=item.published_at?new Date(item.published_at):null;
   const dateLabel=date&&!Number.isNaN(date.getTime())?escapeHtml(date.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})):'Дата не указана';
   const image=/^https?:\/\//i.test(item.image||'')?'<img src="'+escapeHtml(item.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<div class="news-card-placeholder">SONEEPLAY <span>✦</span></div>';
-  const stats=newsEngagement[url]||{likes:0,comments:0,shares:0};
+  const stats=newsEngagement[url]||{likes:0,comments:0,shares:0,favorites:0,views:0};
   const liked=newsMyLikes.has(url),favorited=newsMyFavorites.has(url);
   return '<article class="news-card" data-news-card="'+safeUrl+'"><a class="news-image" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+image+'</a><div class="news-card-body"><div class="news-card-meta"><span>'+source+'</span><time>'+dateLabel+'</time></div><h3><a href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">'+title+'</a></h3><p>'+summary+'</p><a class="news-read" href="'+safeUrl+'" target="_blank" rel="noopener noreferrer">Читать новость <span>↗</span></a><div class="news-social"><button type="button" class="news-social-btn'+(liked?' is-liked':'')+'" data-news-action="like" data-news-url="'+safeUrl+'" aria-label="Нравится" title="Нравится" aria-pressed="'+(liked?'true':'false')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/></svg><b>'+stats.likes+'</b></button><button type="button" class="news-social-btn'+(favorited?' is-favorited':'')+'" data-news-action="favorite" data-news-url="'+safeUrl+'" aria-label="В избранное" title="В избранное" aria-pressed="'+(favorited?'true':'false')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8h12a2 2 0 0 1 2 2v14.4l-8-4.1-8 4.1V5.8a2 2 0 0 1 2-2Z"/></svg></button><button type="button" class="news-social-btn" data-news-action="discussion" data-news-url="'+safeUrl+'" aria-label="Обсуждение" title="Обсуждение"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5.5 4v-4.4A2.5 2.5 0 0 1 4 13.5Z"/></svg><b>'+stats.comments+'</b></button></div></div></article>';
  }).join('');
