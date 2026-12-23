@@ -1440,7 +1440,7 @@ html body .poster[style*="background"]{
 }
 #newsDiscussionForm .news-sticker-pack img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border-radius:9px!important}
 #newsDiscussionForm .news-sticker-pack-symbol{font-size:23px!important;font-weight:800!important;line-height:1!important}
-#newsDiscussionForm .news-sticker-pack[ data-news-sticker-pack="gifs"] .news-sticker-pack-symbol{font-size:14px!important}
+#newsDiscussionForm .news-sticker-pack[data-news-sticker-pack="gifs"] .news-sticker-pack-symbol{font-size:14px!important}
 #newsDiscussionForm .news-sticker-pack i{
  position:absolute!important;right:-3px!important;bottom:-4px!important;min-width:17px!important;height:17px!important;
  display:grid!important;place-items:center!important;padding:0 3px!important;border:2px solid #101b2a!important;
@@ -1470,7 +1470,16 @@ html body .poster[style*="background"]{
  #newsDiscussionForm .news-sticker-grid button{min-height:82px!important;padding:5px!important}
 }
 </style>
-</head>
+<style id="soneeplay-chat-fast-render">
+#newsDiscussionForm .news-sticker-grid button.is-missing{background:#17263a!important}
+#newsDiscussionForm .news-sticker-missing{display:grid;place-items:center;width:100%;height:100%;font-size:24px;color:#9bc8f3}
+#newsDiscussionForm .news-sticker-pack-symbol{display:grid;place-items:center;width:100%;height:100%}
+#newsDiscussionForm .news-sticker-pack img{object-fit:contain}
+.news-chat-messages{overflow-anchor:auto}
+.news-comment-sticker{transform:none!important;min-width:0!important;min-height:0!important;padding:7px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.news-comment-sticker .news-sticker-art{display:block;width:132px;height:132px;max-height:132px;object-fit:contain}
+.news-comment-image{width:auto;height:auto}
+</style></head>
 <body class="auth-pending">
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><p id="welcomeAuthMessage" role="status" aria-live="polite" style="display:none;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #a75b70;border-radius:12px;background:#261522;color:#ffd4df;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere"></p><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
 <header class="top"><div class="sonee-emoji-atmosphere" aria-hidden="true"><span>🌸</span><span>⚔️</span><span>✨</span><span>🌙</span><span>🦊</span><span>💫</span><span>🐉</span><span>💜</span><span>🎴</span><span>🌌</span><span>⭐</span><span>🪽</span><span>💥</span><span>🌺</span><span>🌀</span><span>🗡️</span><span>🎭</span><span>☄️</span></div><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sideMenu"><span></span><span></span><span></span></button><a class="logo" href="#discover" data-page="home" aria-label="SoneePlay — главная страница">Sonee<span>Play</span></a><div class="header-anime-copy"><div class="header-anime-copy-top"><span class="header-anime-tagline">АНИМЕ В ТВОЁМ РИТМЕ</span><span class="header-anime-extra">ПРЕМЬЕРЫ • ЛЮБИМЫЕ ИСТОРИИ • НОВЫЕ ОТКРЫТИЯ</span></div><span class="header-anime-subline">КАТАЛОГ • ПОДБОРКИ • ПРЕМЬЕРЫ</span></div><nav><a href="#catalog" data-page="catalog">Каталог</a><a href="#upcoming" data-page="upcoming">Скоро</a><a href="#discover" data-page="home">Подборки</a><a href="#player" data-page="player">Плеер</a><a href="#myspace" data-page="library">Моя библиотека</a><a href="#profile" data-page="profile">Профиль</a><a href="#settings" data-page="settings">Настройки</a><a href="#news" data-page="news">Новости</a></nav><button class="header-news-icon" id="headerNews" type="button" aria-label="Новости" title="Новости"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h12.5A1.5 1.5 0 0 1 19 6v14H6a2 2 0 0 1-2-2V6a1.5 1.5 0 0 1 1.5-1.5Z"/><path d="M8 8h7M8 11.5h7M8 15h4M4 18V7.5A1.5 1.5 0 0 1 5.5 6H6"/></svg></button><button class="header-notifications" id="headerNotifications" type="button" aria-label="Уведомления" title="Уведомления"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span><em id="headerNotificationCount" hidden>0</em></button><button class="profile-entry" id="accountBtn" type="button" aria-label="Открыть профиль" title="Мой профиль"><span class="header-avatar" id="headerAvatar"><span aria-hidden="true">✦</span></span><span class="header-nickname" id="headerNickname">Аниме-фанат</span></button></header>
@@ -2361,7 +2370,7 @@ let newsStickerItems=[],newsStickerReady=false;
 async function loadNewsStickerLibrary(){
  if(newsStickerReady)return newsStickerItems;
  try{
-  const libraryUrl=new URL('data/anime-stickers.json?v=15',document.baseURI);
+  const libraryUrl=new URL('data/anime-stickers.json?v=16',document.baseURI);
   const response=await fetch(libraryUrl.href,{cache:'no-store'});
   if(!response.ok)throw new Error('HTTP '+response.status);
   const payload=await response.json();
@@ -2380,7 +2389,11 @@ function renderNewsStickerPicker(query=''){
  const grid=newsCommentForm.querySelector('[data-news-sticker-grid]');
  if(!grid)return;
  const q=String(query||'').trim().toLocaleLowerCase('ru');
- const seriesTabs=[['cowboy','Ковбой Бибоп'],['demon-slayer','Клинок, рассекающий демонов'],['black-clover','Чёрный клевер'],['mob','Моб Психо 100'],['death-note','Тетрадь смерти']];
+ const seriesMap=new Map();
+ newsStickerItems.forEach(item=>{
+  if(item.series&&!seriesMap.has(item.series))seriesMap.set(item.series,[item.series,item.seriesTitle||item.packTitle||item.series]);
+ });
+ const seriesTabs=[...seriesMap.values()];
  const counts={
   all:newsStickerItems.length,
   stickers:newsStickerItems.filter(item=>item.type!=='gif').length,
@@ -2397,9 +2410,9 @@ function renderNewsStickerPicker(query=''){
   packBar.innerHTML=tabs.map(([id,label,icon,count])=>{
    const first=newsStickerItems.find(item=>id==='all'?true:id==='stickers'?item.type!=='gif':id==='heroes'?!!item.character:id==='gifs'?item.type==='gif':item.series===id);
    const visual=first&&id!=='all'&&id!=='stickers'&&id!=='heroes'&&id!=='gifs'
-    ?'<img src="'+escapeHtml(first.image)+'" alt="" loading="lazy">'
+    ?'<img src="'+escapeHtml(first.image)+'" alt="" loading="lazy" onerror="this.onerror=null;this.remove();this.parentElement.insertAdjacentHTML(\'afterbegin\',\'<span class="news-sticker-pack-symbol">✦</span>\')">'
     :'<span class="news-sticker-pack-symbol">'+icon+'</span>';
-   return '<button type="button" role="tab" aria-label="'+escapeHtml(label)+' — '+count+'" aria-selected="'+(newsStickerActivePack===id?'true':'false')+'" title="'+escapeHtml(label)+' · '+count+'" class="news-sticker-pack '+(newsStickerActivePack===id?'is-active':'')+'" data-news-sticker-pack="'+id+'">'+visual+'<i>'+count+'</i></button>';
+   return '<button type="button" role="tab" aria-label="'+escapeHtml(label)+' — '+count+'" aria-selected="'+(newsStickerActivePack===id?'true':'false')+'" title="'+escapeHtml(label)+' · '+count+'" class="news-sticker-pack '+(newsStickerActivePack===id?'is-active':'')+'" data-news-sticker-pack="'+escapeHtml(id)+'">'+visual+'<i>'+count+'</i></button>';
   }).join('');
   const active=packBar.querySelector('.news-sticker-pack.is-active');
   if(active){
@@ -2411,7 +2424,7 @@ function renderNewsStickerPicker(query=''){
  const matches=newsStickerItems.filter(item=>inPack(item)&&(!q||[item.tags,item.emotion,item.character,item.packTitle,item.seriesTitle].join(' ').toLocaleLowerCase('ru').includes(q)));
  const countLabel=newsCommentForm.querySelector('[data-news-sticker-count]');
  if(countLabel)countLabel.textContent=matches.length+' стикеров';
- grid.innerHTML=matches.map(item=>'<button type="button" data-news-sticker="'+item.id+'" data-kind="'+(item.type==='gif'?'gif':'sticker')+'" aria-label="'+escapeHtml(item.character||('Аниме-стикер '+item.index))+'" title="'+escapeHtml(item.character||item.packTitle||'Аниме')+'"><img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy"></button>').join('');
+ grid.innerHTML=matches.map(item=>'<button type="button" data-news-sticker="'+escapeHtml(item.id)+'" data-kind="'+(item.type==='gif'?'gif':'sticker')+'" aria-label="'+escapeHtml(item.character||('Аниме-стикер '+item.index))+'" title="'+escapeHtml(item.character||item.packTitle||'Аниме')+'"><img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy" onerror="this.onerror=null;this.remove();this.parentElement.classList.add(\'is-missing\');this.parentElement.insertAdjacentHTML(\'beforeend\',\'<span class="news-sticker-missing">✦</span>\')"></button>').join('');
 }
 function newsUser(){return profileState?.user||null;}
 function newsToast(title,message){if(typeof showAccountToast==='function')showAccountToast(title,message);else if(typeof showToast==='function')showToast(message);}
@@ -2443,10 +2456,16 @@ function ensureNewsRealtime(){
  if(!supabaseClient||newsRealtimeChannel)return;
  newsRealtimeChannel=supabaseClient.channel('soneeplay-news-discussions')
   .on('postgres_changes',{event:'*',schema:'public',table:'news_comments'},payload=>{
-   const url=payload.new?.news_url||payload.old?.news_url;
+   const row=payload.new||payload.old,url=row?.news_url;
    if(url&&url===newsActiveDiscussion){
-    const panel=document.querySelector('[data-news-discussion][data-news-url="'+CSS.escape(url)+'"]');
-    if(panel)loadNewsComments(url,panel);
+    if(payload.eventType==='INSERT')appendNewsCommentToChat(payload.new,url);
+    else if(payload.eventType==='DELETE')removeNewsCommentFromChat(payload.old?.id);
+    else if(payload.eventType==='UPDATE'){
+     const host=document.querySelector('#newsDiscussion .news-chat-messages');
+     const existing=host&&[...host.querySelectorAll('.news-comment')].find(node=>node.dataset.commentId===String(payload.new.id));
+     if(existing)existing.outerHTML=renderNewsComments([payload.new],url);
+     else appendNewsCommentToChat(payload.new,url);
+    }
    }
    refreshNewsEngagement().catch(()=>{});
   })
@@ -2473,39 +2492,88 @@ async function loadNewsDiscussionPage(url){
  panel.dataset.newsUrl=url;
  await loadNewsComments(url,panel);
 }
+function newsCommentSignature(comment){
+ const time=comment.created_at?new Date(comment.created_at).getTime():'';
+ return [comment.user_id||'',time,comment.body||'',comment.image_url||'',comment.video_url||'',comment.sticker||''].join('::');
+}
 function renderNewsComments(comments,url){
  return comments.map(comment=>{
   const avatarId=avatarCatalog?.some(item=>item.id===comment.avatar_key)?comment.avatar_key:'gojo';
   const avatar=avatarMarkup(avatarId),date=new Date(comment.created_at);
   const stamp=Number.isNaN(date.getTime())?'':date.toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  const imageUrlAllowed=(value)=>{try{const u=new URL(value);return u.protocol==='https:'&&((/^[a-z0-9-]+\.supabase\.co$/i.test(u.hostname)&&u.pathname.includes('/storage/v1/object/public/news-comments-media/'))||u.hostname==='media.tenor.com'||/^media\d*\.giphy\.com$/i.test(u.hostname));}catch(e){return false;}};
+  const imageUrlAllowed=(value)=>{try{const u=new URL(value);return u.protocol==='https:'&&((/^[a-z0-9-]+\\.supabase\\.co$/i.test(u.hostname)&&u.pathname.includes('/storage/v1/object/public/news-comments-media/'))||u.hostname==='media.tenor.com'||/^media\\d*\\.giphy\\.com$/i.test(u.hostname));}catch(e){return false;}};
   const imageUrl=imageUrlAllowed(comment.image_url)?'<img class="news-comment-image" src="'+escapeHtml(comment.image_url)+'" alt="GIF или фото к сообщению" loading="lazy">':'';
   const stickerData=newsStickerItems.find(item=>item.id===comment.sticker);
-  const sticker=stickerData?'<div class="news-comment-sticker" aria-label="Аниме-стикер"><img class="news-sticker-art" src="'+escapeHtml(stickerData.image)+'" alt="" loading="lazy"></div>':'';
+  const sticker=stickerData?'<div class="news-comment-sticker" aria-label="'+(stickerData.type==='gif'?'Анимированная GIF-реакция':'Аниме-стикер')+'"><img class="news-sticker-art" src="'+escapeHtml(stickerData.image)+'" alt="" loading="lazy"></div>':'';
   const body=comment.body?'<p>'+escapeHtml(comment.body)+'</p>':'';
-  const videoUrl=/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/news-comments-media\//i.test(comment.video_url||'')?'<video class="news-comment-video" src="'+escapeHtml(comment.video_url)+'" controls playsinline preload="metadata"></video>':'';
-  return '<article class="news-comment"><div class="news-comment-avatar">'+avatar+'</div><div class="news-comment-content"><div class="news-comment-meta"><b>'+escapeHtml(comment.author_name||'Аниме-фанат')+'</b><time>'+escapeHtml(stamp)+'</time></div>'+body+imageUrl+videoUrl+sticker+'</div></article>';
+  const videoUrl=/^https:\\/\\/[a-z0-9-]+\\.supabase\\.co\\/storage\\/v1\\/object\\/public\\/news-comments-media\\//i.test(comment.video_url||'')?'<video class="news-comment-video" src="'+escapeHtml(comment.video_url)+'" controls playsinline preload="metadata"></video>':'';
+  const id=comment.id||'';
+  const signature=newsCommentSignature(comment);
+  return '<article class="news-comment" data-comment-id="'+escapeHtml(id)+'" data-comment-signature="'+escapeHtml(signature)+'"><div class="news-comment-avatar">'+avatar+'</div><div class="news-comment-content"><div class="news-comment-meta"><b>'+escapeHtml(comment.author_name||'Аниме-фанат')+'</b><time>'+escapeHtml(stamp)+'</time></div>'+body+imageUrl+videoUrl+sticker+'</div></article>';
  }).join('')||'<div class="news-chat-empty">Пока тихо. Начни обсуждение первым!</div>';
+}
+function appendNewsCommentToChat(comment,url){
+ const panel=document.getElementById('newsDiscussion');
+ const host=panel?.querySelector('.news-chat-messages');
+ if(!host||panel.dataset.newsUrl!==url)return null;
+ const signature=newsCommentSignature(comment);
+ const existing=[...host.querySelectorAll('.news-comment[data-comment-signature]')].find(node=>node.dataset.commentSignature===signature);
+ if(existing){
+  if(comment.id)existing.dataset.commentId=comment.id;
+  return existing;
+ }
+ const nearBottom=host.scrollHeight-host.scrollTop-host.clientHeight<70;
+ host.querySelector('.news-chat-empty')?.remove();
+ host.insertAdjacentHTML('beforeend',renderNewsComments([comment],url));
+ const added=host.lastElementChild;
+ if(nearBottom)host.scrollTop=host.scrollHeight;
+ return added;
+}
+function removeNewsCommentFromChat(id){
+ const host=document.querySelector('#newsDiscussion .news-chat-messages');
+ const node=host&&[...host.querySelectorAll('.news-comment')].find(item=>item.dataset.commentId===String(id));
+ if(node)node.remove();
+ if(host&&!host.querySelector('.news-comment'))host.innerHTML='<div class="news-chat-empty">Пока тихо. Начни обсуждение первым!</div>';
 }
 async function loadNewsComments(url,panel){
  await loadNewsStickerLibrary();
  const host=panel.querySelector('.news-chat-messages');
- if(!host||!supabaseClient){if(host)host.innerHTML='<div class="news-chat-empty">Обсуждения временно недоступны.</div>';return;}
- host.innerHTML='<div class="news-chat-empty">Загружаем обсуждение…</div>';
- const {data,error}=await supabaseClient.from('news_comments').select('id,news_url,author_name,avatar_key,body,image_url,video_url,sticker,created_at').eq('news_url',url).order('created_at',{ascending:true}).limit(100);
- if(error){host.innerHTML='<div class="news-chat-empty">Не удалось загрузить сообщения. Попробуй ещё раз.</div>';return;}
+ if(!host||!supabaseClient){if(host&&!host.children.length)host.innerHTML='<div class="news-chat-empty">Обсуждения временно недоступны.</div>';return;}
+ if(!host.dataset.loaded&&!host.children.length)host.innerHTML='<div class="news-chat-empty">Загружаем обсуждение…</div>';
+ const wasAtBottom=host.scrollHeight-host.scrollTop-host.clientHeight<70;
+ const {data,error}=await supabaseClient.from('news_comments').select('id,news_url,user_id,author_name,avatar_key,body,image_url,video_url,sticker,created_at').eq('news_url',url).order('created_at',{ascending:true}).limit(100);
+ if(error){if(!host.dataset.loaded)host.innerHTML='<div class="news-chat-empty">Не удалось загрузить сообщения. Попробуй ещё раз.</div>';return;}
  host.innerHTML=renderNewsComments(data||[],url);
- host.scrollTop=host.scrollHeight;
+ host.dataset.loaded='1';
+ if(!host.dataset.userScrolled||wasAtBottom)host.scrollTop=host.scrollHeight;
+}
+function normalizeNewsModerationText(value){
+ return String(value||'').normalize('NFKC').toLocaleLowerCase('ru')
+  .replace(/[\\u200B-\\u200D\\uFEFF]/g,'')
+  .replace(/[а]/g,'а').replace(/ё/g,'е')
+  .replace(/(.)\\1{2,}/gu,'$1$1');
+}
+function newsCommentTextAllowed(value){
+ const text=normalizeNewsModerationText(value);
+ if(!text.trim())return true;
+ const patterns=[
+  /(^|[^а-яa-z0-9])(сука|бля[дт]?|пизд[а-я]*|хуй[а-я]*|ху[йеёя][а-я]*|еб[а-я]*|муд[а-я]*|долбо[её]б[а-я]*|дебил[а-я]*|идиот[а-я]*|урод[а-я]*|твар[а-я]*|мраз[а-я]*|чмо|гандон[а-я]*|пидор[а-я]*|fuck[a-z]*|shit[a-z]*|bitch[a-z]*|asshole[a-z]*|bastard[a-z]*|retard[a-z]*)(?=$|[^а-яa-z0-9])/i,
+  /(^|[^а-яa-z0-9])(kys|kill\\s+yourself|убей\\s+себя|сдохни|умри|я\\s+тебя\\s+убью|найду\\s+и\\s+убью)(?=$|[^а-яa-z0-9])/i
+ ];
+ if(patterns.some(pattern=>pattern.test(text)))return false;
+ const compact=text.replace(/[^а-яa-z0-9]/g,'');
+ return /(долбо[её]б|пошелнахуй|пошланахуй|идиот|дебил|мразь|уебок|пиздец|fuckyou|killyourself|убейсебя|сдохни|ятебяубью|suka|blyad|nahui|mudak|pidor)/i.test(compact);
 }
 async function submitNewsComment(form){
  const user=newsUser();
  if(!user){newsToast('Требуется аккаунт','Войди в SoneePlay, чтобы участвовать в обсуждении.');return;}
- const url=form.dataset.newsUrl,field=form.querySelector('textarea'),body=(field?.value||'').trim();
+ const url=form.dataset.newsUrl||newsActiveDiscussion,field=form.querySelector('textarea'),body=(field?.value||'').trim();
  const fileInput=form.querySelector('[data-news-photo-input]'),file=fileInput?.files?.[0]||null,sticker=form.dataset.newsSticker||'',gifUrl=form.dataset.newsGifUrl||'';
  if(!body&&!file&&!sticker&&!gifUrl)return;
- if(gifUrl&&!/^https:\/\/(media\.tenor\.com|media\d*\.giphy\.com)\//i.test(gifUrl)){newsToast('Неподдерживаемая GIF-ссылка','Нужна прямая HTTPS-ссылка с Tenor или Giphy.');return;}
+ if(!newsCommentTextAllowed(body)){newsToast('Сообщение не отправлено','Оскорбления, травля, ненормативная лексика и угрозы запрещены. Напиши без нападок на других.');return;}
+ if(gifUrl&&!/^https:\\/\\/(media\\.tenor\\.com|media\\d*\\.giphy\\.com)\\//i.test(gifUrl)){newsToast('Неподдерживаемая GIF-ссылка','Нужна прямая HTTPS-ссылка с Tenor или Giphy.');return;}
  if(body.length>1200){newsToast('Сообщение слишком длинное','Максимум — 1200 символов.');return;}
- const isImage=file&&/^image\/(jpeg|png|webp|gif)$/i.test(file.type),isVideo=file&&/^video\/(mp4|webm|quicktime)$/i.test(file.type);
+ const isImage=file&&/^image\\/(jpeg|png|webp|gif)$/i.test(file.type),isVideo=file&&/^video\\/(mp4|webm|quicktime)$/i.test(file.type);
  if(file&&!isImage&&!isVideo){newsToast('Формат не поддерживается','Выбери JPG, PNG, WEBP, GIF, MP4, WEBM или MOV.');return;}
  if(file&&file.size>(isVideo?50:5)*1024*1024){newsToast('Файл слишком большой',isVideo?'Максимальный размер видео — 50 МБ.':'Максимальный размер фото — 5 МБ.');return;}
  const nickname=(document.getElementById('profileNickname')?.value||user.user_metadata?.profile_nickname||'Аниме-фанат').trim().slice(0,32)||'Аниме-фанат';
@@ -2520,29 +2588,81 @@ async function submitNewsComment(form){
   const publicUrl=supabaseClient.storage.from('news-comments-media').getPublicUrl(path).data.publicUrl;
   if(isVideo)video_url=publicUrl;else image_url=publicUrl;
  }
- const {error}=await supabaseClient.from('news_comments').insert({news_url:url,user_id:user.id,author_name:nickname,avatar_key:avatar,body,image_url,video_url,sticker:sticker||null});
+ const created_at=new Date().toISOString();
+ const payload={news_url:url,user_id:user.id,author_name:nickname,avatar_key:avatar,body,image_url,video_url,sticker:sticker||null,created_at};
+ const optimisticId='optimistic-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+ appendNewsCommentToChat({...payload,id:optimisticId},url);
+ const {data,error}=await supabaseClient.from('news_comments').insert(payload).select('id,news_url,user_id,author_name,avatar_key,body,image_url,video_url,sticker,created_at').single();
  if(send)send.disabled=false;
- if(error){newsToast('Не удалось отправить сообщение','Проверь подключение к интернету и попробуй снова.');return;}
- if(field)field.value='';
+ if(error){
+  removeNewsCommentFromChat(optimisticId);
+  if(error.code==='22023'||/оскорблен|лексик|угроз/i.test(error.message||''))newsToast('Сообщение не отправлено','Оскорбления, травля, ненормативная лексика и угрозы запрещены.');
+  else newsToast('Не удалось отправить сообщение','Проверь подключение к интернету и попробуй снова.');
+  return;
+ }
+ const host=document.querySelector('#newsDiscussion .news-chat-messages');
+ const signature=newsCommentSignature(payload);
+ const localNode=host&&[...host.querySelectorAll('.news-comment')].find(node=>node.dataset.commentSignature===signature);
+ if(localNode&&data?.id)localNode.dataset.commentId=data.id;
+ if(field&&field.value.trim()===body)field.value='';
  if(fileInput)fileInput.value='';
- form.dataset.newsSticker='';
- form.dataset.newsGifUrl='';
+ if(form.dataset.newsSticker===sticker)form.dataset.newsSticker='';
+ if(form.dataset.newsGifUrl===gifUrl)form.dataset.newsGifUrl='';
  const preview=form.querySelector('[data-news-attachment-preview]');if(preview)preview.innerHTML='';
  const picker=form.querySelector('[data-news-sticker-picker]');if(picker)picker.hidden=true;
- const panel=form.closest('[data-news-discussion]')||document.getElementById('newsDiscussion');
- if(panel)await loadNewsComments(url,panel);
- await refreshNewsEngagement();
+ refreshNewsEngagement().catch(()=>{});
 }
+
+let newsLikePending=new Set(),newsFavoritePending=new Set();
 async function toggleNewsLike(url){
  const user=newsUser();
  if(!user){newsToast('Требуется аккаунт','Войди в SoneePlay, чтобы ставить отметки «Нравится».');return;}
- const {data:existing,error:readError}=await supabaseClient.from('news_likes').select('id').eq('news_url',url).eq('user_id',user.id).maybeSingle();
- if(readError){newsToast('Ошибка','Не удалось проверить отметку «Нравится».');return;}
- const result=existing
-  ?await supabaseClient.from('news_likes').delete().eq('id',existing.id)
-  :await supabaseClient.from('news_likes').insert({news_url:url,user_id:user.id});
- if(result.error){newsToast('Ошибка','Не удалось сохранить отметку «Нравится». Попробуй ещё раз.');return;}
- await refreshNewsEngagement();
+ if(newsLikePending.has(url))return;
+ newsLikePending.add(url);
+ const wasLiked=newsMyLikes.has(url);
+ const stats=newsEngagement[url]||(newsEngagement[url]={likes:0,comments:0,shares:0,favorites:0,views:0});
+ newsMyLikes[wasLiked?'delete':'add'](url);
+ stats.likes=Math.max(0,(Number(stats.likes)||0)+(wasLiked?-1:1));
+ updateNewsSocialCounts();
+ let result;
+ if(wasLiked){
+  const {data:existing,error:readError}=await supabaseClient.from('news_likes').select('id').eq('news_url',url).eq('user_id',user.id).maybeSingle();
+  result=readError?{error:readError}:existing?await supabaseClient.from('news_likes').delete().eq('id',existing.id):{error:null};
+ }else result=await supabaseClient.from('news_likes').insert({news_url:url,user_id:user.id});
+ newsLikePending.delete(url);
+ if(result.error){
+  newsMyLikes[wasLiked?'add':'delete'](url);
+  stats.likes=Math.max(0,(Number(stats.likes)||0)+(wasLiked?1:-1));
+  updateNewsSocialCounts();
+  newsToast('Ошибка','Не удалось сохранить отметку «Нравится». Попробуй ещё раз.');
+  return;
+ }
+ refreshNewsEngagement().catch(()=>{});
+}
+async function toggleNewsFavorite(url){
+ const user=newsUser();
+ if(!user){newsToast('Нужен аккаунт','Войди в SoneePlay, чтобы добавлять новости в избранное.');return;}
+ if(newsFavoritePending.has(url))return;
+ newsFavoritePending.add(url);
+ const wasFavorited=newsMyFavorites.has(url);
+ const stats=newsEngagement[url]||(newsEngagement[url]={likes:0,comments:0,shares:0,favorites:0,views:0});
+ newsMyFavorites[wasFavorited?'delete':'add'](url);
+ stats.favorites=Math.max(0,(Number(stats.favorites)||0)+(wasFavorited?-1:1));
+ updateNewsSocialCounts();
+ let result;
+ if(wasFavorited){
+  const {data:existing,error:readError}=await supabaseClient.from('news_favorites').select('id').eq('news_url',url).eq('user_id',user.id).maybeSingle();
+  result=readError?{error:readError}:existing?await supabaseClient.from('news_favorites').delete().eq('id',existing.id):{error:null};
+ }else result=await supabaseClient.from('news_favorites').insert({news_url:url,user_id:user.id});
+ newsFavoritePending.delete(url);
+ if(result.error){
+  newsMyFavorites[wasFavorited?'add':'delete'](url);
+  stats.favorites=Math.max(0,(Number(stats.favorites)||0)+(wasFavorited?1:-1));
+  updateNewsSocialCounts();
+  newsToast('Ошибка','Не удалось обновить избранное. Попробуй ещё раз.');
+  return;
+ }
+ refreshNewsEngagement().catch(()=>{});
 }
 
 let newsViewerKeyCache='';
@@ -2584,11 +2704,11 @@ function renderAnimeNews(){
  document.getElementById('newsEmpty').hidden=rows.length>0;
  observeNewsCardViews();
 }
-document.getElementById('newsGrid').addEventListener('click',async event=>{
+document.getElementById('newsGrid').addEventListener('click',event=>{
  const button=event.target.closest('[data-news-action]');if(!button)return;
  const url=button.dataset.newsUrl;
- if(button.dataset.newsAction==='like'){button.disabled=true;try{await toggleNewsLike(url);}finally{button.disabled=false;}}
- if(button.dataset.newsAction==='favorite'){button.disabled=true;try{await toggleNewsFavorite(url);}finally{button.disabled=false;}}
+ if(button.dataset.newsAction==='like')toggleNewsLike(url);
+ if(button.dataset.newsAction==='favorite')toggleNewsFavorite(url);
  if(button.dataset.newsAction==='discussion')openNewsDiscussion(url);
 });
 document.getElementById('newsDiscussionBack').addEventListener('click',()=>showPage('news'));
