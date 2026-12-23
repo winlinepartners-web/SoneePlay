@@ -5158,3 +5158,26 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
 .news-discussion-page-card .news-chat-form button{font-size:13px}
 @media(max-width:600px){.news-social{gap:7px}.news-social-btn{flex-basis:38px;width:38px;height:38px}.news-discussion-hero{padding:17px}.news-discussion-page-card{padding:13px}}
 </style>
+
+<style id="soneeplay-header-exact-profile-gap">
+@media screen and (max-width:850px), (pointer:coarse) and (hover:none) and (max-width:1400px){
+ html body header.top{
+  column-gap:1px!important;
+  grid-column-gap:1px!important;
+ }
+ html body header.top>.header-notifications{
+  margin:0!important;
+ }
+ html body header.top>#accountBtn.profile-entry{
+  grid-column:5!important;
+  justify-self:start!important;
+  margin:0!important;
+  width:100%!important;
+  max-width:142px!important;
+  box-sizing:border-box!important;
+ }
+}
+@media screen and (max-width:370px){
+ html body header.top>#accountBtn.profile-entry{max-width:112px!important}
+}
+</style>
