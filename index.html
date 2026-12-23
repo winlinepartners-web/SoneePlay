@@ -5185,8 +5185,7 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
 <style id="soneeplay-header-controls-shift-right-1px">
 @media screen and (max-width:850px), (pointer:coarse) and (hover:none) and (max-width:1400px){
  html body header.top>.header-news-icon,
- html body header.top>.header-notifications,
- html body header.top>#accountBtn.profile-entry{
+ html body header.top>.header-notifications{
   transform:translateX(1px)!important;
  }
 }
@@ -5207,16 +5206,11 @@ if(profileSection){const observer=new MutationObserver(()=>{if(!profileSection.c
 
 
 <style id="soneeplay-profile-bubble-shift-right-1px">
-/* Move the entire profile pill by changing its grid offset, not its transform. */
+/* Independent translate avoids conflicts with the header's transform and grid rules. */
 html body header.top>#accountBtn.profile-entry{
  position:relative!important;
- left:1px!important;
- margin-left:1px!important;
-}
-@media screen and (max-width:850px), (pointer:coarse) and (hover:none) and (max-width:1400px){
- html body header.top>#accountBtn.profile-entry{
-  width:calc(100% - 1px)!important;
-  transform:translateX(0)!important;
- }
+ left:auto!important;
+ margin-left:0!important;
+ translate:1px 0!important;
 }
 </style>
