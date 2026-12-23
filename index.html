@@ -2475,7 +2475,22 @@ newsCommentForm.addEventListener('submit',event=>{
 newsCommentForm.addEventListener('click',async event=>{
  const attach=event.target.closest('[data-news-attach]'),gif=event.target.closest('[data-news-gif]'),toggle=event.target.closest('[data-news-stickers-toggle]'),stickerButton=event.target.closest('[data-news-sticker]');
  if(attach){const input=newsCommentForm.querySelector('[data-news-photo-input]');input.accept='image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime';input.click();}
- if(gif){const input=newsCommentForm.querySelector('[data-news-photo-input]');input.accept='image/gif';input.click();}
+ if(gif){
+  const picker=newsCommentForm.querySelector('[data-news-gif-picker]');
+  picker.hidden=!picker.hidden;
+  newsCommentForm.querySelector('[data-news-sticker-picker]').hidden=true;
+  if(!picker.hidden)newsCommentForm.querySelector('[data-news-gif-search]').focus();
+ }
+ const gifUse=event.target.closest('[data-news-gif-use]');
+ if(gifUse){
+  const field=newsCommentForm.querySelector('[data-news-gif-url]');
+  const value=(field?.value||'').trim();
+  if(!/^https:\/\/(media\.tenor\.com|media\.giphy\.com)\//i.test(value)){newsToast('Нужна прямая GIF-ссылка','Вставь HTTPS-ссылку на GIF-файл с media.tenor.com или media.giphy.com.');return;}
+  newsCommentForm.dataset.newsGifUrl=value;
+  const preview=newsCommentForm.querySelector('[data-news-attachment-preview]');
+  preview.innerHTML='<img class="news-sticker-art" src="'+escapeHtml(value)+'" alt="GIF" loading="lazy">';
+  newsCommentForm.querySelector('[data-news-gif-picker]').hidden=true;
+ }
  if(toggle){
   const picker=newsCommentForm.querySelector('[data-news-sticker-picker]');
   picker.hidden=!picker.hidden;
@@ -2488,6 +2503,11 @@ newsCommentForm.addEventListener('click',async event=>{
   preview.innerHTML=match?'<img class="news-sticker-art" src="'+escapeHtml(match.image)+'" alt="" loading="lazy">':'';
   newsCommentForm.querySelector('[data-news-sticker-picker]').hidden=true;
  }
+});
+newsCommentForm.querySelector('[data-news-gif-search]').addEventListener('input',event=>{
+ const q=event.target.value.trim();
+ const link=newsCommentForm.querySelector('[data-news-gif-search-link]');
+ if(link)link.href='https://tenor.com/search/'+encodeURIComponent(q||'anime reaction').replace(/%20/g,'-')+'-gifs';
 });
 newsCommentForm.querySelector('[data-news-sticker-search]').addEventListener('input',event=>renderNewsStickerPicker(event.target.value));
 const newsStickerPackBar=newsCommentForm.querySelector('[data-news-sticker-packs]');
