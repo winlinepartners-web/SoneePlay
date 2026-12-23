@@ -2354,6 +2354,9 @@ function showAuthLoading(kind,page){
 function hideAuthLoading(){
  const overlay=document.getElementById('authLoading');
  if(!overlay)return;
+ // Do not let the early Supabase INITIAL_SESSION callback hide the full-page
+ // refresh animation before the browser has finished loading the document.
+ if(overlay.dataset.loadingKind==='refresh'&&window.soneeRefreshLoaderFinished!==true)return;
  overlay.classList.remove('show');overlay.setAttribute('aria-hidden','true');
 }
 // Personal activity notifications are stored in this browser for the current profile.
@@ -2552,6 +2555,10 @@ function openNewsDiscussion(url){
  showPage('news-discussion');
 }
 async function loadNewsDiscussionPage(url){
+ // Restore the active article URL when opening a discussion directly or after refresh.
+ newsActiveDiscussion=url||'';
+ const form=document.getElementById('newsDiscussionForm');
+ if(form)form.dataset.newsUrl=newsActiveDiscussion;
  const item=animeNewsItems.find(row=>row.url===url);
  const title=item?.title_ru||item?.title||'Обсуждение новости';
  const summary=item?.summary_ru||item?.summary||'';
@@ -2646,17 +2653,20 @@ function newsCommentTextAllowed(value){
  return /(долбо[её]б|пошелнахуй|пошланахуй|идиот|дебил|дурак|тупой|тупая|тупые|мразь|ублюд|сволоч|скотин|гнид|падл|ничтож|уебок|пиздец|fuckyou|killyourself|убейсебя|сдохни|ятебяубью|suka|blyad|blyat|nahui|nahuy|mudak|pidor|dumbass)/i.test(compact);
 }
 async function submitNewsComment(form){
- const user=newsUser();
- if(!user){newsToast('Требуется аккаунт','Войди в SoneePlay, чтобы участвовать в обсуждении.');return;}
+ const cachedUser=newsUser();
+ if(!cachedUser){newsToast('Требуется аккаунт','Войди в SoneePlay, чтобы участвовать в обсуждении.');return;}
  if(form.dataset.newsSubmitting==='1')return;
- const url=form.dataset.newsUrl||newsActiveDiscussion;
+ const panel=document.getElementById('newsDiscussion');
+ const url=form.dataset.newsUrl||panel?.dataset.newsUrl||newsActiveDiscussion||'';
+ if(!url){newsToast('Не выбрана новость','Вернись в ленту новостей и открой обсуждение ещё раз.');return;}
+ form.dataset.newsUrl=url;
  const field=form.querySelector('textarea');
  const body=(field?.value||'').trim();
  const fileInput=form.querySelector('[data-news-photo-input]');
  const file=fileInput?.files?.[0]||null;
  const sticker=form.dataset.newsSticker||'';
  const gifUrl=form.dataset.newsGifUrl||'';
- // Any one of these is a valid message: text, regular sticker, GIF or media.
+ // A message may contain exactly one sticker, text, or both.
  if(!body&&!file&&!sticker&&!gifUrl)return;
  if(!newsCommentTextAllowed(body)){newsToast('Сообщение не отправлено','Оскорбления, травля, ненормативная лексика и угрозы запрещены. Напиши без нападок на других.');return;}
  if(gifUrl&&!/^https:\/\/(media\.tenor\.com|media\d*\.giphy\.com)\//i.test(gifUrl)){newsToast('Неподдерживаемая GIF-ссылка','Нужна прямая HTTPS-ссылка с Tenor или Giphy.');return;}
@@ -2667,13 +2677,18 @@ async function submitNewsComment(form){
  if(file&&file.size>(isVideo?50:5)*1024*1024){newsToast('Файл слишком большой',isVideo?'Максимальный размер видео — 50 МБ.':'Максимальный размер фото — 5 МБ.');return;}
  const selectedSticker=sticker?newsStickerItems.find(item=>item.id===sticker):null;
  if(sticker&&!selectedSticker){newsToast('Стикер не найден','Заново открой набор и выбери стикер.');return;}
- const nickname=(document.getElementById('profileNickname')?.value||user.user_metadata?.profile_nickname||'Аниме-фанат').trim().slice(0,32)||'Аниме-фанат';
+ const nickname=(document.getElementById('profileNickname')?.value||cachedUser.user_metadata?.profile_nickname||'Аниме-фанат').trim().slice(0,32)||'Аниме-фанат';
  const avatar=avatarCatalog?.some(item=>item.id===profileState.avatar)?profileState.avatar:'gojo';
  const send=form.querySelector('button[type="submit"]');
  let optimisticId='';
  form.dataset.newsSubmitting='1';
  if(send){send.disabled=true;send.setAttribute('aria-busy','true');}
  try{
+  // Verify the live Supabase session instead of trusting a possibly stale cached profile.
+  const {data:authData,error:authError}=await supabaseClient.auth.getUser();
+  if(authError)throw authError;
+  const user=authData?.user;
+  if(!user)throw new Error('Сессия входа истекла. Войди в аккаунт и попробуй снова.');
   let image_url=gifUrl||null,video_url=null;
   if(file){
    const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'})[file.type]||'media';
@@ -2684,7 +2699,7 @@ async function submitNewsComment(form){
    if(!publicUrl)throw new Error('Не удалось получить ссылку на загруженный файл.');
    if(isVideo)video_url=publicUrl;else image_url=publicUrl;
   }
-  if(selectedSticker)image_url=selectedSticker.image;
+  if(selectedSticker){image_url=selectedSticker.image;video_url=null;}
   const payload={news_url:url,user_id:user.id,author_name:nickname,avatar_key:avatar,body,image_url,video_url,sticker:sticker||null,created_at:new Date().toISOString()};
   optimisticId='optimistic-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
   appendNewsCommentToChat({...payload,id:optimisticId},url);
@@ -2704,8 +2719,9 @@ async function submitNewsComment(form){
  }catch(error){
   if(optimisticId)removeNewsCommentFromChat(optimisticId);
   console.error('SoneePlay message send failed:',error);
-  if(error?.code==='22023'||/оскорблен|лексик|угроз/i.test(error?.message||''))newsToast('Сообщение не отправлено','Оскорбления, травля, ненормативная лексика и угрозы запрещены.');
-  else newsToast('Не удалось отправить сообщение',error?.message||'Проверь подключение и попробуй ещё раз.');
+  const message=error?.message||'Проверь подключение и попробуй ещё раз.';
+  if(error?.code==='22023'||/оскорблен|лексик|угроз/i.test(message))newsToast('Сообщение не отправлено','Оскорбления, травля, ненормативная лексика и угрозы запрещены.');
+  else newsToast('Не удалось отправить сообщение',message);
  }finally{
   form.dataset.newsSubmitting='';
   if(send){send.disabled=false;send.removeAttribute('aria-busy');}
@@ -2813,7 +2829,9 @@ document.getElementById('newsDiscussionBack').addEventListener('click',()=>showP
 const newsCommentForm=document.getElementById('newsDiscussionForm');
 newsCommentForm.addEventListener('submit',event=>{
  event.preventDefault();
- newsCommentForm.dataset.newsUrl=newsActiveDiscussion;
+ const panel=document.getElementById('newsDiscussion');
+ const activeUrl=panel?.dataset.newsUrl||newsActiveDiscussion||newsCommentForm.dataset.newsUrl||'';
+ newsCommentForm.dataset.newsUrl=activeUrl;
  submitNewsComment(newsCommentForm);
 });
 async function openNewsReactionPicker(kind){
@@ -2851,6 +2869,7 @@ newsCommentForm.addEventListener('click',event=>{
  if(clearSticker){
   event.preventDefault();
   newsCommentForm.dataset.newsSticker='';
+  newsCommentForm.dataset.newsGifUrl='';
   const preview=newsCommentForm.querySelector('[data-news-attachment-preview]');
   if(preview)preview.innerHTML='';
   return;
@@ -5466,6 +5485,27 @@ html body.sonee-animation-neon .genre-scroll-shell:after{
 @media(max-width:600px){
  #newsDiscussionForm .news-sticker-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
 }
+/* Selected sticker preview: one item at a time, with a visible top-right remove control. */
+#newsDiscussionForm .news-chat-attachment-preview{position:relative;min-width:0}
+#newsDiscussionForm .news-chat-selected-sticker{
+ position:relative!important;display:inline-flex!important;vertical-align:top!important;
+ width:88px!important;height:88px!important;margin:8px 0 2px!important;padding:0!important;
+ overflow:hidden!important;border:1px solid #62dff5!important;border-radius:12px!important;
+ background:#101c2d!important;box-shadow:0 0 16px #37d9f533!important;
+}
+#newsDiscussionForm .news-chat-selected-sticker>.news-sticker-art{
+ display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;border:0!important;border-radius:11px!important;
+}
+#newsDiscussionForm .news-chat-selected-sticker [data-news-clear-sticker]{
+ position:absolute!important;z-index:5!important;top:3px!important;right:3px!important;
+ display:grid!important;place-items:center!important;width:25px!important;height:25px!important;
+ min-width:25px!important;min-height:25px!important;padding:0!important;margin:0!important;
+ border:1px solid #ffffffaa!important;border-radius:50%!important;background:#091321ee!important;
+ color:#fff!important;font-size:21px!important;font-weight:700!important;line-height:1!important;
+ box-shadow:0 2px 8px #0009!important;cursor:pointer!important;touch-action:manipulation!important;
+}
+#newsDiscussionForm .news-chat-selected-sticker [data-news-clear-sticker]:active{transform:scale(.92)!important}
 </style>
 <script id="soneeplay-refresh-loader-init">
 (function(){
@@ -5475,6 +5515,7 @@ html body.sonee-animation-neon .genre-scroll-shell:after{
  const finish=()=>{
   if(hidden||overlay.dataset.loadingKind!=='refresh')return;
   hidden=true;
+  window.soneeRefreshLoaderFinished=true;
   overlay.classList.remove('show');
   overlay.setAttribute('aria-hidden','true');
  };
