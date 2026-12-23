@@ -2290,7 +2290,7 @@ let newsStickerItems=[],newsStickerReady=false;
 async function loadNewsStickerLibrary(){
  if(newsStickerReady)return newsStickerItems;
  try{
-  const response=await fetch('data/anime-stickers.json?v=8',{cache:'no-cache'});
+  const response=await fetch('data/anime-stickers.json?v=9',{cache:'no-cache'});
   if(!response.ok)throw new Error('sticker library unavailable');
   const payload=await response.json();
   newsStickerItems=Array.isArray(payload.items)?payload.items:[];
@@ -2303,21 +2303,23 @@ function renderNewsStickerPicker(query=''){
  const grid=newsCommentForm.querySelector('[data-news-sticker-grid]');
  if(!grid)return;
  const q=String(query||'').trim().toLocaleLowerCase('ru');
+ const seriesTabs=[['cowboy','Ковбой Бибоп'],['demon-slayer','Клинок'],['black-clover','Чёрный клевер'],['mob','Моб Психо 100'],['death-note','Тетрадь смерти']];
  const counts={
   all:newsStickerItems.length,
   stickers:newsStickerItems.filter(item=>item.type!=='gif').length,
   heroes:newsStickerItems.filter(item=>!!item.character).length,
   gifs:newsStickerItems.filter(item=>item.type==='gif').length
  };
+ seriesTabs.forEach(([id])=>counts[id]=newsStickerItems.filter(item=>item.series===id).length);
  const packBar=newsCommentForm.querySelector('[data-news-sticker-packs]');
  if(packBar){
-  const tabs=[['all','Все',counts.all],['stickers','Стикеры',counts.stickers],['heroes','Герои',counts.heroes],['gifs','GIF',counts.gifs]];
+  const tabs=[['all','Все',counts.all],['stickers','Стикеры',counts.stickers],['heroes','Герои',counts.heroes],['gifs','GIF',counts.gifs],...seriesTabs.filter(([id])=>counts[id]>0).map(([id,label])=>[id,label,counts[id]])];
   packBar.innerHTML=tabs.map(([id,label,count])=>'<button type="button" class="news-sticker-pack '+(newsStickerActivePack===id?'is-active':'')+'" data-news-sticker-pack="'+id+'"><span>'+label+'</span><b>'+count+'</b></button>').join('');
  }
- const inPack=item=>newsStickerActivePack==='all'||(newsStickerActivePack==='gifs'?item.type==='gif':newsStickerActivePack==='heroes'?!!item.character:item.type!=='gif');
- const matches=newsStickerItems.filter(item=>inPack(item)&&(!q||[item.tags,item.emotion,item.character,item.packTitle].join(' ').toLocaleLowerCase('ru').includes(q)));
+ const inPack=item=>newsStickerActivePack==='all'||(newsStickerActivePack==='gifs'?item.type==='gif':newsStickerActivePack==='heroes'?!!item.character:newsStickerActivePack==='stickers'?item.type!=='gif':item.series===newsStickerActivePack);
+ const matches=newsStickerItems.filter(item=>inPack(item)&&(!q||[item.tags,item.emotion,item.character,item.packTitle,item.seriesTitle].join(' ').toLocaleLowerCase('ru').includes(q)));
  const countLabel=newsCommentForm.querySelector('[data-news-sticker-count]');
- if(countLabel)countLabel.textContent='Показано '+matches.length+' из '+counts[newsStickerActivePack==='all'?'all':newsStickerActivePack]+' аниме-реакций';
+ if(countLabel)countLabel.textContent='Показано '+matches.length+' из '+(counts[newsStickerActivePack]??counts.all)+' аниме-реакций';
  grid.innerHTML=matches.map(item=>'<button type="button" data-news-sticker="'+item.id+'" data-kind="'+(item.type==='gif'?'gif':'sticker')+'" aria-label="'+escapeHtml(item.character||('Аниме-стикер '+item.index))+'"><img class="news-sticker-art" src="'+escapeHtml(item.image)+'" alt="" loading="lazy"><span class="news-sticker-name">'+escapeHtml(item.character||item.packTitle||'Аниме')+'</span></button>').join('');
 }
 function newsUser(){return profileState?.user||null;}
