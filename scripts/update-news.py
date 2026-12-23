@@ -144,10 +144,14 @@ def has_russian_text(value):
     cyrillic = len(re.findall(r"[А-Яа-яЁё]", value or ""))
     return bool(letters and cyrillic / letters > 0.12)
 
+ACTIVE_TRANSLATION_PROVIDER = None
+TRANSLATION_UNAVAILABLE = False
+
 def translate_to_russian(value):
-    """Translate news text with several public endpoints and verify Cyrillic output."""
+    """Translate news text, reuse a working provider, and stop retrying if all are blocked."""
+    global ACTIVE_TRANSLATION_PROVIDER, TRANSLATION_UNAVAILABLE
     value = (value or "").strip()
-    if not value or has_russian_text(value):
+    if not value or has_russian_text(value) or TRANSLATION_UNAVAILABLE:
         return value
 
     params = {"client": "gtx", "sl": "auto", "tl": "ru", "dt": "t", "q": value}
@@ -157,6 +161,9 @@ def translate_to_russian(value):
         ("chrome", "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=en&tl=ru&" + urlencode({"q": value})),
         ("mymemory", "https://api.mymemory.translated.net/get?" + urlencode({"q": value, "langpair": "en|ru"})),
     ]
+    if ACTIVE_TRANSLATION_PROVIDER:
+        endpoints.sort(key=lambda item: item[0] != ACTIVE_TRANSLATION_PROVIDER)
+
     headers = {
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         "Accept": "application/json,text/plain,*/*",
@@ -165,7 +172,7 @@ def translate_to_russian(value):
     for provider, endpoint in endpoints:
         try:
             req = Request(endpoint, headers=headers)
-            with urlopen(req, timeout=20) as response:
+            with urlopen(req, timeout=8) as response:
                 raw = response.read(1_000_000).decode("utf-8", "replace")
             data = json.loads(raw)
             translated = ""
@@ -180,12 +187,16 @@ def translate_to_russian(value):
                 translated = data
             translated = unescape(translated).strip()
             if translated and has_russian_text(translated):
+                ACTIVE_TRANSLATION_PROVIDER = provider
                 return translated
             print(f"Translation provider {provider} returned no verified Russian text")
         except Exception as exc:
             status = getattr(exc, "code", "")
             print(f"Translation provider {provider} failed: {type(exc).__name__} {status}")
-        time.sleep(0.7)
+        time.sleep(0.25)
+
+    TRANSLATION_UNAVAILABLE = True
+    print("All translation providers are unavailable; skipping repeated requests for this run.")
     return value
 
 def translate_news_item(row):
@@ -253,7 +264,8 @@ def main():
             translate_news_item(row)
             if has_russian_text(row.get("title_ru", "")):
                 translated_count += 1
-            time.sleep(0.7)
+            if not TRANSLATION_UNAVAILABLE:
+                time.sleep(0.6)
         if not row["image"]:
             row["image"] = scrape_open_graph(row["url"])
             time.sleep(0.12)
