@@ -2431,7 +2431,7 @@ function renderNewsStickerPicker(query=''){
    const visual=categoryLabel
     ?'<span class="news-sticker-pack-category" aria-hidden="true">'+categoryLabel+'</span>'
     :first
-     ?'<img src="'+escapeHtml(first.image)+'" alt="" loading="lazy" onerror="this.onerror=null;this.remove();this.parentElement.classList.add(\\'is-empty\\')">'
+     ?'<img src="'+escapeHtml(first.image)+'" alt="" loading="lazy" onerror="this.onerror=null;this.remove();this.parentElement.classList.add(\"is-empty\")">'
      :'<span class="news-sticker-pack-empty" aria-hidden="true"></span>';
    return '<button type="button" role="tab" aria-label="'+escapeHtml(label)+' — '+count+'" aria-selected="'+(newsStickerActivePack===id?'true':'false')+'" title="'+escapeHtml(label)+' · '+count+'" class="news-sticker-pack '+(newsStickerActivePack===id?'is-active':'')+'" data-news-sticker-pack="'+escapeHtml(id)+'">'+visual+'<i class="news-sticker-pack-count">'+count+'</i></button>';
   }).join('');
