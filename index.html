@@ -1188,10 +1188,22 @@ html body.sonee-animation-neon .genre-scroll-shell>.catalog-chips>.chip.active{
 </style>
 
 
-<style id="soneeplay-holiday-2026">
-/* Classic hanging multicolour Christmas garland, using the original Atuin sprite. */
+<script id="soneeplay-garland-date-guard">
+(()=>{
+ const expiresAt=new Date(2027,0,5,0,0,0,0).getTime();
+ const update=()=>{
+  const active=Date.now()<expiresAt;
+  document.documentElement.classList.toggle('sonee-garland-active',active);
+  if(active)window.setTimeout(update,Math.min(expiresAt-Date.now()+50,6*60*60*1000));
+ };
+ update();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
+})();
+</script>
+<style id="soneeplay-background-garland-until-jan5">
+/* Keep only the existing header garland; all other holiday decorations are removed. */
 html body header.top{position:sticky;isolation:isolate}
-html body.sonee-holiday-enabled header.top::before{
+html.sonee-garland-active body header.top::before{
  content:"";position:absolute;left:0;right:0;top:0;height:59px;z-index:0;pointer-events:none;
  background-image:url("https://atuin.ru/blog/img/other/gir.png");
  background-repeat:repeat-x;background-position:0 0;background-size:236px 177px;
@@ -1204,50 +1216,11 @@ html body header.top>*{position:relative;z-index:1}
  33%,65.99%{background-position:0 -59px}
  66%,100%{background-position:0 -118px}
 }
-html body .poster{isolation:isolate;overflow:hidden}
-html body.sonee-holiday-enabled.sonee-holiday-hats .poster::before{
- content:"";position:absolute;z-index:4;top:7px;right:10px;width:34px;height:27px;
- pointer-events:none;transform:rotate(19deg);
- background:radial-gradient(circle at 79% 9%,#fff 0 4px,transparent 4.8px),linear-gradient(155deg,transparent 0 28%,#e52c43 29% 77%,#b81435 78% 100%);
- clip-path:polygon(0 100%,100% 100%,82% 10%,68% 0,58% 17%,43% 29%,25% 53%);
- filter:drop-shadow(0 2px 3px #000b);
-}
-/* Small vertical Atuin garlands only on the left and right edges of each cover. */
-html body.sonee-holiday-enabled .poster{position:relative!important;isolation:isolate!important;overflow:hidden!important}
-html body.sonee-holiday-enabled .poster-garland-side,
-html body.sonee-holiday-enabled .poster-garland-edge{
- position:absolute;z-index:3;overflow:hidden;pointer-events:none;
- filter:drop-shadow(0 1px 2px rgba(35,155,255,.35));
-}
-html body.sonee-holiday-enabled .poster-garland-side{top:0;bottom:0;width:12px}
-html body.sonee-holiday-enabled .poster-garland-side.left{left:0}
-html body.sonee-holiday-enabled .poster-garland-side.right{right:0}
-html body.sonee-holiday-enabled .poster-garland-side::before{
- content:"";position:absolute;width:var(--poster-height,300px);height:12px;
- left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);
- background-image:url("https://atuin.ru/blog/img/other/gir.png");
- background-repeat:repeat-x;background-size:47.2px 35.4px;
- animation:soneePosterGarlandFrames 1.5s steps(1,end) infinite;
-}
-html body.sonee-holiday-enabled .poster-garland-edge{left:0;right:0;height:12px}
-html body.sonee-holiday-enabled .poster-garland-edge.top{top:0}
-html body.sonee-holiday-enabled .poster-garland-edge.bottom{bottom:0}
-html body.sonee-holiday-enabled .poster-garland-edge::before{
- content:"";position:absolute;inset:0;
- background-image:url("https://atuin.ru/blog/img/other/gir.png");
- background-repeat:repeat-x;background-size:47.2px 35.4px;
- animation:soneePosterGarlandFrames 1.5s steps(1,end) infinite;
-}
-@keyframes soneePosterGarlandFrames{
- 0%,32.99%{background-position:0 0}
- 33%,65.99%{background-position:0 -11.8px}
- 66%,100%{background-position:0 -23.6px}
-}
 @media(max-width:600px){
- html body.sonee-holiday-enabled header.top::before{height:59px;background-size:236px 177px}
+ html.sonee-garland-active body header.top::before{height:59px;background-size:236px 177px}
 }
 @media(prefers-reduced-motion:reduce){
- html body header.top::before,html body .poster::after{animation:none!important}
+ html body header.top::before{animation:none!important}
 }
 </style>
 
@@ -1260,12 +1233,7 @@ html body .poster[style*="background"]{
  background-repeat:no-repeat!important;
 }
 </style>
-<style id="soneeplay-remove-poster-holiday-decor">
-/* Remove only the festive decorations from anime covers; leave cover artwork and dimensions untouched. */
-html body .poster .poster-garland-side,
-html body .poster .poster-garland-edge{display:none!important}
-html body .poster::before{content:none!important;display:none!important}
-</style>
+
 
 
 
@@ -3860,21 +3828,7 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  effects.forEach(name=>{effectSettings[name].speed=Math.max(1,Math.min(10,Number(effectSettings[name].speed)||5));effectSettings[name].amount=Math.max(5,Math.min(particleLimits[name],Math.round((Number(effectSettings[name].amount)||defaultSettings[name].amount)/5)*5));});
  let weatherLayer=null;
  let neonGlow=localStorage.getItem('sonee_neon_glow')!=='false';
- const holidayDefaults={enabled:true,speed:5,hats:true,ornaments:true};
- let holidaySettings;
- try{holidaySettings={...holidayDefaults,...JSON.parse(localStorage.getItem('sonee_holiday_settings')||'{}')};}catch(e){holidaySettings={...holidayDefaults};}
- holidaySettings.enabled=holidaySettings.enabled!==false;
- holidaySettings.hats=holidaySettings.hats!==false;
- holidaySettings.ornaments=holidaySettings.ornaments!==false;
- holidaySettings.speed=Math.max(1,Math.min(10,Number(holidaySettings.speed)||5));
- const saveHolidaySettings=()=>{
-  document.body.classList.toggle('sonee-holiday-enabled',holidaySettings.enabled);
-  document.body.classList.toggle('sonee-holiday-hats',holidaySettings.hats);
-  document.body.classList.toggle('sonee-holiday-ornaments-enabled',holidaySettings.enabled&&holidaySettings.ornaments);
-  document.documentElement.style.setProperty('--sonee-holiday-glow-duration',(13-(holidaySettings.speed-1)*1.1).toFixed(1)+'s');
-  localStorage.setItem('sonee_holiday_settings',JSON.stringify(holidaySettings));
- };
- saveHolidaySettings();
+ try{localStorage.removeItem('sonee_holiday_settings')}catch(e){}
  const saveNeonGlow=()=>{localStorage.setItem('sonee_neon_glow',String(neonGlow));document.body.classList.toggle('sonee-neon-glow',neonGlow);};
  saveNeonGlow();
  const saveEffectSettings=()=>localStorage.setItem('sonee_animation_settings',JSON.stringify(effectSettings));
@@ -3948,15 +3902,6 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
        </div>
       </div>`;
      }).join('')}</div>
-      <div class="sonee-effect-row sonee-holiday-effect-row">
-       <button class="sonee-effect-gear" type="button" data-holiday-gear aria-label="Настройки новогоднего оформления" title="Настройки новогоднего оформления">⚙</button>
-       <label class="sonee-effect-toggle"><span>🎄 Новый год</span><input type="checkbox" data-holiday-toggle><i aria-hidden="true"></i></label>
-       <div class="sonee-effect-controls" data-holiday-panel hidden>
-        <label>Скорость свечения <input type="range" min="1" max="10" step="1" value="${holidaySettings.speed}" data-holiday-speed><button type="button" data-holiday-speed-step="-1" aria-label="Уменьшить скорость свечения">−</button><button type="button" data-holiday-speed-step="1" aria-label="Увеличить скорость свечения">+</button><output data-holiday-speed-output>${holidaySettings.speed}/10</output></label>
-        <label class="sonee-effect-toggle sonee-holiday-subtoggle"><span>🎅 Шапочки</span><input type="checkbox" data-holiday-hats ${holidaySettings.hats?'checked':''}><i aria-hidden="true"></i></label>
-        <label class="sonee-effect-toggle sonee-holiday-subtoggle"><span>🎄 Игрушки</span><input type="checkbox" data-holiday-ornaments ${holidaySettings.ornaments?'checked':''}><i aria-hidden="true"></i></label>
-       </div>
-      </div>
      <button class="sonee-animation-close" type="button">Сохранить</button>
     </div>`;
 
@@ -3965,38 +3910,11 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
   let draftEnabled=[...enabled];
   let draftSettings=JSON.parse(JSON.stringify(effectSettings));
   let draftNeonGlow=neonGlow;
-  let draftHoliday={...holidaySettings};
   doneButton.textContent='Сохранить';
   for(const [property,value] of Object.entries({background:'#20b978','background-color':'#20b978','background-image':'none',color:'#ffffff',border:'1px solid #20b978','border-radius':'999px','box-shadow':'0 0 18px #20b97888','font-weight':'800'}))doneButton.style.setProperty(property,value,'important');
   const markChanged=()=>{doneButton.classList.add('changed');for(const [property,value] of Object.entries({background:'#20b978','background-color':'#20b978','background-image':'none',color:'#ffffff',border:'1px solid #20b978','box-shadow':'0 0 18px #20b97888'}))doneButton.style.setProperty(property,value,'important');};
   const updateToggles=()=>modal.querySelectorAll('[data-toggle="true"]').forEach(input=>{input.checked=draftEnabled.includes(input.dataset.effect);input.closest('.sonee-effect-toggle').classList.toggle('active',input.checked);});
   updateToggles();
-  const holidayToggle=modal.querySelector('[data-holiday-toggle]');
-  const holidayHatsToggle=modal.querySelector('[data-holiday-hats]');
-  const holidayOrnamentsToggle=modal.querySelector('[data-holiday-ornaments]');
-  const holidaySpeed=modal.querySelector('[data-holiday-speed]');
-  const holidaySpeedOutput=modal.querySelector('[data-holiday-speed-output]');
-  holidayToggle.checked=draftHoliday.enabled;
-  holidayToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayToggle.checked);
-  holidayToggle.addEventListener('change',()=>{draftHoliday.enabled=holidayToggle.checked;holidayToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayToggle.checked);markChanged();});
-  holidayHatsToggle.checked=draftHoliday.hats;
-  holidayOrnamentsToggle.checked=draftHoliday.ornaments;
-  holidayHatsToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayHatsToggle.checked);
-  holidayOrnamentsToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayOrnamentsToggle.checked);
-  holidayHatsToggle.addEventListener('change',()=>{draftHoliday.hats=holidayHatsToggle.checked;holidayHatsToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayHatsToggle.checked);markChanged();});
-  holidayOrnamentsToggle.addEventListener('change',()=>{draftHoliday.ornaments=holidayOrnamentsToggle.checked;holidayOrnamentsToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayOrnamentsToggle.checked);markChanged();});
-  // Holiday hats are controlled by the checkbox above; remove the obsolete
-  // legacy button handler (its button/function no longer exist in this modal).
-  const updateHolidaySpeed=value=>{draftHoliday.speed=Math.max(1,Math.min(10,Math.round(Number(value)||1)));holidaySpeed.value=String(draftHoliday.speed);holidaySpeedOutput.textContent=draftHoliday.speed+'/10';markChanged();};
-  holidaySpeed.addEventListener('input',()=>updateHolidaySpeed(holidaySpeed.value));
-  modal.querySelectorAll('[data-holiday-speed-step]').forEach(button=>button.addEventListener('click',()=>updateHolidaySpeed(draftHoliday.speed+Number(button.dataset.holidaySpeedStep))));
-  modal.querySelector('[data-holiday-gear]').addEventListener('click',()=>{
-   const panel=modal.querySelector('[data-holiday-panel]'),willOpen=panel.hidden;
-   modal.querySelectorAll('[data-settings-panel],[data-holiday-panel]').forEach(item=>item.hidden=true);
-   modal.querySelectorAll('[data-gear]').forEach(item=>item.classList.remove('active'));
-   modal.querySelector('[data-holiday-gear]').classList.toggle('active',willOpen);
-   panel.hidden=!willOpen;
-  });
   modal.querySelectorAll('[data-toggle="true"]').forEach(input=>input.addEventListener('change',()=>{
    draftEnabled=input.checked?Array.from(new Set([...draftEnabled,input.dataset.effect])):draftEnabled.filter(name=>name!==input.dataset.effect);
    updateToggles();markChanged();
@@ -4035,8 +3953,6 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
    enabled=draftEnabled;
    effectSettings=draftSettings;
    neonGlow=draftNeonGlow;
-   holidaySettings=draftHoliday;
-   saveHolidaySettings();
    saveNeonGlow();
    saveEffectSettings();
    saveAnimations();
@@ -4885,17 +4801,7 @@ html body.sonee-animation-neon .catalog-intro h2{color:inherit!important;backgro
 html body .catalog-intro:after,html body .catalog-chips:before,html body .catalog-page .grid:before{content:none!important;display:none!important;background:none!important;animation:none!important}
 </style>
 
-<style id="soneeplay-holiday-settings-switch-polish">
-.sonee-holiday-effect-row .sonee-effect-controls{grid-column:2!important;border-radius:12px!important;background:var(--panel2)!important;padding:10px!important;gap:8px!important}
-.sonee-holiday-subtoggle{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:38px!important;padding:7px 9px!important;border:1px solid var(--line)!important;border-radius:9px!important;background:rgba(255,255,255,.025)!important;position:relative!important}
-.sonee-holiday-subtoggle span{font-size:11px!important;font-weight:650!important}
-.sonee-holiday-subtoggle input{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important}
-.sonee-holiday-subtoggle i{display:block!important;position:relative!important;flex:0 0 42px!important;width:42px!important;height:24px!important;border-radius:20px!important;background:#536174!important;transition:background .18s!important}
-.sonee-holiday-subtoggle i:after{content:""!important;position:absolute!important;top:3px!important;left:3px!important;width:18px!important;height:18px!important;border-radius:50%!important;background:#fff!important;transition:transform .18s!important}
-.sonee-holiday-subtoggle input:checked+i{background:#20b978!important}
-.sonee-holiday-subtoggle input:checked+i:after{transform:translateX(18px)!important}
-.sonee-holiday-subtoggle input:focus-visible+i{outline:2px solid var(--accent2)!important;outline-offset:3px!important}
-</style>
+
 
 
 
@@ -4957,99 +4863,5 @@ html body.sonee-animation-neon .genre-scroll-shell:after{
 
 
 
-<style id="soneeplay-catalog-baubles-stable">
-/* Baubles exist only inside the catalog background. Header has its own independent animation. */
-#catalog{position:relative!important;isolation:isolate!important;overflow:visible!important}
-#catalog>.sonee-catalog-background-baubles{
- position:absolute!important;left:0!important;right:0!important;top:0!important;
- width:100%!important;height:var(--sonee-catalog-scene-height,100%)!important;
- overflow:hidden!important;pointer-events:none!important;z-index:0!important;
- display:none!important;background:transparent!important;
-}
-body.sonee-holiday-ornaments-enabled:not(.sonee-player-active) #catalog>.sonee-catalog-background-baubles{display:block!important}
-#catalog>:not(.sonee-catalog-background-baubles){position:relative;z-index:1}
-#catalog .catalog-intro,#catalog .catalog-filter-head,#catalog .genre-scroll-shell,#catalog>.grid,#catalog>.empty{background-color:transparent}
-#catalog .sonee-catalog-background-baubles .sonee-scene-bauble{
- position:absolute!important;left:var(--bx)!important;top:var(--by)!important;
- width:var(--bw)!important;height:var(--bh)!important;display:block!important;
- opacity:0;pointer-events:none!important;transform:translate3d(0,0,0) rotate(-10deg);
- transform-origin:50% 0;will-change:transform,opacity;
- animation:soneeCatalogBaubleFall var(--bd) linear var(--bdelay) infinite!important;
-}
-#catalog .sonee-catalog-background-baubles .sonee-scene-bauble:before{
- content:""!important;position:absolute!important;left:50%!important;top:0!important;
- width:1px!important;height:calc(100% - 14px)!important;transform:translateX(-50%)!important;
- background:linear-gradient(#fff,#c7d5e4)!important;box-shadow:0 0 4px #fff9!important;
-}
-#catalog .sonee-catalog-background-baubles .sonee-scene-bauble:after{
- content:""!important;position:absolute!important;left:50%!important;bottom:0!important;
- width:var(--bs)!important;height:var(--bs)!important;border-radius:50%!important;
- transform:translateX(-50%)!important;border:1px solid #ffffffd9!important;
- background:radial-gradient(circle at 30% 22%,#fff 0 8%,#ffffffb8 14%,transparent 29%),linear-gradient(135deg,var(--bl),var(--bm) 56%,var(--bdark))!important;
- box-shadow:inset -3px -4px 5px #0002,inset 2px 2px 4px #fff9,0 0 11px var(--bg)!important;
-}
-#catalog .sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+1){--bm:#f4f5f7;--bl:#fff;--bdark:#b9c4d1;--bg:#fff9}
-#catalog .sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+2){--bm:#d9f2f2;--bl:#fff;--bdark:#9dc8ca;--bg:#d9ffffaa}
-#catalog .sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+3){--bm:#f8e9d4;--bl:#fffaf0;--bdark:#d4b995;--bg:#fff0d6aa}
-#catalog .sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+4){--bm:#e8e1f8;--bl:#fff;--bdark:#b6a8d8;--bg:#e6dcffaa}
-#catalog .sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+5){--bm:#dce9fa;--bl:#fff;--bdark:#a4bad8;--bg:#d9eaffaa}
-#catalog .sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n){--bm:#f7dfe7;--bl:#fff7fa;--bdark:#d5a9b8;--bg:#ffe4edaa}
-@keyframes soneeCatalogBaubleFall{
- 0%{transform:translate3d(0,-35px,0) rotate(-12deg);opacity:0}
- 7%{opacity:.8}
- 50%{transform:translate3d(var(--sway,24px),var(--fall-mid-distance,50vh),0) rotate(12deg);opacity:.76}
- 92%{opacity:.72}
- 100%{transform:translate3d(calc(var(--sway,24px)*-0.7),var(--fall-distance,100vh),0) rotate(-12deg);opacity:0}
-}
-@media(max-width:600px){
- #catalog .sonee-catalog-background-baubles .sonee-scene-bauble{--bw:15px!important;--bh:26px!important;--bs:12px!important}
-}
-@media(prefers-reduced-motion:reduce){
- #catalog .sonee-catalog-background-baubles .sonee-scene-bauble{animation:none!important;opacity:.25!important;transform:none!important}
-}
-</style>
-<script id="soneeplay-catalog-baubles-stable-runtime">
-(()=>{
- const catalog=document.getElementById('catalog');
- if(!catalog||catalog.dataset.catalogBaublesReady==='1')return;
- catalog.dataset.catalogBaublesReady='1';
- const scene=document.createElement('div');
- scene.className='sonee-catalog-background-baubles';
- scene.setAttribute('aria-hidden','true');
- const frag=document.createDocumentFragment();
- const count=180;
- for(let i=0;i<count;i++){
-  const item=document.createElement('span');
-  item.className='sonee-scene-bauble';
-  const random=(n)=>((i* n + 17)%997)/997;
-  item.style.setProperty('--bx',(random(379)*96+2).toFixed(2)+'%');
-  item.style.setProperty('--by',(random(613)*100).toFixed(1)+'%');
-  item.style.setProperty('--bw',(15+(i%4)*2)+'px');
-  item.style.setProperty('--bh',(27+(i%5)*4)+'px');
-  item.style.setProperty('--bs',(12+(i%4)*2)+'px');
-  item.style.setProperty('--bd',(30+(i%13)*2.4)+'s');
-  item.style.setProperty('--bdelay',(-random(229)*42).toFixed(2)+'s');
-  item.style.setProperty('--sway',(12+(i%7)*4)+'px');
-  frag.appendChild(item);
- }
- scene.appendChild(frag);
- catalog.insertBefore(scene,catalog.firstChild);
- let queued=false;
- const measure=()=>{
-  queued=false;
-  const height=Math.max(catalog.scrollHeight,catalog.getBoundingClientRect().height,500);
-  scene.style.height=height+'px';
-  scene.style.setProperty('--sonee-catalog-scene-height',height+'px');
-  scene.querySelectorAll('.sonee-scene-bauble').forEach((item)=>{
-   item.style.setProperty('--fall-distance',(height+120)+'px');
-   item.style.setProperty('--fall-mid-distance',((height+120)/2)+'px');
-  });
- };
- const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(measure)};
- measure();
- if('ResizeObserver'in window){const ro=new ResizeObserver(schedule);ro.observe(catalog)}
- const mo=new MutationObserver(schedule);mo.observe(catalog,{childList:true,subtree:true});
- window.addEventListener('resize',schedule,{passive:true});
- window.addEventListener('load',schedule,{once:true});
-})();
-</script>
+
+
