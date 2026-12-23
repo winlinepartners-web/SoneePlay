@@ -1,6 +1,6 @@
 {
-  "version": 11,
-  "total": 272,
+  "version": 12,
+  "total": 316,
   "packs": [
     {
       "id": "anime-mix",
@@ -30,13 +30,13 @@
       "id": "series-cowboy",
       "title": "Ковбой Бибоп",
       "source": "https://stickers.wiki/telegram/cowboybebop/",
-      "items": 10
+      "items": 40
     },
     {
       "id": "series-demon-slayer",
       "title": "Клинок, рассекающий демонов",
       "source": "https://stickers.wiki/telegram/knyanime/",
-      "items": 33
+      "items": 40
     },
     {
       "id": "series-black-clover",
@@ -48,7 +48,7 @@
       "id": "series-mob",
       "title": "Моб Психо 100",
       "source": "https://stickers.wiki/telegram/mobps100/",
-      "items": 33
+      "items": 40
     },
     {
       "id": "series-death-note",
@@ -2767,6 +2767,402 @@
       "source": "https://stickers.wiki/telegram/knyanime/",
       "index": 33,
       "tags": "tanjirou"
+    },
+    {
+      "id": "series-cowboy-extra-11",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/4ef12456717969064f7c9b80245c0bc9.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 11,
+      "tags": "спайк spike spiegel cowboy bebop курит"
+    },
+    {
+      "id": "series-cowboy-extra-12",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/fd2bce15329548dc38cb995e00198794.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 12,
+      "tags": "спайк spike spiegel cowboy bebop задумался"
+    },
+    {
+      "id": "series-cowboy-extra-13",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/bd202f4ea0943398e78fecc6e5716d5a.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 13,
+      "tags": "спайк spike spiegel cowboy bebop удивление"
+    },
+    {
+      "id": "series-cowboy-extra-14",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/244797ba7912e3f066b0abd98640905a.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 14,
+      "tags": "спайк spike spiegel cowboy bebop серьёзный"
+    },
+    {
+      "id": "series-cowboy-extra-15",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/b30947bb2dceedd910656f035f5bfcbf.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 15,
+      "tags": "спайк spike spiegel cowboy bebop шок"
+    },
+    {
+      "id": "series-cowboy-extra-16",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/cee89817e1414fe0274e444784acab52.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 16,
+      "tags": "спайк spike spiegel cowboy bebop ест"
+    },
+    {
+      "id": "series-cowboy-extra-17",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/6a5747b3ac72116f4d027d620daf2821.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 17,
+      "tags": "спайк spike spiegel cowboy bebop устал"
+    },
+    {
+      "id": "series-cowboy-extra-18",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/8ab48fbb4522f91a6053e574153cea83.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 18,
+      "tags": "спайк spike spiegel cowboy bebop удивлён"
+    },
+    {
+      "id": "series-cowboy-extra-19",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/3070d0a758f91c745534dfc626f210cb.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 19,
+      "tags": "спайк spike spiegel cowboy bebop смеётся"
+    },
+    {
+      "id": "series-cowboy-extra-20",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/72e388366340f85465ee2280b6c27811.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 20,
+      "tags": "спайк spike spiegel cowboy bebop улыбка"
+    },
+    {
+      "id": "series-cowboy-extra-21",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/80e55ca67ab5918bc6d37746dc5a8925.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 21,
+      "tags": "спайк spike spiegel cowboy bebop раздражён"
+    },
+    {
+      "id": "series-cowboy-extra-22",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/d2d5c1a3244b7f390a07bb212f6c1319.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 22,
+      "tags": "спайк spike spiegel cowboy bebop думает"
+    },
+    {
+      "id": "series-cowboy-extra-23",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/24fec38e78877e4ba51db97021d47c95.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 23,
+      "tags": "спайк spike spiegel cowboy bebop потягивается"
+    },
+    {
+      "id": "series-cowboy-extra-24",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/fb898a1ecffe8845e0e00a6103dee676.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 24,
+      "tags": "спайк spike spiegel cowboy bebop хитрый"
+    },
+    {
+      "id": "series-cowboy-extra-25",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/901821089cffba9179edebf3b37f7741.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 25,
+      "tags": "спайк spike spiegel cowboy bebop расслаблен"
+    },
+    {
+      "id": "series-cowboy-extra-26",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/2ce387b7dd96a4f2896f54ce087e9968.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 26,
+      "tags": "спайк spike spiegel cowboy bebop устал"
+    },
+    {
+      "id": "series-cowboy-extra-27",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/196d7e6abdaa8722304a77fdfaffcf35.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 27,
+      "tags": "спайк spike spiegel cowboy bebop недоволен"
+    },
+    {
+      "id": "series-cowboy-extra-28",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/9de0446a035d4ce21bda40f6dd329cf7.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 28,
+      "tags": "спайк spike spiegel cowboy bebop задумчивый"
+    },
+    {
+      "id": "series-cowboy-extra-29",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/ebf7cb122b7190f82cdbebdd6707c32d.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 29,
+      "tags": "спайк spike spiegel cowboy bebop взгляд"
+    },
+    {
+      "id": "series-cowboy-extra-30",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/9152681012c13bb589407de7781799c1.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 30,
+      "tags": "спайк spike spiegel cowboy bebop серьёзный взгляд"
+    },
+    {
+      "id": "series-cowboy-extra-31",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/d65d0a2a7ec4cc64cf81284f009e5776.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 31,
+      "tags": "спайк spike spiegel cowboy bebop грустный"
+    },
+    {
+      "id": "series-cowboy-extra-32",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/a326cf4cb6af72e3dc4a0c7281475ff1.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 32,
+      "tags": "спайк spike spiegel cowboy bebop уставший"
+    },
+    {
+      "id": "series-cowboy-extra-33",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/52ac988d2e1d164fbfc8cdc60513d0f3.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 33,
+      "tags": "спайк spike spiegel cowboy bebop смущение"
+    },
+    {
+      "id": "series-cowboy-extra-34",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/8c1621609f10bdc66cbeecca8a4119b5.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 34,
+      "tags": "спайк spike spiegel cowboy bebop курит"
+    },
+    {
+      "id": "series-cowboy-extra-35",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/f39dc80bcb2a6353e291f7ce8d7da997.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 35,
+      "tags": "спайк spike spiegel cowboy bebop взгляд в сторону"
+    },
+    {
+      "id": "series-cowboy-extra-36",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/50fd2f4dbc8b770fa37999dd0c9e6748.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 36,
+      "tags": "спайк spike spiegel cowboy bebop лежит"
+    },
+    {
+      "id": "series-cowboy-extra-37",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/e47be23deb127d4f05547d74d92d098a.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 37,
+      "tags": "спайк spike spiegel cowboy bebop идёт"
+    },
+    {
+      "id": "series-cowboy-extra-38",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/64858dcbae078b422eb0cd845a9dc7b9.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 38,
+      "tags": "спайк spike spiegel cowboy bebop улыбка"
+    },
+    {
+      "id": "series-cowboy-extra-39",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/83eb78ec4fa1b6c838d6c6693f3085cb.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 39,
+      "tags": "спайк spike spiegel cowboy bebop недовольство"
+    },
+    {
+      "id": "series-cowboy-extra-40",
+      "pack": "series-cowboy",
+      "packTitle": "Cowboy Bebop",
+      "image": "https://assets.stickers.wiki/img/41d80ea4891143790a7bf3606fc58dc3.thumb.webp",
+      "source": "https://stickers.wiki/telegram/spikecb/",
+      "index": 40,
+      "tags": "спайк spike spiegel cowboy bebop крупный план"
+    },
+    {
+      "id": "series-mob-extra-34",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/c3ff0bada0c2a6ee6b9ab9d89a407fbf.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 34,
+      "tags": "моб psycho 100 цубоми tsubomi бежит"
+    },
+    {
+      "id": "series-mob-extra-35",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/6bc4835ba83bfd1186a288c4c760839b.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 35,
+      "tags": "моб psycho 100 цубоми tsubomi пожимает плечами"
+    },
+    {
+      "id": "series-mob-extra-36",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/289e90f1bc284e4be0aecace7b8fd801.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 36,
+      "tags": "моб psycho 100 цубоми tsubomi мем"
+    },
+    {
+      "id": "series-mob-extra-37",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/8531d012d39cbb96837de80c4d175137.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 37,
+      "tags": "рейген reigen arataka mob psycho 100 самодовольный"
+    },
+    {
+      "id": "series-mob-extra-38",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/1d0a86bc846cec3625a5c5854f13f93d.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 38,
+      "tags": "рейген reigen arataka mob psycho 100 палец вверх"
+    },
+    {
+      "id": "series-mob-extra-39",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/bc3f00040b4ace698db1ff491a921d8e.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 39,
+      "tags": "рейген reigen arataka mob psycho 100 крик"
+    },
+    {
+      "id": "series-mob-extra-40",
+      "pack": "series-mob",
+      "packTitle": "Mob Psycho 100",
+      "image": "https://assets.stickers.wiki/img/1d9ba80d1e08b172d934b1ef057dbce5.thumb.webp",
+      "source": "https://stickers.wiki/telegram/mobps100/",
+      "index": 40,
+      "tags": "цубоми tsubomi mob psycho 100 жест рукой"
+    },
+    {
+      "id": "series-demon-slayer-extra-34",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/4d192b2bf56121ba3db9363c083cce89.thumb.webp",
+      "source": "https://stickers.wiki/telegram/loveeeeeeleeee/",
+      "index": 34,
+      "tags": "синобу shinobu demon slayer сумерки"
+    },
+    {
+      "id": "series-demon-slayer-extra-35",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/5b92d86ff119d66d8742ef77bf1efe10.thumb.webp",
+      "source": "https://stickers.wiki/telegram/loveeeeeeleeee/",
+      "index": 35,
+      "tags": "канао kanao tsuyuri demon slayer бабочка"
+    },
+    {
+      "id": "series-demon-slayer-extra-36",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/e19de6e4ca37f8d92830fb100ad31dc1.thumb.webp",
+      "source": "https://stickers.wiki/telegram/loveeeeeeleeee/",
+      "index": 36,
+      "tags": "танджиро tanjiro demon slayer обнимает"
+    },
+    {
+      "id": "series-demon-slayer-extra-37",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/67ed8bb21a9e21864fbe24e976c47f04.thumb.webp",
+      "source": "https://stickers.wiki/telegram/loveeeeeeleeee/",
+      "index": 37,
+      "tags": "демон slayer гроза силуэт"
+    },
+    {
+      "id": "series-demon-slayer-extra-38",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/9ef1b9c9726289d9833ede06558f21c9.thumb.webp",
+      "source": "https://stickers.wiki/telegram/loveeeeeeleeee/",
+      "index": 38,
+      "tags": "канао kanao tsuyuri demon slayer грусть"
+    },
+    {
+      "id": "series-demon-slayer-extra-39",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/35e98fae4bcad4190e07a604cb0f74c5.thumb.webp",
+      "source": "https://stickers.wiki/telegram/loveeeeeeleeee/",
+      "index": 39,
+      "tags": "demon slayer розовый арт реакция"
+    },
+    {
+      "id": "series-demon-slayer-extra-40",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "image": "https://assets.stickers.wiki/img/08f81fd26520ca463e86e5efc96fe003.thumb.webp",
+      "source": "https://stickers.wiki/telegram/loveeeeeeleeee/",
+      "index": 40,
+      "tags": "канао kanao tsuyuri demon slayer полный рост"
     }
   ]
 }
