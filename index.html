@@ -164,7 +164,7 @@ body,button,input,select{font-family:var(--font-ui)}
 .catalog-page .grid{gap:18px}
 .catalog-page .anime{border-radius:15px;border-color:#263c50;background:linear-gradient(155deg,#141f30,#0d1521);box-shadow:0 8px 22px #0002}
 .catalog-page .anime:hover{transform:translateY(-5px);border-color:#35e7ff;box-shadow:0 14px 32px #35e7ff17}
-.catalog-page .poster{height:clamp(175px,22vw,245px);background-position:center 22%!important;background-size:cover!important}
+.catalog-page .poster{height:clamp(175px,22vw,245px);background-position:center top!important;background-size:cover!important}
 .catalog-page .anime-info{padding:13px 14px 15px}
 .catalog-page .anime-info b{font-size:13px;letter-spacing:-.01em}
 .catalog-page .anime-info span{display:block;margin-top:5px;font-size:11px;color:#91a6b9}
@@ -175,7 +175,7 @@ body,button,input,select{font-family:var(--font-ui)}
 #settings .setting select{min-height:44px;border-radius:11px;background:#0b1420;border-color:#30495e;font-weight:600}
 #settings .notice{border-radius:14px;line-height:1.7}
 #myspace .chip{border-radius:11px}
-@media(max-width:760px){.catalog-page{margin-top:24px;padding:17px 13px;border-radius:20px}.catalog-intro{align-items:flex-start}.catalog-stamp{width:54px;height:54px;flex-basis:54px;border-radius:16px;font-size:17px}.catalog-intro p{font-size:12px}.catalog-toolbar{padding:12px;margin-bottom:24px}.catalog-toolbar .search{height:50px;font-size:13px}.catalog-filter-hint{display:none}.catalog-page .grid{gap:11px}.catalog-page .poster{height:clamp(145px,48vw,205px)}.catalog-page .anime-info{padding:10px}.catalog-page .anime-info b{font-size:12px}.catalog-chips .chip{padding:8px 12px}}
+@media(max-width:760px){.catalog-page{margin-top:24px;padding:17px 13px;border-radius:20px}.catalog-intro{align-items:flex-start}.catalog-stamp{width:54px;height:54px;flex-basis:54px;border-radius:16px;font-size:17px}.catalog-intro p{font-size:12px}.catalog-toolbar{padding:12px;margin-bottom:24px}.catalog-toolbar .search{height:50px;font-size:13px}.catalog-filter-hint{display:none}.catalog-page .grid{gap:11px}.catalog-page .poster{height:clamp(145px,48vw,205px);background-position:center top!important;background-size:cover!important}.catalog-page .anime-info{padding:10px}.catalog-page .anime-info b{font-size:12px}.catalog-chips .chip{padding:8px 12px}}
 
 
 /* Dynamic genre filters */
@@ -1424,14 +1424,17 @@ html body.sonee-holiday-enabled .poster-garland-edge::before{
 (function(){
  function addSides(root){
   (root.matches&&root.matches('.poster')?[root]:[]).concat(root.querySelectorAll?Array.from(root.querySelectorAll('.poster')):[]).forEach(function(p){
-   if(p.querySelector('.poster-garland-side'))return;
    ['left','right'].forEach(function(side){
-    var el=document.createElement('span');el.className='poster-garland-side '+side;
-    p.appendChild(el);
+    if(!p.querySelector('.poster-garland-side.'+side)){
+     var el=document.createElement('span');el.className='poster-garland-side '+side;
+     p.appendChild(el);
+    }
    });
    ['top','bottom'].forEach(function(edge){
-    var el=document.createElement('span');el.className='poster-garland-edge '+edge;
-    p.appendChild(el);
+    if(!p.querySelector('.poster-garland-edge.'+edge)){
+     var el=document.createElement('span');el.className='poster-garland-edge '+edge;
+     p.appendChild(el);
+    }
    });
    function size(){p.style.setProperty('--poster-height',Math.max(1,p.clientHeight)+'px')}
    size();
