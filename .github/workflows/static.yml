@@ -96,7 +96,8 @@ jobs:
           duplicates = sorted({value for value in audit.ids if audit.ids.count(value) > 1})
           id_set = set(audit.ids)
           references = set(re.findall(r"""getElementById\(['"]([^'"]+)['"]\)""", html))
-          missing = sorted(references - id_set)
+          dynamic_ids = set(re.findall(r"""\.id\s*=\s*['"]([^'"]+)['"]""", html))
+          missing = sorted(references - id_set - dynamic_ids)
           show_ids = re.search(r"const showIds=\{([\s\S]*?)\};", html)
           mapped = set()
           if show_ids:
