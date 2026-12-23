@@ -2639,7 +2639,6 @@ async function submitNewsComment(form){
  const url=form.dataset.newsUrl||newsActiveDiscussion,field=form.querySelector('textarea'),body=(field?.value||'').trim();
  const fileInput=form.querySelector('[data-news-photo-input]'),file=fileInput?.files?.[0]||null,sticker=form.dataset.newsSticker||'',gifUrl=form.dataset.newsGifUrl||'';
  if(!body&&!file&&!sticker&&!gifUrl)return;
- form.dataset.newsSubmitting='1';
  if(!newsCommentTextAllowed(body)){newsToast('Сообщение не отправлено','Оскорбления, травля, ненормативная лексика и угрозы запрещены. Напиши без нападок на других.');return;}
  if(gifUrl&&!/^https:\/\/(media\.tenor\.com|media\d*\.giphy\.com)\//i.test(gifUrl)){newsToast('Неподдерживаемая GIF-ссылка','Нужна прямая HTTPS-ссылка с Tenor или Giphy.');return;}
  if(body.length>1200){newsToast('Сообщение слишком длинное','Максимум — 1200 символов.');return;}
@@ -2648,6 +2647,7 @@ async function submitNewsComment(form){
  if(file&&file.size>(isVideo?50:5)*1024*1024){newsToast('Файл слишком большой',isVideo?'Максимальный размер видео — 50 МБ.':'Максимальный размер фото — 5 МБ.');return;}
  const nickname=(document.getElementById('profileNickname')?.value||user.user_metadata?.profile_nickname||'Аниме-фанат').trim().slice(0,32)||'Аниме-фанат';
  const avatar=avatarCatalog?.some(item=>item.id===profileState.avatar)?profileState.avatar:'gojo';
+ form.dataset.newsSubmitting='1';
  const send=form.querySelector('button[type="submit"]');if(send)send.disabled=true;
  let image_url=gifUrl||null,video_url=null;
  if(file){
