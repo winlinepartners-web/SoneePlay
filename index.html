@@ -1386,11 +1386,11 @@ html body .poster[style*="background"]{
  width:100%!important;max-height:360px!important;overflow-y:auto!important;padding:2px!important}
 .news-sticker-grid button{
  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
- min-width:0!important;min-height:94px!important;aspect-ratio:auto!important;padding:7px!important;
+ min-width:0!important;min-height:112px!important;aspect-ratio:auto!important;padding:7px!important;
  border:1px solid #52698499!important;border-radius:12px!important;background:#1a2a40!important;
  box-shadow:0 3px 10px #0004!important;overflow:hidden!important}
-.news-sticker-grid .news-sticker-art{display:block!important;width:100%!important;height:66px!important;max-height:66px!important;
- object-fit:contain!important;flex:0 0 66px!important;border:0!important;border-radius:6px!important}
+.news-sticker-grid .news-sticker-art{display:block!important;width:100%!important;height:84px!important;max-height:84px!important;
+ object-fit:contain!important;flex:0 0 84px!important;border:0!important;border-radius:6px!important}
 .news-sticker-name{display:block!important;width:100%!important;max-width:100%!important;margin-top:4px!important;
  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
  color:#d7e6f8!important;font-size:9px!important;line-height:1.2!important;text-align:center!important}
@@ -1399,8 +1399,8 @@ html body .poster[style*="background"]{
 @media(max-width:430px){
  .news-chat-sticker-picker:not([hidden]){padding:9px!important;max-height:62vh!important}
  .news-sticker-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;max-height:42vh!important}
- .news-sticker-grid button{min-height:92px!important}
- .news-sticker-grid .news-sticker-art{height:64px!important;flex-basis:64px!important}
+ .news-sticker-grid button{min-height:108px!important}
+ .news-sticker-grid .news-sticker-art{height:80px!important;flex-basis:80px!important}
  .news-sticker-name{font-size:9px!important}
 }
 </style>
@@ -2330,7 +2330,7 @@ let newsStickerItems=[],newsStickerReady=false;
 async function loadNewsStickerLibrary(){
  if(newsStickerReady)return newsStickerItems;
  try{
-  const response=await fetch('data/anime-stickers.json?v=5',{cache:'no-cache'});
+  const response=await fetch('data/anime-stickers.json?v=6',{cache:'no-cache'});
   if(!response.ok)throw new Error('sticker library unavailable');
   const payload=await response.json();
   newsStickerItems=Array.isArray(payload.items)?payload.items:[];
@@ -2346,7 +2346,7 @@ function renderNewsStickerPicker(query=''){
  const counts={
   all:newsStickerItems.length,
   stickers:newsStickerItems.filter(item=>item.type!=='gif').length,
-  heroes:newsStickerItems.filter(item=>item.pack==='anime-boys-mix').length,
+  heroes:newsStickerItems.filter(item=>item.pack==='anime-boys-mix'||item.pack==='anime-reaction-mix').length,
   gifs:newsStickerItems.filter(item=>item.type==='gif').length
  };
  const packBar=newsCommentForm.querySelector('[data-news-sticker-packs]');
@@ -2354,7 +2354,7 @@ function renderNewsStickerPicker(query=''){
   const tabs=[['all','Все',counts.all],['stickers','Стикеры',counts.stickers],['heroes','Герои',counts.heroes],['gifs','GIF',counts.gifs]];
   packBar.innerHTML=tabs.map(([id,label,count])=>'<button type="button" class="news-sticker-pack '+(newsStickerActivePack===id?'is-active':'')+'" data-news-sticker-pack="'+id+'"><span>'+label+'</span><b>'+count+'</b></button>').join('');
  }
- const inPack=item=>newsStickerActivePack==='all'||(newsStickerActivePack==='gifs'?item.type==='gif':newsStickerActivePack==='heroes'?item.pack==='anime-boys-mix':item.type!=='gif');
+ const inPack=item=>newsStickerActivePack==='all'||(newsStickerActivePack==='gifs'?item.type==='gif':newsStickerActivePack==='heroes'?(item.pack==='anime-boys-mix'||item.pack==='anime-reaction-mix'):item.type!=='gif');
  const matches=newsStickerItems.filter(item=>inPack(item)&&(!q||[item.tags,item.emotion,item.character,item.packTitle].join(' ').toLocaleLowerCase('ru').includes(q)));
  const countLabel=newsCommentForm.querySelector('[data-news-sticker-count]');
  if(countLabel)countLabel.textContent='Показано '+matches.length+' из '+counts[newsStickerActivePack==='all'?'all':newsStickerActivePack]+' реакций';
