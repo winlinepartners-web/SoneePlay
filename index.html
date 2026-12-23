@@ -1482,6 +1482,7 @@ html body #catalog .poster.catalog-poster>small{z-index:9!important}
 }
 </style>
 
+<style>
 /* Holiday trim on every anime cover: Santa hat plus vertical garlands on both sides. */
 html body .poster{position:relative!important;isolation:isolate!important;overflow:hidden!important}
 html body .poster::before{content:"";position:absolute;z-index:10;top:5px;right:8px;width:36px;height:29px;pointer-events:none;transform:rotate(17deg);background:radial-gradient(circle at 83% 10%,#fff 0 4px,transparent 4.8px),linear-gradient(155deg,transparent 0 27%,#ed263e 28% 76%,#a90e2c 77% 100%);clip-path:polygon(0 100%,100% 100%,82% 10%,68% 0,58% 17%,43% 29%,25% 53%);filter:drop-shadow(0 2px 3px #000b)}
@@ -1490,6 +1491,7 @@ html body .poster>.poster-garland-side.left{left:0!important}
 html body .poster>.poster-garland-side.right{right:0!important}
 html body .poster>.poster-garland-side::before{content:"";position:absolute;width:400px;height:12px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);background-image:url("https://atuin.ru/blog/img/other/gir.png");background-repeat:repeat-x;background-size:47.2px 35.4px;animation:soneePosterGarlandFrames 60s steps(1,end) infinite}
 @media(prefers-reduced-motion:reduce){html body .poster>.poster-garland-side::before{animation:none!important}}
+</style>
 </head>
 <body class="auth-pending">
 <section class="welcome-screen" id="welcomeScreen"><div class="welcome-wall" id="welcomeWall" aria-hidden="true"></div><div class="welcome-card"><div class="welcome-logo">Sonee<span>Play</span></div><div class="welcome-art brand-art" aria-hidden="true"><div class="sacrifice-mark"><span class="anim-ring ring-one"></span><span class="anim-ring ring-two"></span><img class="brand-image" src="https://crystalpng.com/wp-content/uploads/2024/08/BERSERK-LOGO-600x600.png" alt="" aria-hidden="true"><span class="anim-spark spark-one"></span><span class="anim-spark spark-two"></span></div></div><p class="welcome-kicker">ТВОЯ АНИМЕ-ВСЕЛЕННАЯ</p><h1>Аниме, которые хочется посмотреть.</h1><p class="welcome-text">Продолжи с Google и открой свою аниме-вселенную SoneePlay.</p><div class="welcome-actions"><button class="primary google-signin" id="welcomeGoogle"><span aria-hidden="true">G</span> Продолжить с Google</button></div><p id="welcomeAuthMessage" role="status" aria-live="polite" style="display:none;max-width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid #a75b70;border-radius:12px;background:#261522;color:#ffd4df;font-size:12px;line-height:1.55;text-align:left;overflow-wrap:anywhere"></p><small>Тёмный неоновый мир аниме начинается здесь.</small></div></section>
