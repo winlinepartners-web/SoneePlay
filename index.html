@@ -5122,8 +5122,9 @@ body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(14){--bauble-x:95%
 #catalog .catalog-toolbar>.sonee-bauble-scene,
 #catalog>.sonee-grid-bauble-scene{
  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
- overflow:hidden!important;pointer-events:none!important;z-index:0!important;
+ overflow:hidden!important;pointer-events:none!important;z-index:0!important;display:none!important;
 }
+body.sonee-holiday-ornaments-enabled:not(.sonee-player-active) #catalog .sonee-bauble-scene{display:block!important}
 #catalog .catalog-intro>:not(.sonee-bauble-scene),
 #catalog .catalog-toolbar>:not(.sonee-bauble-scene){position:relative;z-index:1}
 #catalog .catalog-intro>.sonee-bauble-scene,
