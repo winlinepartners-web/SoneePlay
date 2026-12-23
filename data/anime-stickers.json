@@ -1,6 +1,6 @@
 {
-  "version": 8,
-  "total": 138,
+  "version": 9,
+  "total": 152,
   "packs": [
     {
       "id": "anime-mix",
@@ -30,13 +30,13 @@
       "id": "series-cowboy",
       "title": "Ковбой Бибоп",
       "source": "https://stickers.wiki/telegram/cowboybebop/",
-      "items": 6
+      "items": 11
     },
     {
       "id": "series-demon-slayer",
       "title": "Клинок, рассекающий демонов",
       "source": "https://stickers.wiki/telegram/knyanime/",
-      "items": 8
+      "items": 12
     },
     {
       "id": "series-black-clover",
@@ -54,7 +54,7 @@
       "id": "series-death-note",
       "title": "Тетрадь смерти",
       "source": "https://stickers.wiki/telegram/death_is_note/",
-      "items": 7
+      "items": 12
     }
   ],
   "items": [
@@ -1505,6 +1505,188 @@
       "tags": "мицури mitsuri kanroji demon slayer cute",
       "type": "sticker",
       "index": 138
+    },
+    {
+      "id": "series-extra-cowboy-1",
+      "pack": "series-cowboy",
+      "packTitle": "Ковбой Бибоп",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "Фэй — задумалась",
+      "image": "https://assets.stickers.wiki/img/df7a76471f5654c32ba1bd5b7fca48d5.webp",
+      "source": "https://stickers.wiki/telegram/cowboybebop/",
+      "tags": "фэй faye valentine cowboy bebop thinking",
+      "type": "sticker",
+      "index": 139
+    },
+    {
+      "id": "series-extra-cowboy-2",
+      "pack": "series-cowboy",
+      "packTitle": "Ковбой Бибоп",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "Эд — привет",
+      "image": "https://assets.stickers.wiki/img/f3d55e657bb0da3450af8d3e53d3d8d7.webp",
+      "source": "https://stickers.wiki/telegram/cowboybebop/",
+      "tags": "эд ed cowboy bebop hello",
+      "type": "sticker",
+      "index": 140
+    },
+    {
+      "id": "series-extra-cowboy-3",
+      "pack": "series-cowboy",
+      "packTitle": "Ковбой Бибоп",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "Эд — смеётся",
+      "image": "https://assets.stickers.wiki/img/7cecb77a84c06d0a97a5065b726d2c26.webp",
+      "source": "https://stickers.wiki/telegram/cowboybebop/",
+      "tags": "эд ed cowboy bebop laughing",
+      "type": "sticker",
+      "index": 141
+    },
+    {
+      "id": "series-extra-cowboy-4",
+      "pack": "series-cowboy",
+      "packTitle": "Ковбой Бибоп",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "Фэй — злится",
+      "image": "https://assets.stickers.wiki/img/7f204c1dff72f6bc7812e01a81ba44f7.webp",
+      "source": "https://stickers.wiki/telegram/cowboybebop/",
+      "tags": "фэй faye valentine cowboy bebop angry",
+      "type": "sticker",
+      "index": 142
+    },
+    {
+      "id": "series-extra-cowboy-5",
+      "pack": "series-cowboy",
+      "packTitle": "Ковбой Бибоп",
+      "series": "cowboy",
+      "seriesTitle": "Ковбой Бибоп",
+      "character": "Спайк — расслаблен",
+      "image": "https://assets.stickers.wiki/img/6b3bf0bdb7986c53a06ecf2bb942dbb2.webp",
+      "source": "https://stickers.wiki/telegram/cowboybebop/",
+      "tags": "спайк spike spiegel cowboy bebop relaxed",
+      "type": "sticker",
+      "index": 143
+    },
+    {
+      "id": "series-extra-death-note-6",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "Рюк — ухмылка",
+      "image": "https://assets.stickers.wiki/img/e04ff459bc2085a82eb9c2cefceaf5fc.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "tags": "рюк ryuk death note grin",
+      "type": "sticker",
+      "index": 144
+    },
+    {
+      "id": "series-extra-death-note-7",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "Рюк — довольный",
+      "image": "https://assets.stickers.wiki/img/50727716fc86cc0a61de8a7a4b65d592.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "tags": "рюк ryuk death note pleased",
+      "type": "sticker",
+      "index": 145
+    },
+    {
+      "id": "series-extra-death-note-8",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "Рюк — смеётся",
+      "image": "https://assets.stickers.wiki/img/6922378d3d9d0979a638bdf8cad1e0a8.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "tags": "рюк ryuk death note laughing",
+      "type": "sticker",
+      "index": 146
+    },
+    {
+      "id": "series-extra-death-note-9",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "Рюк — удивление",
+      "image": "https://assets.stickers.wiki/img/6813b492a549e97842d086606031d459.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "tags": "рюк ryuk death note surprised",
+      "type": "sticker",
+      "index": 147
+    },
+    {
+      "id": "series-extra-death-note-10",
+      "pack": "series-death-note",
+      "packTitle": "Тетрадь смерти",
+      "series": "death-note",
+      "seriesTitle": "Тетрадь смерти",
+      "character": "Рюк — хитрая улыбка",
+      "image": "https://assets.stickers.wiki/img/0338e0c9fbbda0d0b364c76b80711cfc.thumb.webp",
+      "source": "https://stickers.wiki/telegram/death_is_note/",
+      "tags": "рюк ryuk death note sly smile",
+      "type": "sticker",
+      "index": 148
+    },
+    {
+      "id": "series-extra-demon-slayer-11",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "Зеницу — обрадовался",
+      "image": "https://assets.stickers.wiki/img/754d9bcf4d24a3869cc2632e746c23c0.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "tags": "зеницу zenitsu demon slayer happy",
+      "type": "sticker",
+      "index": 149
+    },
+    {
+      "id": "series-extra-demon-slayer-12",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "Танджиро — решимость",
+      "image": "https://assets.stickers.wiki/img/7989feeac97e2f436546eeb5aca13551.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "tags": "танджиро tanjiro demon slayer determined",
+      "type": "sticker",
+      "index": 150
+    },
+    {
+      "id": "series-extra-demon-slayer-13",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "Обанай — строго",
+      "image": "https://assets.stickers.wiki/img/c79f49bf68096c1af24c41d9e0ce62f0.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "tags": "обанай obanai iguro demon slayer serious",
+      "type": "sticker",
+      "index": 151
+    },
+    {
+      "id": "series-extra-demon-slayer-14",
+      "pack": "series-demon-slayer",
+      "packTitle": "Клинок, рассекающий демонов",
+      "series": "demon-slayer",
+      "seriesTitle": "Клинок, рассекающий демонов",
+      "character": "Тэнгэн — эффектно",
+      "image": "https://assets.stickers.wiki/img/d28ce5cef1bb35cd49e6d2c39c07b47c.thumb.webp",
+      "source": "https://stickers.wiki/telegram/knyanime/",
+      "tags": "тэнгэн tengen uzui demon slayer flashy",
+      "type": "sticker",
+      "index": 152
     }
   ]
 }
