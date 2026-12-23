@@ -1422,6 +1422,14 @@ html body.sonee-holiday-enabled .poster-garland-edge::before{
 </style>
 
 
+<style id="soneeplay-poster-image-fit">
+/* Fit poster artwork to the existing cover box; do not change the box or its frame. */
+html body .poster[style*="background"]{
+ background-size:100% 100%!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+}
+</style>
 <style id="soneeplay-poster-holiday-trim">
 /* Restore the original two-side garland only; preserve the poster frame dimensions. */
 html body .poster{position:relative!important;isolation:isolate!important;overflow:hidden!important}
