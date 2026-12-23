@@ -2444,7 +2444,7 @@ let newsStickerItems=[],newsStickerReady=false;
 async function loadNewsStickerLibrary(){
  if(newsStickerReady)return newsStickerItems;
  try{
-  const response=await fetch('data/anime-stickers.json?v=3',{cache:'no-cache'});
+  const response=await fetch('data/anime-stickers.json?v=4',{cache:'no-cache'});
   if(!response.ok)throw new Error('sticker library unavailable');
   const payload=await response.json();
   newsStickerItems=Array.isArray(payload.items)?payload.items:[];
