@@ -5116,122 +5116,81 @@ body>.sonee-newyear-ornaments .sonee-hanging-bauble:nth-child(14){--bauble-x:95%
 </style>
 
 <style id="soneeplay-expanded-bauble-scenes">
-/* Three independent bauble scenes: catalog heading, search panel and the poster grid backdrop. */
-#catalog .catalog-intro,#catalog .catalog-toolbar{position:relative!important;isolation:isolate!important;overflow:hidden!important}
-#catalog .catalog-intro>.sonee-bauble-scene,
-#catalog .catalog-toolbar>.sonee-bauble-scene,
-#catalog>.sonee-grid-bauble-scene{
+/* Keep the ornament layer on the catalog background only, never on the title or search panels. */
+#catalog{position:relative!important;isolation:isolate!important}
+#catalog>.sonee-catalog-background-baubles{
  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
  overflow:hidden!important;pointer-events:none!important;z-index:0!important;display:none!important;
 }
-body.sonee-holiday-ornaments-enabled:not(.sonee-player-active) #catalog .sonee-bauble-scene{display:block!important}
-#catalog .catalog-intro>:not(.sonee-bauble-scene),
-#catalog .catalog-toolbar>:not(.sonee-bauble-scene){position:relative;z-index:1}
-#catalog .catalog-intro>.sonee-bauble-scene,
-#catalog .catalog-toolbar>.sonee-bauble-scene{z-index:0!important}
-#catalog .catalog-intro{min-height:132px}
-#catalog .catalog-toolbar{isolation:isolate!important}
-#catalog>.sonee-grid-bauble-scene{inset:auto!important;top:var(--sonee-grid-top,0px)!important;height:var(--sonee-grid-height,400px)!important}
-#catalog .grid{position:relative!important;z-index:1!important}
-#catalog .grid>.anime{position:relative!important;z-index:1!important;background:rgba(13,21,33,.76)!important;backdrop-filter:blur(1px)}
-.sonee-bauble-scene .sonee-scene-bauble{
+body.sonee-holiday-ornaments-enabled:not(.sonee-player-active) #catalog>.sonee-catalog-background-baubles{display:block!important}
+#catalog>:not(.sonee-catalog-background-baubles){position:relative;z-index:1}
+#catalog .catalog-intro,#catalog .catalog-toolbar{isolation:auto!important;overflow:visible!important}
+#catalog .catalog-intro>.sonee-bauble-scene,#catalog .catalog-toolbar>.sonee-bauble-scene,
+#catalog>.sonee-grid-bauble-scene{display:none!important}
+.sonee-catalog-background-baubles .sonee-scene-bauble{
  position:absolute!important;left:var(--bx)!important;top:var(--by)!important;
- width:var(--bw,19px)!important;height:var(--bh,27px)!important;
+ width:var(--bw,20px)!important;height:var(--bh,34px)!important;
  display:block!important;opacity:0!important;transform-origin:50% 0!important;
- animation:soneeBaubleSceneFall var(--bd,12s) linear var(--bdelay,0s) infinite!important;
+ animation:soneeBaubleSceneFall var(--bd,24s) ease-in-out var(--bdelay,0s) infinite!important;
 }
-.sonee-bauble-scene .sonee-scene-bauble:before{
+.sonee-catalog-background-baubles .sonee-scene-bauble:before{
  content:""!important;position:absolute!important;left:50%!important;top:0!important;
- height:calc(100% - 13px)!important;width:1px!important;transform:translateX(-50%)!important;
- background:linear-gradient(#f9e7ad,#a88a52)!important;box-shadow:0 0 4px #f9d98a99!important;
+ height:calc(100% - 15px)!important;width:1px!important;transform:translateX(-50%)!important;
+ background:linear-gradient(#fff8df,#b9c5d4)!important;box-shadow:0 0 4px #f8f5e8aa!important;
 }
-.sonee-bauble-scene .sonee-scene-bauble:after{
+.sonee-catalog-background-baubles .sonee-scene-bauble:after{
  content:""!important;position:absolute!important;left:50%!important;bottom:0!important;
- width:var(--bs,16px)!important;height:var(--bs,16px)!important;border-radius:50%!important;
- transform:translateX(-50%)!important;border:1px solid #ffffffa8!important;
- background:radial-gradient(circle at 30% 23%,#fff 0 5%,#ffffffa0 9%,transparent 23%),linear-gradient(135deg,var(--bl),var(--bm) 54%,var(--bdark))!important;
- box-shadow:inset -3px -4px 5px #0006,inset 2px 2px 4px #fff8,0 0 9px var(--bg)!important;
+ width:var(--bs,17px)!important;height:var(--bs,17px)!important;border-radius:50%!important;
+ transform:translateX(-50%)!important;border:1px solid #ffffffc9!important;
+ background:radial-gradient(circle at 30% 22%,#fff 0 7%,#ffffffb8 12%,transparent 27%),linear-gradient(135deg,var(--bl),var(--bm) 56%,var(--bdark))!important;
+ box-shadow:inset -3px -4px 5px #0003,inset 2px 2px 4px #fff9,0 0 10px var(--bg)!important;
 }
-.sonee-bauble-scene .sonee-scene-bauble:nth-child(7n+1){--bm:#f34b6b;--bl:#ffb4c2;--bdark:#8e1734;--bg:#ff426a99}
-.sonee-bauble-scene .sonee-scene-bauble:nth-child(7n+2){--bm:#36d4c2;--bl:#b1fff2;--bdark:#08746b;--bg:#31ffe099}
-.sonee-bauble-scene .sonee-scene-bauble:nth-child(7n+3){--bm:#f4c64d;--bl:#fff2ae;--bdark:#93620e;--bg:#ffd35b99}
-.sonee-bauble-scene .sonee-scene-bauble:nth-child(7n+4){--bm:#9878f2;--bl:#e0d5ff;--bdark:#49338c;--bg:#a48aff99}
-.sonee-bauble-scene .sonee-scene-bauble:nth-child(7n+5){--bm:#e7edf7;--bl:#fff;--bdark:#8295b2;--bg:#d9efff99}
-.sonee-bauble-scene .sonee-scene-bauble:nth-child(7n+6){--bm:#f28d48;--bl:#ffd6aa;--bdark:#934719;--bg:#ff9a4c99}
-.sonee-bauble-scene .sonee-scene-bauble:nth-child(7n){--bm:#4caaf0;--bl:#c0e7ff;--bdark:#1b568b;--bg:#53baff99}
+.sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+1){--bm:#f4f5f7;--bl:#fff;--bdark:#b9c4d1;--bg:#fff9}
+.sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+2){--bm:#d9f2f2;--bl:#fff;--bdark:#9dc8ca;--bg:#d9ffffaa}
+.sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+3){--bm:#f8e9d4;--bl:#fffaf0;--bdark:#d4b995;--bg:#fff0d6aa}
+.sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+4){--bm:#e8e1f8;--bl:#fff;--bdark:#b6a8d8;--bg:#e6dcffaa}
+.sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n+5){--bm:#dce9fa;--bl:#fff;--bdark:#a4bad8;--bg:#d9eaffaa}
+.sonee-catalog-background-baubles .sonee-scene-bauble:nth-child(6n){--bm:#f7dfe7;--bl:#fff7fa;--bdark:#d5a9b8;--bg:#ffe4edaa}
 @keyframes soneeBaubleSceneFall{
- 0%{transform:translate3d(0,-45px,0) rotate(-18deg);opacity:0}
- 9%{opacity:.78}
- 48%{transform:translate3d(16px,48%,0) rotate(14deg)}
- 88%{opacity:.72}
- 100%{transform:translate3d(-12px,calc(100% + 55px),0) rotate(-12deg);opacity:0}
+ 0%{transform:translate3d(0,-55px,0) rotate(-14deg);opacity:0}
+ 10%{opacity:.78}
+ 48%{transform:translate3d(22px,48%,0) rotate(12deg);opacity:.72}
+ 88%{opacity:.68}
+ 100%{transform:translate3d(-17px,calc(100% + 65px),0) rotate(-13deg);opacity:0}
 }
-#catalog .catalog-intro .sonee-scene-bauble{--bw:22px;--bh:36px;--bs:18px}
-#catalog .catalog-toolbar .sonee-scene-bauble{--bw:18px;--bh:29px;--bs:15px}
-#catalog>.sonee-grid-bauble-scene .sonee-scene-bauble{--bw:21px;--bh:36px;--bs:18px}
-#catalog>.sonee-grid-bauble-scene{z-index:0!important}
 @media(max-width:600px){
- #catalog .catalog-intro .sonee-scene-bauble{--bw:17px;--bh:29px;--bs:14px}
- #catalog .catalog-toolbar .sonee-scene-bauble{--bw:15px;--bh:25px;--bs:12px}
- #catalog>.sonee-grid-bauble-scene .sonee-scene-bauble{--bw:17px;--bh:30px;--bs:14px}
+ .sonee-catalog-background-baubles .sonee-scene-bauble{--bw:17px!important;--bh:29px!important;--bs:14px!important}
 }
 @media(prefers-reduced-motion:reduce){
- .sonee-bauble-scene .sonee-scene-bauble{animation:none!important;opacity:.34!important;transform:none!important}
+ .sonee-catalog-background-baubles .sonee-scene-bauble{animation:none!important;opacity:.32!important;transform:none!important}
 }
 </style>
 
 <script id="soneeplay-expanded-bauble-scenes-runtime">
 (()=>{
  const catalog=document.getElementById('catalog');
- if(!catalog||catalog.dataset.baubleScenesReady==='1')return;
- catalog.dataset.baubleScenesReady='1';
- const makeScene=(host,kind,count)=>{
-  if(!host)return null;
-  let scene=host.querySelector(':scope > .sonee-bauble-scene');
-  if(!scene){scene=document.createElement('div');scene.className='sonee-bauble-scene'+(kind==='grid'?' sonee-grid-bauble-scene':'');scene.setAttribute('aria-hidden','true');}
-  scene.replaceChildren();
-  for(let i=0;i<count;i++){
-   const b=document.createElement('span');
-   b.className='sonee-scene-bauble';
-   const x=((i*37+13)%94)+2;
-   const y=((i*29+7)%88);
-   b.style.setProperty('--bx',x+'%');
-   b.style.setProperty('--by',y+'%');
-   b.style.setProperty('--bd',(10+(i%7)*1.7)+'s');
-   b.style.setProperty('--bdelay',(-((i*1.37)%19))+'s');
-   b.style.setProperty('--bw',(15+(i%4)*3)+'px');
-   b.style.setProperty('--bh',(24+(i%5)*5)+'px');
-   scene.appendChild(b);
-  }
-  if(kind==='grid'){
-   if(scene.parentNode!==catalog)catalog.insertBefore(scene,host);
-   const sync=()=>{
-    const top=host.offsetTop;
-    scene.style.setProperty('--sonee-grid-top',top+'px');
-    scene.style.setProperty('--sonee-grid-height',Math.max(180,host.offsetHeight)+'px');
-   };
-   sync();
-   return sync;
-  }
-  if(scene.parentNode!==host)host.insertBefore(scene,host.firstChild);
-  return ()=>{};
- };
- const introSync=makeScene(catalog.querySelector('.catalog-intro'),'intro',16);
- const searchSync=makeScene(catalog.querySelector('.catalog-toolbar'),'search',20);
- let gridSync=makeScene(catalog.querySelector('#grid'),'grid',48);
- const refresh=()=>{
-  const grid=catalog.querySelector('#grid');
-  if(grid){
-   const layer=catalog.querySelector(':scope > .sonee-grid-bauble-scene');
-   if(!layer||layer.parentNode!==catalog)gridSync=makeScene(grid,'grid',48);
-   else if(gridSync)gridSync();
-  }
-  if(introSync)introSync();if(searchSync)searchSync();
- };
- const grid=catalog.querySelector('#grid');
- if(grid)new MutationObserver(()=>requestAnimationFrame(refresh)).observe(grid,{childList:true});
- window.addEventListener('resize',refresh,{passive:true});
- window.addEventListener('load',refresh,{once:true});
- refresh();
+ if(!catalog||catalog.dataset.baubleScenesReady==='2')return;
+ catalog.dataset.baubleScenesReady='2';
+ const scene=document.createElement('div');
+ scene.className='sonee-catalog-background-baubles';
+ scene.setAttribute('aria-hidden','true');
+ const fragment=document.createDocumentFragment();
+ const count=86;
+ for(let i=0;i<count;i++){
+  const b=document.createElement('span');
+  b.className='sonee-scene-bauble';
+  const x=((i*47+11)%96)+1;
+  const y=((i*31+9)%92);
+  b.style.setProperty('--bx',x+'%');
+  b.style.setProperty('--by',y+'%');
+  b.style.setProperty('--bd',(19+(i%9)*2.1)+'s');
+  b.style.setProperty('--bdelay',(-((i*1.73)%31))+'s');
+  b.style.setProperty('--bw',(16+(i%4)*3)+'px');
+  b.style.setProperty('--bh',(27+(i%5)*5)+'px');
+  b.style.setProperty('--bs',(13+(i%4)*2)+'px');
+  fragment.appendChild(b);
+ }
+ scene.appendChild(fragment);
+ catalog.insertBefore(scene,catalog.firstChild);
 })();
 </script>
