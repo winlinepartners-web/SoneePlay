@@ -5394,3 +5394,28 @@ html body.sonee-animation-neon .genre-scroll-shell:after{
 #newsDiscussionMessages .news-comment-sticker .news-sticker-art{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;transform:none!important;border:0!important;border-radius:9px!important}
 @media(max-width:600px){#newsDiscussionForm .news-sticker-pack{flex-basis:54px!important;width:54px!important;min-width:54px!important;height:54px!important;min-height:54px!important}#newsDiscussionForm .news-sticker-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}#newsDiscussionForm .news-sticker-grid button{aspect-ratio:1/1!important}#newsDiscussionForm .news-chat-send{flex-basis:48px!important;width:48px!important;height:48px!important}}
 </style>
+
+
+<style id="soneeplay-sticker-artwork-only-hotfix">
+/* Sticker tiles contain artwork only: remove every decorative pseudo-element and label. */
+#newsDiscussionForm .news-sticker-grid button::before,
+#newsDiscussionForm .news-sticker-grid button::after{
+ content:none!important;display:none!important;visibility:hidden!important;
+ background:none!important;box-shadow:none!important;text-shadow:none!important;
+}
+#newsDiscussionForm .news-sticker-grid button{
+ position:relative!important;display:block!important;aspect-ratio:1/1!important;
+ width:100%!important;height:auto!important;min-height:0!important;padding:0!important;
+ overflow:hidden!important;border:1px solid #526984!important;border-radius:12px!important;
+ background:#17263a!important;box-shadow:none!important;
+}
+#newsDiscussionForm .news-sticker-grid button .news-sticker-art{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+ min-width:0!important;min-height:0!important;object-fit:contain!important;
+ object-position:center!important;padding:0!important;margin:0!important;
+ border:0!important;border-radius:11px!important;transform:none!important;filter:none!important;
+}
+#newsDiscussionForm .news-sticker-grid button .news-sticker-name,
+#newsDiscussionForm .news-sticker-grid button .news-sticker-missing{display:none!important}
+</style>
