@@ -1,554 +1,617 @@
 {
-  "version": 3,
-  "total": 60,
+  "version": 4,
+  "total": 67,
   "packs": [
     {
       "id": "anime-mix",
-      "title": "Anime reactions",
-      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
-      "items": 60
+      "title": "Аниме-реакции",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "items": 67
     }
   ],
   "items": [
     {
-      "id": "tg-anime-001",
+      "id": "anime-reaction-001",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFB2UEWf08s9t2_xieXLRzwhAAJMCAACxlHGFW8bR8af_ilXPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/31b170cdf6af2561c1fe2d8ee9961c63.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 1,
-      "tags": "радость улыбка весело счастье"
+      "tags": "улыбка смех радость"
     },
     {
-      "id": "tg-anime-002",
+      "id": "anime-reaction-002",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFC6ZBgzPMjAo7hs-QzDuo59AAJcCAACxlHGFeK2DD2aIc5VPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/4dfa80ccde919b06c81d5722c152216b.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 2,
-      "tags": "сомнение грусть растерянность"
+      "tags": "приветствие улыбка"
     },
     {
-      "id": "tg-anime-003",
+      "id": "anime-reaction-003",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFAu4Lct4BEYrQ4cXgljT3P6AAJCBQACxlHGFQH0UX9-z1R_PQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/ea79cad0daf636fb6d9acf894ede4a0a.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 3,
-      "tags": "злость демон реакция"
+      "tags": "приветствие мило"
     },
     {
-      "id": "tg-anime-004",
+      "id": "anime-reaction-004",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFC6imse0t48_Y3VrmPf31RQAAI8BQACxlHGFbao1gTTR7h8PQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/815eb123c76b5910af214af35902f9b8.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 4,
-      "tags": "радость смех улыбка"
+      "tags": "думать сомнение"
     },
     {
-      "id": "tg-anime-005",
+      "id": "anime-reaction-005",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFDW7UiD4kvxNGSesO1Pe5glAAJcFAACxlHGFdb9LA3WF5wQPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/d75627bb78ae79c0acc38ab2ba6cc575.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 5,
-      "tags": "приветствие привет"
+      "tags": "самоуверенность"
     },
     {
-      "id": "tg-anime-006",
+      "id": "anime-reaction-006",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFA4FjoTGZGK2GFTJFUiveO6AAJNCAACxlHGFQhHz_3E4GzRPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/0dfa92270af38de2cffbf420c5d9c9a4.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 6,
-      "tags": "сомнение непонимание"
+      "tags": "нейтрально реакция"
     },
     {
-      "id": "tg-anime-007",
+      "id": "anime-reaction-007",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFAgSe7rFSc8fQhyhFYF4lufAAJQEgACxlHGFZg8PJzlDRBdPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/a0608a096df5b944ba8a7db0cbb81b16.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 7,
-      "tags": "смех веселье радость"
+      "tags": "скука усталость"
     },
     {
-      "id": "tg-anime-008",
+      "id": "anime-reaction-008",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFB_U3aybTQiLlSOcpSBMtDOAAL-BgACxlHGFcQV-12SnMrAPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/5837e0fc7191f72a5d3d7245e26767c3.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 8,
-      "tags": "одобрение лайк круто"
+      "tags": "очки задумчивость"
     },
     {
-      "id": "tg-anime-009",
+      "id": "anime-reaction-009",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFAyEcHoG_ZbZSKcFGHBogSBAAJ4BQACxlHGFZPfax1uB-KkPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/7c51c49d4971a43db0d39a4286dc70e4.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 9,
-      "tags": "шок удивление испуг"
+      "tags": "лето улыбка"
     },
     {
-      "id": "tg-anime-010",
+      "id": "anime-reaction-010",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFCuDhBXk9D5B7RCGNcEqhE8AAJEFAACxlHGFaQa9C0Y-UVUPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/ee1bc59f33085bf24439c7b1b3051b2e.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 10,
-      "tags": "любовь восторг мило"
+      "tags": "шок удивление"
     },
     {
-      "id": "tg-anime-011",
+      "id": "anime-reaction-011",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFDjpJGBsmCYFts5CK_g1Po4AAIDGAACxlHGFaUcT9qjGxRtPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/0f590120a1c167477edea3f9710fff1e.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 11,
-      "tags": "молчание без слов нейтрально"
+      "tags": "смех улыбка"
     },
     {
-      "id": "tg-anime-012",
+      "id": "anime-reaction-012",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFDVsATeYcHNoIWHaPhdcQexAAJdFAACxlHGFaWPI7M_xrWSPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/cd55e0fd07d178297ebd27526cd95376.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 12,
-      "tags": "улыбка счастье радость"
+      "tags": "сарказм усмешка"
     },
     {
-      "id": "tg-anime-013",
+      "id": "anime-reaction-013",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFD9dieHceGfxspctjH2OPuWAAIWCgACxlHGFXPMj4l4-DnZPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/3ca2573f6cd653b8f7609a20dafcca89.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 13,
-      "tags": "раздражение недовольство"
+      "tags": "демон злость"
     },
     {
-      "id": "tg-anime-014",
+      "id": "anime-reaction-014",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFDiMc2fbeIcfrbWCof6HcHqAAJqEwACxlHGFeqOoZfqKrC5PQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/7a7a19720012a0ac00df651e216a3a11.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 14,
-      "tags": "удивление смущение"
+      "tags": "радость смех"
     },
     {
-      "id": "tg-anime-015",
+      "id": "anime-reaction-015",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFCgJWEWpqCAB_I2z-GwAv4CAAJBBQACxlHGFYi29yWsPcUHPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/2d96e7a15b1c33030b7ca28b1a4c48de.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 15,
-      "tags": "смех радость весело"
+      "tags": "смех веселье"
     },
     {
-      "id": "tg-anime-016",
+      "id": "anime-reaction-016",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFDrFNwk1epkRL__fOv7ew7HAAKMBQACxlHGFeZBG8fzk0IePQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/17a01866d370478675a39c485aeadd39.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 16,
-      "tags": "улыбка веселье счастье"
+      "tags": "одобрение жест"
     },
     {
-      "id": "tg-anime-017",
+      "id": "anime-reaction-017",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFAsRfNJwYDu9Irpaq-KhjQ2AAKaBQACxlHGFQZ0ifBSxH06PQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/1aac20ea356a0ad0ba597ce3d96def34.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 17,
-      "tags": "самоуверенность круто"
+      "tags": "сомнение вопрос"
     },
     {
-      "id": "tg-anime-018",
+      "id": "anime-reaction-018",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFAxDybtPvifOO3dvJDaw-nMAALzFwACxlHGFRc29giRnc3DPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/ae41a25d7ec3eefabe01d9000f815975.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 18,
-      "tags": "любовь сердце симпатия"
+      "tags": "растерянность жест"
     },
     {
-      "id": "tg-anime-019",
+      "id": "anime-reaction-019",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFDRvJQX8FK7Xws29aGB9kqCAAKZBQACxlHGFY1OMXwnpdrRPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/86135d38625f26c9bbb494e543e512c0.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 19,
-      "tags": "смех хаха весело"
+      "tags": "размышление"
     },
     {
-      "id": "tg-anime-020",
+      "id": "anime-reaction-020",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFCw4-8PppnuDOKoW63SeDK1AAKfBQACxlHGFWfvtbhT5-R1PQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/b3543bb3dc2aa7896e82c580cfaa2948.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 20,
-      "tags": "размышление думать вопрос"
+      "tags": "фейспалм"
     },
     {
-      "id": "tg-anime-021",
+      "id": "anime-reaction-021",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFDfTcd_LxzbSyRSd8q5R6kDAAK4BQACxlHGFeiBJnH3WDnSPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/2745ef7b9da18b6a902291870afb11cb.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 21,
-      "tags": "удивление шок смущение"
+      "tags": "разочарование"
     },
     {
-      "id": "tg-anime-022",
+      "id": "anime-reaction-022",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFBOy37jgcjPxLATbkk3abxCAAISHgACxlHGFdmMXfDDRhJnPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/33db4127793fdfd29acead75325818b1.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 22,
-      "tags": "грусть плач слёзы"
+      "tags": "радость объятия"
     },
     {
-      "id": "tg-anime-023",
+      "id": "anime-reaction-023",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFB7X5WdUCcvjei1Tr7iJv2kAAJ9HAACxlHGFQy0yGMaIThAPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/98cf80066c055fd0ed176ee4e809f156.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 23,
-      "tags": "злость ярость"
+      "tags": "запрет отказ"
     },
     {
-      "id": "tg-anime-024",
+      "id": "anime-reaction-024",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://api.fstik.app/file/CAACAgUAAxUAAWsaQFAzkYHnSzulaRyEYG7V_NqYAALqBgACxlHGFU-vanCi4x-MPQQ/sticker.webp",
-      "source": "https://fstik.app/stickerSet/AnimuReaction1",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/d911485751577fe48287285f1df79ba0.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 24,
-      "tags": "игривость веселье язык"
+      "tags": "страх испуг"
     },
     {
-      "id": "demon-slayer-001",
+      "id": "anime-reaction-025",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/d3a5841c.thumb.webp",
-      "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
-      "index": 1,
-      "tags": "demon slayer клинок рассекающий демонов танжиро незуко дзеницу гию шинобу"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/0313afa5960f29ea87fca591c8974fc2.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 25,
+      "tags": "подмигивание"
     },
     {
-      "id": "demon-slayer-002",
+      "id": "anime-reaction-026",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/cfdddd97.thumb.webp",
-      "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
-      "index": 2,
-      "tags": "demon slayer клинок рассекающий демонов танжиро незуко дзеницу гию шинобу"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/4678e18aba0dd22465515c03f58572ae.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 26,
+      "tags": "дерзость жест"
     },
     {
-      "id": "demon-slayer-003",
+      "id": "anime-reaction-027",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/d5fa22dc.thumb.webp",
-      "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
-      "index": 3,
-      "tags": "demon slayer клинок рассекающий демонов танжиро незуко дзеницу гию шинобу"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/929d8bbe6a294ecf50d5f83408e1b70b.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 27,
+      "tags": "плач грусть"
     },
     {
-      "id": "demon-slayer-004",
+      "id": "anime-reaction-028",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/22f8b67f.thumb.webp",
-      "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
-      "index": 4,
-      "tags": "demon slayer клинок рассекающий демонов танжиро незуко дзеницу гию шинобу"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/516fc7b8f855a8d22fbf1d9e930cbb7e.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 28,
+      "tags": "злость раздражение"
     },
     {
-      "id": "demon-slayer-005",
+      "id": "anime-reaction-029",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/fc731d34.thumb.webp",
-      "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
-      "index": 5,
-      "tags": "demon slayer клинок рассекающий демонов танжиро незуко дзеницу гию шинобу"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/0ca036783a12d75a2ba063d1a559b4cd.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 29,
+      "tags": "усталость"
     },
     {
-      "id": "demon-slayer-006",
+      "id": "anime-reaction-030",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/1e1cc4ac.thumb.webp",
-      "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
-      "index": 6,
-      "tags": "demon slayer клинок рассекающий демонов танжиро незуко дзеницу гию шинобу"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/d4aa3c027f3082adaa1cb95a847397ee.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 30,
+      "tags": "гнев"
     },
     {
-      "id": "demon-slayer-007",
+      "id": "anime-reaction-031",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/e6aa69d8.thumb.webp",
-      "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
-      "index": 7,
-      "tags": "demon slayer клинок рассекающий демонов танжиро незуко дзеницу гию шинобу"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/0033f315f737dd361b9d66764396a4b3.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 31,
+      "tags": "печаль слёзы"
     },
     {
-      "id": "demon-slayer-008",
+      "id": "anime-reaction-032",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/a5523e0c.thumb.webp",
-      "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
-      "index": 8,
-      "tags": "demon slayer клинок рассекающий демонов танжиро незуко дзеницу гию шинобу"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/ceabad001b7430ab448eae555f60c3ce.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 32,
+      "tags": "объятия"
     },
     {
-      "id": "demon-slayer-009",
+      "id": "anime-reaction-033",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/5154cc6f.thumb.webp",
-      "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
-      "index": 9,
-      "tags": "demon slayer клинок рассекающий демонов танжиро незуко дзеницу гию шинобу"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/bfa5c4d8aea395aa7108ad82ab95a319.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 33,
+      "tags": "милота улыбка"
     },
     {
-      "id": "demon-slayer-010",
+      "id": "anime-reaction-034",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/demon_slayer_entertinment_district_arc/f95adc39.thumb.webp",
-      "source": "https://stickers.wiki/telegram/demon_slayer_entertinment_district_arc/",
-      "index": 10,
-      "tags": "demon slayer клинок рассекающий демонов танжиро незуко дзеницу гию шинобу"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/eb2ea9f5b2533fd43394e144ef808eea.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 34,
+      "tags": "восторг"
     },
     {
-      "id": "jujutsu-kaisen-001",
+      "id": "anime-reaction-035",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/jjkstickerss/33fcacac.thumb.webp",
-      "source": "https://stickers.wiki/telegram/jjkstickerss/",
-      "index": 1,
-      "tags": "jujutsu kaisen магическая битва годжо сатору сукуна нанами инумаки"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/9f4873f578d29a94f4a1440c40ebf437.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 35,
+      "tags": "удивление"
     },
     {
-      "id": "jujutsu-kaisen-002",
+      "id": "anime-reaction-036",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/jjkstickerss/28514a16.thumb.webp",
-      "source": "https://stickers.wiki/telegram/jjkstickerss/",
-      "index": 2,
-      "tags": "jujutsu kaisen магическая битва годжо сатору сукуна нанами инумаки"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/2f0488cf3372530095b753d73bfe4c0f.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 36,
+      "tags": "грусть"
     },
     {
-      "id": "jujutsu-kaisen-003",
+      "id": "anime-reaction-037",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/jjkstickerss/dcc69293.thumb.webp",
-      "source": "https://stickers.wiki/telegram/jjkstickerss/",
-      "index": 3,
-      "tags": "jujutsu kaisen магическая битва годжо сатору сукуна нанами инумаки"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/97bdfff0b8c9e8342690b1b48a2f74a0.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 37,
+      "tags": "улыбка"
     },
     {
-      "id": "jujutsu-kaisen-004",
+      "id": "anime-reaction-038",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/jjkstickerss/0a000714.thumb.webp",
-      "source": "https://stickers.wiki/telegram/jjkstickerss/",
-      "index": 4,
-      "tags": "jujutsu kaisen магическая битва годжо сатору сукуна нанами инумаки"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/91599e52c939c6f65ac0045077a28b34.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 38,
+      "tags": "испуг"
     },
     {
-      "id": "jujutsu-kaisen-005",
+      "id": "anime-reaction-039",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/jjkstickerss/2ff7102d.thumb.webp",
-      "source": "https://stickers.wiki/telegram/jjkstickerss/",
-      "index": 5,
-      "tags": "jujutsu kaisen магическая битва годжо сатору сукуна нанами инумаки"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/143490a8318f495a0d441f64e39bd73e.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 39,
+      "tags": "любовь сердце"
     },
     {
-      "id": "jujutsu-kaisen-006",
+      "id": "anime-reaction-040",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/jjkstickerss/a4851d84.thumb.webp",
-      "source": "https://stickers.wiki/telegram/jjkstickerss/",
-      "index": 6,
-      "tags": "jujutsu kaisen магическая битва годжо сатору сукуна нанами инумаки"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/3337419cd13a067a2d5d313b9048f6c2.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 40,
+      "tags": "плач"
     },
     {
-      "id": "jujutsu-kaisen-007",
+      "id": "anime-reaction-041",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/jjkstickerss/cbb2309a.thumb.webp",
-      "source": "https://stickers.wiki/telegram/jjkstickerss/",
-      "index": 7,
-      "tags": "jujutsu kaisen магическая битва годжо сатору сукуна нанами инумаки"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/c91299bbb1eb6165c4df47c065c20a00.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 41,
+      "tags": "крик"
     },
     {
-      "id": "jujutsu-kaisen-008",
+      "id": "anime-reaction-042",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/jjkstickerss/9d6a56a9.thumb.webp",
-      "source": "https://stickers.wiki/telegram/jjkstickerss/",
-      "index": 8,
-      "tags": "jujutsu kaisen магическая битва годжо сатору сукуна нанами инумаки"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/fb6c7a2a1fd973934ba89f2f5aa3e01b.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 42,
+      "tags": "стресс тревога"
     },
     {
-      "id": "jujutsu-kaisen-009",
+      "id": "anime-reaction-043",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/jjkstickerss/2bc79c79.thumb.webp",
-      "source": "https://stickers.wiki/telegram/jjkstickerss/",
-      "index": 9,
-      "tags": "jujutsu kaisen магическая битва годжо сатору сукуна нанами инумаки"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/d6f738af82ac89b0a552380949cea372.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 43,
+      "tags": "сонливость"
     },
     {
-      "id": "jujutsu-kaisen-010",
+      "id": "anime-reaction-044",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickerswiki.app/s/jjkstickerss/bed79561.thumb.webp",
-      "source": "https://stickers.wiki/telegram/jjkstickerss/",
-      "index": 10,
-      "tags": "jujutsu kaisen магическая битва годжо сатору сукуна нанами инумаки"
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/a8cf32b7835750871728bc80233b6ad3.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 44,
+      "tags": "смех"
     },
     {
-      "id": "anime-mix-001",
+      "id": "anime-reaction-045",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickers.wiki/img/795105ae57387081ba278f895263a419.thumb.webp",
-      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/1af80f421fec140ad56842e39f7c8462.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 45,
-      "tags": "wink anime girl"
+      "tags": "злость"
     },
     {
-      "id": "anime-mix-002",
+      "id": "anime-reaction-046",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickers.wiki/img/9ee8da007744139c33c6ff2f32f0e3a7.thumb.webp",
-      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/cd5bbbdf824c051b19c6d454716a2c1b.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 46,
-      "tags": "gendo ikari evangelion thinking coffee"
+      "tags": "раздражение"
     },
     {
-      "id": "anime-mix-003",
+      "id": "anime-reaction-047",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickers.wiki/img/3016b76cd91ad9236752fb2168a15015.thumb.webp",
-      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/0c7e7368c50f552ff95ed2c110a2d518.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 47,
-      "tags": "pikachu pokemon heart"
+      "tags": "поклон"
     },
     {
-      "id": "anime-mix-004",
+      "id": "anime-reaction-048",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickers.wiki/img/b38a118571340db5ab1e585eb4bed972.thumb.webp",
-      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/07f0b23dc89caf0c6b9058ce6b5a828e.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 48,
-      "tags": "aqua konosuba crying"
+      "tags": "еда"
     },
     {
-      "id": "anime-mix-005",
+      "id": "anime-reaction-049",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickers.wiki/img/65ace4cdcb180a3c9a855aeefba9eb71.thumb.webp",
-      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/14ffe8aa13fa8d9f92142b7f0fa039d3.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 49,
-      "tags": "aqua konosuba laughing"
+      "tags": "лето"
     },
     {
-      "id": "anime-mix-006",
+      "id": "anime-reaction-050",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickers.wiki/img/579aaf32a693ebce52b31cc2c5e2f96f.thumb.webp",
-      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/2c0cd408de097c70c86a244aed91d343.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 50,
-      "tags": "reimu touhou smug"
+      "tags": "письмо"
     },
     {
-      "id": "anime-mix-007",
+      "id": "anime-reaction-051",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickers.wiki/img/a0f3a2ecbeffd145b1ccfbcc3a3cc148.thumb.webp",
-      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/a9be1447c55c844925ebb35ff007090c.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 51,
-      "tags": "ash pokemon shocked"
+      "tags": "приветствие"
     },
     {
-      "id": "anime-mix-008",
+      "id": "anime-reaction-052",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickers.wiki/img/95badc29d9fc3d1507dec9eb88405c84.thumb.webp",
-      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/132c458c2fdfc855bb63daaccb40c596.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 52,
-      "tags": "sailor moon funny"
+      "tags": "улыбка"
     },
     {
-      "id": "anime-mix-009",
+      "id": "anime-reaction-053",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickers.wiki/img/28ff57251ea020c1140735b766c72c4e.thumb.webp",
-      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/7651caeaf1f0a781bdf05c4679067afb.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 53,
-      "tags": "ryuko kill la kill shocked"
+      "tags": "думать"
     },
     {
-      "id": "anime-mix-010",
+      "id": "anime-reaction-054",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickers.wiki/img/ca4575d550069bad409bfb49f620dbe9.thumb.webp",
-      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/e711c1a5dd17fdfa7c9df0ffafd53bff.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 54,
-      "tags": "akko little witch academia confused"
+      "tags": "милота"
     },
     {
-      "id": "anime-mix-011",
+      "id": "anime-reaction-055",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickers.wiki/img/c5c7edca87c622d44b8ecd3a5227b284.thumb.webp",
-      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/bc2cf1d04274b08c78d0cd03fee71a4a.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 55,
-      "tags": "shinji evangelion nervous"
+      "tags": "шок"
     },
     {
-      "id": "anime-mix-012",
+      "id": "anime-reaction-056",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickers.wiki/img/9f17c5dd746629b7a3430bb53ad37c53.thumb.webp",
-      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/b716c9eb79d8623a8eb488e0251f7790.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 56,
-      "tags": "shinji evangelion shocked"
+      "tags": "слёзы"
     },
     {
-      "id": "anime-mix-013",
+      "id": "anime-reaction-057",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickers.wiki/img/d1b4d79d52fdd36eabc0c9f55ff32f44.thumb.webp",
-      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/03ce2120ed886022c540eb961b769c10.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 57,
-      "tags": "shinobu monogatari happy"
+      "tags": "испуг"
     },
     {
-      "id": "anime-mix-014",
+      "id": "anime-reaction-058",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickers.wiki/img/4c05099106cf05957f2112812c2c0f21.thumb.webp",
-      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/7f225e84b32600b007405454505c9c98.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 58,
-      "tags": "victor yuri on ice happy"
+      "tags": "злость"
     },
     {
-      "id": "anime-mix-015",
+      "id": "anime-reaction-059",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickers.wiki/img/606308956ec5633d620149e4ad16dd1b.thumb.webp",
-      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/650a8e5c4a6bbf1e55010f3a11df3795.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 59,
-      "tags": "naruto crying"
+      "tags": "гнев"
     },
     {
-      "id": "anime-mix-016",
+      "id": "anime-reaction-060",
       "pack": "anime-mix",
-      "packTitle": "Anime reactions",
-      "image": "https://assets.stickers.wiki/img/43f815c22b85dd93da7f855e1d8520c2.thumb.webp",
-      "source": "https://stickers.wiki/telegram/anime_reactions_panda/",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/78bde5fbb133e8e9830e2805226e3037.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
       "index": 60,
-      "tags": "saitama one punch man ok"
+      "tags": "грусть"
+    },
+    {
+      "id": "anime-reaction-061",
+      "pack": "anime-mix",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/ec86b00a3cf1e6880da593fa2b068976.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 61,
+      "tags": "отказ"
+    },
+    {
+      "id": "anime-reaction-062",
+      "pack": "anime-mix",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/82e50b755944be7a2d9a623f4f12443f.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 62,
+      "tags": "фейспалм"
+    },
+    {
+      "id": "anime-reaction-063",
+      "pack": "anime-mix",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/e1190cd3c5a6f1ce4cc5c3b534d581c4.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 63,
+      "tags": "жест"
+    },
+    {
+      "id": "anime-reaction-064",
+      "pack": "anime-mix",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/bae039a268e97d55b5007b138dd8cdd0.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 64,
+      "tags": "испуг"
+    },
+    {
+      "id": "anime-reaction-065",
+      "pack": "anime-mix",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/a7f504706a1aaf2ee88beeec17521774.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 65,
+      "tags": "смущение"
+    },
+    {
+      "id": "anime-reaction-066",
+      "pack": "anime-mix",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/65c9274637b462677b9d2161ecf32b95.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 66,
+      "tags": "самоуверенность"
+    },
+    {
+      "id": "anime-reaction-067",
+      "pack": "anime-mix",
+      "packTitle": "Аниме-реакции",
+      "image": "https://assets.stickers.wiki/img/20bf9ab71e53ce00a183c365dbbcfdc1.thumb.webp",
+      "source": "https://stickers.wiki/telegram/kea4193a1c6e1cfa3228f_by_stickerstealrobot/",
+      "index": 67,
+      "tags": "размышление"
     }
   ]
 }
