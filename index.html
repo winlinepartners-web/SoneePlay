@@ -1440,11 +1440,6 @@ html body .poster>.poster-garland-side::before{
  filter:saturate(2.2) brightness(1.22) contrast(1.12)!important;
  animation:soneePosterGarlandFrames 60s steps(1,end) infinite!important;
 }
-/* Keep the artwork neatly inside its existing frame, with a 10px inset. */
-html body .poster[style*="background"]{
- background-position:center!important;background-repeat:no-repeat!important;
- background-size:calc(100% - 20px) calc(100% - 20px)!important;
-}
 html body .poster::before{
  content:""!important;position:absolute!important;z-index:10!important;top:5px!important;right:8px!important;
  width:36px!important;height:29px!important;pointer-events:none!important;transform:rotate(17deg)!important;
