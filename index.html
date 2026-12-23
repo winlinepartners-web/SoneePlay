@@ -3981,8 +3981,10 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
   holidayToggle.addEventListener('change',()=>{draftHoliday.enabled=holidayToggle.checked;holidayToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayToggle.checked);markChanged();});
   holidayHatsToggle.checked=draftHoliday.hats;
   holidayOrnamentsToggle.checked=draftHoliday.ornaments;
-  holidayHatsToggle.addEventListener('change',()=>{draftHoliday.hats=holidayHatsToggle.checked;markChanged();});
-  holidayOrnamentsToggle.addEventListener('change',()=>{draftHoliday.ornaments=holidayOrnamentsToggle.checked;markChanged();});
+  holidayHatsToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayHatsToggle.checked);
+  holidayOrnamentsToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayOrnamentsToggle.checked);
+  holidayHatsToggle.addEventListener('change',()=>{draftHoliday.hats=holidayHatsToggle.checked;holidayHatsToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayHatsToggle.checked);markChanged();});
+  holidayOrnamentsToggle.addEventListener('change',()=>{draftHoliday.ornaments=holidayOrnamentsToggle.checked;holidayOrnamentsToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayOrnamentsToggle.checked);markChanged();});
   updateHolidayHats();
   holidayHatsButton.addEventListener('click',()=>{draftHoliday.hats=!draftHoliday.hats;updateHolidayHats();markChanged();});
   const updateHolidaySpeed=value=>{draftHoliday.speed=Math.max(1,Math.min(10,Math.round(Number(value)||1)));holidaySpeed.value=String(draftHoliday.speed);holidaySpeedOutput.textContent=draftHoliday.speed+'/10';markChanged();};
@@ -4975,10 +4977,14 @@ html body .catalog-intro:after,html body .catalog-chips:before,html body .catalo
 
 <style id="soneeplay-holiday-settings-switch-polish">
 .sonee-holiday-effect-row .sonee-effect-controls{grid-column:2!important;border-radius:12px!important;background:var(--panel2)!important;padding:10px!important;gap:8px!important}
-.sonee-holiday-subtoggle{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:38px!important;padding:7px 9px!important;border:1px solid var(--line)!important;border-radius:9px!important;background:rgba(255,255,255,.025)!important}
+.sonee-holiday-subtoggle{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:38px!important;padding:7px 9px!important;border:1px solid var(--line)!important;border-radius:9px!important;background:rgba(255,255,255,.025)!important;position:relative!important}
 .sonee-holiday-subtoggle span{font-size:11px!important;font-weight:650!important}
-.sonee-holiday-subtoggle input{width:36px!important;height:20px!important;accent-color:#20b978!important;flex:0 0 36px!important}
-.sonee-holiday-subtoggle i{display:none!important}
+.sonee-holiday-subtoggle input{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important}
+.sonee-holiday-subtoggle i{display:block!important;position:relative!important;flex:0 0 42px!important;width:42px!important;height:24px!important;border-radius:20px!important;background:#536174!important;transition:background .18s!important}
+.sonee-holiday-subtoggle i:after{content:""!important;position:absolute!important;top:3px!important;left:3px!important;width:18px!important;height:18px!important;border-radius:50%!important;background:#fff!important;transition:transform .18s!important}
+.sonee-holiday-subtoggle input:checked+i{background:#20b978!important}
+.sonee-holiday-subtoggle input:checked+i:after{transform:translateX(18px)!important}
+.sonee-holiday-subtoggle input:focus-visible+i{outline:2px solid var(--accent2)!important;outline-offset:3px!important}
 </style>
 
 <style id="soneeplay-newyear-ornament-layer-final">
