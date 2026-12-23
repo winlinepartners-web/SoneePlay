@@ -18,7 +18,7 @@ FEEDS = [
     ("Anime Corner", "https://animecorner.me/category/anime/feed/"),
 ]
 OUTPUT = Path("data/anime-news.json")
-MAX_ITEMS = 90
+MAX_ITEMS = 75
 USER_AGENT = "SoneePlayNewsBot/1.0 (+https://winlinepartners-web.github.io/SoneePlay/)"
 
 def tag_name(tag):
