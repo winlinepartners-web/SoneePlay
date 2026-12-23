@@ -941,60 +941,7 @@ html[data-theme="light"] body .catalog-page .catalog-toolbar>.catalog-emoji-clou
 <style id="soneeplay-catalog-heading-neon-fix">/* Removed obsolete animated rainbow stripe effects. */</style>
 
 
-<style id="soneeplay-catalog-atmosphere-polish">
-/* Match the catalog heading and emoji search backdrop to the live header animation. */
-body.sonee-animation-neon .catalog-intro h2{
- color:transparent!important;
- background-image:linear-gradient(105deg,#ff719d 0%,#ffc16b 16%,#f7ef83 31%,#8df0b0 47%,#72e6f5 62%,#8ea8ff 77%,#d59aff 90%,#ff86c4 100%)!important;
- background-size:300% 100%!important;
- background-position:0% 50%;
- background-clip:text!important;
- -webkit-background-clip:text!important;
- -webkit-text-fill-color:transparent!important;
- animation:soneeCatalogTitleRainbow 28s linear infinite!important;
- text-shadow:none!important;
-}
-@keyframes soneeCatalogTitleRainbow{
- from{background-position:0% 50%}
- to{background-position:300% 50%}
-}
-/* Genre colors keep flowing, but at a slower, calmer pace. */
-body.sonee-animation-neon .genre-scroll-shell:before{
- animation-duration:26s!important;
-}
-body.sonee-animation-neon .genre-scroll-shell:after{
- animation-duration:22s!important;
-}
-body.sonee-animation-neon .genre-scroll-shell .catalog-chips{
- animation-duration:26s!important;
-}
-/* The emoji cloud behind catalog search follows the same selected header effect. */
-body.sonee-animation-sakura .catalog-toolbar .catalog-emoji-cloud span{
- animation:soneePetalFloat 8s ease-in-out infinite!important;
-}
-body.sonee-animation-stars .catalog-toolbar .catalog-emoji-cloud span{
- animation:soneeStarPulse 3.2s ease-in-out infinite!important;
- filter:blur(2px) drop-shadow(0 0 8px #8bdcff)!important;
-}
-body.sonee-animation-neon .catalog-toolbar .catalog-emoji-cloud span{
- animation:soneeCatalogRainbowEmoji 4.8s ease-in-out infinite!important;
-}
-body.sonee-animation-sakura .catalog-toolbar .catalog-emoji-cloud span:nth-child(3n){
- animation-delay:-1.1s!important;
-}
-body.sonee-animation-sakura .catalog-toolbar .catalog-emoji-cloud span:nth-child(3n + 1){
- animation-delay:-2.2s!important;
-}
-@media(prefers-reduced-motion:reduce){
- body.sonee-animation-neon .catalog-intro h2,
- body.sonee-animation-neon .genre-scroll-shell:before,
- body.sonee-animation-neon .genre-scroll-shell:after,
- body.sonee-animation-neon .genre-scroll-shell .catalog-chips,
- body.sonee-animation-sakura .catalog-toolbar .catalog-emoji-cloud span,
- body.sonee-animation-stars .catalog-toolbar .catalog-emoji-cloud span,
- body.sonee-animation-neon .catalog-toolbar .catalog-emoji-cloud span{animation:none!important}
-}
-</style>
+<style id="soneeplay-catalog-atmosphere-polish">/* Removed: animated rainbow catalog heading and genre effects. */</style>
 
 
 <style id="soneeplay-catalog-slow-neon-dust-genre-emoji">
@@ -4006,8 +3953,8 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
        <label class="sonee-effect-toggle"><span>🎄 Новый год</span><input type="checkbox" data-holiday-toggle><i aria-hidden="true"></i></label>
        <div class="sonee-effect-controls" data-holiday-panel hidden>
         <label>Скорость свечения <input type="range" min="1" max="10" step="1" value="${holidaySettings.speed}" data-holiday-speed><button type="button" data-holiday-speed-step="-1" aria-label="Уменьшить скорость свечения">−</button><button type="button" data-holiday-speed-step="1" aria-label="Увеличить скорость свечения">+</button><output data-holiday-speed-output>${holidaySettings.speed}/10</output></label>
-        <button type="button" class="sonee-glow-toggle" data-holiday-hats aria-pressed="${holidaySettings.hats}">🎅 Шапочки на обложках: ${holidaySettings.hats?'Включены':'Выключены'}</button>
-        <button type="button" class="sonee-glow-toggle" data-holiday-ornaments aria-pressed="${holidaySettings.ornaments}">🎄 Ёлочные игрушки по всему сайту: ${holidaySettings.ornaments?'Включены':'Выключены'}</button>
+        <label class="sonee-effect-toggle sonee-holiday-subtoggle"><span>🎅 Шапочки</span><input type="checkbox" data-holiday-hats ${holidaySettings.hats?'checked':''}><i aria-hidden="true"></i></label>
+        <label class="sonee-effect-toggle sonee-holiday-subtoggle"><span>🎄 Игрушки</span><input type="checkbox" data-holiday-ornaments ${holidaySettings.ornaments?'checked':''}><i aria-hidden="true"></i></label>
        </div>
       </div>
      <button class="sonee-animation-close" type="button">Сохранить</button>
@@ -4025,17 +3972,17 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
   const updateToggles=()=>modal.querySelectorAll('[data-toggle="true"]').forEach(input=>{input.checked=draftEnabled.includes(input.dataset.effect);input.closest('.sonee-effect-toggle').classList.toggle('active',input.checked);});
   updateToggles();
   const holidayToggle=modal.querySelector('[data-holiday-toggle]');
-  const holidayHatsButton=modal.querySelector('[data-holiday-hats]');
-  const holidayOrnamentsButton=modal.querySelector('[data-holiday-ornaments]');
+  const holidayHatsToggle=modal.querySelector('[data-holiday-hats]');
+  const holidayOrnamentsToggle=modal.querySelector('[data-holiday-ornaments]');
   const holidaySpeed=modal.querySelector('[data-holiday-speed]');
   const holidaySpeedOutput=modal.querySelector('[data-holiday-speed-output]');
   holidayToggle.checked=draftHoliday.enabled;
   holidayToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayToggle.checked);
   holidayToggle.addEventListener('change',()=>{draftHoliday.enabled=holidayToggle.checked;holidayToggle.closest('.sonee-effect-toggle').classList.toggle('active',holidayToggle.checked);markChanged();});
-  const updateHolidayHats=()=>{holidayHatsButton.setAttribute('aria-pressed',String(draftHoliday.hats));holidayHatsButton.textContent='🎅 Шапочки на обложках: '+(draftHoliday.hats?'Включены':'Выключены');};
-  const updateHolidayOrnaments=()=>{holidayOrnamentsButton.setAttribute('aria-pressed',String(draftHoliday.ornaments));holidayOrnamentsButton.textContent='🎄 Ёлочные игрушки по всему сайту: '+(draftHoliday.ornaments?'Включены':'Выключены');};
-  updateHolidayOrnaments();
-  holidayOrnamentsButton.addEventListener('click',()=>{draftHoliday.ornaments=!draftHoliday.ornaments;updateHolidayOrnaments();markChanged();});
+  holidayHatsToggle.checked=draftHoliday.hats;
+  holidayOrnamentsToggle.checked=draftHoliday.ornaments;
+  holidayHatsToggle.addEventListener('change',()=>{draftHoliday.hats=holidayHatsToggle.checked;markChanged();});
+  holidayOrnamentsToggle.addEventListener('change',()=>{draftHoliday.ornaments=holidayOrnamentsToggle.checked;markChanged();});
   updateHolidayHats();
   holidayHatsButton.addEventListener('click',()=>{draftHoliday.hats=!draftHoliday.hats;updateHolidayHats();markChanged();});
   const updateHolidaySpeed=value=>{draftHoliday.speed=Math.max(1,Math.min(10,Math.round(Number(value)||1)));holidaySpeed.value=String(draftHoliday.speed);holidaySpeedOutput.textContent=draftHoliday.speed+'/10';markChanged();};
@@ -4500,260 +4447,7 @@ header.top>.sonee-emoji-atmosphere span{font-size:clamp(20px,2.1vw,29px);opacity
  .genre-scrollbar-thumb{left:3px!important;width:6px!important;min-height:34px!important}
 }
 
-/* Blurred rainbow light-stripes behind catalog copy, genre filters and poster gaps. */
-.catalog-intro{position:relative;isolation:isolate;overflow:hidden}
-.catalog-intro:after{
- content:"";position:absolute;inset:-18px;z-index:0;pointer-events:none;
- background:repeating-linear-gradient(112deg,
- rgba(255,55,95,.46) 0 7px,rgba(255,105,65,.43) 7px 14px,
- rgba(255,165,55,.4) 14px 21px,rgba(255,225,65,.38) 21px 28px,
- rgba(175,240,65,.38) 28px 35px,rgba(75,225,115,.4) 35px 42px,
- rgba(35,220,175,.42) 42px 49px,rgba(45,205,235,.43) 49px 56px,
- rgba(55,155,255,.44) 56px 63px,rgba(100,105,255,.44) 63px 70px,
- rgba(155,85,255,.45) 70px 77px,rgba(225,75,220,.43) 77px 84px,
- rgba(255,85,165,.44) 84px 91px,transparent 91px 112px);
- filter:blur(15px);opacity:.58;transform:scale(1.08)
-}
-.catalog-intro>*:not(.sonee-emoji-atmosphere){position:relative;z-index:1}
-.catalog-chips{position:relative;isolation:isolate;overflow:hidden}
-.catalog-chips:before{
- content:"";position:absolute;inset:-12px;z-index:0;pointer-events:none;
- background:repeating-linear-gradient(108deg,
- rgba(255,55,100,.5) 0 6px,rgba(255,105,60,.46) 6px 12px,
- rgba(255,165,55,.43) 12px 18px,rgba(255,225,65,.4) 18px 24px,
- rgba(170,240,65,.4) 24px 30px,rgba(70,225,115,.43) 30px 36px,
- rgba(35,220,175,.45) 36px 42px,rgba(45,205,235,.46) 42px 48px,
- rgba(55,155,255,.47) 48px 54px,rgba(100,105,255,.47) 54px 60px,
- rgba(155,85,255,.48) 60px 66px,rgba(225,75,220,.46) 66px 72px,
- rgba(255,85,165,.48) 72px 78px,transparent 78px 96px);
- filter:blur(12px);opacity:.56
-}
-.catalog-chips>.chip{position:relative;z-index:1}
-.catalog-page .grid{position:relative;isolation:isolate}
-.catalog-page .grid:before{
- content:"";position:absolute;inset:-9px;z-index:0;pointer-events:none;
- background:repeating-linear-gradient(112deg,
- rgba(255,55,100,.5) 0 7px,rgba(255,105,60,.46) 7px 14px,
- rgba(255,165,55,.43) 14px 21px,rgba(255,225,65,.4) 21px 28px,
- rgba(170,240,65,.4) 28px 35px,rgba(70,225,115,.43) 35px 42px,
- rgba(35,220,175,.45) 42px 49px,rgba(45,205,235,.46) 49px 56px,
- rgba(55,155,255,.47) 56px 63px,rgba(100,105,255,.47) 63px 70px,
- rgba(155,85,255,.48) 70px 77px,rgba(225,75,220,.46) 77px 84px,
- rgba(255,85,165,.48) 84px 91px,transparent 91px 112px);
- filter:blur(15px);opacity:.62
-}
-.catalog-page .grid>.anime,.catalog-page .grid>.empty{position:relative;z-index:1}
-@media(max-width:760px){
- .catalog-intro:after{filter:blur(12px);opacity:.5}
- .catalog-chips:before,.catalog-page .grid:before{filter:blur(11px);opacity:.52}
-}
-
-/* Catalog search: soft-focus anime emoji atmosphere behind the input. */
-.catalog-toolbar{isolation:isolate;overflow:hidden;background:linear-gradient(120deg,rgba(17,29,44,.92),rgba(16,23,39,.92))}
-.catalog-emoji-cloud{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none}
-.catalog-emoji-cloud span{position:absolute;display:block;font-size:clamp(24px,4vw,43px);line-height:1;opacity:.42;filter:blur(5px);text-shadow:0 0 20px #ff5bd766;transform:rotate(var(--tilt,0deg))}
-.catalog-emoji-cloud span:nth-child(1){left:3%;top:12%;--tilt:-17deg}.catalog-emoji-cloud span:nth-child(2){left:13%;top:60%;--tilt:14deg}
-.catalog-emoji-cloud span:nth-child(3){left:24%;top:8%;--tilt:-9deg}.catalog-emoji-cloud span:nth-child(4){left:36%;top:58%;--tilt:18deg}
-.catalog-emoji-cloud span:nth-child(5){left:48%;top:9%;--tilt:-13deg}.catalog-emoji-cloud span:nth-child(6){left:60%;top:58%;--tilt:12deg}
-.catalog-emoji-cloud span:nth-child(7){left:72%;top:8%;--tilt:-18deg}.catalog-emoji-cloud span:nth-child(8){left:84%;top:55%;--tilt:10deg}
-.catalog-emoji-cloud span:nth-child(9){left:94%;top:12%;--tilt:-8deg}.catalog-emoji-cloud span:nth-child(10){left:7%;top:76%;--tilt:16deg}
-.catalog-emoji-cloud span:nth-child(11){left:19%;top:28%;--tilt:-12deg}.catalog-emoji-cloud span:nth-child(12){left:31%;top:78%;--tilt:8deg}
-.catalog-emoji-cloud span:nth-child(13){left:43%;top:27%;--tilt:-20deg}.catalog-emoji-cloud span:nth-child(14){left:55%;top:78%;--tilt:13deg}
-.catalog-emoji-cloud span:nth-child(15){left:67%;top:27%;--tilt:-11deg}.catalog-emoji-cloud span:nth-child(16){left:79%;top:78%;--tilt:17deg}
-.catalog-emoji-cloud span:nth-child(17){left:90%;top:30%;--tilt:-15deg}.catalog-emoji-cloud span:nth-child(18){left:2%;top:45%;--tilt:11deg}
-.catalog-emoji-cloud span:nth-child(19){left:39%;top:83%;--tilt:-7deg}.catalog-emoji-cloud span:nth-child(20){left:63%;top:4%;--tilt:15deg}
-.catalog-emoji-cloud span:nth-child(21){left:76%;top:42%;--tilt:-12deg}.catalog-emoji-cloud span:nth-child(22){left:28%;top:43%;--tilt:9deg}
-.catalog-emoji-cloud span:nth-child(23){left:52%;top:42%;--tilt:-16deg}.catalog-emoji-cloud span:nth-child(24){left:88%;top:82%;--tilt:12deg}
-.catalog-toolbar>.catalog-search-label,.catalog-toolbar>.search-wrap{position:relative;z-index:1}
-.catalog-toolbar .search{background:rgba(7,13,25,.88);backdrop-filter:blur(7px)}
-
-
-/* Library button: cyan when adding, deeper blue when already in the library. */
-.detail-actions .detail-add-library{
- background:#39c9ee!important;background-image:linear-gradient(135deg,#65ddf7,#20afd9)!important;
- color:#073348!important;border:1px solid #83eaff!important;
- box-shadow:0 3px 13px #20afd955!important;
-}
-.detail-actions .detail-add-library:hover{filter:brightness(1.08)}
-.detail-actions .detail-add-library.is-in-library{
- background:#1769d2!important;background-image:linear-gradient(135deg,#348af0,#1254b5)!important;
- color:#fff!important;border-color:#65a8ff!important;
- box-shadow:0 4px 15px #1769d255!important;
-}
-.detail-actions .detail-add-later{
- color:#fff!important;
-}
-.detail-actions .detail-add-later.is-in-later{
- background:#218c55!important;background-image:linear-gradient(135deg,#38bd78,#167344)!important;
- color:#fff!important;border-color:#49ce89!important;
- box-shadow:0 4px 15px #218c5555!important;
-}
-/* Favorite button: white by default, red when saved; toggles back on removal. */
-.detail-actions .detail-add-favorite{
- background:#fff!important;
- background-image:none!important;
- color:#171717!important;
- border:1px solid #fff!important;
- box-shadow:0 3px 12px #0003!important;
- font-weight:850!important;
-}
-.detail-actions .detail-add-favorite:hover{background:#f0f0f0!important;color:#111!important}
-.detail-actions .detail-add-favorite.is-favorite{
- background:#e53950!important;
- background-image:linear-gradient(135deg,#ff5269,#c9183b)!important;
- color:#fff!important;
- border-color:#ff657b!important;
- box-shadow:0 4px 15px #e5395055!important;
-}
-.detail-actions .detail-add-favorite.is-favorite:hover{filter:brightness(1.08)}
-
-/* Day theme: white notification icon on a dark, high-contrast button. */
-html[data-theme="light"] body header.top>.header-notifications{
- color:#fff!important;
- background:#24364f!important;
- border:1px solid #14243a!important;
- box-shadow:0 2px 9px rgba(23,34,56,.24)!important;
-}
-html[data-theme="light"] body header.top>.header-notifications:hover{
- color:#fff!important;background:#172a43!important;border-color:#0c1b30!important;
-}
-/* Snow is black only in day theme; night theme keeps its white snow. */
-html[data-theme="light"] body .sonee-weather-layer .sonee-falling-snow{
- background:radial-gradient(circle at 35% 30%,#333 0,#000 100%)!important;
-}
-
-/* Stable mobile header: apply to narrow viewports AND touch devices using desktop-site viewport widths. */
-@media screen and (max-width:850px), (pointer:coarse) and (hover:none) and (max-width:1400px){
- html body header.top{
-  position:sticky!important;top:0!important;z-index:100!important;
-  display:grid!important;
-  grid-template-columns:28px minmax(0,1fr) 18px minmax(90px,124px)!important;
-  grid-template-rows:44px auto!important;
-  align-items:center!important;align-content:start!important;
-  justify-content:stretch!important;
-  column-gap:1px!important;row-gap:4px!important;
-  box-sizing:border-box!important;width:100%!important;
-  height:auto!important;min-height:0!important;max-height:none!important;
-  margin:0!important;padding:8px 10px 9px!important;
-  overflow:hidden!important;transform:none!important;
-  transition:none!important;animation:none!important;
- }
- html body header.top>.sonee-emoji-atmosphere{
-  position:absolute!important;inset:0!important;display:block!important;
-  width:100%!important;height:100%!important;z-index:0!important;
-  overflow:hidden!important;pointer-events:none!important;opacity:.82!important;
-  visibility:visible!important;
- }
- html body header.top>.sonee-emoji-atmosphere span{
-  position:absolute!important;display:block!important;line-height:1!important;
- }
- html body header.top>.menu-toggle{
-  grid-column:1!important;grid-row:1!important;
-  display:flex!important;position:relative!important;z-index:2!important;
-  width:28px!important;min-width:28px!important;height:30px!important;
-  margin:0!important;transform:none!important;justify-self:start!important;
- }
- html body header.top>.logo{
-  grid-column:2!important;grid-row:1!important;
-  display:flex!important;position:relative!important;z-index:2!important;
-  align-items:center!important;justify-self:start!important;
-  width:auto!important;min-width:0!important;max-width:100%!important;
-  height:44px!important;margin:0!important;padding:0!important;
-  transform:none!important;transition:none!important;animation:none!important;
-  font-family:'Permanent Marker','Trebuchet MS',cursive!important;font-size:25px!important;font-weight:400!important;
-  line-height:1.15!important;letter-spacing:.1px!important;white-space:nowrap!important;color:#fff8ff!important;
-  text-shadow:1px 2px 0 #76215f,0 0 7px rgba(255,65,205,.72),0 0 17px rgba(255,38,202,.38),0 0 30px rgba(53,231,255,.16)!important;
-  transform:rotate(-2.2deg)!important;transform-origin:left center!important;
- }
- html body header.top>.logo span{
-  display:inline-block!important;color:#ff82df!important;
-  text-shadow:1px 2px 0 #54204f,0 0 7px rgba(255,39,199,.72),0 0 16px rgba(255,39,199,.42)!important;
-  transform:skew(-4deg) translateY(1px)!important;
- }
- html body header.top>.header-notifications{
-  grid-column:3!important;grid-row:1!important;
-  display:grid!important;place-items:center!important;position:relative!important;z-index:3!important;
-  justify-self:end!important;align-self:center!important;left:0!important;
-  width:18px!important;min-width:18px!important;height:32px!important;
-  flex:0 0 18px!important;margin:0!important;padding:0!important;
-  line-height:0!important;box-sizing:border-box!important;
-  transform:none!important;transition:none!important;animation:none!important;
- }
- html body header.top>.header-notifications>span{
-  display:grid!important;place-items:center!important;width:100%!important;height:100%!important;line-height:0!important;
- }
- html body header.top>.header-notifications svg{display:block!important;width:18px!important;height:18px!important;margin:0!important}
- html body header.top>.header-notifications:hover{transform:none!important}
- html body header.top>.profile-entry{
-  grid-column:4!important;grid-row:1!important;
-  display:flex!important;position:relative!important;z-index:3!important;
-  justify-self:end!important;align-self:center!important;
-  box-sizing:border-box!important;width:100%!important;min-width:0!important;
-  max-width:124px!important;height:40px!important;min-height:40px!important;
-  flex:none!important;gap:6px!important;margin:0!important;padding:3px 7px 3px 0!important;
-  overflow:hidden!important;transform:none!important;
-  transition:none!important;animation:none!important;
- }
- html body header.top>.profile-entry .header-avatar{
-  display:flex!important;flex:0 0 32px!important;
-  width:32px!important;min-width:32px!important;height:32px!important;
- }
- html body header.top>.profile-entry .header-nickname{
-  display:block!important;visibility:visible!important;opacity:1!important;
-  flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;
-  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
-  font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
-  font-size:11px!important;line-height:1.2!important;
-  transition:none!important;animation:none!important;
- }
- html body header.top>nav{display:none!important}
- html body header.top>.header-anime-copy{
-  grid-column:2 / 5!important;grid-row:2!important;
-  display:flex!important;position:relative!important;z-index:2!important;
-  flex-direction:column!important;align-items:stretch!important;
-  justify-content:center!important;gap:2px!important;
-  width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;
-  min-height:0!important;max-height:none!important;margin:0!important;padding:3px 0 0!important;
-  overflow:hidden!important;transform:none!important;
-  font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
-  transition:none!important;animation:none!important;
- }
- html body header.top>.header-anime-copy>.header-anime-copy-top{
-  display:flex!important;flex-direction:column!important;align-items:stretch!important;
-  justify-content:flex-start!important;gap:2px!important;
-  width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
-  transform:none!important;
- }
- html body header.top>.header-anime-copy .header-anime-tagline{
-  display:block!important;width:100%!important;min-width:0!important;
-  margin:0!important;padding:0!important;
-  font-size:12px!important;font-weight:850!important;line-height:1.2!important;
-  letter-spacing:.55px!important;text-align:left!important;white-space:nowrap!important;
- }
- html body header.top>.header-anime-copy .header-anime-extra{
-  display:block!important;width:100%!important;min-width:0!important;
-  margin:0!important;padding:0!important;border:0!important;
-  font-size:7.5px!important;font-weight:750!important;line-height:1.25!important;
-  letter-spacing:.12px!important;text-align:left!important;white-space:nowrap!important;
-  overflow:visible!important;
- }
- html body header.top>.header-anime-copy .header-anime-extra::after{
-  content:" • КАТАЛОГ • ПОДБОРКИ";
- }
- html body header.top>.header-anime-copy>.header-anime-subline{display:none!important}
- html body header.top>.header-anime-copy>.header-anime-welcome{display:none!important}
-}
-@media screen and (max-width:370px){
- html body header.top{
-  grid-template-columns:26px minmax(0,1fr) 18px minmax(90px,112px)!important;
-  column-gap:1px!important;justify-content:stretch!important;padding-left:8px!important;padding-right:8px!important;
- }
- html body header.top>.menu-toggle{width:26px!important;min-width:26px!important}
- html body header.top>.header-notifications{width:18px!important;min-width:18px!important;height:30px!important;flex-basis:18px!important}
- html body header.top>.profile-entry{max-width:112px!important;gap:4px!important;padding-right:5px!important}
- html body header.top>.profile-entry .header-avatar{width:29px!important;min-width:29px!important;height:29px!important;flex-basis:29px!important}
- html body header.top>.profile-entry .header-nickname{font-size:10px!important}
-}
+/* Legacy rainbow stripe pseudo-elements removed at source. */
 </style>
 
 <style id="soneeplay-notification-actions-preserved">
@@ -5231,51 +4925,84 @@ header.top,main.wrap,body>.footer{position:relative;z-index:2}
 </style>
 <script id="soneeplay-newyear-global-ornaments-runtime">
 (()=>{
- if(document.querySelector('body>.sonee-newyear-ornaments'))return;
+ const existing=document.querySelector('body>.sonee-newyear-ornaments');
+ if(existing)existing.remove();
  const layer=document.createElement('div');
  layer.className='sonee-newyear-ornaments';
  layer.setAttribute('aria-hidden','true');
  const assets=[
-  ['blue-christmas-ornament.png','o1'],
-  ['glass-icicle-ornament.png','o2'],
-  ['glass-pinecone-ornament.png','o3'],
-  ['gold-christmas-ornament.png','o4'],
-  ['star-christmas-ornament.png','o5'],
-  ['striped-christmas-ornament.png','o6'],
-  ['teardrop-christmas-ornament.png','o7'],
-  ['silver-christmas-ornament.png','o8'],
-  ['snowflake-ornament.png','o9'],
-  ['heart-christmas-ornament.png','o10'],
-  ['gold-jingle-bell.png','o11'],
-  ['gold-ribbon-bow.png','o12'],
-  ['candy-cane-bundle.png','o13'],
-  ['christmas-candle-lantern.png','o14'],
-  ['glitter-christmas-ornament.png','o15'],
-  ['christmas-bell-pair.png','o16']
+  ['blue-christmas-ornament.png','o1'],['glass-icicle-ornament.png','o2'],
+  ['glass-pinecone-ornament.png','o3'],['gold-christmas-ornament.png','o4'],
+  ['star-christmas-ornament.png','o5'],['striped-christmas-ornament.png','o6'],
+  ['teardrop-christmas-ornament.png','o7'],['silver-christmas-ornament.png','o8'],
+  ['snowflake-ornament.png','o9'],['heart-christmas-ornament.png','o10'],
+  ['gold-jingle-bell.png','o11'],['gold-ribbon-bow.png','o12'],
+  ['candy-cane-bundle.png','o13'],['christmas-candle-lantern.png','o14'],
+  ['glitter-christmas-ornament.png','o15'],['christmas-bell-pair.png','o16']
  ];
- assets.forEach(([file,cls],index)=>{
-  const img=document.createElement('img');
-  img.className=cls;
-  img.alt='';
-  img.decoding='async';
-  img.loading='eager';
-  img.src='https://mint.gg/free-3d-models/png/'+file+'?v=2026-12-23';
-  img.addEventListener('error',()=>{
-   img.dataset.failed='true';
-   img.style.display='none';
-  },{once:true});
+ assets.forEach(([file,cls])=>{
+  const img=document.createElement('img');img.className=cls;img.alt='';img.decoding='async';img.loading='eager';
+  img.src='https://mint.gg/free-3d-models/png/'+file+'?v=2026-12-08';
+  img.addEventListener('error',()=>{img.remove();},{once:true});
   layer.appendChild(img);
  });
  document.body.appendChild(layer);
- const syncPlayer=()=>{
+ const sync=()=>{
   const player=document.getElementById('player');
-  const isPlayer=!!player&&!player.classList.contains('page-hidden');
-  document.body.classList.toggle('sonee-player-active',isPlayer);
+  document.body.classList.toggle('sonee-player-active',!!player&&!player.classList.contains('page-hidden'));
  };
- syncPlayer();
- document.addEventListener('click',event=>{
-  if(event.target.closest('[data-page]'))requestAnimationFrame(syncPlayer);
- });
- window.addEventListener('hashchange',syncPlayer);
+ sync();
+ document.addEventListener('click',e=>{if(e.target.closest('[data-page]'))requestAnimationFrame(sync);});
+ window.addEventListener('hashchange',sync);
+ const observer=new MutationObserver(sync);
+ const player=document.getElementById('player');
+ if(player)observer.observe(player,{attributes:true,attributeFilter:['class','style']});
 })();
 </script>
+
+<style id="soneeplay-remove-rainbow-effects-final">
+html body.sonee-animation-neon .catalog-intro:after,
+html body.sonee-animation-neon .catalog-chips:before,
+html body.sonee-animation-neon .catalog-page .grid:before,
+html body.sonee-animation-neon .genre-scroll-shell:before,
+html body.sonee-animation-neon .genre-scroll-shell:after,
+html body.sonee-animation-neon .catalog-toolbar:after,
+html body.sonee-animation-neon .catalog-page:before,
+html body.sonee-animation-neon .catalog-page:after{content:none!important;display:none!important;animation:none!important;background:none!important;background-image:none!important}
+html body.sonee-animation-neon .catalog-intro h2{color:inherit!important;background:none!important;background-image:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important}
+html body .catalog-intro:after,html body .catalog-chips:before,html body .catalog-page .grid:before{content:none!important;display:none!important;background:none!important;animation:none!important}
+</style>
+
+<style id="soneeplay-holiday-settings-switch-polish">
+.sonee-holiday-effect-row .sonee-effect-controls{grid-column:2!important;border-radius:12px!important;background:var(--panel2)!important;padding:10px!important;gap:8px!important}
+.sonee-holiday-subtoggle{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:38px!important;padding:7px 9px!important;border:1px solid var(--line)!important;border-radius:9px!important;background:rgba(255,255,255,.025)!important}
+.sonee-holiday-subtoggle span{font-size:11px!important;font-weight:650!important}
+.sonee-holiday-subtoggle input{width:36px!important;height:20px!important;accent-color:#20b978!important;flex:0 0 36px!important}
+.sonee-holiday-subtoggle i{display:none!important}
+</style>
+
+<style id="soneeplay-newyear-ornament-layer-final">
+body>.sonee-newyear-ornaments{position:fixed!important;inset:0!important;z-index:2!important;display:none!important;visibility:visible!important;overflow:hidden!important;pointer-events:none!important}
+body.sonee-holiday-ornaments-enabled:not(.sonee-player-active)>.sonee-newyear-ornaments{display:block!important}
+body>.sonee-newyear-ornaments img{position:absolute!important;display:block!important;width:var(--ornament-size,72px)!important;height:auto!important;max-width:18vw!important;object-fit:contain!important;opacity:.7!important;visibility:visible!important;pointer-events:none!important;background:none!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 4px 8px #0009)!important;animation:soneeNewYearOrnamentSway 13s ease-in-out var(--ornament-delay,0s) infinite!important}
+html body>header.top,html body>main.wrap,html body>#player,html body>.footer{position:relative!important;z-index:3!important}
+body>.sonee-newyear-ornaments .o1{left:2%;top:8%;--ornament-size:88px;--ornament-delay:-2s}
+body>.sonee-newyear-ornaments .o2{left:22%;top:3%;--ornament-size:72px;--ornament-delay:-6s}
+body>.sonee-newyear-ornaments .o3{right:3%;top:12%;--ornament-size:90px;--ornament-delay:-4s}
+body>.sonee-newyear-ornaments .o4{right:23%;top:5%;--ornament-size:78px;--ornament-delay:-8s}
+body>.sonee-newyear-ornaments .o5{left:8%;top:32%;--ornament-size:84px;--ornament-delay:-3s}
+body>.sonee-newyear-ornaments .o6{left:42%;top:25%;--ornament-size:80px;--ornament-delay:-7s}
+body>.sonee-newyear-ornaments .o7{right:7%;top:38%;--ornament-size:72px;--ornament-delay:-5s}
+body>.sonee-newyear-ornaments .o8{right:38%;top:48%;--ornament-size:76px;--ornament-delay:-9s}
+body>.sonee-newyear-ornaments .o9{left:1%;top:65%;--ornament-size:82px;--ornament-delay:-1s}
+body>.sonee-newyear-ornaments .o10{left:28%;top:76%;--ornament-size:74px;--ornament-delay:-10s}
+body>.sonee-newyear-ornaments .o11{right:2%;top:69%;--ornament-size:82px;--ornament-delay:-6s}
+body>.sonee-newyear-ornaments .o12{right:28%;top:84%;--ornament-size:72px;--ornament-delay:-4s}
+body>.sonee-newyear-ornaments .o13{left:57%;top:62%;--ornament-size:68px;--ornament-delay:-8s}
+body>.sonee-newyear-ornaments .o14{left:14%;top:48%;--ornament-size:78px;--ornament-delay:-2s}
+body>.sonee-newyear-ornaments .o15{right:14%;top:22%;--ornament-size:68px;--ornament-delay:-7s}
+body>.sonee-newyear-ornaments .o16{left:48%;top:91%;--ornament-size:72px;--ornament-delay:-5s}
+@keyframes soneeNewYearOrnamentSway{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(7px) rotate(2deg)}}
+@media(max-width:600px){body>.sonee-newyear-ornaments img{max-width:19vw!important;opacity:.56!important}}
+@media(prefers-reduced-motion:reduce){body>.sonee-newyear-ornaments img{animation:none!important}}
+</style>
