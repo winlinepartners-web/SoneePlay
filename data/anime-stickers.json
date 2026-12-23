@@ -1,6 +1,6 @@
 {
   "version": 6,
-  "total": 98,
+  "total": 106,
   "packs": [
     {
       "id": "anime-mix",
@@ -18,7 +18,7 @@
       "id": "anime-gif-mix",
       "title": "Аниме GIF",
       "source": "https://giphy.com/explore/anime",
-      "items": 5
+      "items": 13
     },
     {
       "id": "anime-reaction-mix",
@@ -971,6 +971,94 @@
       "tags": "one piece monkey d luffy луффи реакция",
       "character": "Монки Д. Луффи — реакция",
       "type": "sticker"
+    },
+    {
+      "id": "giphy-gojo-shocked",
+      "pack": "anime-gif-mix",
+      "packTitle": "Аниме GIF",
+      "type": "gif",
+      "character": "Сатору Годжо — шок",
+      "tags": "gojo годжо шок удивление крик jjk",
+      "image": "https://media2.giphy.com/media/aSRPNfnCXLcuDQezO4/giphy.gif",
+      "source": "https://giphy.com/gifs/aSRPNfnCXLcuDQezO4",
+      "index": 99
+    },
+    {
+      "id": "giphy-gojo-smirk",
+      "pack": "anime-gif-mix",
+      "packTitle": "Аниме GIF",
+      "type": "gif",
+      "character": "Сатору Годжо — ухмылка",
+      "tags": "gojo годжо ухмылка уверенность jjk",
+      "image": "https://media1.giphy.com/media/eAifbXzADsaYJ6wdEj/giphy.gif",
+      "source": "https://giphy.com/gifs/eAifbXzADsaYJ6wdEj",
+      "index": 100
+    },
+    {
+      "id": "giphy-gojo-sukuna",
+      "pack": "anime-gif-mix",
+      "packTitle": "Аниме GIF",
+      "type": "gif",
+      "character": "Годжо и Сукуна — реакция",
+      "tags": "gojo sukuna годжо сукуна взгляд jjk",
+      "image": "https://media3.giphy.com/media/WTKWkvYXVDPhmFDVPN/giphy.gif",
+      "source": "https://giphy.com/gifs/WTKWkvYXVDPhmFDVPN",
+      "index": 101
+    },
+    {
+      "id": "giphy-naruto-sasuke",
+      "pack": "anime-gif-mix",
+      "packTitle": "Аниме GIF",
+      "type": "gif",
+      "character": "Наруто и Саске — реакция",
+      "tags": "naruto sasuke наруто саске реакция",
+      "image": "https://media0.giphy.com/media/mFpzZsm8m3Zg5sSEgy/giphy.gif",
+      "source": "https://giphy.com/gifs/mFpzZsm8m3Zg5sSEgy",
+      "index": 102
+    },
+    {
+      "id": "giphy-levi-reaction",
+      "pack": "anime-gif-mix",
+      "packTitle": "Аниме GIF",
+      "type": "gif",
+      "character": "Леви Аккерман — реакция",
+      "tags": "levi леви ackerman attack on titan реакция",
+      "image": "https://media2.giphy.com/media/20ExNEzDxa0bELdVY3/giphy.gif",
+      "source": "https://giphy.com/gifs/20ExNEzDxa0bELdVY3",
+      "index": 103
+    },
+    {
+      "id": "giphy-levi-fun",
+      "pack": "anime-gif-mix",
+      "packTitle": "Аниме GIF",
+      "type": "gif",
+      "character": "Леви Аккерман — эмоция",
+      "tags": "levi леви ackerman aot смешно реакция",
+      "image": "https://media1.giphy.com/media/2KbnsTTf5q8AyksDzH/giphy.gif",
+      "source": "https://giphy.com/gifs/2KbnsTTf5q8AyksDzH",
+      "index": 104
+    },
+    {
+      "id": "giphy-luffy-hungry",
+      "pack": "anime-gif-mix",
+      "packTitle": "Аниме GIF",
+      "type": "gif",
+      "character": "Монки Д. Луффи — голод",
+      "tags": "luffy луффи one piece голод еда",
+      "image": "https://media2.giphy.com/media/eu9sJREEHAjROnLepO/giphy.gif",
+      "source": "https://giphy.com/gifs/eu9sJREEHAjROnLepO",
+      "index": 105
+    },
+    {
+      "id": "giphy-luffy-smile",
+      "pack": "anime-gif-mix",
+      "packTitle": "Аниме GIF",
+      "type": "gif",
+      "character": "Монки Д. Луффи — улыбка",
+      "tags": "luffy луффи one piece улыбка радость",
+      "image": "https://media1.giphy.com/media/1K8NlomCFNuKcGlHxT/giphy.gif",
+      "source": "https://giphy.com/gifs/1K8NlomCFNuKcGlHxT",
+      "index": 106
     }
   ]
 }
