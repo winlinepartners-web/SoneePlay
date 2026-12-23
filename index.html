@@ -2418,10 +2418,10 @@ function renderNewsStickerPicker(query=''){
   packBar.setAttribute('tabindex','0');
   packBar.innerHTML=tabs.map(([id,label,icon,count])=>{
    const first=newsStickerItems.find(item=>id==='all'?true:id==='stickers'?item.type!=='gif':id==='heroes'?!!item.character:id==='gifs'?item.type==='gif':item.series===id);
-   const visual=first&&id!=='all'&&id!=='stickers'&&id!=='heroes'&&id!=='gifs'
-    ?'<img src="'+escapeHtml(first.image)+'" alt="" loading="lazy" onerror="this.onerror=null;this.remove();this.parentElement.insertAdjacentHTML(\'afterbegin\',\'<span class="news-sticker-pack-symbol">✦</span>\')">'
-    :'<span class="news-sticker-pack-symbol">'+icon+'</span>';
-   return '<button type="button" role="tab" aria-label="'+escapeHtml(label)+' — '+count+'" aria-selected="'+(newsStickerActivePack===id?'true':'false')+'" title="'+escapeHtml(label)+' · '+count+'" class="news-sticker-pack '+(newsStickerActivePack===id?'is-active':'')+'" data-news-sticker-pack="'+escapeHtml(id)+'">'+visual+'<i>'+count+'</i></button>';
+   const visual=first
+    ?'<img src="'+escapeHtml(first.image)+'" alt="" loading="lazy" onerror="this.onerror=null;this.remove();this.parentElement.classList.add(\'is-empty\')">'
+    :'<span class="news-sticker-pack-empty" aria-hidden="true"></span>';
+   return '<button type="button" role="tab" aria-label="'+escapeHtml(label)+' — '+count+'" aria-selected="'+(newsStickerActivePack===id?'true':'false')+'" title="'+escapeHtml(label)+' · '+count+'" class="news-sticker-pack '+(newsStickerActivePack===id?'is-active':'')+'" data-news-sticker-pack="'+escapeHtml(id)+'">'+visual+'</button>';
   }).join('');
   const active=packBar.querySelector('.news-sticker-pack.is-active');
   if(active){
