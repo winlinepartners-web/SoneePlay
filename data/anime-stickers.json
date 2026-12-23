@@ -1,6 +1,6 @@
 {
-  "version": 9,
-  "total": 152,
+  "version": 10,
+  "total": 192,
   "packs": [
     {
       "id": "anime-mix",
@@ -18,7 +18,7 @@
       "id": "anime-gif-mix",
       "title": "Аниме GIF",
       "source": "https://giphy.com/explore/anime",
-      "items": 19
+      "items": 23
     },
     {
       "id": "anime-reaction-mix",
@@ -42,7 +42,7 @@
       "id": "series-black-clover",
       "title": "Чёрный клевер",
       "source": "https://stickers.wiki/telegram/blackclover52/",
-      "items": 5
+      "items": 40
     },
     {
       "id": "series-mob",
@@ -1687,6 +1687,366 @@
       "tags": "тэнгэн tengen uzui demon slayer flashy",
       "type": "sticker",
       "index": 152
+    },
+    {
+      "id": "series-black-clover-extra-1",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/be7d27db68fbb529e0ac7ec260004232.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 5,
+      "tags": "ями yami sukehiro black clover thumbs up"
+    },
+    {
+      "id": "series-black-clover-extra-2",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/0a293d654bc00746fa5a3e08190dba98.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 6,
+      "tags": "мимоза mimosa vermillion black clover смущение"
+    },
+    {
+      "id": "series-black-clover-extra-3",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/d5583cf47ddd086fa7ce4613137f6618.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 7,
+      "tags": "чарми charmy black clover удивление"
+    },
+    {
+      "id": "series-black-clover-extra-4",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/2906ea69a482baf4868a84224793fa0c.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 8,
+      "tags": "ноэль noelle silva black clover спокойствие"
+    },
+    {
+      "id": "series-black-clover-extra-5",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/a0333f42e04772c172a9d9fed0b613d0.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 9,
+      "tags": "ноэль noelle silva black clover злость"
+    },
+    {
+      "id": "series-black-clover-extra-6",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/630b4316925878ac797988d3de3e69a4.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 10,
+      "tags": "чарми charmy black clover книга улыбка"
+    },
+    {
+      "id": "series-black-clover-extra-7",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/16d6b51626ce6f907da607e7ebb138b5.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 11,
+      "tags": "аста asta black clover ухмылка"
+    },
+    {
+      "id": "series-black-clover-extra-8",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/47dcf577983be6adfcdaf6e97a76d12f.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 12,
+      "tags": "аста asta black clover чай удивление"
+    },
+    {
+      "id": "series-black-clover-extra-9",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/cdab005fe780493b06de8450741abd87.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 13,
+      "tags": "финрал finral black clover радость"
+    },
+    {
+      "id": "series-black-clover-extra-10",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/b66e60004798232e950d8935311a0d60.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 14,
+      "tags": "секре secre black clover реакция"
+    },
+    {
+      "id": "series-black-clover-extra-11",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/67bcd867a56e63e77377d6db40bac1d2.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 15,
+      "tags": "аста asta black clover плачет"
+    },
+    {
+      "id": "series-black-clover-extra-12",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/5c93ec511bb04d8ed8942e0b409e423f.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 16,
+      "tags": "ями yami sukehiro black clover смеётся"
+    },
+    {
+      "id": "series-black-clover-extra-13",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/7e53f21a2e28279945e9a705ddb14673.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 17,
+      "tags": "ями yami sukehiro black clover пьёт"
+    },
+    {
+      "id": "series-black-clover-extra-14",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/e7acdbce5886eb84daddf9a34205ca74.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 18,
+      "tags": "джулиус julius novachrono black clover весы"
+    },
+    {
+      "id": "series-black-clover-extra-15",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/b2958c3e5b30f8cd98df68b71dfdeabe.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 19,
+      "tags": "юно yuno black clover серьёзный"
+    },
+    {
+      "id": "series-black-clover-extra-16",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/e0558474f95a6e67b304b639fcbb5745.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 20,
+      "tags": "ями yami sukehiro black clover ухмылка"
+    },
+    {
+      "id": "series-black-clover-extra-17",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/e310dd8bd86bd6fd48547ed85f9c498e.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 21,
+      "tags": "аста asta black clover привет"
+    },
+    {
+      "id": "series-black-clover-extra-18",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/7e0eaa7fad34bcf2ffa1d3cf7b2e01d1.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 22,
+      "tags": "аниме кот мем black clover pack"
+    },
+    {
+      "id": "series-black-clover-extra-19",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/fbaaa2f988196773735716b337775cfe.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 23,
+      "tags": "секре secre black clover удивление"
+    },
+    {
+      "id": "series-black-clover-extra-20",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/8f9fa9d0a077091a36c88f6109eb5568.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 24,
+      "tags": "черный клевер реакция шок"
+    },
+    {
+      "id": "series-black-clover-extra-21",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/5b93a97085211ae90f087f8d026661b7.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 25,
+      "tags": "аниме кот мем black clover pack"
+    },
+    {
+      "id": "series-black-clover-extra-22",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/09301643f4b5a6b4e17110f3d5d20161.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 26,
+      "tags": "аста asta black clover пляж мем"
+    },
+    {
+      "id": "series-black-clover-extra-23",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/ded71b67744fc623f1631dc2aeb54daf.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 27,
+      "tags": "аста asta black clover король мем"
+    },
+    {
+      "id": "series-black-clover-extra-24",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/372652c33ef1c6f5f430ea41c3d1286b.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 28,
+      "tags": "фуэголеон fuegoleon vermillion black clover"
+    },
+    {
+      "id": "series-black-clover-extra-25",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/26d0f26ac69db457d4a1446ed27ad4f8.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 29,
+      "tags": "мимоза mimosa vermillion black clover злость"
+    },
+    {
+      "id": "series-black-clover-extra-26",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/340a09b6bbcefd2ded13b48c4792a37c.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 30,
+      "tags": "аста asta black clover больница мем"
+    },
+    {
+      "id": "series-black-clover-extra-27",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/75a5c15323456cf33cff89b59fad5cab.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 31,
+      "tags": "секре secre swallowtail black clover смеётся"
+    },
+    {
+      "id": "series-black-clover-extra-28",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/df50ed087c57c6dee7615c1db1110420.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 32,
+      "tags": "ванесса vanessa enoteca black clover серьёзная"
+    },
+    {
+      "id": "series-black-clover-extra-29",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/1ab9a9057ccff0aa3b70489b01390e7d.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 33,
+      "tags": "аниме мем гриб black clover pack"
+    },
+    {
+      "id": "series-black-clover-extra-30",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/cb0b4a0574160f2ffc6e9204d31f49ba.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 34,
+      "tags": "мереолеона mereoleona vermillion black clover огонь"
+    },
+    {
+      "id": "series-black-clover-extra-31",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/b06a8558139de5dd665cb2ee71cb78d9.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 35,
+      "tags": "аста asta black clover ест"
+    },
+    {
+      "id": "series-black-clover-extra-32",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/5bb078f474a4fde59b46ca52dcfa8ca2.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 36,
+      "tags": "ями yami sukehiro black clover смеётся"
+    },
+    {
+      "id": "series-black-clover-extra-33",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/af2bcd196177dd69b7005a800b73c082.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 37,
+      "tags": "ноцель nozel silva black clover"
+    },
+    {
+      "id": "series-black-clover-extra-34",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/5aeb53ca6f0a748e0eff17ac91327880.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 38,
+      "tags": "ями yami sukehiro black clover повар мем"
+    },
+    {
+      "id": "series-black-clover-extra-35",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/b824d3642435f6f156811735927f31b3.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 39,
+      "tags": "юно yuno black clover радость"
+    },
+    {
+      "id": "series-black-clover-extra-36",
+      "pack": "series-black-clover",
+      "packTitle": "Чёрный клевер",
+      "image": "https://assets.stickers.wiki/img/d7774964af1e43d60901f335b50a14d1.thumb.webp",
+      "source": "https://stickers.wiki/telegram/blackclover52/",
+      "index": 40,
+      "tags": "фуэголеон fuegoleon black clover улыбка"
+    },
+    {
+      "id": "giphy-black-clover-PoCD7s7dhKKx5NdDU6",
+      "pack": "anime-gif-mix",
+      "packTitle": "Аниме GIF",
+      "image": "https://media.giphy.com/media/PoCD7s7dhKKx5NdDU6/giphy.gif",
+      "source": "https://giphy.com/gifs/PoCD7s7dhKKx5NdDU6",
+      "index": 20,
+      "tags": "asta asta black clover reaction gif meme landing"
+    },
+    {
+      "id": "giphy-black-clover-1Aj1kw6q7e7omnrah5",
+      "pack": "anime-gif-mix",
+      "packTitle": "Аниме GIF",
+      "image": "https://media.giphy.com/media/1Aj1kw6q7e7omnrah5/giphy.gif",
+      "source": "https://giphy.com/gifs/1Aj1kw6q7e7omnrah5",
+      "index": 21,
+      "tags": "yami yami sukehiro black clover gif"
+    },
+    {
+      "id": "giphy-black-clover-9372p7f0DxsJ4EL2BW",
+      "pack": "anime-gif-mix",
+      "packTitle": "Аниме GIF",
+      "image": "https://media.giphy.com/media/9372p7f0DxsJ4EL2BW/giphy.gif",
+      "source": "https://giphy.com/gifs/9372p7f0DxsJ4EL2BW",
+      "index": 22,
+      "tags": "asta black clover angry reaction gif"
+    },
+    {
+      "id": "giphy-black-clover-NBOm8eqZgbUbndyAXa",
+      "pack": "anime-gif-mix",
+      "packTitle": "Аниме GIF",
+      "image": "https://media.giphy.com/media/NBOm8eqZgbUbndyAXa/giphy.gif",
+      "source": "https://giphy.com/gifs/NBOm8eqZgbUbndyAXa",
+      "index": 23,
+      "tags": "yami black clover laugh reaction gif"
     }
   ]
 }
