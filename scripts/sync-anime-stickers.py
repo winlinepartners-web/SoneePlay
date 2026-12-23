@@ -33,7 +33,7 @@ PACKS = [
     ("re-zero", "Re:Zero", "https://stickers.wiki/telegram/rezerokara/"),
     ("my-hero-academia", "Моя геройская академия", "https://stickers.wiki/telegram/chibi_bnha/"),
     ("dragon-ball", "Жемчуг дракона", "https://stickers.wiki/telegram/dragon_ball_line/"),
-    ("evangelion", "Евангелион", "https://stickers.wiki/telegram/evamoodpack/"),
+    ("evangelion", "Евангелион", "https://stickers.wiki/telegram/line_evangelion/"),
 ]
 
 def asset_url(value: str, base: str) -> str | None:
