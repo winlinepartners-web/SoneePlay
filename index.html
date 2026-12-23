@@ -1382,24 +1382,25 @@ html body.sonee-holiday-enabled.sonee-holiday-hats .poster::before{
  clip-path:polygon(0 100%,100% 100%,82% 10%,68% 0,58% 17%,43% 29%,25% 53%);
  filter:drop-shadow(0 2px 3px #000b);
 }
-/* Miniature Atuin-style garland follows all four edges of each anime cover. */
-html body.sonee-holiday-enabled .poster::after{
- content:"";position:absolute;z-index:3;inset:0;border-radius:8px;pointer-events:none;
- background-image:
-  url("https://atuin.ru/blog/img/other/gir.png"),
-  url("https://atuin.ru/blog/img/other/gir.png"),
-  url("https://atuin.ru/blog/img/other/gir.png"),
-  url("https://atuin.ru/blog/img/other/gir.png");
- background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;
- background-size:78.67px 59px,78.67px 59px,59px 78.67px,59px 78.67px;
- background-position:0 0,0 0,0 0,0 0;
+/* Small vertical Atuin garlands only on the left and right edges of each cover. */
+html body.sonee-holiday-enabled .poster{position:relative}
+html body.sonee-holiday-enabled .poster-garland-side{
+ position:absolute;z-index:3;top:0;bottom:0;width:18px;overflow:hidden;pointer-events:none;
  filter:drop-shadow(0 1px 2px rgba(35,155,255,.35));
+}
+html body.sonee-holiday-enabled .poster-garland-side.left{left:0}
+html body.sonee-holiday-enabled .poster-garland-side.right{right:0}
+html body.sonee-holiday-enabled .poster-garland-side::before{
+ content:"";position:absolute;width:var(--poster-height,300px);height:20px;
+ left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);
+ background-image:url("https://atuin.ru/blog/img/other/gir.png");
+ background-repeat:repeat-x;background-size:78.67px 59px;
  animation:soneePosterGarlandFrames 1.5s steps(1,end) infinite;
 }
 @keyframes soneePosterGarlandFrames{
- 0%,32.99%{background-position:0 0,0 0,0 0,0 0}
- 33%,65.99%{background-position:0 -19.67px,0 -19.67px,0 -19.67px,0 -19.67px}
- 66%,100%{background-position:0 -39.33px,0 -39.33px,0 -39.33px,0 -39.33px}
+ 0%,32.99%{background-position:0 0}
+ 33%,65.99%{background-position:0 -19.67px}
+ 66%,100%{background-position:0 -39.33px}
 }
 @media(max-width:600px){
  html body.sonee-holiday-enabled header.top::before{height:59px;background-size:236px 177px}
@@ -1408,6 +1409,25 @@ html body.sonee-holiday-enabled .poster::after{
  html body header.top::before,html body .poster::after{animation:none!important}
 }
 </style>
+<script id="soneeplay-poster-garland">
+(function(){
+ function addSides(root){
+  (root.matches&&root.matches('.poster')?[root]:[]).concat(root.querySelectorAll?Array.from(root.querySelectorAll('.poster')):[]).forEach(function(p){
+   if(p.querySelector('.poster-garland-side'))return;
+   ['left','right'].forEach(function(side){
+    var el=document.createElement('span');el.className='poster-garland-side '+side;
+    p.appendChild(el);
+   });
+   function size(){p.style.setProperty('--poster-height',Math.max(1,p.clientHeight)+'px')}
+   size();
+   if(window.ResizeObserver){new ResizeObserver(size).observe(p)}
+   else window.addEventListener('resize',size,{passive:true});
+  });
+ }
+ function start(){addSides(document);new MutationObserver(function(records){records.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType===1)addSides(n)})})}).observe(document.body,{childList:true,subtree:true})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
 
 </head>
 <body class="auth-pending">
