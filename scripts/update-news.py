@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Refresh SoneePlay's anime news snapshot from public RSS/Atom feeds."""
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from html import unescape
+from html.parser import HTMLParser
+from urllib.request import Request, urlopen
+from urllib.parse import urljoin
+from xml.etree import ElementTree as ET
+from pathlib import Path
+import json
+import re
+import time
+
+FEEDS = [
+    ("Anime News Network", "https://www.animenewsnetwork.com/news/rss.xml?ann-edition=us"),
+    ("Crunchyroll News", "https://cr-news-api-service.prd.crunchyrollsvc.com/v1/en-US/rss"),
+    ("Anime Corner", "https://animecorner.me/category/anime/feed/"),
+]
+OUTPUT = Path("data/anime-news.json")
+MAX_ITEMS = 90
+USER_AGENT = "SoneePlayNewsBot/1.0 (+https://winlinepartners-web.github.io/SoneePlay/)"
+
+def tag_name(tag):
+    return tag.rsplit("}", 1)[-1].lower()
+
+class PlainText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+    def handle_data(self, data):
+        self.parts.append(data)
+    def text(self):
+        return re.sub(r"\s+", " ", unescape(" ".join(self.parts))).strip()
+
+class OpenGraph(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.image = ""
+        self.description = ""
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() != "meta":
+            return
+        data = {str(k).lower(): v or "" for k, v in attrs}
+        key = (data.get("property") or data.get("name") or "").lower()
+        if key == "og:image" and not self.image:
+            self.image = data.get("content", "")
+        if key in ("og:description", "description") and not self.description:
+            self.description = data.get("content", "")
+
+def request_bytes(url, limit=4_000_000):
+    req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, text/html;q=0.9"})
+    with urlopen(req, timeout=18) as response:
+        return response.read(limit)
+
+def first_text(node, names):
+    for child in node.iter():
+        if child is node:
+            continue
+        if tag_name(child.tag) in names and child.text:
+            return child.text.strip()
+    return ""
+
+def item_link(node):
+    for child in node:
+        if tag_name(child.tag) == "link":
+            href = child.attrib.get("href")
+            if href:
+                return href.strip()
+            if child.text and child.text.strip():
+                return child.text.strip()
+    guid = first_text(node, {"guid", "id"})
+    return guid if guid.startswith(("http://", "https://")) else ""
+
+def strip_html(value, limit=500):
+    parser = PlainText()
+    parser.feed(value or "")
+    return parser.text()[:limit]
+
+def parse_date(value):
+    if not value:
+        return ""
+    try:
+        dt = parsedate_to_datetime(value)
+    except Exception:
+        try:
+            dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except Exception:
+            return ""
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).isoformat()
+
+def feed_image(node, description, page_url):
+    image = ""
+    for child in node.iter():
+        name = tag_name(child.tag)
+        if name in ("thumbnail", "content", "enclosure"):
+            candidate = child.attrib.get("url") or child.attrib.get("href")
+            if candidate and re.match(r"^https?://", candidate):
+                image = candidate
+                break
+    if not image:
+        match = re.search(r'<img[^>]+(?:src|data-src)=["\']([^"\']+)', description or "", re.I)
+        if match:
+            image = urljoin(page_url, unescape(match.group(1)))
+    return image
+
+def scrape_open_graph(url):
+    try:
+        raw = request_bytes(url, 1_500_000).decode("utf-8", "replace")
+        parser = OpenGraph()
+        parser.feed(raw)
+        return urljoin(url, parser.image) if parser.image else ""
+    except Exception:
+        return ""
+
+def read_feed(source, url):
+    root = ET.fromstring(request_bytes(url))
+    entries = [node for node in root.iter() if tag_name(node.tag) in ("item", "entry")]
+    rows = []
+    for entry in entries:
+        title = first_text(entry, {"title"})
+        link = item_link(entry)
+        if not title or not link or not link.startswith(("http://", "https://")):
+            continue
+        description = first_text(entry, {"description", "summary", "encoded", "content"})
+        published = parse_date(first_text(entry, {"pubdate", "published", "updated", "date"}))
+        if published and not (published.startswith("2026") or published.startswith("2027")):
+            continue
+        rows.append({
+            "title": strip_html(title, 220),
+            "url": link,
+            "summary": strip_html(description, 480),
+            "published_at": published,
+            "source": source,
+            "image": feed_image(entry, description, link),
+        })
+    return rows
+
+def main():
+    gathered = []
+    errors = []
+    for source, url in FEEDS:
+        try:
+            rows = read_feed(source, url)
+            gathered.extend(rows)
+            print(f"{source}: {len(rows)} posts")
+        except Exception as exc:
+            errors.append(f"{source}: {type(exc).__name__}: {exc}")
+            print(errors[-1])
+
+    unique = {}
+    for row in gathered:
+        key = row["url"].split("#", 1)[0].rstrip("/")
+        if key not in unique or (not unique[key]["image"] and row["image"]):
+            unique[key] = row
+
+    ordered = sorted(unique.values(), key=lambda row: row["published_at"], reverse=True)
+    for row in ordered[:MAX_ITEMS]:
+        if not row["image"]:
+            row["image"] = scrape_open_graph(row["url"])
+            time.sleep(0.12)
+
+    payload = {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "items": ordered[:MAX_ITEMS],
+        "sources": [name for name, _ in FEEDS],
+        "feed_errors": errors,
+    }
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Saved {len(payload['items'])} unique posts to {OUTPUT}")
+
+if __name__ == "__main__":
+    main()
