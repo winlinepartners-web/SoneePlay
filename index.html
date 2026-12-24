@@ -2616,7 +2616,7 @@ function renderNewsComments(comments,url){
   const imageUrlAllowedForChat=imageUrlAllowed(comment.image_url);
   const stickerData=newsStickerItems.find(item=>item.id===comment.sticker);
   const stickerImage=stickerData?.image||(comment.sticker&&imageUrlAllowedForChat?comment.image_url:'');
-  const imageUrl=!comment.sticker&&imageUrlAllowedForChat?'<img class="news-comment-image" src="'+escapeHtml(comment.image_url)+'" alt="GIF или фото к сообщению" loading="lazy">':'';
+  const imageUrl=imageUrlAllowedForChat&&(!comment.sticker||comment.image_url!==stickerData?.image)?'<img class="news-comment-image" src="'+escapeHtml(comment.image_url)+'" alt="GIF или фото к сообщению" loading="lazy">':'';
   const stickerMp4=stickerData?.type==='gif'?newsStickerMp4Url(stickerImage):'';
   const stickerMedia=stickerMp4
    ?'<video class="news-sticker-art news-sticker-gif" src="'+escapeHtml(stickerMp4)+'" muted loop autoplay playsinline preload="metadata"></video>'
@@ -2736,7 +2736,6 @@ async function submitNewsComment(form){
    if(!publicUrl)throw new Error('Не удалось получить ссылку на загруженный файл.');
    if(isVideo)video_url=publicUrl;else image_url=publicUrl;
   }
-  if(selectedSticker){image_url=selectedSticker.image;video_url=null;}
   const payload={news_url:form.dataset.newsUrl||url,user_id:user.id,author_name:nickname,avatar_key:avatar,body,image_url,video_url,sticker:sticker||null,created_at:new Date().toISOString()};
   optimisticId='optimistic-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
   appendNewsCommentToChat({...payload,id:optimisticId},payload.news_url);
@@ -2886,6 +2885,28 @@ document.getElementById('newsGrid').addEventListener('click',event=>{
 });
 document.getElementById('newsDiscussionBack').addEventListener('click',()=>showPage('news'));
 const newsCommentForm=document.getElementById('newsDiscussionForm');
+
+function renderNewsAttachmentPreview(form){
+ const preview=form.querySelector('[data-news-attachment-preview]');if(!preview)return;
+ preview.innerHTML='';
+ const file=form.querySelector('[data-news-photo-input]')?.files?.[0];
+ const stickerId=form.dataset.newsSticker||'';
+ const sticker=newsStickerItems.find(item=>item.id===stickerId);
+ if(file){
+  const label=document.createElement('span');label.textContent='Прикреплено: '+file.name;preview.appendChild(label);
+  const media=document.createElement(file.type.startsWith('video/')?'video':'img');media.src=URL.createObjectURL(file);
+  if(media.tagName==='VIDEO'){media.controls=true;media.muted=true;media.playsInline=true;}else{media.alt='Предпросмотр вложения';}
+  preview.appendChild(media);
+ }
+ if(sticker){
+  const mp4=sticker.type==='gif'?newsStickerMp4Url(sticker.image):'';
+  const media=mp4?'<video class="news-sticker-art news-sticker-gif" src="'+escapeHtml(mp4)+'" muted loop autoplay playsinline></video>':'<img class="news-sticker-art" src="'+escapeHtml(sticker.image)+'" alt="" loading="lazy" decoding="async">';
+  const wrap=document.createElement('div');wrap.className='news-chat-selected-sticker';
+  wrap.innerHTML=media+'<button type="button" data-news-clear-sticker aria-label="Убрать стикер">×</button>';preview.appendChild(wrap);
+ }
+ if(file||sticker){const hint=document.createElement('span');hint.textContent=file&&sticker?'Вложение и стикер отправятся вместе с текстом.':sticker?'Стикер выбран. Его можно отправить вместе с текстом и вложением.':'Вложение готово к отправке.';preview.prepend(hint);}
+}
+
 newsCommentForm.addEventListener('submit',event=>{
  event.preventDefault();
  const panel=document.getElementById('newsDiscussion');
@@ -2928,9 +2949,7 @@ newsCommentForm.addEventListener('click',event=>{
  if(clearSticker){
   event.preventDefault();
   newsCommentForm.dataset.newsSticker='';
-  newsCommentForm.dataset.newsGifUrl='';
-  const preview=newsCommentForm.querySelector('[data-news-attachment-preview]');
-  if(preview)preview.innerHTML='';
+  renderNewsAttachmentPreview(newsCommentForm);
   return;
  }
  const attach=event.target.closest('[data-news-attach]');
@@ -2955,14 +2974,7 @@ newsCommentForm.addEventListener('click',event=>{
   if(!match)return;
   newsCommentForm.dataset.newsSticker=id;
   newsCommentForm.dataset.newsGifUrl='';
-  const preview=newsCommentForm.querySelector('[data-news-attachment-preview]');
-  if(preview){
-   const mp4=match.type==='gif'?newsStickerMp4Url(match.image):'';
-   const media=mp4
-    ?'<video class="news-sticker-art news-sticker-gif" src="'+escapeHtml(mp4)+'" muted loop autoplay playsinline></video>'
-    :'<img class="news-sticker-art" src="'+escapeHtml(match.image)+'" alt="" loading="lazy" decoding="async">';
-   preview.innerHTML='<span>Стикер выбран. Нажми кнопку отправки, чтобы отправить его вместе с текстом.</span><div class="news-chat-selected-sticker">'+media+'<button type="button" data-news-clear-sticker aria-label="Убрать стикер">×</button></div>';
-  }
+  renderNewsAttachmentPreview(newsCommentForm);
   const picker=newsCommentForm.querySelector('[data-news-sticker-picker]');
   if(picker)picker.hidden=true;
  }
@@ -2973,10 +2985,8 @@ if(newsStickerPackBar)newsStickerPackBar.addEventListener('wheel',event=>{
  if(Math.abs(event.deltaY)>Math.abs(event.deltaX)){newsStickerPackBar.scrollLeft+=event.deltaY;event.preventDefault();}
 },{passive:false});
 newsCommentForm.querySelector('[data-news-photo-input]').addEventListener('change',event=>{
- const file=event.target.files?.[0],preview=newsCommentForm.querySelector('[data-news-attachment-preview]');
  event.target.accept='image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime';
- preview.innerHTML='';
- if(file){const label=document.createElement('span');label.textContent='Прикреплено: '+file.name;preview.appendChild(label);const media=document.createElement(file.type.startsWith('video/')?'video':'img');media.src=URL.createObjectURL(file);if(media.tagName==='VIDEO'){media.controls=true;media.muted=true;}preview.appendChild(media);}
+ renderNewsAttachmentPreview(newsCommentForm);
 });
 
 async function loadAnimeNews(force=false){
@@ -3875,7 +3885,7 @@ function loadProfile(user){
  const savedAvatar=saved.avatar||meta.profile_avatar||'gojo';profileState.avatar=(avatarCatalog.some(x=>x.id===savedAvatar)||/^anime-[1-8]$/.test(savedAvatar))?savedAvatar:'gojo';
  profileState.customImage=saved.customImage||'';profileState.customSource=saved.customSource||saved.customImage||'';
  profileState.cropX=Math.max(0,Math.min(100,Number(saved.cropX??50)));profileState.cropY=Math.max(0,Math.min(100,Number(saved.cropY??50)));profileState.cropZoom=Math.max(100,Math.min(220,Number(saved.cropZoom??100)));
- profileState.nicknameColor=Math.max(0,Math.min(49,Number(saved.nicknameColor??0)));profileState.nicknameStyle=Math.max(0,Math.min(49,Number(saved.nicknameStyle??0)));
+ profileState.nicknameColor=Math.max(0,Math.min(49,Number(saved.nicknameColor??meta.profile_nickname_color??0)));profileState.nicknameStyle=Math.max(0,Math.min(49,Number(saved.nicknameStyle??meta.profile_nickname_style??0)));
  profileState.publicId=meta.profile_public_id||saved.publicId||makePublicId();
  profileState.bgColor=saved.bgColor||meta.profile_bg_color||'#253d51';
  saved.publicId=profileState.publicId;
@@ -3971,7 +3981,7 @@ document.getElementById('saveProfileBtn').onclick=async()=>{
  if(nickname.length<2||nickname.length>24){profileNotice('Никнейм должен содержать от 2 до 24 символов.','error');return;}
  const profile={nickname,avatar:profileState.avatar,customImage:profileState.customImage,customSource:profileState.customSource,cropX:profileState.cropX,cropY:profileState.cropY,cropZoom:profileState.cropZoom,nicknameColor:profileState.nicknameColor,nicknameStyle:profileState.nicknameStyle,publicId:profileState.publicId,bgColor:profileState.bgColor,setupComplete:true};
  try{localStorage.setItem(profileKey(),JSON.stringify(profile));}catch(err){profileNotice('Не удалось сохранить аватар: изображение слишком большое для памяти браузера. Попробуй другое.','error');return;}
- if(profileState.user&&supabaseClient){const {error}=await supabaseClient.auth.updateUser({data:{profile_nickname:nickname,profile_avatar:profileState.customImage?'anime-1':profileState.avatar,profile_public_id:profileState.publicId,profile_bg_color:profileState.bgColor,profile_setup_complete:true}});if(error){profileNotice('Профиль сохранён на этом устройстве, но синхронизация аккаунта не удалась: '+error.message,'error');return;}}
+ if(profileState.user&&supabaseClient){const {error}=await supabaseClient.auth.updateUser({data:{profile_nickname:nickname,profile_avatar:profileState.customImage?'anime-1':profileState.avatar,profile_public_id:profileState.publicId,profile_bg_color:profileState.bgColor,profile_nickname_color:profileState.nicknameColor,profile_nickname_style:profileState.nicknameStyle,profile_setup_complete:true}});if(error){profileNotice('Профиль сохранён на этом устройстве, но синхронизация аккаунта не удалась: '+error.message,'error');return;}}
  document.getElementById('profileNamePreview').textContent=nickname;setProfileAvatar(profileState.customImage||profileState.avatar);profileNotice('Профиль сохранён! ✨','success');
  if(profileState.user){document.body.classList.remove('profile-onboarding');document.querySelector('#profile .section-head h2').textContent='Мой профиль';document.querySelector('#profile .section-head .muted').textContent='Твоя персональная страница SoneePlay';document.getElementById('saveProfileBtn').textContent='Сохранить профиль';showAccountToast('Профиль готов!','Аватарка и никнейм сохранены. Переходим в каталог аниме.');setTimeout(()=>showPage('catalog'),1100);}
 };
