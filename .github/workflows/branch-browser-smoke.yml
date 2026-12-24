@@ -1,0 +1,147 @@
+name: SoneePlay branch browser smoke tests
+
+on:
+  push:
+    branches:
+      - work/soneeplay-staged-improvements-20261223
+
+permissions:
+  contents: read
+
+concurrency:
+  group: soneeplay-browser-smoke
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test news archive retention
+        run: python3 -m unittest discover -s tests -v
+      - name: Install browser test runner
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Start local site
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/soneeplay-http.log 2>&1 &
+          echo $! >/tmp/soneeplay-http.pid
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/soneeplay-http.log
+          exit 1
+      - name: Check first load and full-page refresh cover
+        run: |
+          node <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            await page.route('**/*', async route => {
+              if (route.request().resourceType() === 'image') {
+                await new Promise(resolve => setTimeout(resolve, 1200));
+              }
+              await route.continue();
+            });
+            await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+            const firstLoadVisible = await page.locator('#authLoading').isVisible().catch(() => false);
+            if (firstLoadVisible) throw new Error('Refresh cover must not remain visible on a normal first visit');
+            await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
+            const cover = page.locator('#authLoading[data-loading-kind="refresh"]');
+            await cover.waitFor({ state: 'visible', timeout: 5000 });
+            const background = await cover.evaluate(node => getComputedStyle(node).backgroundColor);
+            if (background !== 'rgb(5, 7, 15)') throw new Error('Refresh cover is not opaque: ' + background);
+            const zIndex = await cover.evaluate(node => Number(getComputedStyle(node).zIndex));
+            if (zIndex < 1000) throw new Error('Refresh cover does not cover the page');
+            await page.waitForLoadState('load', { timeout: 60000 });
+            await cover.waitFor({ state: 'hidden', timeout: 5000 });
+            await page.waitForFunction(() => document.querySelectorAll('#profileNicknameColor option').length === 50, null, {timeout:15000});
+            // Profile editor: verify the promised 50 color and 50 style choices.
+            const colorOptions = await page.locator('#profileNicknameColor option').count();
+            const styleOptions = await page.locator('#profileNicknameStyle option').count();
+            if (colorOptions !== 50) throw new Error('Expected 50 nickname colors, got ' + colorOptions);
+            if (styleOptions !== 50) throw new Error('Expected 50 nickname styles, got ' + styleOptions);
+            await page.evaluate(() => {
+              const color=document.getElementById('profileNicknameColor');color.value='31';color.dispatchEvent(new Event('change',{bubbles:true}));
+              const style=document.getElementById('profileNicknameStyle');style.value='49';style.dispatchEvent(new Event('change',{bubbles:true}));
+              document.getElementById('playerSettingsToggle').click();
+              if(document.getElementById('playerSettingsPanel').hidden)throw new Error('Player settings panel did not open');
+              const speed=document.getElementById('speed');speed.value='1.5';speed.dispatchEvent(new Event('change',{bubbles:true}));
+              const video=document.getElementById('video');video.load=()=>{};video.play=()=>Promise.resolve();
+              document.getElementById('streamUrl').value='https://example.com/episode-1.mp4\nhttps://example.com/episode-2.mp4';
+              document.getElementById('loadStream').click();
+              const autoNext=document.getElementById('autonext');autoNext.value='on';autoNext.dispatchEvent(new Event('change',{bubbles:true}));
+              video.dispatchEvent(new Event('ended'));
+            });
+            const savedSpeed = await page.evaluate(() => localStorage.getItem('kp_speed'));
+            if (savedSpeed !== '1.5') throw new Error('Playback speed was not persisted');
+            const playlist = await page.evaluate(() => ({index:document.getElementById('video').dataset.playlistIndex,source:document.getElementById('video').src}));
+            if (playlist.index !== '1' || !playlist.source.endsWith('/episode-2.mp4')) throw new Error('Auto-next did not advance to the next playlist URL');
+            // Exercise combined comment media + sticker rendering without a live account.
+            await page.evaluate(() => {
+              newsStickerItems = [{id:'smoke-sticker',image:'https://media.tenor.com/soneeplay-smoke/sticker.png',type:'sticker',character:'Test'}];
+              const html = renderNewsComments([{
+                id:'smoke',news_url:'https://example.com/news',user_id:'smoke-user',
+                author_name:'Smoke test',avatar_key:'gojo',body:'combined message',
+                image_url:'https://media.tenor.com/soneeplay-smoke/attachment.png',
+                video_url:null,sticker:'smoke-sticker',created_at:new Date().toISOString()
+              }],'https://example.com/news');
+              if (!html.includes('news-comment-image') || !html.includes('news-comment-sticker')) throw new Error('Combined media and sticker were not rendered together');
+              const form=document.getElementById('newsDiscussionForm');
+              form.dataset.newsSticker='smoke-sticker';
+              renderNewsAttachmentPreview(form);
+            });
+            if (!(await page.locator('#newsDiscussionForm .news-chat-selected-sticker').count())) throw new Error('Sticker preview missing');
+            await page.locator('[data-news-photo-input]').setInputFiles({
+              name:'smoke.png',mimeType:'image/png',
+              buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p8sAAAAASUVORK5CYII=','base64')
+            });
+            if (!(await page.locator('#newsDiscussionForm .news-chat-attachment-preview img').count())) throw new Error('Image attachment preview missing');
+            if (!(await page.locator('#newsDiscussionForm .news-chat-selected-sticker').count())) throw new Error('Selecting an attachment hid the sticker preview');
+            await page.evaluate(() => document.querySelector('#newsDiscussionForm [data-news-clear-sticker]').click());
+            if (await page.locator('#newsDiscussionForm .news-chat-selected-sticker').count()) throw new Error('Clear-sticker control did not remove the selected sticker');
+            if (!(await page.locator('#newsDiscussionForm .news-chat-attachment-preview img').count())) throw new Error('Removing a sticker also removed the attached image');
+            await page.evaluate(() => { const form=document.getElementById('newsDiscussionForm');form.dataset.newsSticker='smoke-sticker';renderNewsAttachmentPreview(form); });
+            const sent = await page.evaluate(async () => {
+              let inserted = null, uploaded = null;
+              profileState.user = {id:'1001930c-1b52-4246-91c8-78c5bc575733',user_metadata:{profile_nickname:'Smoke test'}};
+              refreshNewsEngagement = async () => ({});
+              supabaseClient = {
+                auth:{getUser:async()=>({data:{user:{id:profileState.user.id,user_metadata:profileState.user.user_metadata}},error:null})},
+                storage:{from:bucket=>({
+                  upload:async(path,file)=>{uploaded={bucket,path,type:file.type,size:file.size};return {data:{path},error:null};},
+                  getPublicUrl:path=>({data:{publicUrl:'https://bnnxcdwwoeqlvyhcwldr.supabase.co/storage/v1/object/public/news-comments-media/'+path}})
+                })},
+                from:table=>({insert:payload=>{if(table==='news_comments')inserted=payload;return {select:()=>({single:async()=>({data:{...payload,id:'mock-comment'},error:null})})};}})
+              };
+              const form=document.getElementById('newsDiscussionForm');
+              form.dataset.newsUrl='https://example.com/news';
+              document.getElementById('newsDiscussion').dataset.newsUrl='https://example.com/news';
+              form.querySelector('textarea').value='Привет, мир!';
+              form.dataset.newsSticker='smoke-sticker';
+              const moderation={russian:newsCommentTextAllowed('Привет, мир!'),english:newsCommentTextAllowed('Hello'),blocksProfanity:!newsCommentTextAllowed('сука'),blocksThreat:!newsCommentTextAllowed('kill yourself')};
+              if(!moderation.russian||!moderation.english||!moderation.blocksProfanity||!moderation.blocksThreat)throw new Error('Comment moderation regression: '+JSON.stringify(moderation));
+              const before={user:newsUser()?.id,client:!!supabaseClient,sticker:!!newsStickerItems.find(item=>item.id==='smoke-sticker'),body:form.querySelector('textarea').value,fileType:form.querySelector('[data-news-photo-input]').files?.[0]?.type,allowed:newsCommentTextAllowed(form.querySelector('textarea').value),moderation,submitting:form.dataset.newsSubmitting};
+              await submitNewsComment(form);
+              return {inserted,uploaded,submitting:form.dataset.newsSubmitting,before,toast:document.getElementById('accountToast')?.textContent||''};
+            });
+            if (!sent.inserted || sent.inserted.body !== 'Привет, мир!' || sent.inserted.sticker !== 'smoke-sticker' || !sent.inserted.image_url) throw new Error('Combined comment payload was not sent correctly: ' + JSON.stringify(sent));
+            if (!sent.uploaded || sent.uploaded.bucket !== 'news-comments-media' || sent.submitting) throw new Error('Attachment upload/send lifecycle failed');
+            // Verify the key layouts at desktop width as well as mobile.
+            await page.setViewportSize({width:1365,height:900});
+            await page.evaluate(() => document.getElementById('playerSettingsToggle').click());
+            if (errors.length) throw new Error('Browser errors: ' + errors.join(' | '));
+            console.log('PASS: reload cover, profile presets, player preferences, combined comment rendering, mobile + desktop DOM');
+            await browser.close();
+          })().catch(error => { console.error(error); process.exit(1); });
+          JS

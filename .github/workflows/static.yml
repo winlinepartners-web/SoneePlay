@@ -54,6 +54,7 @@ jobs:
       - name: Validate data and automation scripts
         run: |
           python3 -m py_compile scripts/update-news.py scripts/sync-anime-stickers.py
+          python3 -m unittest discover -s tests -v
           python3 -m json.tool data/catalog.json > /dev/null
           python3 -m json.tool data/anime-news.json > /dev/null
           python3 -m json.tool data/anime-stickers.json > /dev/null

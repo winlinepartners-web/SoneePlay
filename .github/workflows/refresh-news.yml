@@ -5,6 +5,7 @@ on:
     - cron: '17 3 * * *'
   workflow_dispatch:
   push:
+    branches: ["main"]
     paths:
       - 'scripts/update-news.py'
       - '.github/workflows/refresh-news.yml'
