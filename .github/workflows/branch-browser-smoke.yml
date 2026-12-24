@@ -66,14 +66,12 @@ jobs:
             if (zIndex < 1000) throw new Error('Refresh cover does not cover the page');
             await page.waitForLoadState('load', { timeout: 60000 });
             await cover.waitFor({ state: 'hidden', timeout: 5000 });
-            await page.waitForFunction(() => document.querySelectorAll('#profileNicknameColor option').length === 50, null, {timeout:15000});
-            // Profile editor: verify the promised 50 color and 50 style choices.
-            const colorOptions = await page.locator('#profileNicknameColor option').count();
+            // Nickname color selection was intentionally removed; text styles remain available.
+            const colorPickerCount = await page.locator('#profileNicknameColor').count();
             const styleOptions = await page.locator('#profileNicknameStyle option').count();
-            if (colorOptions !== 50) throw new Error('Expected 50 nickname colors, got ' + colorOptions);
+            if (colorPickerCount !== 0) throw new Error('Nickname color picker should remain removed');
             if (styleOptions !== 50) throw new Error('Expected 50 nickname styles, got ' + styleOptions);
             await page.evaluate(() => {
-              const color=document.getElementById('profileNicknameColor');color.value='31';color.dispatchEvent(new Event('change',{bubbles:true}));
               const style=document.getElementById('profileNicknameStyle');style.value='49';style.dispatchEvent(new Event('change',{bubbles:true}));
               document.getElementById('playerSettingsToggle').click();
               if(document.getElementById('playerSettingsPanel').hidden)throw new Error('Player settings panel did not open');
