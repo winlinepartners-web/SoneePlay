@@ -1523,7 +1523,7 @@ html body .poster[style*="background"]{
 #profileNamePreview{display:inline-block;max-width:100%;overflow-wrap:anywhere}
 @media(max-width:520px){.profile-crop-controls label{grid-template-columns:1fr;gap:4px}}
 </style>
-</head>
+<style id="soneeplay-player-cue-settings">#video::cue{font-size:var(--sonee-cue-size,1em)}</style></head>
 <body class="auth-pending">
 <div class="auth-loading show" id="authLoading" data-loading-kind="refresh" role="status" aria-live="assertive" aria-hidden="false">
  <div class="auth-loading-card">
@@ -3944,8 +3944,7 @@ function applyNicknameAppearance(){
  });
 }
 function applyAvatarCrop(){
- const x=profileState.cropX,y=profileState.cropY,z=profileState.cropZoom/100;
- ['profileAvatarPreview','headerAvatar'].forEach(id=>{const host=document.getElementById(id),img=host?.querySelector('img');if(!img)return;img.style.objectFit='cover';img.style.objectPosition=x+'% '+y+'%';img.style.transform='scale('+z+')';img.style.transformOrigin=x+'% '+y+'%';});
+ ['profileAvatarPreview','headerAvatar'].forEach(id=>{const host=document.getElementById(id),img=host?.querySelector('img');if(!img)return;img.style.objectFit='cover';img.style.objectPosition='50% 50%';img.style.transform='none';img.style.transformOrigin='center';});
 }
 function renderCroppedAvatar(){
  if(!profileState.customSource)return;
@@ -4597,6 +4596,12 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  if(savedVolume!==null){video.volume=Math.max(0,Math.min(1,Number(savedVolume)));volume.value=String(video.volume);}
  volume.addEventListener('input',()=>{video.volume=Number(volume.value);localStorage.setItem('sonee_player_volume',volume.value);});
  video.addEventListener('volumechange',()=>{volume.value=String(video.volume);localStorage.setItem('sonee_player_volume',String(video.volume));});
+ const subtitleSize=document.getElementById('subsize');
+ const savedSubtitleSize=localStorage.getItem('kp_subsize')||'medium';
+ if(subtitleSize){subtitleSize.value=savedSubtitleSize;const sizes={small:'0.85em',medium:'1em',large:'1.35em'};video.style.setProperty('--sonee-cue-size',sizes[subtitleSize.value]||'1em');subtitleSize.addEventListener('change',()=>{video.style.setProperty('--sonee-cue-size',sizes[subtitleSize.value]||'1em');localStorage.setItem('kp_subsize',subtitleSize.value);});}
+ const autoNext=document.getElementById('autonext');
+ if(autoNext){const savedAutoNext=localStorage.getItem('kp_autonext')||'off';autoNext.value=savedAutoNext;autoNext.addEventListener('change',()=>localStorage.setItem('kp_autonext',autoNext.value));}
+ video.addEventListener('ended',()=>{if(autoNext?.value==='on'){const status=document.getElementById('skipStatus');if(status)status.textContent='Автопереход ожидает подключённую ссылку следующей серии.';}});
  const speed=document.getElementById('speed');
  const savedSpeed=localStorage.getItem('kp_speed');
  if(savedSpeed){speed.value=savedSpeed;video.playbackRate=Number(savedSpeed);}
