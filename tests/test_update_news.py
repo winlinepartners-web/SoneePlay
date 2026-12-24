@@ -59,6 +59,14 @@ class NewsArchiveTests(unittest.TestCase):
         previous = [{"title": "Keep me", "url": "https://example.com/keep", "published_at": "2026-01-01"}]
         self.assertEqual(update_news.merge_news_items(previous, []), previous)
 
+    def test_funny_moments_are_classified_as_funny(self):
+        row = {"source": "Anime Funny Moments", "title": "Unexpected hilarious anime moment"}
+        self.assertEqual(update_news.classify_news_category(row), "funny")
+
+    def test_fandom_events_and_fan_art_are_classified_as_fandoms(self):
+        row = {"source": "Anime Fandom Culture", "title": "Cosplay convention and fan art community event"}
+        self.assertEqual(update_news.classify_news_category(row), "fandoms")
+
 
 if __name__ == "__main__":
     unittest.main()
