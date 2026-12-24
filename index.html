@@ -1646,6 +1646,26 @@ html body header.top>#accountBtn.profile-entry>#headerNickname.header-nickname{
 }
 </style>
 
+<style id="soneeplay-profile-nickname-pill-and-wallpaper-final">
+/* Put the chosen color on the actual glyphs; keep a separate dark pill behind them. */
+#profilePreviewCard #profileNamePreview{
+ position:relative!important;isolation:isolate!important;display:inline-block!important;
+ width:max-content!important;max-width:calc(100% - 24px)!important;box-sizing:border-box!important;
+ padding:8px 18px!important;margin:16px 0 8px!important;border:0!important;border-radius:12px!important;
+ color:var(--sonee-nickname-solid,#62e8ff)!important;
+ -webkit-text-fill-color:var(--sonee-nickname-fill,#62e8ff)!important;
+ background-color:transparent!important;
+ background-image:var(--sonee-nickname-gradient,none)!important;
+ background-clip:text!important;-webkit-background-clip:text!important;
+ -webkit-text-stroke:0!important;paint-order:normal!important;
+ text-shadow:0 1px 2px #000,0 0 5px #000!important;
+}
+#profilePreviewCard #profileNamePreview::before{
+ content:"";position:absolute;z-index:-1;inset:0;border:1px solid #ffffff38;border-radius:12px;
+ background:rgba(3,7,14,.82);box-shadow:0 3px 12px #0008;pointer-events:none;
+}
+#profilePreviewCard{background-size:cover,cover!important;background-position:center,center!important;background-repeat:no-repeat,no-repeat!important}
+</style>
 </head>
 <body class="auth-pending">
 <div class="auth-loading show" id="authLoading" data-loading-kind="refresh" role="status" aria-live="assertive" aria-hidden="false">
@@ -4028,9 +4048,11 @@ function applyProfileBackground(){
  const applyImageBackground=(background)=>{
   if(card.dataset.bgLoadToken!==String(token))return;
   card.style.setProperty('background-image',background,'important');
-  card.style.setProperty('background-size','cover','important');
-  card.style.setProperty('background-position','center center','important');
-  card.style.setProperty('background-repeat','no-repeat','important');
+  const hasPhotoLayer=/url\(/i.test(background);
+  /* Explicitly size BOTH the tint gradient and the wallpaper layer. */
+  card.style.setProperty('background-size',hasPhotoLayer?'cover, cover':'cover','important');
+  card.style.setProperty('background-position',hasPhotoLayer?'center center, center center':'center center','important');
+  card.style.setProperty('background-repeat',hasPhotoLayer?'no-repeat, no-repeat':'no-repeat','important');
   card.style.setProperty('background-color','#101827','important');
  };
  if(theme){
@@ -4133,9 +4155,10 @@ function paintNicknameStyle(el,style,color){
  el.style.display='inline-block';el.style.fontFamily=style.fontFamily;el.style.fontWeight=String(style.fontWeight);el.style.letterSpacing=style.letterSpacing;el.style.textTransform=style.textTransform;el.style.fontStyle=style.fontStyle;el.style.textShadow=style.textShadow;el.style.textDecoration=style.textDecoration;el.style.setProperty('-webkit-text-stroke','0px transparent','important');el.style.setProperty('paint-order','normal','important');el.style.fontVariant=style.fontVariant;el.style.fontStretch=style.fontStretch;
  /* Keep profile and header tied to the exact selected palette value. */
  const gradient=color.startsWith('linear-gradient');
- el.style.setProperty('--sonee-nickname-solid',gradient?'transparent':color);
- el.style.setProperty('--sonee-nickname-fill',gradient?'transparent':color);
- el.style.setProperty('--sonee-nickname-gradient',gradient?color:'none');
+ el.style.setProperty('--sonee-nickname-solid',gradient?'transparent':color,'important');
+ el.style.setProperty('--sonee-nickname-fill',gradient?'transparent':color,'important');
+ el.style.setProperty('--sonee-nickname-gradient',gradient?color:'none','important');
+ el.style.setProperty('background-color','transparent','important');
  el.style.setProperty('background-image',gradient?color:'none','important');
  el.style.setProperty('background-clip',gradient?'text':'initial','important');
  el.style.setProperty('-webkit-background-clip',gradient?'text':'initial','important');
