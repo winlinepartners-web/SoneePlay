@@ -1564,6 +1564,62 @@ html body .poster[style*="background"]{
  .avatar-choice{max-width:none!important}
 }
 </style>
+
+<style id="soneeplay-profile-text-contrast-and-header-final">
+/* Keep profile details readable over any selected anime wallpaper. */
+#profilePreviewCard .profile-nickname{
+ display:block!important;max-width:100%!important;margin:16px 0 7px!important;padding:2px 12px!important;
+ font-size:clamp(25px,5vw,29px)!important;line-height:1.25!important;font-weight:900!important;
+ -webkit-text-stroke:1.15px #030509!important;
+ paint-order:stroke fill!important;
+ text-shadow:0 2px 2px #000,0 0 7px #000,1px 1px 2px #000!important;
+ overflow-wrap:anywhere!important;
+}
+#profilePreviewCard #profileEmailPreview,
+#profilePreviewCard .profile-public-id{
+ display:block!important;max-width:100%!important;width:fit-content!important;
+ margin:5px auto!important;padding:5px 11px!important;border:1px solid #ffffff35!important;
+ border-radius:9px!important;background:rgba(3,7,14,.76)!important;
+ color:#fff!important;font-size:14px!important;line-height:1.4!important;font-weight:750!important;
+ -webkit-text-stroke:.35px #020409!important;
+ text-shadow:0 1px 2px #000,0 0 4px #000!important;
+ overflow-wrap:anywhere!important;word-break:break-word!important;
+}
+#profilePreviewCard .profile-public-id{font-size:13px!important;letter-spacing:.15px!important}
+#profilePreviewCard .profile-avatar{position:relative!important;z-index:1!important;flex:0 0 132px!important}
+#profilePreviewCard .profile-avatar img{object-fit:contain!important;object-position:center!important}
+
+/* A balanced horizontal account chip in the header, including narrow phones. */
+html body header.top>#accountBtn.profile-entry{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+ width:auto!important;min-width:108px!important;max-width:142px!important;height:44px!important;min-height:44px!important;
+ flex:0 1 142px!important;gap:8px!important;padding:4px 10px 4px 5px!important;margin:0 0 0 auto!important;
+ overflow:hidden!important;border:1px solid #35e7ff99!important;border-radius:24px!important;
+ background:linear-gradient(110deg,#132638f2,#201633f2)!important;
+ box-shadow:0 0 14px #35e7ff20!important;
+}
+html body header.top>#accountBtn.profile-entry>#headerAvatar.header-avatar{
+ display:flex!important;flex:0 0 34px!important;width:34px!important;min-width:34px!important;height:34px!important;
+ align-items:center!important;justify-content:center!important;overflow:hidden!important;border-radius:50%!important;
+ border:1px solid #b7ff35aa!important;background:#101b2a!important;
+}
+html body header.top>#accountBtn.profile-entry>#headerAvatar.header-avatar img{
+ display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;
+}
+html body header.top>#accountBtn.profile-entry>#headerNickname.header-nickname{
+ display:block!important;flex:1 1 auto!important;min-width:0!important;max-width:none!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+ color:#fff!important;font-size:12px!important;line-height:1.2!important;font-weight:850!important;text-align:left!important;
+ text-shadow:0 1px 3px #000!important;
+}
+@media(max-width:370px){
+ html body header.top>#accountBtn.profile-entry{min-width:94px!important;max-width:108px!important;flex-basis:108px!important;gap:5px!important;padding:3px 5px 3px 4px!important}
+ html body header.top>#accountBtn.profile-entry>#headerAvatar.header-avatar{flex-basis:30px!important;width:30px!important;min-width:30px!important;height:30px!important}
+ html body header.top>#accountBtn.profile-entry>#headerNickname.header-nickname{font-size:10px!important}
+ #profilePreviewCard #profileEmailPreview,#profilePreviewCard .profile-public-id{font-size:12px!important;padding:5px 8px!important}
+}
+</style>
+
 </head>
 <body class="auth-pending">
 <div class="auth-loading show" id="authLoading" data-loading-kind="refresh" role="status" aria-live="assertive" aria-hidden="false">
