@@ -3833,7 +3833,7 @@ function avatarMarkup(value,lazy=false){
  if(character){
   const index=avatarCatalog.findIndex(x=>x.id===character.id)+1;
   const url=avatarImages[character.id];
-  return url?'<img alt="'+escapeHtml(character.name)+'" loading="'+(lazy?'lazy':'eager')+'" decoding="async" referrerpolicy="no-referrer" src="'+url+'" onerror="retryAnimeAvatar(this,\\''+character.id+'\\')">':'<img alt="'+escapeHtml(character.name)+'" loading="'+(lazy?'lazy':'eager')+'" decoding="async" src="'+animeAvatarSvg(Math.max(1,index))+'">';
+  return url?'<img alt="'+escapeHtml(character.name)+'" loading="'+(lazy?'lazy':'eager')+'" decoding="async" referrerpolicy="no-referrer" src="'+url+'" onerror="retryAnimeAvatar(this,\''+character.id+'\')">':'<img alt="'+escapeHtml(character.name)+'" loading="'+(lazy?'lazy':'eager')+'" decoding="async" src="'+animeAvatarSvg(Math.max(1,index))+'">';
  }
  return '<span aria-hidden="true">✦</span>';
 }
