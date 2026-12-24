@@ -83,12 +83,12 @@ jobs:
               video.load=()=>{};
               video.play=()=>Promise.resolve();
             });
-            await page.locator('#streamUrl').fill('https://example.com/episode-1.mp4\\nhttps://example.com/episode-2.mp4');
+            await page.locator('#streamUrl').fill('https://example.com/episode-1.mp4\nhttps://example.com/episode-2.mp4');
             await page.locator('#loadStream').click();
             await page.locator('#autonext').selectOption('on');
             await page.evaluate(() => document.getElementById('video').dispatchEvent(new Event('ended')));
             const playlistIndex = await page.locator('#video').evaluate(node => node.dataset.playlistIndex);
-            const nextSource = await page.locator('#video').evaluate(node => node.currentSrc || node.src);
+            const nextSource = await page.locator('#video').evaluate(node => node.src);
             if (playlistIndex !== '1' || !nextSource.endsWith('/episode-2.mp4')) throw new Error('Auto-next did not advance to the next playlist URL');
             // Exercise combined comment media + sticker rendering without a live account.
             await page.evaluate(() => {
