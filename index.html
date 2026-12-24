@@ -1607,8 +1607,8 @@ html body .poster[style*="background"]{
  <p class="upcoming-footnote">Даты предварительные и могут изменяться студиями и правообладателями. Если точный день ещё не объявлен, будет показан месяц или статус «Дата уточняется». Обложки тестируются через <a href="https://api.hiyori.tv/" target="_blank" rel="noopener noreferrer">Hiyori API</a>.</p>
 </section>
 <section id="news" class="news-page page-hidden">
- <div class="news-hero"><div><span class="catalog-eyebrow">SONEEPLAY / НОВОСТИ АНИМЕ 2026—2027</span><h2>Новости аниме</h2><p>Анонсы, премьеры, продолжения и главные события аниме-индустрии 2026–2027 годов.</p></div><div class="news-mark" aria-hidden="true">▤</div></div>
- <div class="news-toolbar"><div class="news-toolbar-main"><div class="news-filters" role="group" aria-label="Тип новостей"><button class="chip active" type="button" data-news-mode="fresh">Свежие</button><button class="chip" type="button" data-news-mode="info">Информационные</button></div><div class="news-filters" role="group" aria-label="Категории новостей"><button class="chip active" type="button" data-news-category="all">Все темы</button><button class="chip" type="button" data-news-category="announcements">Анонсы</button><button class="chip" type="button" data-news-category="premieres">Премьеры</button><button class="chip" type="button" data-news-category="industry">Индустрия</button><button class="chip" type="button" data-news-category="manga">Манга</button><button class="chip" type="button" data-news-category="games">Игры</button><button class="chip" type="button" data-news-category="funny">Забавно</button><button class="chip" type="button" data-news-category="sad">Грустно</button></div><div class="news-filters" role="group" aria-label="Год публикации"><button class="chip active" type="button" data-news-filter="all">Все годы</button><button class="chip" type="button" data-news-filter="2026">2026</button><button class="chip" type="button" data-news-filter="2027">2027</button></div></div><div class="news-refresh-wrap"><span id="newsUpdated" class="muted">Обновление каждый день</span><button class="chip" id="newsRefresh" type="button">↻ Обновить</button></div></div>
+ <div class="news-hero"><div><span class="catalog-eyebrow">SONEEPLAY / НОВОСТИ АНИМЕ 2026—2027</span><h2>Новости аниме</h2><p>Анонсы и премьеры, новости фандомов, мемы, вирусные моменты, курьёзы и события аниме-сообщества.</p></div><div class="news-mark" aria-hidden="true">▤</div></div>
+ <div class="news-toolbar"><div class="news-toolbar-main"><div class="news-filters" role="group" aria-label="Тип новостей"><button class="chip active" type="button" data-news-mode="fresh">Свежие</button><button class="chip" type="button" data-news-mode="info">Информационные</button></div><div class="news-filters" role="group" aria-label="Категории новостей"><button class="chip active" type="button" data-news-category="all">Все темы</button><button class="chip" type="button" data-news-category="announcements">Анонсы</button><button class="chip" type="button" data-news-category="premieres">Премьеры</button><button class="chip" type="button" data-news-category="industry">Индустрия</button><button class="chip" type="button" data-news-category="manga">Манга</button><button class="chip" type="button" data-news-category="games">Игры</button><button class="chip" type="button" data-news-category="funny">Забавно</button><button class="chip" type="button" data-news-category="fandoms">Фандомы</button><button class="chip" type="button" data-news-category="sad">Грустно</button></div><div class="news-filters" role="group" aria-label="Год публикации"><button class="chip active" type="button" data-news-filter="all">Все годы</button><button class="chip" type="button" data-news-filter="2026">2026</button><button class="chip" type="button" data-news-filter="2027">2027</button></div></div><div class="news-refresh-wrap"><span id="newsUpdated" class="muted">Обновление каждый день</span><button class="chip" id="newsRefresh" type="button">↻ Обновить</button></div></div>
  <div class="news-status" id="newsStatus" role="status" aria-live="polite">Загружаем свежие новости…</div>
  <div class="news-grid" id="newsGrid"></div>
  <div class="news-empty" id="newsEmpty" hidden>Пока нет новостей для выбранного периода. Попробуй другой фильтр.</div>
@@ -2750,7 +2750,8 @@ async function submitNewsComment(form){
  const selectedSticker=sticker?newsStickerItems.find(item=>item.id===sticker):null;
  if(sticker&&!selectedSticker){newsToast('Стикер не найден','Заново открой набор и выбери стикер.');return;}
  const nickname=(document.getElementById('profileNickname')?.value||cachedUser?.user_metadata?.profile_nickname||'Аниме-фанат').trim().slice(0,32)||'Аниме-фанат';
- const avatar=avatarCatalog?.some(item=>item.id===profileState.avatar)?profileState.avatar:'gojo';
+ const currentAvatar=typeof profileState!=='undefined'&&profileState?profileState.avatar:'';
+  const avatar=typeof avatarCatalog!=='undefined'&&Array.isArray(avatarCatalog)&&avatarCatalog.some(item=>item.id===currentAvatar)?currentAvatar:'gojo';
  const send=form.querySelector('.news-chat-send,button[type="submit"]');
  let optimisticId='';
  form.dataset.newsSubmitting='1';
@@ -2877,7 +2878,8 @@ function observeNewsCardViews(){
  cards.forEach(card=>observer.observe(card));
 }
 function newsItemCategory(item){
- const value=[item.title,item.summary,item.title_ru,item.summary_ru].filter(Boolean).join(' ').toLocaleLowerCase('ru');
+ if(item.category==='funny'||item.category==='fandoms')return item.category;
+ const value=[item.title,item.summary,item.title_ru,item.summary_ru,item.source].filter(Boolean).join(' ').toLocaleLowerCase('ru');
  const matches=(pattern)=>pattern.test(value);
  if(matches(/\b(funny|comedy|humou?r|parody|meme|joke)\b|забавн|смешн|юмор|пароди|мем/))return 'funny';
  if(matches(/\b(death|passed away|memorial|tribute|tragedy|cancelled|canceled)\b|скончал|умер|погиб|траур|памяти|трагеди|отмен[а-я]*/))return 'sad';
@@ -2887,7 +2889,7 @@ function newsItemCategory(item){
  if(matches(/\b(announce|announced|announcement|reveal|reveals|confirmed|greenlit|new anime|production begins)\b|анонс[а-я]*|объяв[а-я]*|подтвержд[а-я]*|аним[еэ]-проект/))return 'announcements';
  return 'industry';
 }
-const newsCategoryLabels={announcements:'Анонсы',premieres:'Премьеры',industry:'Индустрия',manga:'Манга',games:'Игры',funny:'Забавно',sad:'Грустно'};
+const newsCategoryLabels={announcements:'Анонсы',premieres:'Премьеры',industry:'Индустрия',manga:'Манга',games:'Игры',funny:'Забавно',fandoms:'Фандомы',sad:'Грустно'};
 function renderAnimeNews(){
  const host=document.getElementById('newsGrid');if(!host)return;
  const now=Date.now(),week=7*24*60*60*1000;
