@@ -16,6 +16,9 @@ FEEDS = [
     ("Anime News Network", "https://www.animenewsnetwork.com/news/rss.xml?ann-edition=us"),
     ("Crunchyroll News", "https://cr-news-api-service.prd.crunchyrollsvc.com/v1/en-US/rss"),
     ("Anime Corner", "https://animecorner.me/category/anime/feed/"),
+    ("Toy People", "https://www.toy-people.com/en/?feed=rss2"),
+    ("Anime Memes Community", "https://www.reddit.com/r/animememes/.rss?limit=30"),
+    ("Anime Community", "https://www.reddit.com/r/anime_irl/.rss?limit=30"),
 ]
 OUTPUT = Path("data/anime-news.json")
 USER_AGENT = "SoneePlayNewsBot/1.0 (+https://winlinepartners-web.github.io/SoneePlay/)"
@@ -231,6 +234,15 @@ def translate_to_russian(value):
     print("All translation providers are unavailable; skipping repeated requests for this run.")
     return value
 
+def classify_news_category(row):
+    source = (row.get("source") or "").lower()
+    text = " ".join(str(row.get(key) or "") for key in ("title", "summary", "title_ru", "summary_ru")).lower()
+    if "anime memes" in source or re.search(r"\\b(meme|funny|hilarious|joke|laugh|kusa)\\b|мем|смешн|забавн|юмор|курьёз", text):
+        return "funny"
+    if any(term in source for term in ("toy people", "anime community")) or re.search(r"\\b(fandom|fan community|cosplay|cosplayer|convention|fan event|fan reaction)\\b|фандом|фанат|коспле|конвент|сообществ", text):
+        return "fandoms"
+    return "industry"
+
 def translate_news_item(row):
     title = row.get("title", "")
     summary = row.get("summary", "")
@@ -247,7 +259,11 @@ def translate_news_item(row):
         "Anime News Network": "Новости Anime News Network",
         "Crunchyroll News": "Новости Crunchyroll",
         "Anime Corner": "Новости Anime Corner",
+        "Toy People": "Новости Toy People",
+        "Anime Memes Community": "Сообщество Anime Memes",
+        "Anime Community": "Аниме-сообщество Reddit",
     }.get(row.get("source", ""), row.get("source", "Источник"))
+    row["category"] = classify_news_category(row)
     return row
 
 def main():
