@@ -202,7 +202,14 @@ body,button,input,select{font-family:var(--font-ui)}
 
 
 /* Profile editor and top search */
-.top{gap:16px}.top .search-wrap{flex:1;min-width:150px;max-width:340px;margin:0}.top .search{width:100%;min-width:0}.top nav{gap:14px;white-space:nowrap}.profile-panel{background:linear-gradient(145deg,#111b2b,#0c1421);border:1px solid #2b4658;border-radius:20px;padding:24px;margin:24px 0;box-shadow:0 18px 50px #0005}.profile-pill{font:800 10px ui-monospace,monospace;letter-spacing:2px;color:var(--accent);border:1px solid #b7ff3544;padding:7px 10px;border-radius:30px}.profile-layout{display:grid;grid-template-columns:260px 1fr;gap:24px}.profile-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;border:1px solid #2b4658;border-radius:17px;background:radial-gradient(circle at 50% 20%,#253d51,#101827 70%)}.profile-avatar{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;font-size:68px;background:linear-gradient(145deg,#263f59,#39264e);border:3px solid var(--accent2);box-shadow:0 0 28px #35e7ff28;overflow:hidden}.profile-avatar img{width:100%;height:100%;object-fit:contain;padding:5px;box-sizing:border-box;background:transparent}.avatar-choice img{object-fit:contain!important;background:#0d1726}.profile-preview h3{margin:16px 0 3px;font-size:21px}.profile-preview p{margin:0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.profile-editor{padding:8px 0}.profile-label{display:block;color:#d8e6f3;font-weight:750;font-size:13px;margin:8px 0}.profile-input{width:100%;max-width:480px;padding:13px 14px;background:#0b1421;border:1px solid #30485d;border-radius:11px;color:var(--text);outline:none}.profile-input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px #35e7ff16}.avatar-presets{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px;max-height:360px;overflow-y:auto;padding:4px;align-content:flex-start}.avatar-choice{width:58px;height:58px;flex:0 0 58px;padding:3px;border-radius:13px;background:#18263a;border:1px solid #30485d;overflow:hidden}.avatar-choice img{width:100%;height:100%;display:block;border-radius:10px;object-fit:cover}.avatar-choice.active{border:2px solid var(--accent);background:#263b2b;box-shadow:0 0 16px #b7ff3522}.avatar-loading{display:grid;place-items:center;width:100%;height:100%;color:#a9bdd0;font-size:22px}.profile-background-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 18px}.profile-bg-choice{position:relative;min-width:0;min-height:78px;border:2px solid #30485d;border-radius:12px;overflow:hidden;padding:0;background:#101827;color:#fff;text-align:left;box-shadow:inset 0 0 0 1px #ffffff12}.profile-bg-choice::before{content:"";position:absolute;inset:0;background:var(--bg-preview) center/cover no-repeat;transition:transform .2s}.profile-bg-choice::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#050914dd)}.profile-bg-choice span{position:absolute;z-index:1;left:7px;right:5px;bottom:6px;font-size:10px;font-weight:800;line-height:1.1;text-shadow:0 1px 4px #000}.profile-bg-choice.active{border-color:#35e7ff;box-shadow:0 0 0 2px #35e7ff55,0 0 18px #35e7ff33}.profile-bg-choice:active::before{transform:scale(1.08)}@media(min-width:650px){.profile-background-choices{grid-template-columns:repeat(4,minmax(0,1fr))}}.avatar-upload{display:flex;align-items:center;gap:13px;width:min(100%,480px);padding:14px;border:1px dashed #426579;border-radius:13px;background:#0c1724;cursor:pointer}.avatar-upload>span:first-child{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:#1d3545;color:var(--accent2);font-size:25px}.avatar-upload b,.avatar-upload small{display:block}.avatar-upload small{color:var(--muted);font-size:11px;margin-top:3px}.profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.profile-help{font-size:12px;color:var(--muted);min-height:18px}.profile-help.error{color:#ff9aa8}.profile-help.success{color:#a8f3ca}
+.top{gap:16px}.top .search-wrap{flex:1;min-width:150px;max-width:340px;margin:0}.top .search{width:100%;min-width:0}.top nav{gap:14px;white-space:nowrap}.profile-panel{background:linear-gradient(145deg,#111b2b,#0c1421);border:1px solid #2b4658;border-radius:20px;padding:24px;margin:24px 0;box-shadow:0 18px 50px #0005}.profile-pill{font:800 10px ui-monospace,monospace;letter-spacing:2px;color:var(--accent);border:1px solid #b7ff3544;padding:7px 10px;border-radius:30px}.profile-layout{display:grid;grid-template-columns:260px 1fr;gap:24px}.profile-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;border:1px solid #2b4658;border-radius:17px;background:radial-gradient(circle at 50% 20%,#253d51,#101827 70%)}
+/* Profile cover uses the complete preview surface, not a small contained wallpaper. */
+#profilePreviewCard{position:relative;isolation:isolate;min-height:470px;box-sizing:border-box;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;overflow:hidden}
+#profilePreviewCard>*{position:relative;z-index:1}
+#profilePreviewCard .profile-avatar{flex:0 0 132px}
+#profilePreviewCard .profile-nickname,#profilePreviewCard #profileEmailPreview,#profilePreviewCard .profile-public-id{color:#fff;text-shadow:0 2px 5px #000,0 0 12px #000}
+#profilePreviewCard .profile-nickname{-webkit-text-stroke:0!important;paint-order:normal!important}
+.profile-avatar{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;font-size:68px;background:linear-gradient(145deg,#263f59,#39264e);border:3px solid var(--accent2);box-shadow:0 0 28px #35e7ff28;overflow:hidden}.profile-avatar img{width:100%;height:100%;object-fit:contain;padding:5px;box-sizing:border-box;background:transparent}.avatar-choice img{object-fit:contain!important;background:#0d1726}.profile-preview h3{margin:16px 0 3px;font-size:21px}.profile-preview p{margin:0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.profile-editor{padding:8px 0}.profile-label{display:block;color:#d8e6f3;font-weight:750;font-size:13px;margin:8px 0}.profile-input{width:100%;max-width:480px;padding:13px 14px;background:#0b1421;border:1px solid #30485d;border-radius:11px;color:var(--text);outline:none}.profile-input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px #35e7ff16}.avatar-presets{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px;max-height:360px;overflow-y:auto;padding:4px;align-content:flex-start}.avatar-choice{width:58px;height:58px;flex:0 0 58px;padding:3px;border-radius:13px;background:#18263a;border:1px solid #30485d;overflow:hidden}.avatar-choice img{width:100%;height:100%;display:block;border-radius:10px;object-fit:cover}.avatar-choice.active{border:2px solid var(--accent);background:#263b2b;box-shadow:0 0 16px #b7ff3522}.avatar-loading{display:grid;place-items:center;width:100%;height:100%;color:#a9bdd0;font-size:22px}.profile-background-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 18px}.profile-bg-choice{position:relative;min-width:0;min-height:78px;border:2px solid #30485d;border-radius:12px;overflow:hidden;padding:0;background:#101827;color:#fff;text-align:left;box-shadow:inset 0 0 0 1px #ffffff12}.profile-bg-choice::before{content:"";position:absolute;inset:0;background:var(--bg-preview) center/cover no-repeat;transition:transform .2s}.profile-bg-choice::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#050914dd)}.profile-bg-choice span{position:absolute;z-index:1;left:7px;right:5px;bottom:6px;font-size:10px;font-weight:800;line-height:1.1;text-shadow:0 1px 4px #000}.profile-bg-choice.active{border-color:#35e7ff;box-shadow:0 0 0 2px #35e7ff55,0 0 18px #35e7ff33}.profile-bg-choice:active::before{transform:scale(1.08)}@media(min-width:650px){.profile-background-choices{grid-template-columns:repeat(4,minmax(0,1fr))}}.avatar-upload{display:flex;align-items:center;gap:13px;width:min(100%,480px);padding:14px;border:1px dashed #426579;border-radius:13px;background:#0c1724;cursor:pointer}.avatar-upload>span:first-child{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:#1d3545;color:var(--accent2);font-size:25px}.avatar-upload b,.avatar-upload small{display:block}.avatar-upload small{color:var(--muted);font-size:11px;margin-top:3px}.profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.profile-help{font-size:12px;color:var(--muted);min-height:18px}.profile-help.error{color:#ff9aa8}.profile-help.success{color:#a8f3ca}
 @media(max-width:1000px){.top{flex-wrap:wrap;height:auto;min-height:72px;padding-top:12px;padding-bottom:12px}.top nav{order:3;width:100%;overflow-x:auto;padding-bottom:3px}.top .search-wrap{margin-left:auto;max-width:300px}.top .search-wrap .search{width:100%}}
 @media(max-width:600px){.top .search-wrap{order:2;flex:1 1 100%;max-width:none;margin:8px 0 0}.top nav{order:3;gap:16px}.profile-layout{grid-template-columns:1fr}.profile-preview{padding:20px}.profile-panel{padding:17px}.avatar-presets{gap:8px}}
 
@@ -4015,25 +4022,21 @@ function applyProfileBackground(){
  const card=document.getElementById('profilePreviewCard');if(!card)return;
  const theme=profileBackgrounds.find(x=>x.id===profileState.bgTheme);
  if(theme){
-  const imageMatch=theme.background.match(/url\((['"]?)(.*?)\1\)/i);
-  if(imageMatch){
-   /* Render the original image at its natural proportions, fully visible. */
-   card.style.backgroundImage='url("'+imageMatch[2]+'")';
-   card.style.backgroundSize='contain';
-   card.style.backgroundPosition='center center';
-   card.style.backgroundRepeat='no-repeat';
-   card.style.backgroundColor='#101827';
-  }else{
-   card.style.backgroundImage=theme.background;
-   card.style.backgroundSize='100% 100%';
-   card.style.backgroundPosition='center';
-   card.style.backgroundRepeat='no-repeat';
-   card.style.backgroundColor='#101827';
-  }
+  /* Keep every layer (including the subtle readability tint) and fill the complete profile cover. */
+  card.style.setProperty('background-image',theme.background,'important');
+  card.style.setProperty('background-size','cover','important');
+  card.style.setProperty('background-position','center center','important');
+  card.style.setProperty('background-repeat','no-repeat','important');
+  card.style.setProperty('background-color','#101827','important');
  }else{
-  card.style.backgroundImage='radial-gradient(circle at 50% 20%,'+profileState.bgColor+',#101827 78%)';
-  card.style.backgroundSize='100% 100%';card.style.backgroundPosition='center';card.style.backgroundRepeat='no-repeat';card.style.backgroundColor='#101827';
+  card.style.setProperty('background-image','radial-gradient(circle at 50% 20%,'+profileState.bgColor+',#101827 78%)','important');
+  card.style.setProperty('background-size','cover','important');
+  card.style.setProperty('background-position','center center','important');
+  card.style.setProperty('background-repeat','no-repeat','important');
+  card.style.setProperty('background-color','#101827','important');
  }
+ card.style.setProperty('min-height','470px','important');
+ card.style.setProperty('background-clip','border-box','important');
  document.querySelectorAll('.profile-bg-choice').forEach(b=>b.classList.toggle('active',b.dataset.bg===profileState.bgTheme));
 }
 function renderProfileBackgroundChoices(){
@@ -4112,7 +4115,7 @@ const profileStylePresets=Array.from({length:50},(_,i)=>{
 function nicknameStylePreviewText(){return (document.getElementById('profileNickname')?.value||'NekoWave').trim().slice(0,24)||'NekoWave';}
 function paintNicknameStyle(el,style,color){
  if(!el)return;
- el.style.display='inline-block';el.style.fontFamily=style.fontFamily;el.style.fontWeight=String(style.fontWeight);el.style.letterSpacing=style.letterSpacing;el.style.textTransform=style.textTransform;el.style.fontStyle=style.fontStyle;el.style.textShadow=style.textShadow;el.style.textDecoration=style.textDecoration;el.style.webkitTextStroke=style.webkitTextStroke;el.style.fontVariant=style.fontVariant;el.style.fontStretch=style.fontStretch;
+ el.style.display='inline-block';el.style.fontFamily=style.fontFamily;el.style.fontWeight=String(style.fontWeight);el.style.letterSpacing=style.letterSpacing;el.style.textTransform=style.textTransform;el.style.fontStyle=style.fontStyle;el.style.textShadow=style.textShadow;el.style.textDecoration=style.textDecoration;el.style.setProperty('-webkit-text-stroke','0px transparent','important');el.style.setProperty('paint-order','normal','important');el.style.fontVariant=style.fontVariant;el.style.fontStretch=style.fontStretch;
  /* Keep profile and header tied to the exact selected palette value. */
  const gradient=color.startsWith('linear-gradient');
  el.style.setProperty('--sonee-nickname-solid',gradient?'transparent':color);
@@ -4123,6 +4126,7 @@ function paintNicknameStyle(el,style,color){
  el.style.setProperty('-webkit-background-clip',gradient?'text':'initial','important');
  el.style.setProperty('color',gradient?'transparent':color,'important');
  el.style.setProperty('-webkit-text-fill-color',gradient?'transparent':color,'important');
+ el.style.setProperty('text-decoration-color',gradient?'currentColor':color,'important');
 }
 function renderNicknameStyleChoices(){
  const host=document.getElementById('profileNicknameStyleChoices'),select=document.getElementById('profileNicknameStyle');
