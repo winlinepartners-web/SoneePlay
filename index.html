@@ -1559,9 +1559,11 @@ html body .poster[style*="background"]{
 /* Keep every avatar tile inside its own bubble without cropping the artwork. */
 .avatar-presets{
  display:grid!important;grid-template-columns:repeat(auto-fill,minmax(58px,1fr))!important;
- gap:10px!important;width:100%!important;max-height:430px!important;overflow-y:auto!important;overflow-x:hidden!important;
+ gap:10px!important;width:100%!important;max-height:none!important;height:auto!important;overflow:visible!important;
  padding:6px!important;box-sizing:border-box!important;align-items:center!important;
 }
+#avatarLoadMore{display:inline-flex;align-items:center;justify-content:center;margin:10px 0 16px;cursor:pointer}
+#avatarLoadMore[hidden],[hidden]{display:none!important}
 .avatar-choice{
  display:grid!important;place-items:center!important;width:100%!important;min-width:0!important;
  max-width:none!important;height:auto!important;aspect-ratio:1/1!important;min-height:0!important;
@@ -3946,13 +3948,14 @@ window.retryAnimeAvatar=async function(img,id){
  if(!ch)return;
  const stale=avatarImages[id];
  delete avatarImages[id];
- try{localStorage.setItem('soneeplay_avatar_urls_v9',JSON.stringify(avatarImages));}catch{}
+ try{localStorage.setItem('soneeplay_avatar_urls_v10',JSON.stringify(avatarImages));localStorage.setItem('soneeplay_avatar_urls_v9',JSON.stringify(avatarImages));}catch{}
+ const fallbackIndex=Math.max(1,avatarCatalog.findIndex(item=>item.id===id)+1);img.onerror=null;img.src=animeAvatarSvg(fallbackIndex);
  const [anilist,kitsu]=await Promise.all([fetchAniListAvatar(ch),fetchKitsuAvatar(ch)]);
  const candidates=[anilist.url,kitsu.url];
  for(const url of candidates){
   if(url&&url!==stale&&await avatarImageIsUsable(url)){
    avatarImages[id]=url;
-   try{localStorage.setItem('soneeplay_avatar_urls_v9',JSON.stringify(avatarImages));}catch{}
+   try{localStorage.setItem('soneeplay_avatar_urls_v10',JSON.stringify(avatarImages));localStorage.setItem('soneeplay_avatar_urls_v9',JSON.stringify(avatarImages));}catch{}
    img.src=url;
    img.dataset.fallbackTried='';
    return;
@@ -4222,7 +4225,7 @@ function renderCroppedAvatar(){
 function profileNotice(message,type=''){const el=document.getElementById('profileMessage');el.textContent=message;el.className='profile-help'+(type?' '+type:'');}
 document.getElementById('profileNickname').addEventListener('input',e=>{const nickname=e.target.value.trim()||'Аниме-фанат';document.getElementById('profileNamePreview').textContent=nickname;const label=document.querySelector('#accountBtn .header-nickname');if(label)label.textContent=nickname;applyNicknameAppearance();});
 document.getElementById('avatarSearch').addEventListener('input',()=>{avatarVisibleCount=48;renderAvatarChoices();});
-document.getElementById('avatarLoadMore')?.addEventListener('click',()=>{avatarVisibleCount+=48;renderAvatarChoices();});
+document.getElementById('avatarLoadMore')?.addEventListener('click',()=>{const before=avatarVisibleCount;avatarVisibleCount=Math.min(avatarVisibleCount+48,avatarCatalog.length);renderAvatarChoices();if(avatarVisibleCount>before){const firstNew=document.querySelectorAll('#avatarPresets .avatar-choice')[before];firstNew?.scrollIntoView({behavior:'smooth',block:'nearest'});}});
 document.getElementById('avatarPresets').addEventListener('click',e=>{const b=e.target.closest('[data-avatar]');if(!b)return;profileState.avatar=b.dataset.avatar;profileState.customImage='';profileState.customSource='';setProfileAvatar(profileState.avatar);applyAvatarCrop();document.querySelectorAll('.avatar-choice').forEach(x=>x.classList.toggle('active',x===b));});
 
 document.getElementById('toggleProfileBackgrounds').addEventListener('click',()=>{const host=document.getElementById('profileBackgroundChoices'),save=document.getElementById('saveProfileBackgroundBtn'),button=document.getElementById('toggleProfileBackgrounds');const opening=host.hidden;host.hidden=!opening;save.hidden=!opening;button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'Скрыть фоны профиля':'Выбрать фон профиля · 30 вариантов';});
