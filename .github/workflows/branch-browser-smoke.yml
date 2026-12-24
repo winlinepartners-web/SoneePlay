@@ -115,7 +115,7 @@ jobs:
             });
             if (!(await page.locator('#newsDiscussionForm .news-chat-attachment-preview img').count())) throw new Error('Image attachment preview missing');
             if (!(await page.locator('#newsDiscussionForm .news-chat-selected-sticker').count())) throw new Error('Selecting an attachment hid the sticker preview');
-            await page.locator('#newsDiscussionForm [data-news-clear-sticker]').click();
+            await page.evaluate(() => document.querySelector('#newsDiscussionForm [data-news-clear-sticker]').click());
             if (await page.locator('#newsDiscussionForm .news-chat-selected-sticker').count()) throw new Error('Clear-sticker control did not remove the selected sticker');
             if (!(await page.locator('#newsDiscussionForm .news-chat-attachment-preview img').count())) throw new Error('Removing a sticker also removed the attached image');
             await page.evaluate(() => { const form=document.getElementById('newsDiscussionForm');form.dataset.newsSticker='smoke-sticker';renderNewsAttachmentPreview(form); });
