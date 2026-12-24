@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T04:06:00.913Z",
+  "generated_at": "2026-12-24T04:07:06.419139+00:00",
   "items": [
     {
       "title": "Fall in Love, You False Angels Anime Confirms April 2027 Premiere",
@@ -1294,7 +1294,7 @@
       "summary": "Niconico Anime's year-end ranking of videos with the most laughter comments ('kusa' and 'w') was completely dominated by Yanineko: all five top positions went to different episodes of the series.",
       "published_at": "2026-12-16T11:50:12+00:00",
       "source": "Toy People",
-      "image": "",
+      "image": "https://img.toy-people.com/member/179742125467.png",
       "title_ru": "«Yanineko» заняло все пять мест в рейтинге самых смешных аниме-комментариев Niconico",
       "summary_ru": "Niconico Anime подвёл итоги рейтинга роликов с самыми частыми комментариями-смехом «kusa» и «w». Все пять первых мест достались разным сериям «Yanineko» — зрители буквально завалили эпизоды японскими аналогами «ахаха».",
       "source_ru": "Новости Toy People",
@@ -1306,7 +1306,7 @@
       "summary": "The official Jujutsu Kaisen account won Anime of the Year. Yuji, Nobara and Megumi appeared together at the ceremony; Yuji surprised the others by bringing them on stage without properly explaining why.",
       "published_at": "2026-12-06T21:30:00-05:00",
       "source": "ORICON NEWS",
-      "image": "",
+      "image": "https://us.oricon-group.com/upimg/sns/9000/9594/img1200/jujutsu-kaisen-tiktok-awards-01.jpg",
       "title_ru": "«Магическая битва» получила награду «Аниме года» на TikTok Awards Japan 2026",
       "summary_ru": "Официальный аккаунт «Магической битвы» получил награду «Аниме года». Юдзи, Нобара и Мэгуми появились вместе на церемонии: Юдзи позвал друзей на сцену, не объяснив им заранее, зачем они нужны, а Мэгуми в конце даже попытался призвать своих божественных псов.",
       "source_ru": "Новости ORICON",
@@ -1321,5 +1321,9 @@
     "Anime Memes Community",
     "Anime Community"
   ],
-  "feed_errors": []
+  "feed_errors": [
+    "Toy People: ParseError: not well-formed (invalid token): line 9, column 46",
+    "Anime Memes Community: HTTPError: HTTP Error 404: Not Found",
+    "Anime Community: HTTPError: HTTP Error 429: Too Many Requests"
+  ]
 }
