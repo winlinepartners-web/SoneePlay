@@ -17,8 +17,7 @@ FEEDS = [
     ("Crunchyroll News", "https://cr-news-api-service.prd.crunchyrollsvc.com/v1/en-US/rss"),
     ("Anime Corner", "https://animecorner.me/category/anime/feed/"),
     ("Toy People", "https://www.toy-people.com/en/?feed=rss2"),
-    ("Anime Memes Community", "https://www.reddit.com/r/animememes/.rss?limit=30"),
-    ("Anime Community", "https://www.reddit.com/r/anime_irl/.rss?limit=30"),
+    ("Anime Fandom & Memes", "https://news.google.com/rss/search?q=anime+fandom+OR+anime+memes+OR+anime+cosplay+viral&hl=en-US&gl=US&ceid=US:en"),
 ]
 OUTPUT = Path("data/anime-news.json")
 USER_AGENT = "SoneePlayNewsBot/1.0 (+https://winlinepartners-web.github.io/SoneePlay/)"
@@ -151,7 +150,14 @@ def scrape_open_graph(url):
         return ""
 
 def read_feed(source, url):
-    root = ET.fromstring(request_bytes(url))
+    raw = request_bytes(url)
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError:
+        # Some publisher feeds contain bare ampersands in otherwise valid XML.
+        text = raw.decode("utf-8", "replace")
+        text = re.sub(r"&(?!#(?:x[0-9a-fA-F]+|[0-9]+);|amp;|lt;|gt;|quot;|apos;)", "&amp;", text)
+        root = ET.fromstring(text)
     entries = [node for node in root.iter() if tag_name(node.tag) in ("item", "entry")]
     rows = []
     for entry in entries:
@@ -237,9 +243,9 @@ def translate_to_russian(value):
 def classify_news_category(row):
     source = (row.get("source") or "").lower()
     text = " ".join(str(row.get(key) or "") for key in ("title", "summary", "title_ru", "summary_ru")).lower()
-    if "anime memes" in source or re.search(r"\b(meme|funny|hilarious|joke|laugh|kusa)\b|мем|смешн|забавн|юмор|курьёз", text):
+    if "memes" in source or re.search(r"\b(meme|funny|hilarious|joke|laugh|kusa)\b|мем|смешн|забавн|юмор|курьёз", text):
         return "funny"
-    if any(term in source for term in ("toy people", "anime community")) or re.search(r"\b(fandom|fan community|cosplay|cosplayer|convention|fan event|fan reaction)\b|фандом|фанат|коспле|конвент|сообществ", text):
+    if any(term in source for term in ("toy people", "anime community", "fandom")) or re.search(r"\b(fandom|fan community|cosplay|cosplayer|convention|fan event|fan reaction)\b|фандом|фанат|коспле|конвент|сообществ", text):
         return "fandoms"
     return "industry"
 
@@ -260,8 +266,7 @@ def translate_news_item(row):
         "Crunchyroll News": "Новости Crunchyroll",
         "Anime Corner": "Новости Anime Corner",
         "Toy People": "Новости Toy People",
-        "Anime Memes Community": "Сообщество Anime Memes",
-        "Anime Community": "Аниме-сообщество Reddit",
+        "Anime Fandom & Memes": "Аниме-фандомы и мемы",
     }.get(row.get("source", ""), row.get("source", "Источник"))
     row["category"] = classify_news_category(row)
     return row
