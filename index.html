@@ -2881,7 +2881,8 @@ function newsItemCategory(item){
  if(item.category==='funny'||item.category==='fandoms')return item.category;
  const value=[item.title,item.summary,item.title_ru,item.summary_ru,item.source].filter(Boolean).join(' ').toLocaleLowerCase('ru');
  const matches=(pattern)=>pattern.test(value);
- if(matches(/\b(funny|comedy|humou?r|parody|meme|joke)\b|забавн|смешн|юмор|пароди|мем/))return 'funny';
+ if(matches(/\b(funny|comedy|humou?r|parody|meme|joke|viral|laugh|hilarious|kusa|ranking)\b|забавн|смешн|юмор|пароди|мем|курьёз|вирусн|смех/))return 'funny';
+ if(matches(/\b(fandom|fan community|cosplay|cosplayer|convention|fan event|fan reaction|niconico|tiktok awards)\b|фандом|фанат|коспле|конвент|сообществ|фанатск/))return 'fandoms';
  if(matches(/\b(death|passed away|memorial|tribute|tragedy|cancelled|canceled)\b|скончал|умер|погиб|траур|памяти|трагеди|отмен[а-я]*/))return 'sad';
  if(matches(/\b(manga|mangaka|chapter|volume|comic)\b|манг[а-я]*|том[а-я]*|глав[а-я]*/))return 'manga';
  if(matches(/\b(video game|gaming|game|console)\b|видеоигр[а-я]*|игр[а-я]*|гейминг/))return 'games';
