@@ -4079,8 +4079,14 @@ function nicknameStylePreviewText(){return (document.getElementById('profileNick
 function paintNicknameStyle(el,style,color){
  if(!el)return;
  el.style.display='inline-block';el.style.fontFamily=style.fontFamily;el.style.fontWeight=String(style.fontWeight);el.style.letterSpacing=style.letterSpacing;el.style.textTransform=style.textTransform;el.style.fontStyle=style.fontStyle;el.style.textShadow=style.textShadow;el.style.textDecoration=style.textDecoration;el.style.webkitTextStroke=style.webkitTextStroke;el.style.fontVariant=style.fontVariant;el.style.fontStretch=style.fontStretch;
- if(color.startsWith('linear-gradient')){el.style.backgroundImage=color;el.style.backgroundClip='text';el.style.webkitBackgroundClip='text';el.style.color='transparent';el.style.webkitTextFillColor='transparent';}
- else{el.style.backgroundImage='none';el.style.backgroundClip='';el.style.webkitBackgroundClip='';el.style.color=color;el.style.webkitTextFillColor=color;}
+ /* Selected color must win over legacy CSS declarations. */
+ if(color.startsWith('linear-gradient')){
+  el.style.setProperty('background-image',color,'important');el.style.setProperty('background-clip','text','important');el.style.setProperty('-webkit-background-clip','text','important');
+  el.style.setProperty('color','transparent','important');el.style.setProperty('-webkit-text-fill-color','transparent','important');
+ }else{
+  el.style.setProperty('background-image','none','important');el.style.setProperty('background-clip','initial','important');el.style.setProperty('-webkit-background-clip','initial','important');
+  el.style.setProperty('color',color,'important');el.style.setProperty('-webkit-text-fill-color',color,'important');
+ }
 }
 function renderNicknameStyleChoices(){
  const host=document.getElementById('profileNicknameStyleChoices'),select=document.getElementById('profileNicknameStyle');
