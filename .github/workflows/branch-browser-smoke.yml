@@ -65,6 +65,8 @@ jobs:
             if (zIndex < 1000) throw new Error('Refresh cover does not cover the page');
             await page.waitForLoadState('load', { timeout: 60000 });
             await cover.waitFor({ state: 'hidden', timeout: 5000 });
+            // Navigate explicitly so controls are visible in the SPA's page router.
+            await page.evaluate(() => showPage('profile', true));
             // Profile editor: verify the promised 50 color and 50 style choices.
             const colorOptions = await page.locator('#profileNicknameColor option').count();
             const styleOptions = await page.locator('#profileNicknameStyle option').count();
@@ -73,6 +75,7 @@ jobs:
             await page.locator('#profileNicknameColor').selectOption('31');
             await page.locator('#profileNicknameStyle').selectOption('49');
             // Player preferences must open and remain usable on a phone viewport.
+            await page.evaluate(() => showPage('player', true));
             await page.locator('#playerSettingsToggle').click();
             if (!(await page.locator('#playerSettingsPanel').isVisible())) throw new Error('Player settings panel did not open');
             await page.locator('#speed').selectOption('1.5');
