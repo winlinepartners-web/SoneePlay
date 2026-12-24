@@ -2623,6 +2623,12 @@ function ensureNewsRealtime(){
 }
 function openNewsDiscussion(url){
  newsActiveDiscussion=url;
+ // Update the panel and form before the page transition starts so a quick send
+ // can never inherit the previous article's URL.
+ const panel=document.getElementById('newsDiscussion');
+ const form=document.getElementById('newsDiscussionForm');
+ if(panel)panel.dataset.newsUrl=url;
+ if(form)form.dataset.newsUrl=url;
  showPage('news-discussion');
 }
 async function loadNewsDiscussionPage(url){
@@ -2771,7 +2777,7 @@ async function submitNewsComment(form){
   // Re-check the discussion URL after the async auth lookup: navigation may
   // have completed while the session was being restored.
   const currentPanel=document.getElementById('newsDiscussion');
-  const currentUrl=currentPanel?.dataset.newsUrl||newsActiveDiscussion||form.dataset.newsUrl||url;
+  const currentUrl=newsActiveDiscussion||currentPanel?.dataset.newsUrl||form.dataset.newsUrl||url;
   if(!currentUrl)throw new Error('Не удалось определить новость для отправки. Открой обсуждение заново.');
   if(currentUrl!==url)throw new Error('Ты переключил обсуждение во время отправки. Повтори отправку в нужной новости.');
   form.dataset.newsUrl=url;
