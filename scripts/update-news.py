@@ -18,6 +18,8 @@ FEEDS = [
     ("Anime Corner", "https://animecorner.me/category/anime/feed/"),
     ("Toy People", "https://www.toy-people.com/en/?feed=rss2"),
     ("Anime Fandom & Memes", "https://news.google.com/rss/search?q=anime+fandom+OR+anime+memes+OR+anime+cosplay+viral&hl=en-US&gl=US&ceid=US:en"),
+    ("Anime Funny Moments", "https://news.google.com/rss/search?q=anime+funny+moments+OR+anime+bloopers+OR+anime+comedy+viral&hl=en-US&gl=US&ceid=US:en"),
+    ("Anime Fandom Culture", "https://news.google.com/rss/search?q=anime+fan+reactions+OR+anime+fan+art+OR+anime+convention+OR+cosplay+community&hl=en-US&gl=US&ceid=US:en"),
 ]
 OUTPUT = Path("data/anime-news.json")
 USER_AGENT = "SoneePlayNewsBot/1.0 (+https://winlinepartners-web.github.io/SoneePlay/)"
@@ -243,9 +245,11 @@ def translate_to_russian(value):
 def classify_news_category(row):
     source = (row.get("source") or "").lower()
     text = " ".join(str(row.get(key) or "") for key in ("title", "summary", "title_ru", "summary_ru")).lower()
-    if "memes" in source or re.search(r"\b(meme|funny|hilarious|joke|laugh|kusa)\b|мем|смешн|забавн|юмор|курьёз", text):
+    funny_terms = r"\b(meme|funny|hilarious|joke|laugh|comedy|bloopers?|funny moments?|unexpected moment|viral moment)\b|мем|смешн|забавн|юмор|курьёз|смешной момент|угар"
+    fandom_terms = r"\b(fandom|fan community|fan art|fan-made|cosplay|cosplayer|convention|fan event|fan reaction|fan gathering|community event)\b|фандом|фанат|фан-арт|коспле|конвент|сообществ|фанатск"
+    if "funny" in source or "memes" in source or re.search(funny_terms, text):
         return "funny"
-    if any(term in source for term in ("toy people", "anime community", "fandom")) or re.search(r"\b(fandom|fan community|cosplay|cosplayer|convention|fan event|fan reaction)\b|фандом|фанат|коспле|конвент|сообществ", text):
+    if any(term in source for term in ("toy people", "anime community", "fandom", "fan culture")) or re.search(fandom_terms, text):
         return "fandoms"
     return "industry"
 
@@ -267,6 +271,8 @@ def translate_news_item(row):
         "Anime Corner": "Новости Anime Corner",
         "Toy People": "Новости Toy People",
         "Anime Fandom & Memes": "Аниме-фандомы и мемы",
+        "Anime Funny Moments": "Забавные моменты аниме",
+        "Anime Fandom Culture": "Аниме-фандомы и культура сообщества",
     }.get(row.get("source", ""), row.get("source", "Источник"))
     row["category"] = classify_news_category(row)
     return row
