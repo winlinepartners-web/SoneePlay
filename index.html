@@ -2957,6 +2957,16 @@ newsCommentForm.addEventListener('submit',event=>{
  newsCommentForm.dataset.newsUrl=activeUrl;
  submitNewsComment(newsCommentForm);
 });
+// Explicitly handle taps on the send button: some mobile browsers fail to dispatch
+// the form submit event even though the button receives the tap.
+const newsSendButton=newsCommentForm.querySelector('.news-chat-send');
+if(newsSendButton)newsSendButton.addEventListener('click',event=>{
+ event.preventDefault();
+ event.stopPropagation();
+ const panel=document.getElementById('newsDiscussion');
+ newsCommentForm.dataset.newsUrl=panel?.dataset.newsUrl||newsActiveDiscussion||newsCommentForm.dataset.newsUrl||'';
+ submitNewsComment(newsCommentForm);
+});
 async function openNewsReactionPicker(kind){
  const picker=newsCommentForm.querySelector('[data-news-sticker-picker]');
  const grid=newsCommentForm.querySelector('[data-news-sticker-grid]');
