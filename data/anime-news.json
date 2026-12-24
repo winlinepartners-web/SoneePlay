@@ -1,6 +1,18 @@
 {
-  "generated_at": "2026-12-24T04:07:06.419139+00:00",
+  "generated_at": "2026-12-24T04:08:08.563962+00:00",
   "items": [
+    {
+      "title": "I Was Sacrificed to a Vampire, But He Spoils Me Instead! Manga to End",
+      "url": "https://www.animenewsnetwork.com/news/2026-12-23/i-was-sacrificed-to-a-vampire-but-he-spoils-me-instead-manga-to-end/.245141",
+      "summary": "First part of final chapter posted on Monday",
+      "published_at": "2026-12-24T04:00:00+00:00",
+      "source": "Anime News Network",
+      "image": "https://www.animenewsnetwork.com/thumbnails/crop600x315gY0/cms/news.9/241519/1065.png.jpg",
+      "title_ru": "I Was Sacrificed to a Vampire, But He Spoils Me Instead! Manga to End",
+      "summary_ru": "First part of final chapter posted on Monday",
+      "source_ru": "Новости Anime News Network",
+      "category": "industry"
+    },
     {
       "title": "Fall in Love, You False Angels Anime Confirms April 2027 Premiere",
       "url": "https://crunchyroll.com/news/latest/2026/12/24/fall-in-love-you-false-angels-anime-april-2027-premiere",
@@ -1318,12 +1330,10 @@
     "Crunchyroll News",
     "Anime Corner",
     "Toy People",
-    "Anime Memes Community",
-    "Anime Community"
+    "Anime Fandom & Memes"
   ],
   "feed_errors": [
-    "Toy People: ParseError: not well-formed (invalid token): line 9, column 46",
-    "Anime Memes Community: HTTPError: HTTP Error 404: Not Found",
-    "Anime Community: HTTPError: HTTP Error 429: Too Many Requests"
+    "Toy People: ParseError: not well-formed (invalid token): line 93, column 64",
+    "Anime Fandom & Memes: HTTPError: HTTP Error 429: Too Many Requests"
   ]
 }
