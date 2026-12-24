@@ -3,6 +3,7 @@ name: SoneePlay branch browser smoke tests
 on:
   push:
     branches:
+      - main
       - work/soneeplay-staged-improvements-20261223
 
 permissions:
