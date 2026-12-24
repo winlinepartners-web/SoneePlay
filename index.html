@@ -4136,7 +4136,8 @@ function loadProfile(user){
  profileState.cropX=Math.max(0,Math.min(100,Number(saved.cropX??50)));profileState.cropY=Math.max(0,Math.min(100,Number(saved.cropY??50)));profileState.cropZoom=Math.max(100,Math.min(220,Number(saved.cropZoom??100)));
  const savedColorValue=saved.nicknameColorValue||meta.profile_nickname_color_value||'';
  const colorValueIndex=profileNicknameColors.findIndex(([,value])=>value===savedColorValue);
- profileState.nicknameColor=Math.max(0,Math.min(profileNicknameColors.length-1,Number(saved.nicknameColor??meta.profile_nickname_color??(colorValueIndex>=0?colorValueIndex:0))));
+ const rawColorIndex=Number(saved.nicknameColor??meta.profile_nickname_color??0);
+ profileState.nicknameColor=colorValueIndex>=0?colorValueIndex:(Number.isFinite(rawColorIndex)?Math.max(0,Math.min(profileNicknameColors.length-1,rawColorIndex)):0);
  profileState.nicknameStyle=Math.max(0,Math.min(49,Number(saved.nicknameStyle??meta.profile_nickname_style??0)));
  profileState.publicId=meta.profile_public_id||saved.publicId||makePublicId();
  profileState.bgColor=saved.bgColor||meta.profile_bg_color||'#253d51';
@@ -4190,7 +4191,7 @@ function paintNicknameStyle(el,style,color){
  el.style.setProperty('background-color','transparent','important');
  el.style.setProperty('background-image',gradient?color:'none','important');
  el.style.setProperty('background-size',gradient?'300% 100%':'auto','important');
- el.style.setProperty('background-position','0% 50%','important');
+ el.style.removeProperty('background-position');
  el.style.setProperty('background-clip',gradient?'text':'border-box','important');
  el.style.setProperty('-webkit-background-clip',gradient?'text':'border-box','important');
  el.style.setProperty('color',gradient?'transparent':color,'important');
@@ -4215,7 +4216,6 @@ function populateNicknameOptions(){
  if(color&&!color.options.length)color.innerHTML=profileNicknameColors.map(([name],i)=>'<option value="'+i+'">Цвет '+String(i+1).padStart(2,'0')+'</option>').join('');
  if(style&&!style.options.length)style.innerHTML=profileStylePresets.map((item,i)=>'<option value="'+i+'">'+escapeHtml(nicknameStylePreviewText())+'</option>').join('');
  if(color)color.value=String(profileState.nicknameColor);if(style)style.value=String(profileState.nicknameStyle);
- renderNicknameStyleChoices();renderNicknameColorChoices();
 }
 function applyNicknameAppearance(){
  const color=profileNicknameColors[profileState.nicknameColor]?.[1]||'#62e8ff',style=profileStylePresets[profileState.nicknameStyle]||profileStylePresets[0],nickname=nicknameStylePreviewText();
