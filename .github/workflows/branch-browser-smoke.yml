@@ -67,6 +67,7 @@ jobs:
             await cover.waitFor({ state: 'hidden', timeout: 5000 });
             // Navigate explicitly so controls are visible in the SPA's page router.
             await page.evaluate(() => showPage('profile', true));
+            await page.waitForFunction(() => document.querySelectorAll('#profileNicknameColor option').length === 50, null, {timeout:15000});
             // Profile editor: verify the promised 50 color and 50 style choices.
             const colorOptions = await page.locator('#profileNicknameColor option').count();
             const styleOptions = await page.locator('#profileNicknameStyle option').count();
