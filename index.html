@@ -3960,7 +3960,7 @@ function renderCroppedAvatar(){
 
 function profileNotice(message,type=''){const el=document.getElementById('profileMessage');el.textContent=message;el.className='profile-help'+(type?' '+type:'');}
 document.getElementById('profileNickname').addEventListener('input',e=>{document.getElementById('profileNamePreview').textContent=e.target.value.trim()||'Аниме-фанат';const label=document.querySelector('#accountBtn .header-nickname');if(label)label.textContent=e.target.value.trim()||'Аниме-фанат';});
-document.getElementById('avatarPresets').addEventListener('click',e=>{const b=e.target.closest('[data-avatar]');if(!b)return;profileState.avatar=b.dataset.avatar;profileState.customImage='';setProfileAvatar(profileState.avatar);document.querySelectorAll('.avatar-choice').forEach(x=>x.classList.toggle('active',x===b));});
+document.getElementById('avatarPresets').addEventListener('click',e=>{const b=e.target.closest('[data-avatar]');if(!b)return;profileState.avatar=b.dataset.avatar;profileState.customImage='';profileState.customSource='';setProfileAvatar(profileState.avatar);applyAvatarCrop();document.querySelectorAll('.avatar-choice').forEach(x=>x.classList.toggle('active',x===b));});
 document.getElementById('profileBgColor').addEventListener('input',e=>{profileState.bgColor=e.target.value;document.getElementById('profilePreviewCard').style.background='radial-gradient(circle at 50% 20%,'+profileState.bgColor+',#101827 78%)';});
 document.getElementById('profileNicknameColor').addEventListener('change',e=>{profileState.nicknameColor=Number(e.target.value)||0;applyNicknameAppearance();});
 document.getElementById('profileNicknameStyle').addEventListener('change',e=>{profileState.nicknameStyle=Number(e.target.value)||0;applyNicknameAppearance();});
