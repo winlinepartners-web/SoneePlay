@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T03:58:52.262585+00:00",
+  "generated_at": "2026-12-24T04:06:00.913Z",
   "items": [
     {
       "title": "Fall in Love, You False Angels Anime Confirms April 2027 Premiere",
@@ -1287,12 +1287,39 @@
       "title_ru": "Аниме Mr. Clice представляет новый визуал",
       "summary_ru": "Комедийная шпионская серия от автора KochiKame выходит с 1985 года",
       "source_ru": "Новости Crunchyroll"
+    },
+    {
+      "title": "Yanineko Takes All Five Spots in Niconico Anime's 2026 Laugh-Comment Ranking",
+      "url": "https://www.toy-people.com/en/?p=117810",
+      "summary": "Niconico Anime's year-end ranking of videos with the most laughter comments ('kusa' and 'w') was completely dominated by Yanineko: all five top positions went to different episodes of the series.",
+      "published_at": "2026-12-16T11:50:12+00:00",
+      "source": "Toy People",
+      "image": "",
+      "title_ru": "«Yanineko» заняло все пять мест в рейтинге самых смешных аниме-комментариев Niconico",
+      "summary_ru": "Niconico Anime подвёл итоги рейтинга роликов с самыми частыми комментариями-смехом «kusa» и «w». Все пять первых мест достались разным сериям «Yanineko» — зрители буквально завалили эпизоды японскими аналогами «ахаха».",
+      "source_ru": "Новости Toy People",
+      "category": "funny"
+    },
+    {
+      "title": "Jujutsu Kaisen Wins Anime of the Year at TikTok Awards Japan 2026",
+      "url": "https://us.oricon-group.com/news/9594/",
+      "summary": "The official Jujutsu Kaisen account won Anime of the Year. Yuji, Nobara and Megumi appeared together at the ceremony; Yuji surprised the others by bringing them on stage without properly explaining why.",
+      "published_at": "2026-12-06T21:30:00-05:00",
+      "source": "ORICON NEWS",
+      "image": "",
+      "title_ru": "«Магическая битва» получила награду «Аниме года» на TikTok Awards Japan 2026",
+      "summary_ru": "Официальный аккаунт «Магической битвы» получил награду «Аниме года». Юдзи, Нобара и Мэгуми появились вместе на церемонии: Юдзи позвал друзей на сцену, не объяснив им заранее, зачем они нужны, а Мэгуми в конце даже попытался призвать своих божественных псов.",
+      "source_ru": "Новости ORICON",
+      "category": "fandoms"
     }
   ],
   "sources": [
     "Anime News Network",
     "Crunchyroll News",
-    "Anime Corner"
+    "Anime Corner",
+    "Toy People",
+    "Anime Memes Community",
+    "Anime Community"
   ],
   "feed_errors": []
 }
