@@ -1666,7 +1666,18 @@ html body header.top>#accountBtn.profile-entry>#headerNickname.header-nickname{
 }
 #profilePreviewCard{background-size:cover,cover!important;background-position:center,center!important;background-repeat:no-repeat,no-repeat!important}
 </style>
-</head>
+<style id="soneeplay-profile-color-and-wallpaper-hotfix">
+/* Solid nickname colors must never be rendered through a transparent text clip. */
+#profilePreviewCard #profileNamePreview{
+ color:var(--sonee-nickname-solid,#62e8ff)!important;
+ -webkit-text-fill-color:var(--sonee-nickname-fill,#62e8ff)!important;
+ background-color:transparent!important;
+ background-clip:border-box!important;
+ -webkit-background-clip:border-box!important;
+ text-shadow:0 1px 2px #000,0 0 5px #000!important;
+}
+#profilePreviewCard{background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;background-color:#101827!important}
+</style></head>
 <body class="auth-pending">
 <div class="auth-loading show" id="authLoading" data-loading-kind="refresh" role="status" aria-live="assertive" aria-hidden="false">
  <div class="auth-loading-card">
@@ -4056,16 +4067,23 @@ function applyProfileBackground(){
   card.style.setProperty('background-color','#101827','important');
  };
  if(theme){
-  const match=theme.background.match(/url\((['"]?)(.*?)\1\)/i);
+  /* Parse url(...) correctly whether or not the CSS URL is quoted. */
+  const match=theme.background.match(/url\(\s*(?:'([^']+)'|"([^"]+)"|([^)]*))\s*\)/i);
   if(match){
-   const originalUrl=match[2],desktopUrl=originalUrl.replace(/-phone\.jpg(?=([?#]|$))/i,'-desktop.jpg');
+   const originalUrl=(match[1]||match[2]||match[3]||'').trim();
+   const desktopUrl=originalUrl.replace(/-phone\.jpg(?=([?#]|$))/i,'-desktop.jpg');
    const withUrl=(url)=>theme.background.replace(originalUrl,url);
-   if(desktopUrl!==originalUrl){
-    const probe=new Image();
-    probe.onload=()=>applyImageBackground(withUrl(desktopUrl));
-    probe.onerror=()=>applyImageBackground(theme.background);
-    probe.src=desktopUrl;
-   }else applyImageBackground(theme.background);
+   const probe=new Image();
+   probe.onload=()=>applyImageBackground(withUrl(desktopUrl));
+   probe.onerror=()=>{
+    /* A known-good, real 1920×1080 anime wallpaper is the final fallback. */
+    const safe='https://www.wallpaperly.net/wallpapers/cyberpunk-rooftop-neon/cyberpunk-rooftop-neon-desktop.jpg';
+    const safeProbe=new Image();
+    safeProbe.onload=()=>applyImageBackground('linear-gradient(#07182b33,#160b2444),url('+safe+')');
+    safeProbe.onerror=()=>applyImageBackground('linear-gradient(135deg,#17294b,#39245d 55%,#101827)');
+    safeProbe.src=safe;
+   };
+   probe.src=desktopUrl||originalUrl;
   }else applyImageBackground(theme.background);
  }else{
   applyImageBackground('radial-gradient(circle at 50% 20%,'+profileState.bgColor+',#101827 78%)');
@@ -4160,8 +4178,9 @@ function paintNicknameStyle(el,style,color){
  el.style.setProperty('--sonee-nickname-gradient',gradient?color:'none','important');
  el.style.setProperty('background-color','transparent','important');
  el.style.setProperty('background-image',gradient?color:'none','important');
- el.style.setProperty('background-clip',gradient?'text':'initial','important');
- el.style.setProperty('-webkit-background-clip',gradient?'text':'initial','important');
+ el.style.setProperty('background-clip',gradient?'text':'border-box','important');
+ el.style.setProperty('-webkit-background-clip',gradient?'text':'border-box','important');
+ el.style.setProperty('background-image',gradient?color:'none','important');
  el.style.setProperty('color',gradient?'transparent':color,'important');
  el.style.setProperty('-webkit-text-fill-color',gradient?'transparent':color,'important');
  el.style.setProperty('text-decoration-color',gradient?'currentColor':color,'important');
