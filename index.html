@@ -1609,7 +1609,7 @@ html body header.top>#accountBtn.profile-entry>#headerAvatar.header-avatar img{
 html body header.top>#accountBtn.profile-entry>#headerNickname.header-nickname{
  display:block!important;flex:1 1 auto!important;min-width:0!important;max-width:none!important;
  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
- color:#fff!important;font-size:12px!important;line-height:1.2!important;font-weight:850!important;text-align:left!important;
+ color:var(--sonee-nickname-solid,#62e8ff)!important;-webkit-text-fill-color:var(--sonee-nickname-fill,#62e8ff)!important;background-image:var(--sonee-nickname-gradient,none)!important;background-clip:text!important;-webkit-background-clip:text!important;font-size:12px!important;line-height:1.2!important;font-weight:850!important;text-align:left!important;
  text-shadow:0 1px 3px #000!important;
 }
 @media(max-width:370px){
@@ -4079,14 +4079,16 @@ function nicknameStylePreviewText(){return (document.getElementById('profileNick
 function paintNicknameStyle(el,style,color){
  if(!el)return;
  el.style.display='inline-block';el.style.fontFamily=style.fontFamily;el.style.fontWeight=String(style.fontWeight);el.style.letterSpacing=style.letterSpacing;el.style.textTransform=style.textTransform;el.style.fontStyle=style.fontStyle;el.style.textShadow=style.textShadow;el.style.textDecoration=style.textDecoration;el.style.webkitTextStroke=style.webkitTextStroke;el.style.fontVariant=style.fontVariant;el.style.fontStretch=style.fontStretch;
- /* Selected color must win over legacy CSS declarations. */
- if(color.startsWith('linear-gradient')){
-  el.style.setProperty('background-image',color,'important');el.style.setProperty('background-clip','text','important');el.style.setProperty('-webkit-background-clip','text','important');
-  el.style.setProperty('color','transparent','important');el.style.setProperty('-webkit-text-fill-color','transparent','important');
- }else{
-  el.style.setProperty('background-image','none','important');el.style.setProperty('background-clip','initial','important');el.style.setProperty('-webkit-background-clip','initial','important');
-  el.style.setProperty('color',color,'important');el.style.setProperty('-webkit-text-fill-color',color,'important');
- }
+ /* Keep profile and header tied to the exact selected palette value. */
+ const gradient=color.startsWith('linear-gradient');
+ el.style.setProperty('--sonee-nickname-solid',gradient?'transparent':color);
+ el.style.setProperty('--sonee-nickname-fill',gradient?'transparent':color);
+ el.style.setProperty('--sonee-nickname-gradient',gradient?color:'none');
+ el.style.setProperty('background-image',gradient?color:'none','important');
+ el.style.setProperty('background-clip',gradient?'text':'initial','important');
+ el.style.setProperty('-webkit-background-clip',gradient?'text':'initial','important');
+ el.style.setProperty('color',gradient?'transparent':color,'important');
+ el.style.setProperty('-webkit-text-fill-color',gradient?'transparent':color,'important');
 }
 function renderNicknameStyleChoices(){
  const host=document.getElementById('profileNicknameStyleChoices'),select=document.getElementById('profileNicknameStyle');
