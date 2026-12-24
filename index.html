@@ -2723,9 +2723,10 @@ async function submitNewsComment(form){
   // Re-check the discussion URL after the async auth lookup: navigation may
   // have completed while the session was being restored.
   const currentPanel=document.getElementById('newsDiscussion');
-  const currentUrl=form.dataset.newsUrl||currentPanel?.dataset.newsUrl||newsActiveDiscussion||url;
+  const currentUrl=currentPanel?.dataset.newsUrl||newsActiveDiscussion||form.dataset.newsUrl||url;
   if(!currentUrl)throw new Error('Не удалось определить новость для отправки. Открой обсуждение заново.');
-  if(currentUrl!==url)form.dataset.newsUrl=currentUrl;
+  if(currentUrl!==url)throw new Error('Ты переключил обсуждение во время отправки. Повтори отправку в нужной новости.');
+  form.dataset.newsUrl=url;
   let image_url=gifUrl||null,video_url=null;
   if(file){
    const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'})[file.type]||'media';
@@ -2746,10 +2747,10 @@ async function submitNewsComment(form){
   const localNode=host&&[...host.querySelectorAll('.news-comment')].find(node=>node.dataset.commentSignature===signature);
   if(localNode&&result.data?.id)localNode.dataset.commentId=result.data.id;
   if(field&&field.value.trim()===body)field.value='';
-  if(fileInput)fileInput.value='';
+  if(fileInput&&fileInput.files?.[0]===file)fileInput.value='';
   if(form.dataset.newsSticker===sticker)form.dataset.newsSticker='';
   if(form.dataset.newsGifUrl===gifUrl)form.dataset.newsGifUrl='';
-  const preview=form.querySelector('[data-news-attachment-preview]');if(preview)preview.innerHTML='';
+  renderNewsAttachmentPreview(form);
   const picker=form.querySelector('[data-news-sticker-picker]');if(picker)picker.hidden=true;
   refreshNewsEngagement().catch(()=>{});
  }catch(error){
