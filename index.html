@@ -1567,6 +1567,13 @@ html body .poster[style*="background"]{
 
 <style id="soneeplay-profile-text-contrast-and-header-final">
 /* Keep profile details readable over any selected anime wallpaper. */
+/* Force the selected palette color on the large profile nickname. */
+#profilePreviewCard #profileNamePreview{
+ color:var(--sonee-nickname-solid,#62e8ff)!important;
+ -webkit-text-fill-color:var(--sonee-nickname-fill,#62e8ff)!important;
+ background-image:var(--sonee-nickname-gradient,none)!important;
+ background-clip:text!important;-webkit-background-clip:text!important;
+}
 #profilePreviewCard .profile-nickname{
  display:block!important;max-width:100%!important;margin:16px 0 7px!important;padding:2px 12px!important;
  font-size:clamp(25px,5vw,29px)!important;line-height:1.25!important;font-weight:900!important;
@@ -3999,7 +4006,7 @@ function applyProfileBackground(){
  const card=document.getElementById('profilePreviewCard');if(!card)return;
  const theme=profileBackgrounds.find(x=>x.id===profileState.bgTheme);
  card.style.background=theme?theme.background:'radial-gradient(circle at 50% 20%,'+profileState.bgColor+',#101827 78%)';
- card.style.backgroundSize='cover';card.style.backgroundPosition='center';
+ card.style.backgroundSize='contain';card.style.backgroundPosition='center center';card.style.backgroundRepeat='no-repeat';card.style.backgroundColor='#101827';
  document.querySelectorAll('.profile-bg-choice').forEach(b=>b.classList.toggle('active',b.dataset.bg===profileState.bgTheme));
 }
 function renderProfileBackgroundChoices(){
