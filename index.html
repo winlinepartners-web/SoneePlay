@@ -1677,7 +1677,7 @@ html body header.top>#accountBtn.profile-entry>#headerNickname.header-nickname{
  text-shadow:0 1px 2px #000,0 0 5px #000!important;
 }
 #profilePreviewCard{background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;background-color:#101827!important}
-</style><style id="soneeplay-profile-background-picker-button">#profileBackgroundChoices[hidden]{display:none!important}#toggleProfileBackgrounds{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;min-height:46px;margin:8px 0 12px;text-align:center}#toggleProfileBackgrounds[aria-expanded="true"]{border-color:#35e7ff;box-shadow:0 0 0 2px #35e7ff22}</style></head>
+</style><style id="soneeplay-profile-background-picker-button">#profileBackgroundChoices[hidden]{display:none!important}</style></head>
 <body class="auth-pending">
 <div class="auth-loading show" id="authLoading" data-loading-kind="refresh" role="status" aria-live="assertive" aria-hidden="false">
  <div class="auth-loading-card">
@@ -4093,8 +4093,7 @@ function applyProfileBackground(){
  card.style.setProperty('box-sizing','border-box','important');
  card.style.setProperty('background-clip','border-box','important');
  document.querySelectorAll('.profile-bg-choice').forEach(b=>b.classList.toggle('active',b.dataset.bg===profileState.bgTheme));
- const bgButton=document.getElementById('toggleProfileBackgrounds');
- if(bgButton&&!document.getElementById('profileBackgroundChoices')?.hidden){const selected=profileBackgrounds.find(x=>x.id===profileState.bgTheme);bgButton.textContent=selected?'Выбран фон: '+selected.name:'Выбрать фон профиля · 30 вариантов';}
+
 }
 function renderProfileBackgroundChoices(){
  const host=document.getElementById('profileBackgroundChoices');if(!host)return;
@@ -4230,7 +4229,7 @@ document.getElementById('avatarSearch').addEventListener('input',renderAvatarCho
 document.getElementById('avatarPresets').addEventListener('click',e=>{const b=e.target.closest('[data-avatar]');if(!b)return;profileState.avatar=b.dataset.avatar;profileState.customImage='';profileState.customSource='';setProfileAvatar(profileState.avatar);applyAvatarCrop();document.querySelectorAll('.avatar-choice').forEach(x=>x.classList.toggle('active',x===b));});
 document.getElementById('profileBgColor').addEventListener('input',e=>{profileState.bgColor=e.target.value;profileState.bgTheme='custom';applyProfileBackground();});
 document.getElementById('toggleProfileBackgrounds').addEventListener('click',()=>{const host=document.getElementById('profileBackgroundChoices'),button=document.getElementById('toggleProfileBackgrounds');const opening=host.hidden;host.hidden=!opening;button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'Скрыть фоны профиля':'Выбрать фон профиля · 30 вариантов';});
-document.getElementById('profileBackgroundChoices').addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(!b)return;profileState.bgTheme=b.dataset.bg;applyProfileBackground();const host=document.getElementById('profileBackgroundChoices'),button=document.getElementById('toggleProfileBackgrounds');host.hidden=true;button.setAttribute('aria-expanded','false');const selected=profileBackgrounds.find(x=>x.id===profileState.bgTheme);button.textContent=selected?'Выбран фон: '+selected.name:'Выбрать фон профиля · 30 вариантов';});
+document.getElementById('profileBackgroundChoices').addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(!b)return;profileState.bgTheme=b.dataset.bg;applyProfileBackground();const host=document.getElementById('profileBackgroundChoices'),button=document.getElementById('toggleProfileBackgrounds');host.hidden=true;button.setAttribute('aria-expanded','false');button.textContent='Выбрать фон профиля · 30 вариантов';});
 document.getElementById('profileNicknameColor').addEventListener('change',e=>{profileState.nicknameColor=Number(e.target.value)||0;applyNicknameAppearance();});
 document.getElementById('profileNicknameStyle').addEventListener('change',e=>{profileState.nicknameStyle=Number(e.target.value)||0;applyNicknameAppearance();});
 document.getElementById('profileNicknameStyleChoices').addEventListener('click',e=>{const button=e.target.closest('[data-nickname-style]');if(!button)return;profileState.nicknameStyle=Number(button.dataset.nicknameStyle)||0;applyNicknameAppearance();});
