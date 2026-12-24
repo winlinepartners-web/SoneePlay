@@ -129,7 +129,9 @@ jobs:
               document.getElementById('newsDiscussion').dataset.newsUrl='https://example.com/news';
               form.querySelector('textarea').value='Привет, мир!';
               form.dataset.newsSticker='smoke-sticker';
-              const before={user:newsUser()?.id,client:!!supabaseClient,sticker:!!newsStickerItems.find(item=>item.id==='smoke-sticker'),body:form.querySelector('textarea').value,fileType:form.querySelector('[data-news-photo-input]').files?.[0]?.type,allowed:newsCommentTextAllowed(form.querySelector('textarea').value),helloAllowed:newsCommentTextAllowed('Hello'),normalized:normalizeNewsModerationText(form.querySelector('textarea').value),submitting:form.dataset.newsSubmitting};
+              const moderation={russian:newsCommentTextAllowed('Привет, мир!'),english:newsCommentTextAllowed('Hello'),blocksProfanity:!newsCommentTextAllowed('сука'),blocksThreat:!newsCommentTextAllowed('kill yourself')};
+              if(!moderation.russian||!moderation.english||!moderation.blocksProfanity||!moderation.blocksThreat)throw new Error('Comment moderation regression: '+JSON.stringify(moderation));
+              const before={user:newsUser()?.id,client:!!supabaseClient,sticker:!!newsStickerItems.find(item=>item.id==='smoke-sticker'),body:form.querySelector('textarea').value,fileType:form.querySelector('[data-news-photo-input]').files?.[0]?.type,allowed:newsCommentTextAllowed(form.querySelector('textarea').value),moderation,submitting:form.dataset.newsSubmitting};
               await submitNewsComment(form);
               return {inserted,uploaded,submitting:form.dataset.newsSubmitting,before,toast:document.getElementById('accountToast')?.textContent||''};
             });
