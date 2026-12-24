@@ -153,6 +153,28 @@ jobs:
               return inserted;
             });
             if (!gifSent || gifSent.image_url !== 'https://media4.giphy.com/media/JlBAGYHOKv4WR1mo6Z/giphy.gif' || gifSent.sticker !== null) throw new Error('GIF URL was not sent as image_url: ' + JSON.stringify(gifSent));
+            // New navigation tabs must open their own pages and remain highlighted.
+            await page.evaluate(() => {
+              showPage('recommended',true);
+              if(document.getElementById('recommended').classList.contains('page-hidden'))throw new Error('Recommended page did not open');
+              if(!document.querySelector('.side-menu-links [data-page="recommended"]').classList.contains('active'))throw new Error('Recommended navigation tab is not active');
+              showPage('clans',true);
+              if(document.getElementById('clans').classList.contains('page-hidden'))throw new Error('Clans page did not open');
+              if(!document.querySelector('.side-menu-links [data-page="clans"]').classList.contains('active'))throw new Error('Clans navigation tab is not active');
+            });
+            // Avatar picker should render in chunks instead of inserting all 300+ cards at once.
+            await page.evaluate(() => {
+              const originalLength=avatarCatalog.length;
+              for(let i=0;i<100;i++)avatarCatalog.push({id:'smoke-avatar-'+i,name:'Smoke Avatar '+i,search:'Smoke Avatar '+i});
+              avatarVisibleCount=48;
+              renderAvatarChoices();
+              if(document.querySelectorAll('#avatarPresets [data-avatar]').length!==48)throw new Error('Avatar picker did not start with 48 cards');
+              document.getElementById('avatarLoadMore').click();
+              if(document.querySelectorAll('#avatarPresets [data-avatar]').length!==96)throw new Error('Avatar picker load-more did not append the next chunk');
+              avatarCatalog.length=originalLength;
+              avatarVisibleCount=48;
+              renderAvatarChoices();
+            });
             // Verify the key layouts at desktop width as well as mobile.
             await page.setViewportSize({width:1365,height:900});
             await page.evaluate(() => document.getElementById('playerSettingsToggle').click());
