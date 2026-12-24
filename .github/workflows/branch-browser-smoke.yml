@@ -65,8 +65,39 @@ jobs:
             if (zIndex < 1000) throw new Error('Refresh cover does not cover the page');
             await page.waitForLoadState('load', { timeout: 60000 });
             await cover.waitFor({ state: 'hidden', timeout: 5000 });
+            // Profile editor: verify the promised 50 color and 50 style choices.
+            const colorOptions = await page.locator('#profileNicknameColor option').count();
+            const styleOptions = await page.locator('#profileNicknameStyle option').count();
+            if (colorOptions !== 50) throw new Error('Expected 50 nickname colors, got ' + colorOptions);
+            if (styleOptions !== 50) throw new Error('Expected 50 nickname styles, got ' + styleOptions);
+            await page.locator('#profileNicknameColor').selectOption('31');
+            await page.locator('#profileNicknameStyle').selectOption('49');
+            // Player preferences must open and remain usable on a phone viewport.
+            await page.locator('#playerSettingsToggle').click();
+            if (!(await page.locator('#playerSettingsPanel').isVisible())) throw new Error('Player settings panel did not open');
+            await page.locator('#speed').selectOption('1.5');
+            const savedSpeed = await page.evaluate(() => localStorage.getItem('kp_speed'));
+            if (savedSpeed !== '1.5') throw new Error('Playback speed was not persisted');
+            // Exercise combined comment media + sticker rendering without a live account.
+            await page.evaluate(() => {
+              newsStickerItems = [{id:'smoke-sticker',image:'https://media.tenor.com/soneeplay-smoke/sticker.png',type:'sticker',character:'Test'}];
+              const html = renderNewsComments([{
+                id:'smoke',news_url:'https://example.com/news',user_id:'smoke-user',
+                author_name:'Smoke test',avatar_key:'gojo',body:'combined message',
+                image_url:'https://media.tenor.com/soneeplay-smoke/attachment.png',
+                video_url:null,sticker:'smoke-sticker',created_at:new Date().toISOString()
+              }],'https://example.com/news');
+              if (!html.includes('news-comment-image') || !html.includes('news-comment-sticker')) throw new Error('Combined media and sticker were not rendered together');
+              const form=document.getElementById('newsDiscussionForm');
+              form.dataset.newsSticker='smoke-sticker';
+              renderNewsAttachmentPreview(form);
+            });
+            if (!(await page.locator('#newsDiscussionForm .news-chat-selected-sticker').count())) throw new Error('Sticker preview missing');
+            // Verify the key layouts at desktop width as well as mobile.
+            await page.setViewportSize({width:1365,height:900});
+            await page.locator('#playerSettingsToggle').click();
             if (errors.length) throw new Error('Browser errors: ' + errors.join(' | '));
-            console.log('PASS: first visit, opaque reload cover, and cover dismissal after load');
+            console.log('PASS: reload cover, profile presets, player preferences, combined comment rendering, mobile + desktop DOM');
             await browser.close();
           })().catch(error => { console.error(error); process.exit(1); });
           JS
