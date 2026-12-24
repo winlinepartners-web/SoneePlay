@@ -2678,15 +2678,20 @@ function normalizeNewsModerationText(value){
   .replace(/(.)\1{2,}/gu,'$1$1');
 }
 function newsCommentTextAllowed(value){
- const text=normalizeNewsModerationText(value);
- if(!text.trim())return true;
- const patterns=[
-  /(^|[^а-яa-z0-9])(сука|бля[дт]?|пизд[а-я]*|хуй[а-я]*|ху[йеёя][а-я]*|еб[а-я]*|муд[а-я]*|долбо[её]б[а-я]*|дебил[а-я]*|идиот[а-я]*|дурак[а-я]*|туп[а-я]*|урод[а-я]*|твар[а-я]*|мраз[а-я]*|ублюд[а-я]*|сволоч[а-я]*|скотин[а-я]*|гнид[а-я]*|падл[а-я]*|ничтож[а-я]*|чмо|лох|козел|гандон[а-я]*|пидор[а-я]*|fuck[a-z]*|shit[a-z]*|bitch[a-z]*|asshole[a-z]*|bastard[a-z]*|retard[a-z]*|moron|stupid|loser|dumbass)(?=$|[^а-яa-z0-9])/i,
-  /(^|[^а-яa-z0-9])(kys|kill\s+yourself|убей\s+себя|сдохни|умри|я\s+тебя\s+убью|найду\s+и\s+убью)(?=$|[^а-яa-z0-9])/i
+ const normalized=normalizeNewsModerationText(value);
+ if(!normalized.trim())return true;
+ // Match complete words, not arbitrary substrings inside harmless words.
+ const bannedWord=/^(?:сука|сучк[а-я]*|бля[дт]?|бляд[ьяи]*|пизд[а-я]*|хуй[а-я]*|ху[йеёя][а-я]*|еб[а-я]*|муд[а-я]*|долбо[её]б[а-я]*|дебил[а-я]*|идиот[а-я]*|дурак[а-я]*|туп[а-я]*|урод[а-я]*|твар[а-я]*|мраз[а-я]*|ублюд[а-я]*|сволоч[а-я]*|скотин[а-я]*|гнид[а-я]*|падл[а-я]*|ничтож[а-я]*|чмо|лох|коз[её]л|гандон[а-я]*|пидор[а-я]*|fuck[a-z]*|shit[a-z]*|bitch[a-z]*|asshole|bastard[a-z]*|retard[a-z]*|moron|stupid|loser|dumbass|suka|blyad|blyat|nahui|nahuy|mudak|pidor|pizda|ebat)$/i;
+ const words=normalized.match(/[a-zа-яё]+/gi)||[];
+ if(words.some(word=>bannedWord.test(word)))return false;
+ const bannedPhrases=[
+  /kill\s+yourself/i,
+  /убей\s+себя/i,
+  /сдохни|умри/i,
+  /я\s+тебя\s+убью|найду\s+и\s+убью/i,
+  /пош[её]л\s+нахуй|пошла\s+нахуй/i
  ];
- if(patterns.some(pattern=>pattern.test(text)))return false;
- const compact=text.replace(/[^а-яa-z0-9]/g,'');
- return /(долбо[её]б|пошелнахуй|пошланахуй|идиот|дебил|дурак|тупой|тупая|тупые|мразь|ублюд|сволоч|скотин|гнид|падл|ничтож|уебок|пиздец|fuckyou|killyourself|убейсебя|сдохни|ятебяубью|suka|blyad|blyat|nahui|nahuy|mudak|pidor|dumbass)/i.test(compact);
+ return !bannedPhrases.some(pattern=>pattern.test(normalized));
 }
 async function submitNewsComment(form){
  // profileState can lag behind Supabase after refresh; never block sending
