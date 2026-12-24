@@ -1523,7 +1523,12 @@ html body .poster[style*="background"]{
 #profileNamePreview{display:inline-block;max-width:100%;overflow-wrap:anywhere}
 @media(max-width:520px){.profile-crop-controls label{grid-template-columns:1fr;gap:4px}}
 </style>
-<style id="soneeplay-player-cue-settings">#video::cue{font-size:var(--sonee-cue-size,1em)}</style></head>
+<style id="soneeplay-player-cue-settings">#video::cue{font-size:var(--sonee-cue-size,1em)}</style><style id="soneeplay-playlist-loader-style">
+.sonee-stream-loader{align-items:stretch;gap:10px}
+.sonee-stream-loader textarea{font:inherit;line-height:1.4;box-sizing:border-box}
+.sonee-stream-hint{margin:5px 0 0;font-size:11px;line-height:1.5}
+@media(max-width:600px){.sonee-stream-loader{display:grid;grid-template-columns:minmax(0,1fr)}.sonee-stream-loader button{width:100%}}
+</style></head>
 <body class="auth-pending">
 <div class="auth-loading show" id="authLoading" data-loading-kind="refresh" role="status" aria-live="assertive" aria-hidden="false">
  <div class="auth-loading-card">
@@ -1689,7 +1694,7 @@ html body .poster[style*="background"]{
  </div>
  <p class="sonee-quality-note">Выбор разрешения задаёт предпочтение. Реальное качество можно переключить, только если видеопоток предоставляет несколько вариантов.</p>
  <div class="player-controls sonee-skip-controls"><button id="skipIntro" type="button">⏭ Пропустить опенинг</button><button id="skipOutro" type="button">⏭ Пропустить эндинг</button><span class="muted" id="skipStatus">Настройки пропуска сохранены</span></div>
-</div></div><div class="player-controls"><input id="streamUrl" placeholder="Вставь URL своего лицензированного видео (.mp4 / HLS)" style="flex:1;min-width:220px;background:#1a2032;border:1px solid #252d43;color:white;padding:10px;border-radius:9px"><button id="loadStream">Загрузить видео</button></div><p class="muted" style="font-size:13px">Каталог и постеры загружаются из Shikimori. Видеоролик выше — демонстрационный пример, а не серия аниме. Выбор тайтла меняет карточку и название; для просмотра загрузи собственное лицензированное видео.</p></section>
+</div></div><div class="player-controls sonee-stream-loader"><textarea id="streamUrl" rows="2" placeholder="Вставь HTTPS-ссылку на видео или несколько ссылок — по одной на строку" aria-label="Ссылки на серии для воспроизведения" style="flex:1;min-width:220px;min-height:46px;resize:vertical;background:#1a2032;border:1px solid #252d43;color:white;padding:10px;border-radius:9px"></textarea><button id="loadStream" type="button">Загрузить видео / плейлист</button></div><p class="muted sonee-stream-hint">Если включён автопереход, плеер последовательно откроет следующие HTTPS-ссылки из списка. Используй только видео, на просмотр которых у тебя есть права.</p><p class="muted" style="font-size:13px">Каталог и постеры загружаются из Shikimori. Видеоролик выше — демонстрационный пример, а не серия аниме. Выбор тайтла меняет карточку и название; для просмотра загрузи собственное лицензированное видео.</p></section>
 
 <section id="sonee-hub" class="sonee-hub">
  <div class="section-head"><div><h2>Мир SoneePlay</h2><span class="muted">Открывай новое, собирай достижения и смотри вместе</span></div><span class="profile-pill">COMMUNITY</span></div>
@@ -2173,9 +2178,11 @@ grid.addEventListener('click',e=>{
 });
 const v=document.getElementById('video');v.addEventListener('play',()=>{if(selected){const a=selected.attributes||selected;addToList('history',selected);addNotification('watch','Ты начал просмотр: '+(a.canonicalTitle||a.titles?.en||a.name||'Аниме'),'Приятного просмотра!','watch-'+selected.id+'-'+new Date().toISOString().slice(0,10));}});document.getElementById('play').onclick=()=>v.paused?v.play():v.pause();document.getElementById('fullscreen').onclick=()=>v.requestFullscreen?.();
 document.getElementById('loadStream').onclick=()=>{
- const url=document.getElementById('streamUrl').value.trim();
- if(!/^https:\/\/.+/i.test(url)){alert('Укажи безопасный HTTPS-адрес лицензированного видео.');return;}
- v.src=url;v.load();v.play().catch(()=>{});
+ const urls=document.getElementById('streamUrl').value.split(/\r?\n/).map(value=>value.trim()).filter(Boolean);
+ if(!urls.length||urls.some(url=>!/^https:\/\/.+/i.test(url))){alert('Укажи один или несколько безопасных HTTPS-адресов лицензированного видео — по одному на строку.');return;}
+ v.dataset.playlistUrls=JSON.stringify(urls);v.dataset.playlistIndex='0';
+ v.src=urls[0];v.load();v.play().catch(()=>{});
+ const status=document.getElementById('skipStatus');if(status)status.textContent=urls.length>1?'Плейлист загружен · серий: '+urls.length:'Видео загружено';
 };
 document.getElementById('speed').onchange=e=>v.playbackRate=Number(e.target.value);
 ['quality','speed','subs','dub','subsize','autonext','theme'].forEach(id=>{let el=document.getElementById(id);if(!el)return;let saved=localStorage.getItem('kp_'+id);if(saved)el.value=saved;el.addEventListener('change',()=>localStorage.setItem('kp_'+id,el.value));});
@@ -4602,7 +4609,15 @@ const signOutFromAccount=async()=>{if(!supabaseClient)return;try{const {error}=a
  if(subtitleSize){subtitleSize.value=savedSubtitleSize;const sizes={small:'0.85em',medium:'1em',large:'1.35em'};video.style.setProperty('--sonee-cue-size',sizes[subtitleSize.value]||'1em');subtitleSize.addEventListener('change',()=>{video.style.setProperty('--sonee-cue-size',sizes[subtitleSize.value]||'1em');localStorage.setItem('kp_subsize',subtitleSize.value);});}
  const autoNext=document.getElementById('autonext');
  if(autoNext){const savedAutoNext=localStorage.getItem('kp_autonext')||'off';autoNext.value=savedAutoNext;autoNext.addEventListener('change',()=>localStorage.setItem('kp_autonext',autoNext.value));}
- video.addEventListener('ended',()=>{if(autoNext?.value==='on'){const status=document.getElementById('skipStatus');if(status)status.textContent='Автопереход ожидает подключённую ссылку следующей серии.';}});
+ video.addEventListener('ended',()=>{
+  if(autoNext?.value!=='on')return;
+  let urls=[];try{urls=JSON.parse(video.dataset.playlistUrls||'[]');}catch{}
+  const next=Number(video.dataset.playlistIndex||0)+1,status=document.getElementById('skipStatus');
+  if(next<urls.length){
+   video.dataset.playlistIndex=String(next);video.src=urls[next];video.load();
+   video.play().then(()=>{if(status)status.textContent='Автопереход · серия '+(next+1)+' из '+urls.length;}).catch(()=>{if(status)status.textContent='Следующая серия готова. Нажми Play, чтобы продолжить.';});
+  }else if(status)status.textContent=urls.length?'Плейлист завершён.':'Добавь несколько HTTPS-ссылок в поле плейлиста для автоперехода.';
+ });
  const speed=document.getElementById('speed');
  const savedSpeed=localStorage.getItem('kp_speed');
  if(savedSpeed){speed.value=savedSpeed;video.playbackRate=Number(savedSpeed);}
