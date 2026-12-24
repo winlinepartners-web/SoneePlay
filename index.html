@@ -4026,7 +4026,7 @@ function applyProfileBackground(){
  const theme=profileBackgrounds.find(x=>x.id===profileState.bgTheme);
  const token=(Number(card.dataset.bgLoadToken)||0)+1;card.dataset.bgLoadToken=String(token);
  const applyImageBackground=(background)=>{
-  if(card.dataset.bgLoadToken!==String(token)||profileState.bgTheme!==(theme?.id||''))return;
+  if(card.dataset.bgLoadToken!==String(token))return;
   card.style.setProperty('background-image',background,'important');
   card.style.setProperty('background-size','cover','important');
   card.style.setProperty('background-position','center center','important');
