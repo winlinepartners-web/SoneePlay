@@ -3969,6 +3969,37 @@ window.retryAnimeAvatar=async function(img,id){
  img.removeAttribute('data-fallback-tried');
 };
 
+const avatarImageQueue=[];
+const avatarImageQueued=new Set();
+const avatarImageFailed=new Set();
+let avatarImageWorkers=0;
+function queueAnimeAvatarImage(id){
+ if(!id||avatarImages[id]||avatarImageQueued.has(id)||avatarImageFailed.has(id))return;
+ const character=avatarCatalog.find(item=>item.id===id);if(!character)return;
+ avatarImageQueued.add(id);avatarImageQueue.push(character);runAnimeAvatarImageQueue();
+}
+function runAnimeAvatarImageQueue(){
+ while(avatarImageWorkers<3&&avatarImageQueue.length){
+  const character=avatarImageQueue.shift();avatarImageWorkers++;
+  (async()=>{
+   try{
+    let result=await fetchAniListAvatar(character),url=result.url||'';
+    if(!url||!await avatarImageIsUsable(url)){
+     const fallback=await fetchKitsuAvatar(character);url=fallback.url||'';
+    }
+    if(url&&await avatarImageIsUsable(url)){
+     avatarImages[character.id]=url;
+     try{localStorage.setItem('soneeplay_avatar_urls_v10',JSON.stringify(avatarImages));localStorage.setItem('soneeplay_avatar_urls_v9',JSON.stringify(avatarImages));}catch{}
+     document.querySelectorAll('.avatar-choice img[data-avatar-image-id]').forEach(img=>{
+      if(img.dataset.avatarImageId===character.id){img.src=url;img.dataset.fallbackTried='';}
+     });
+     if(profileState.avatar===character.id&&!profileState.customImage)setProfileAvatar(character.id);
+    }else avatarImageFailed.add(character.id);
+   }catch(error){avatarImageFailed.add(character.id);console.warn('Avatar image could not be loaded:',character.name,error);}
+   finally{avatarImageQueued.delete(character.id);avatarImageWorkers--;runAnimeAvatarImageQueue();}
+  })();
+ }
+}
 function avatarMarkup(value,lazy=false){
  if(value&&value.startsWith('data:image/'))return '<img alt="Аватар профиля" loading="eager" decoding="async" src="'+value+'">';
  const legacy=/^anime-[1-8]$/.test(value||'')?avatarCatalog[Number(value.slice(6))-1]?.id:value;
@@ -3976,7 +4007,8 @@ function avatarMarkup(value,lazy=false){
  if(character){
   const index=avatarCatalog.findIndex(x=>x.id===character.id)+1;
   const url=avatarImages[character.id];
-  return url?'<img alt="'+escapeHtml(character.name)+'" loading="'+(lazy?'lazy':'eager')+'" decoding="async" referrerpolicy="no-referrer" src="'+url+'" onerror="retryAnimeAvatar(this,\''+character.id+'\')">':'<img alt="'+escapeHtml(character.name)+'" loading="'+(lazy?'lazy':'eager')+'" decoding="async" src="'+animeAvatarSvg(Math.max(1,index))+'">';
+  const attrs=' alt="'+escapeHtml(character.name)+'" loading="'+(lazy?'lazy':'eager')+'" decoding="async" referrerpolicy="no-referrer"';
+  return url?'<img'+attrs+' src="'+url+'" onerror="retryAnimeAvatar(this,\''+character.id+'\')">':'<img'+attrs+' data-avatar-image-id="'+character.id+'" src="'+animeAvatarSvg(Math.max(1,index))+'">';
  }
  return '<span aria-hidden="true">✦</span>';
 }
@@ -3997,6 +4029,7 @@ function renderAvatarChoices(){
  host.innerHTML=shown.map(c=>'<button type="button" class="avatar-choice'+(c.id===profileState.avatar&&!profileState.customImage?' active':'')+'" data-avatar="'+c.id+'" aria-label="'+escapeHtml(c.name)+'" title="'+escapeHtml(c.name)+'">'+avatarMarkup(c.id,true)+'</button>').join('');
  const count=document.getElementById('avatarCount');if(count)count.textContent='Показано '+shown.length+' из '+visible.length+' найденных · всего '+avatarCatalog.length;
  const more=document.getElementById('avatarLoadMore');if(more){more.hidden=shown.length>=visible.length;more.textContent='Показать ещё ('+Math.min(48,visible.length-shown.length)+')';}
+ shown.forEach(character=>{if(!avatarImages[character.id])queueAnimeAvatarImage(character.id);});
 }
 async function fetchKitsuAvatar(ch){
  try{
