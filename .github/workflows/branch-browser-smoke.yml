@@ -129,8 +129,9 @@ jobs:
               document.getElementById('newsDiscussion').dataset.newsUrl='https://example.com/news';
               form.querySelector('textarea').value='Combined send smoke';
               form.dataset.newsSticker='smoke-sticker';
+              const before={user:newsUser()?.id,client:!!supabaseClient,sticker:!!newsStickerItems.find(item=>item.id==='smoke-sticker'),body:form.querySelector('textarea').value,fileType:form.querySelector('[data-news-photo-input]').files?.[0]?.type,allowed:newsCommentTextAllowed(form.querySelector('textarea').value),submitting:form.dataset.newsSubmitting};
               await submitNewsComment(form);
-              return {inserted,uploaded,submitting:form.dataset.newsSubmitting};
+              return {inserted,uploaded,submitting:form.dataset.newsSubmitting,before,toast:document.getElementById('accountToast')?.textContent||''};
             });
             if (!sent.inserted || sent.inserted.body !== 'Combined send smoke' || sent.inserted.sticker !== 'smoke-sticker' || !sent.inserted.image_url) throw new Error('Combined comment payload was not sent correctly: ' + JSON.stringify(sent));
             if (!sent.uploaded || sent.uploaded.bucket !== 'news-comments-media' || sent.submitting) throw new Error('Attachment upload/send lifecycle failed');
