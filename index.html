@@ -1676,7 +1676,7 @@ html body .poster[style*="background"]{
   <div class="profile-preview" id="profilePreviewCard"><div class="profile-avatar" id="profileAvatarPreview"></div><h3 class="profile-nickname" id="profileNamePreview">Аниме-фанат</h3><p id="profileEmailPreview">Настрой свой профиль</p><p class="profile-public-id" id="profilePublicId">SONEE ID · создаётся…</p></div>
   <div class="profile-editor">
    <label class="profile-label" for="profileNickname">Никнейм</label><input id="profileNickname" class="profile-input" maxlength="24" placeholder="Например, Neko">
-   <label class="profile-label" for="profileBgColor">Цвет фона профиля</label><div class="profile-color-row"><input id="profileBgColor" type="color" value="#253d51" aria-label="Выбрать цвет фона"><span>Выбери цвет карточки с аватаркой</span></div><div class="profile-label">Аниме-фоны · 30 вариантов</div><div class="profile-background-choices" id="profileBackgroundChoices" aria-label="Выбор аниме-фона"></div>
+   <label class="profile-label" for="profileBgColor">Цвет фона профиля</label><div class="profile-color-row"><input id="profileBgColor" type="color" value="#253d51" aria-label="Выбрать цвет фона"><span>Выбери цвет карточки с аватаркой</span></div><div class="profile-label">Аниме-фоны · 30 вариантов</div><div class="profile-background-choices" id="profileBackgroundChoices" aria-label="Выбор аниме-фона"></div><p class="muted" style="font-size:10px;margin:-10px 0 14px">Изображения: Wallpaperly, лицензия CC BY-NC 4.0 · <a href="https://www.wallpaperly.net/categories/anime/" target="_blank" rel="noopener">источник коллекции</a></p>
    <label class="profile-label" for="profileNicknameColor">Цвет никнейма · 50 вариантов</label><select class="profile-input" id="profileNicknameColor" aria-label="Цвет никнейма"></select>
    <label class="profile-label" for="profileNicknameStyle">Стиль никнейма · 50 разных образцов</label><select class="profile-input" id="profileNicknameStyle" aria-label="Стиль никнейма" hidden></select><div id="profileNicknameStyleChoices" class="nickname-style-choices" role="listbox" aria-label="50 вариантов оформления никнейма"></div><div id="profileNicknameStyleSample" class="nickname-style-sample" aria-live="polite">NekoWave</div>
    <div class="profile-label">Аниме-аватарки · 300 вариантов</div>
@@ -3908,36 +3908,36 @@ async function loadAnimeAvatarImages(){
  console.info('Anime avatar choices:',avatarCatalog.length,'; cached portraits:',Object.keys(avatarImages).length);
 }
 const profileBackgrounds=[
-{id:'cyberpunk-city',name:'Cyberpunk: Night City',background:'linear-gradient(135deg,#07182b99,#160b24aa),url(https://www.wallpaperly.net/wallpapers/cyberpunk-rooftop-neon/cyberpunk-rooftop-neon-phone.jpg)'},
-{id:'cyberpunk-rain',name:'Cyberpunk: Neon Rain',background:'linear-gradient(135deg,#07182b88,#160b24aa),url(https://dailywallpix.com/assets/downloads/anime-125-anime-wallpaper-cyberpunk-city-neon-rain.jpg)'},
-{id:'edgerunners',name:'Edgerunners',background:'radial-gradient(ellipse at 75% 20%,#ff4e9b88,transparent 38%),linear-gradient(135deg,#071c35,#25102f 55%,#080d1a)'},
+{id:'cyberpunk-city',name:'Cyberpunk · Night City',background:'linear-gradient(#07182b44,#160b2444),url(https://www.wallpaperly.net/wallpapers/cyberpunk-rooftop-neon/cyberpunk-rooftop-neon-phone.jpg)'},
+{id:'cyberpunk-rain',name:'Cyberpunk · Neon Rain',background:'linear-gradient(#07182b44,#160b2444),url(https://dailywallpix.com/assets/downloads/anime-125-anime-wallpaper-cyberpunk-city-neon-rain.jpg)'},
+{id:'autumn-alley',name:'Rainy Anime Alley',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/autumn-anime-alley/autumn-anime-alley-phone.jpg)'},
+{id:'fox-autumn',name:'Fox Spirit · Autumn',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/fox-spirit-autumn-anime/fox-spirit-autumn-anime-phone.jpg)'},
+{id:'winter-lanterns',name:'Winter Festival',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/anime-winter-festival-lanterns/anime-winter-festival-lanterns-phone.jpg)'},
+{id:'snow-penguin',name:'Snowy Penguin',background:'linear-gradient(#07182b22,#160b2433),url(https://www.wallpaperly.net/wallpapers/anime-penguin-scarf-snow/anime-penguin-scarf-snow-phone.jpg)'},
+{id:'christmas-lights',name:'Anime · Christmas Lights',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/anime-christmas-lights-girl/anime-christmas-lights-girl-phone.jpg)'},
+{id:'witch-cat',name:'Witch Familiar',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/witchs-familiar-cat-anime/witchs-familiar-cat-anime-phone.jpg)'},
+{id:'winter-market',name:'Winter Market',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/anime-christmas-market-girl-snow/anime-christmas-market-girl-snow-phone.jpg)'},
+{id:'haunted-tea',name:'Haunted Tea Shop',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/haunted-tea-shop-anime/haunted-tea-shop-anime-phone.jpg)'},
+{id:'diya-festival',name:'Festival Fireworks',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/diya-festival-anime/diya-festival-anime-phone.jpg)'},
+{id:'penguin-friends',name:'Penguin Snow Day',background:'linear-gradient(#07182b22,#160b2433),url(https://www.wallpaperly.net/wallpapers/anime-penguin-friends-snow-day/anime-penguin-friends-snow-day-phone.jpg)'},
+{id:'lantern-rooftop',name:'Lantern Rooftop',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/anime-diwali-lantern-girl-rooftop/anime-diwali-lantern-girl-rooftop-phone.jpg)'},
+{id:'vampire-tea',name:'Vampire Tea Party',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/anime-vampire-tea-party/anime-vampire-tea-party-phone.jpg)'},
+{id:'fireworks-night',name:'Fireworks Night',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/anime-diwali-fireworks-boy-night/anime-diwali-fireworks-boy-night-phone.jpg)'},
+{id:'pumpkin-spirit',name:'Pumpkin Spirit',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/anime-pumpkin-spirit-girl-night/anime-pumpkin-spirit-girl-night-phone.jpg)'},
+{id:'snowy-street',name:'Snowy Lantern Street',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/anime-girl-snowy-christmas-street-lanterns/anime-girl-snowy-christmas-street-lanterns-phone.jpg)'},
+{id:'snowy-village',name:'Snowy Village',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/anime-girl-snowy-village-lanterns/anime-girl-snowy-village-lanterns-phone.jpg)'},
+{id:'pumpkin-witch',name:'Pumpkin Witch',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/pumpkin-spice-witch-anime/pumpkin-spice-witch-anime-phone.jpg)'},
+{id:'ice-skating',name:'Winter Ice Skating',background:'linear-gradient(#07182b22,#160b2433),url(https://www.wallpaperly.net/wallpapers/anime-girl-ice-skating-winter-night/anime-girl-ice-skating-winter-night-phone.jpg)'},
+{id:'blue-ice',name:'Blue Ice Lights',background:'linear-gradient(#07182b22,#160b2433),url(https://www.wallpaperly.net/wallpapers/anime-girl-ice-skating-lights/anime-girl-ice-skating-lights-phone.jpg)'},
+{id:'ramen-night',name:'Ramen · Rainy Night',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/ramen-noodle-night-anime/ramen-noodle-night-anime-phone.jpg)'},
+{id:'retro-halloween',name:'Retro Anime Moon',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/retro-anime-halloween/retro-anime-halloween-phone.jpg)'},
+{id:'bonfire',name:'Winter Bonfire',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/anime-boy-winter-bonfire-snow/anime-boy-winter-bonfire-snow-phone.jpg)'},
+{id:'white-fox',name:'White Fox Spirit',background:'linear-gradient(#07182b22,#160b2433),url(https://www.wallpaperly.net/wallpapers/anime-winter-fox-spirit-snow/anime-winter-fox-spirit-snow-phone.jpg)'},
+{id:'midnight-train',name:'Midnight Train',background:'linear-gradient(#07182b33,#160b2444),url(https://www.wallpaperly.net/wallpapers/midnight-train-anime/midnight-train-anime-phone.jpg)'},
+{id:'edgerunners',name:'Edgerunners Neon',background:'radial-gradient(ellipse at 75% 20%,#ff4e9b88,transparent 38%),linear-gradient(135deg,#071c35,#25102f 55%,#080d1a)'},
 {id:'jujutsu',name:'Jujutsu Kaisen',background:'radial-gradient(circle at 25% 20%,#8d5cff99,transparent 32%),linear-gradient(135deg,#090d20,#252047 55%,#071525)'},
 {id:'demon-slayer',name:'Demon Slayer',background:'radial-gradient(circle at 80% 25%,#ff6b3588,transparent 30%),linear-gradient(135deg,#171326,#3d1e32 55%,#0b1725)'},
-{id:'naruto',name:'Naruto: Konoha',background:'radial-gradient(circle at 75% 20%,#ff9c3988,transparent 32%),linear-gradient(135deg,#182a45,#75432e 55%,#11182b)'},
-{id:'one-piece',name:'One Piece',background:'radial-gradient(ellipse at 20% 15%,#4bd9ff88,transparent 35%),linear-gradient(135deg,#073b5b,#0e7180 55%,#182044)'},
-{id:'aot',name:'Attack on Titan',background:'radial-gradient(circle at 70% 20%,#b7c6d766,transparent 30%),linear-gradient(135deg,#1b2a36,#53604e 55%,#171d2a)'},
-{id:'your-name',name:'Your Name',background:'radial-gradient(circle at 72% 18%,#ffb4d988,transparent 28%),linear-gradient(135deg,#283c86,#8b5aa2 58%,#f29c87)'},
-{id:'frieren',name:'Frieren',background:'radial-gradient(circle at 25% 18%,#b8f1ff88,transparent 32%),linear-gradient(135deg,#123f58,#477e8a 55%,#172d4d)'},
-{id:'spy-family',name:'Spy x Family',background:'radial-gradient(circle at 78% 22%,#ffc5d788,transparent 30%),linear-gradient(135deg,#25334e,#7c4058 58%,#15243b)'},
-{id:'bleach',name:'Bleach',background:'radial-gradient(circle at 25% 18%,#d6e5ff88,transparent 32%),linear-gradient(135deg,#101626,#36465f 55%,#070b16)'},
-{id:'chainsaw',name:'Chainsaw Man',background:'radial-gradient(circle at 75% 25%,#ff4b3e88,transparent 30%),linear-gradient(135deg,#1b1017,#672b2c 55%,#101523)'},
-{id:'evangelion',name:'Evangelion',background:'radial-gradient(circle at 75% 15%,#a5ff6e77,transparent 28%),linear-gradient(135deg,#1b1645,#572b79 55%,#11152c)'},
-{id:'suzume',name:'Suzume',background:'radial-gradient(circle at 75% 18%,#ffca8d88,transparent 30%),linear-gradient(135deg,#28617d,#6b91a7 55%,#23345b)'},
-{id:'tokyo-ghoul',name:'Tokyo Ghoul',background:'radial-gradient(circle at 25% 20%,#f14b6d77,transparent 30%),linear-gradient(135deg,#080d19,#3b172b 58%,#101a2c)'},
-{id:'haikyuu',name:'Haikyuu!!',background:'radial-gradient(circle at 75% 18%,#ffb24c88,transparent 30%),linear-gradient(135deg,#153d39,#d26b2b 60%,#14213a)'},
-{id:'blue-lock',name:'Blue Lock',background:'radial-gradient(circle at 25% 20%,#31d5ff88,transparent 30%),linear-gradient(135deg,#071b3d,#164b8b 58%,#10152c)'},
-{id:'sailor-moon',name:'Sailor Moon',background:'radial-gradient(circle at 72% 18%,#ffb4e188,transparent 30%),linear-gradient(135deg,#38215f,#a34b92 58%,#20234e)'},
-{id:'violet',name:'Violet Evergarden',background:'radial-gradient(circle at 75% 20%,#ffe2a888,transparent 30%),linear-gradient(135deg,#384b82,#9b80aa 58%,#273b59)'},
-{id:'death-note',name:'Death Note',background:'radial-gradient(circle at 25% 20%,#c8d0e077,transparent 28%),linear-gradient(135deg,#080b15,#343447 55%,#101525)'},
-{id:'cowboy',name:'Cowboy Bebop',background:'radial-gradient(circle at 75% 18%,#ffb04e88,transparent 30%),linear-gradient(135deg,#172b4a,#8b483b 58%,#111a2a)'},
-{id:'howl',name:'Howl’s Moving Castle',background:'radial-gradient(circle at 75% 18%,#b2e9ff88,transparent 30%),linear-gradient(135deg,#315b6a,#6c9a8a 58%,#293b5a)'},
-{id:'spirited-away',name:'Spirited Away',background:'radial-gradient(circle at 25% 20%,#ffb76c88,transparent 30%),linear-gradient(135deg,#183b43,#7c4b55 58%,#142335)'},
-{id:'mononoke',name:'Princess Mononoke',background:'radial-gradient(circle at 75% 20%,#a8df8a88,transparent 30%),linear-gradient(135deg,#163e37,#526d4b 58%,#172c35)'},
-{id:'weathering',name:'Weathering With You',background:'radial-gradient(circle at 75% 18%,#fff0a088,transparent 30%),linear-gradient(135deg,#2777a2,#65b4c5 58%,#273e76)'},
-{id:'sakura',name:'Sakura Season',background:'radial-gradient(circle at 25% 18%,#ffc0df99,transparent 32%),linear-gradient(135deg,#4d315f,#b96f9c 58%,#26385c)'},
-{id:'galaxy',name:'Galaxy Anime',background:'radial-gradient(circle at 70% 15%,#f1c4ff88,transparent 25%),radial-gradient(circle at 20% 80%,#43c8ff66,transparent 35%),linear-gradient(135deg,#090e2a,#30205d 58%,#071629)'},
-{id:'moonlight',name:'Moonlight',background:'radial-gradient(circle at 75% 18%,#e0efff99,transparent 24%),linear-gradient(135deg,#101b38,#354d76 58%,#0a1225)'},
-{id:'mecha',name:'Mecha Horizon',background:'radial-gradient(circle at 75% 20%,#ff8a5c88,transparent 28%),linear-gradient(135deg,#102c43,#4d5d7d 58%,#111827)'}
+{id:'galaxy',name:'Galaxy Anime',background:'radial-gradient(circle at 70% 15%,#f1c4ff88,transparent 25%),radial-gradient(circle at 20% 80%,#43c8ff66,transparent 35%),linear-gradient(135deg,#090e2a,#30205d 58%,#071629)'}
 ];
 function applyProfileBackground(){
  const card=document.getElementById('profilePreviewCard');if(!card)return;
