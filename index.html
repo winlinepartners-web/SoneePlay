@@ -3936,8 +3936,7 @@ function loadProfile(user){
  document.getElementById('profileEmailPreview').textContent=user?.email||'Локальный профиль';
  document.getElementById('profilePublicId').textContent='SONEE ID · '+profileState.publicId;
  document.getElementById('profileBgColor').value=profileState.bgColor;
- document.getElementById('avatarCropX').value=profileState.cropX;document.getElementById('avatarCropY').value=profileState.cropY;document.getElementById('avatarCropZoom').value=profileState.cropZoom;
- document.getElementById('profilePreviewCard').style.background='radial-gradient(circle at 50% 20%,'+profileState.bgColor+',#101827 78%)';
+  document.getElementById('profilePreviewCard').style.background='radial-gradient(circle at 50% 20%,'+profileState.bgColor+',#101827 78%)';
  populateNicknameOptions();applyNicknameAppearance();setProfileAvatar(profileState.customImage||profileState.avatar);renderAvatarChoices();applyAvatarCrop();
  document.querySelectorAll('.avatar-choice').forEach(b=>b.classList.toggle('active',b.dataset.avatar===profileState.avatar&&!profileState.customImage));
  if(user&&!meta.profile_public_id&&supabaseClient)supabaseClient.auth.updateUser({data:{profile_public_id:profileState.publicId}}).catch(()=>{});
@@ -4008,7 +4007,7 @@ document.getElementById('customAvatarInput').addEventListener('change',e=>{
  const reader=new FileReader();reader.onload=()=>{
   const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=1024;const ctx=canvas.getContext('2d');const scale=Math.min(1,1024/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));ctx.drawImage(img,0,0,canvas.width,canvas.height);profileState.customSource=canvas.toDataURL('image/jpeg',.78);profileState.cropX=50;profileState.cropY=50;profileState.cropZoom=100;renderCroppedAvatar();document.querySelectorAll('.avatar-choice').forEach(x=>x.classList.remove('active'));profileNotice('Аватарка загружена. Настрой кадрирование и сохрани профиль.','success');};img.onerror=()=>profileNotice('Не удалось открыть это изображение.','error');img.src=reader.result;};reader.readAsDataURL(file);
 });
-document.getElementById('resetAvatarBtn').onclick=()=>{profileState.customImage='';profileState.customSource='';profileState.cropX=50;profileState.cropY=50;profileState.cropZoom=100;document.getElementById('avatarCropX').value=50;document.getElementById('avatarCropY').value=50;document.getElementById('avatarCropZoom').value=100;profileState.avatar='gojo';setProfileAvatar(profileState.avatar);document.querySelectorAll('.avatar-choice').forEach(x=>x.classList.toggle('active',x.dataset.avatar==='gojo'));profileNotice('Выбран Сатору Годжо. Нажми «Сохранить профиль».');};
+document.getElementById('resetAvatarBtn').onclick=()=>{profileState.customImage='';profileState.customSource='';profileState.cropX=50;profileState.cropY=50;profileState.cropZoom=100;profileState.avatar='gojo';setProfileAvatar(profileState.avatar);document.querySelectorAll('.avatar-choice').forEach(x=>x.classList.toggle('active',x.dataset.avatar==='gojo'));profileNotice('Выбран Сатору Годжо. Нажми «Сохранить профиль».');};
 document.getElementById('saveProfileBtn').onclick=async()=>{
  const nickname=document.getElementById('profileNickname').value.trim();
  if(nickname.length<2||nickname.length>24){profileNotice('Никнейм должен содержать от 2 до 24 символов.','error');return;}
