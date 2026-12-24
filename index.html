@@ -1681,6 +1681,13 @@ html body header.top>#accountBtn.profile-entry>#headerNickname.header-nickname{
 .nickname-gradient-animated{background-size:300% 100%!important;animation:soneeNicknameGradientFlow 4.5s ease-in-out infinite!important}
 @keyframes soneeNicknameGradientFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @media(prefers-reduced-motion:reduce){.nickname-gradient-animated{animation:none!important;background-position:50% 50%!important}}
+</style><style id="soneeplay-profile-picker-performance-fix">
+.profile-picker-save{display:block;width:100%;min-height:44px;margin:4px 0 16px;padding:10px 14px;border:1px solid #35dff5;border-radius:11px;background:linear-gradient(110deg,#12384a,#20234a);color:#f2fbff;font-weight:850;letter-spacing:.2px;box-shadow:0 4px 14px #0003}
+.profile-picker-save[hidden]{display:none!important}
+.nickname-gradient-animated{background-size:300% 100%!important;animation:soneeNicknameGradientFlow 4.5s ease-in-out infinite!important}
+#profilePreviewCard #profileNamePreview:not(.nickname-gradient-animated),#accountBtn #headerNickname:not(.nickname-gradient-animated),#profileNicknameStyleSample:not(.nickname-gradient-animated),.nickname-color-choice span:not(.nickname-gradient-animated),.nickname-style-choice span:not(.nickname-gradient-animated){background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;-webkit-text-fill-color:currentColor!important}
+@keyframes soneeNicknameGradientFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.nickname-gradient-animated{animation:none!important;background-position:50% 50%!important}}
 </style></head>
 <body class="auth-pending">
 <div class="auth-loading show" id="authLoading" data-loading-kind="refresh" role="status" aria-live="assertive" aria-hidden="false">
@@ -1793,9 +1800,9 @@ html body header.top>#accountBtn.profile-entry>#headerNickname.header-nickname{
   <div class="profile-preview" id="profilePreviewCard"><div class="profile-avatar" id="profileAvatarPreview"></div><h3 class="profile-nickname" id="profileNamePreview">Аниме-фанат</h3><p id="profileEmailPreview">Настрой свой профиль</p><p class="profile-public-id" id="profilePublicId">SONEE ID · создаётся…</p></div>
   <div class="profile-editor">
    <label class="profile-label" for="profileNickname">Никнейм</label><input id="profileNickname" class="profile-input" maxlength="24" placeholder="Например, Neko">
-   <div class="profile-label">Аниме-фоны · 30 вариантов</div><button type="button" id="toggleProfileBackgrounds" class="profile-style-toggle" aria-expanded="false" aria-controls="profileBackgroundChoices">Выбрать фон профиля · 30 вариантов</button><div class="profile-background-choices" id="profileBackgroundChoices" aria-label="Выбор аниме-фона" hidden></div><p class="muted" style="font-size:10px;margin:-10px 0 14px">Изображения: Wallpaperly, лицензия CC BY-NC 4.0 · <a href="https://www.wallpaperly.net/categories/anime/" target="_blank" rel="noopener">источник коллекции</a></p>
-   <label class="profile-label">Цвет никнейма</label><button type="button" id="toggleNicknameColors" class="profile-style-toggle" aria-expanded="false">Выбрать цвет никнейма · 50 вариантов</button><select class="profile-input" id="profileNicknameColor" aria-label="Цвет никнейма" hidden></select><div id="profileNicknameColorChoices" class="nickname-color-choices" role="listbox" aria-label="Цвета в виде образцов никнейма" hidden></div>
-   <label class="profile-label">Стиль текста</label><div id="profileNicknameStyleSample" class="nickname-style-sample" aria-live="polite">NekoWave</div><button type="button" id="toggleNicknameStyles" class="profile-style-toggle" aria-expanded="false">Выбрать стиль текста · 50 вариантов</button><select class="profile-input" id="profileNicknameStyle" aria-label="Стиль никнейма" hidden></select><div id="profileNicknameStyleChoices" class="nickname-style-choices" role="listbox" aria-label="50 вариантов оформления никнейма" hidden></div>
+   <div class="profile-label">Аниме-фоны · 30 вариантов</div><button type="button" id="toggleProfileBackgrounds" class="profile-style-toggle" aria-expanded="false" aria-controls="profileBackgroundChoices">Выбрать фон профиля · 30 вариантов</button><div class="profile-background-choices" id="profileBackgroundChoices" aria-label="Выбор аниме-фона" hidden></div><button type="button" id="saveProfileBackgroundBtn" class="profile-picker-save" hidden>Сохранить фон</button><p class="muted" style="font-size:10px;margin:-10px 0 14px">Изображения: Wallpaperly, лицензия CC BY-NC 4.0 · <a href="https://www.wallpaperly.net/categories/anime/" target="_blank" rel="noopener">источник коллекции</a></p>
+   <label class="profile-label">Цвет никнейма</label><button type="button" id="toggleNicknameColors" class="profile-style-toggle" aria-expanded="false">Выбрать цвет никнейма · 50 вариантов</button><select class="profile-input" id="profileNicknameColor" aria-label="Цвет никнейма" hidden></select><div id="profileNicknameColorChoices" class="nickname-color-choices" role="listbox" aria-label="Цвета в виде образцов никнейма" hidden></div><button type="button" id="saveNicknameColorBtn" class="profile-picker-save" hidden>Сохранить цвет</button>
+   <label class="profile-label">Стиль текста</label><div id="profileNicknameStyleSample" class="nickname-style-sample" aria-live="polite">NekoWave</div><button type="button" id="toggleNicknameStyles" class="profile-style-toggle" aria-expanded="false">Выбрать стиль текста · 50 вариантов</button><select class="profile-input" id="profileNicknameStyle" aria-label="Стиль никнейма" hidden></select><div id="profileNicknameStyleChoices" class="nickname-style-choices" role="listbox" aria-label="50 вариантов оформления никнейма" hidden></div><button type="button" id="saveNicknameStyleBtn" class="profile-picker-save" hidden>Сохранить стиль</button>
    <div class="profile-label">Аниме-аватарки · 300 вариантов</div>
    <input id="avatarSearch" class="avatar-search" type="search" placeholder="Найти персонажа по имени…" autocomplete="off" aria-label="Поиск аватарок">
    <div class="avatar-count" id="avatarCount">Загружаем аватарки…</div>
@@ -4178,18 +4185,15 @@ function nicknameStylePreviewText(){return (document.getElementById('profileNick
 function paintNicknameStyle(el,style,color){
  if(!el)return;
  el.style.display='inline-block';el.style.fontFamily=style.fontFamily;el.style.fontWeight=String(style.fontWeight);el.style.letterSpacing=style.letterSpacing;el.style.textTransform=style.textTransform;el.style.fontStyle=style.fontStyle;el.style.textShadow=style.textShadow;el.style.textDecoration=style.textDecoration;el.style.setProperty('-webkit-text-stroke','0px transparent','important');el.style.setProperty('paint-order','normal','important');el.style.fontVariant=style.fontVariant;el.style.fontStretch=style.fontStretch;
- /* Keep profile and header tied to the exact selected palette value. */
- const gradient=color.startsWith('linear-gradient');
+ const gradient=typeof color==='string'&&color.startsWith('linear-gradient');
  el.classList.toggle('nickname-gradient-animated',gradient);
- el.style.setProperty('--sonee-nickname-solid',gradient?'#62e8ff':color,'important');
- el.style.setProperty('--sonee-nickname-fill',gradient?'transparent':color,'important');
- el.style.setProperty('--sonee-nickname-gradient',gradient?color:'none','important');
  el.style.setProperty('background-color','transparent','important');
  el.style.setProperty('background-image',gradient?color:'none','important');
  el.style.setProperty('background-size',gradient?'300% 100%':'auto','important');
+ el.style.setProperty('background-position','0% 50%','important');
  el.style.setProperty('background-clip',gradient?'text':'border-box','important');
  el.style.setProperty('-webkit-background-clip',gradient?'text':'border-box','important');
- el.style.setProperty('color',gradient?'#62e8ff':color,'important');
+ el.style.setProperty('color',gradient?'transparent':color,'important');
  el.style.setProperty('-webkit-text-fill-color',gradient?'transparent':color,'important');
  el.style.setProperty('text-decoration-color',gradient?'currentColor':color,'important');
 }
@@ -4214,10 +4218,15 @@ function populateNicknameOptions(){
  renderNicknameStyleChoices();renderNicknameColorChoices();
 }
 function applyNicknameAppearance(){
- const color=profileNicknameColors[profileState.nicknameColor]?.[1]||'#62e8ff',style=profileStylePresets[profileState.nicknameStyle]||profileStylePresets[0];
- ['profileNamePreview','headerNickname','profileNicknameStyleSample'].forEach(id=>{const el=document.getElementById(id);if(!el)return;if(id==='profileNicknameStyleSample')el.textContent=nicknameStylePreviewText();paintNicknameStyle(el,style,color);});
- const select=document.getElementById('profileNicknameStyle');if(select)select.value=String(profileState.nicknameStyle);
- renderNicknameStyleChoices();renderNicknameColorChoices();
+ const color=profileNicknameColors[profileState.nicknameColor]?.[1]||'#62e8ff',style=profileStylePresets[profileState.nicknameStyle]||profileStylePresets[0],nickname=nicknameStylePreviewText();
+ ['profileNamePreview','headerNickname','profileNicknameStyleSample'].forEach(id=>{const el=document.getElementById(id);if(!el)return;if(id==='profileNicknameStyleSample')el.textContent=nickname;paintNicknameStyle(el,style,color);});
+ const colorSelect=document.getElementById('profileNicknameColor'),styleSelect=document.getElementById('profileNicknameStyle');if(colorSelect)colorSelect.value=String(profileState.nicknameColor);if(styleSelect)styleSelect.value=String(profileState.nicknameStyle);
+ const colorButton=document.getElementById('toggleNicknameColors'),styleButton=document.getElementById('toggleNicknameStyles');
+ if(colorButton)colorButton.textContent='Выбрать цвет никнейма · '+(profileNicknameColors[profileState.nicknameColor]?.[0]||'50 вариантов');
+ if(styleButton)styleButton.textContent='Выбрать стиль текста · '+(profileState.nicknameStyle+1)+' из 50';
+ const colorHost=document.getElementById('profileNicknameColorChoices'),styleHost=document.getElementById('profileNicknameStyleChoices');
+ if(colorHost&&!colorHost.hidden){colorHost.querySelectorAll('[data-nickname-color]').forEach(b=>{const i=Number(b.dataset.nicknameColor),span=b.querySelector('span');if(span){span.textContent=nickname;paintNicknameStyle(span,style,profileNicknameColors[i][1]);}b.setAttribute('aria-selected',String(i===profileState.nicknameColor));});}
+ if(styleHost&&!styleHost.hidden){styleHost.querySelectorAll('[data-nickname-style]').forEach(b=>{const i=Number(b.dataset.nicknameStyle),span=b.querySelector('span');if(span){span.textContent=nickname;paintNicknameStyle(span,profileStylePresets[i],color);}b.setAttribute('aria-selected',String(i===profileState.nicknameStyle));});}
 }
 function applyAvatarCrop(){
  ['profileAvatarPreview','headerAvatar'].forEach(id=>{const host=document.getElementById(id),img=host?.querySelector('img');if(!img)return;img.style.objectFit='contain';img.style.objectPosition='center';img.style.transform='none';img.style.transformOrigin='center';});
@@ -4235,14 +4244,27 @@ document.getElementById('profileNickname').addEventListener('input',e=>{const ni
 document.getElementById('avatarSearch').addEventListener('input',renderAvatarChoices);
 document.getElementById('avatarPresets').addEventListener('click',e=>{const b=e.target.closest('[data-avatar]');if(!b)return;profileState.avatar=b.dataset.avatar;profileState.customImage='';profileState.customSource='';setProfileAvatar(profileState.avatar);applyAvatarCrop();document.querySelectorAll('.avatar-choice').forEach(x=>x.classList.toggle('active',x===b));});
 
-document.getElementById('toggleProfileBackgrounds').addEventListener('click',()=>{const host=document.getElementById('profileBackgroundChoices'),button=document.getElementById('toggleProfileBackgrounds');const opening=host.hidden;host.hidden=!opening;button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'Скрыть фоны профиля':'Выбрать фон профиля · 30 вариантов';});
+document.getElementById('toggleProfileBackgrounds').addEventListener('click',()=>{const host=document.getElementById('profileBackgroundChoices'),save=document.getElementById('saveProfileBackgroundBtn'),button=document.getElementById('toggleProfileBackgrounds');const opening=host.hidden;host.hidden=!opening;save.hidden=!opening;button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'Скрыть фоны профиля':'Выбрать фон профиля · 30 вариантов';});
 document.getElementById('profileBackgroundChoices').addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(!b)return;profileState.bgTheme=b.dataset.bg;applyProfileBackground();const host=document.getElementById('profileBackgroundChoices'),button=document.getElementById('toggleProfileBackgrounds');host.hidden=true;button.setAttribute('aria-expanded','false');button.textContent='Выбрать фон профиля · 30 вариантов';});
 document.getElementById('profileNicknameColor').addEventListener('change',e=>{profileState.nicknameColor=Number(e.target.value)||0;applyNicknameAppearance();});
 document.getElementById('profileNicknameStyle').addEventListener('change',e=>{profileState.nicknameStyle=Number(e.target.value)||0;applyNicknameAppearance();});
 document.getElementById('profileNicknameStyleChoices').addEventListener('click',e=>{const button=e.target.closest('[data-nickname-style]');if(!button)return;profileState.nicknameStyle=Number(button.dataset.nicknameStyle)||0;applyNicknameAppearance();});
 document.getElementById('profileNicknameColorChoices').addEventListener('click',e=>{const button=e.target.closest('[data-nickname-color]');if(!button)return;profileState.nicknameColor=Number(button.dataset.nicknameColor)||0;applyNicknameAppearance();});
-document.getElementById('toggleNicknameColors').addEventListener('click',()=>{const host=document.getElementById('profileNicknameColorChoices'),button=document.getElementById('toggleNicknameColors');const opening=host.hidden;host.hidden=!opening;button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'Скрыть цвета никнейма':'Выбрать цвет никнейма · 50 вариантов';});
-document.getElementById('toggleNicknameStyles').addEventListener('click',()=>{const host=document.getElementById('profileNicknameStyleChoices'),button=document.getElementById('toggleNicknameStyles');const opening=host.hidden;host.hidden=!opening;button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'Скрыть стили текста':'Выбрать стиль текста · 50 вариантов';});
+document.getElementById('toggleNicknameColors').addEventListener('click',()=>{const host=document.getElementById('profileNicknameColorChoices'),save=document.getElementById('saveNicknameColorBtn'),button=document.getElementById('toggleNicknameColors');const opening=host.hidden;host.hidden=!opening;save.hidden=!opening;if(opening)renderNicknameColorChoices();button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'Скрыть цвета никнейма':'Выбрать цвет никнейма · '+(profileNicknameColors[profileState.nicknameColor]?.[0]||'50 вариантов');});
+document.getElementById('toggleNicknameStyles').addEventListener('click',()=>{const host=document.getElementById('profileNicknameStyleChoices'),save=document.getElementById('saveNicknameStyleBtn'),button=document.getElementById('toggleNicknameStyles');const opening=host.hidden;host.hidden=!opening;save.hidden=!opening;if(opening)renderNicknameStyleChoices();button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'Скрыть стили текста':'Выбрать стиль текста · '+(profileState.nicknameStyle+1)+' из 50';});
+async function saveProfilePickerChoice(kind){
+ const nickname=document.getElementById('profileNickname').value.trim();
+ if(nickname.length<2||nickname.length>24){profileNotice('Никнейм должен содержать от 2 до 24 символов.','error');return;}
+ const profile={nickname,avatar:profileState.avatar,bgTheme:profileState.bgTheme,customImage:profileState.customImage,customSource:profileState.customSource,cropX:profileState.cropX,cropY:profileState.cropY,cropZoom:profileState.cropZoom,nicknameColor:profileState.nicknameColor,nicknameColorValue:profileNicknameColors[profileState.nicknameColor]?.[1]||'#62e8ff',nicknameStyle:profileState.nicknameStyle,publicId:profileState.publicId,bgColor:profileState.bgColor,setupComplete:true};
+ try{localStorage.setItem(profileKey(),JSON.stringify(profile));}catch(e){profileNotice('Не удалось сохранить настройки профиля на устройстве.','error');return;}
+ if(profileState.user&&supabaseClient){const {error}=await supabaseClient.auth.updateUser({data:{profile_nickname:nickname,profile_avatar:profileState.customImage?'anime-1':profileState.avatar,profile_public_id:profileState.publicId,profile_bg_color:profileState.bgColor,profile_bg_theme:profileState.bgTheme,profile_nickname_color:profileState.nicknameColor,profile_nickname_color_value:profile.nicknameColorValue,profile_nickname_style:profileState.nicknameStyle,profile_setup_complete:true}});if(error){profileNotice('Локально сохранено, но синхронизация аккаунта не удалась: '+error.message,'error');return;}}
+ const configs={color:['toggleNicknameColors','profileNicknameColorChoices','saveNicknameColorBtn','Выбрать цвет никнейма · '+(profileNicknameColors[profileState.nicknameColor]?.[0]||'50 вариантов')],style:['toggleNicknameStyles','profileNicknameStyleChoices','saveNicknameStyleBtn','Выбрать стиль текста · '+(profileState.nicknameStyle+1)+' из 50'],background:['toggleProfileBackgrounds','profileBackgroundChoices','saveProfileBackgroundBtn','Выбрать фон профиля · 30 вариантов']};
+ const [buttonId,hostId,saveId,label]=configs[kind];document.getElementById(hostId).hidden=true;document.getElementById(saveId).hidden=true;const button=document.getElementById(buttonId);button.hidden=false;button.setAttribute('aria-expanded','false');button.textContent=label;
+ profileNotice(kind==='color'?'Цвет никнейма сохранён!':kind==='style'?'Стиль никнейма сохранён!':'Фон профиля сохранён!','success');
+}
+document.getElementById('saveNicknameColorBtn').addEventListener('click',()=>saveProfilePickerChoice('color'));
+document.getElementById('saveNicknameStyleBtn').addEventListener('click',()=>saveProfilePickerChoice('style'));
+document.getElementById('saveProfileBackgroundBtn').addEventListener('click',()=>saveProfilePickerChoice('background'));
 document.getElementById('customAvatarInput').addEventListener('change',e=>{
  const file=e.target.files?.[0];if(!file)return;
  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){profileNotice('Выбери изображение JPG, PNG или WEBP.','error');e.target.value='';return;}
