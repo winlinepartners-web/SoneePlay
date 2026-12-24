@@ -237,9 +237,9 @@ def translate_to_russian(value):
 def classify_news_category(row):
     source = (row.get("source") or "").lower()
     text = " ".join(str(row.get(key) or "") for key in ("title", "summary", "title_ru", "summary_ru")).lower()
-    if "anime memes" in source or re.search(r"\\b(meme|funny|hilarious|joke|laugh|kusa)\\b|мем|смешн|забавн|юмор|курьёз", text):
+    if "anime memes" in source or re.search(r"\b(meme|funny|hilarious|joke|laugh|kusa)\b|мем|смешн|забавн|юмор|курьёз", text):
         return "funny"
-    if any(term in source for term in ("toy people", "anime community")) or re.search(r"\\b(fandom|fan community|cosplay|cosplayer|convention|fan event|fan reaction)\\b|фандом|фанат|коспле|конвент|сообществ", text):
+    if any(term in source for term in ("toy people", "anime community")) or re.search(r"\b(fandom|fan community|cosplay|cosplayer|convention|fan event|fan reaction)\b|фандом|фанат|коспле|конвент|сообществ", text):
         return "fandoms"
     return "industry"
 
