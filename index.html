@@ -357,11 +357,11 @@ body::after{
 }
 </style>
 <style id="soneeplay-profile-header-fix">
-.profile-preview .profile-nickname{display:block!important;margin:14px 0 2px!important;padding:0 8px!important;color:#f7fbff!important;font:800 22px/1.3 Manrope,system-ui,sans-serif!important;text-shadow:0 0 14px #35e7ff55!important;overflow-wrap:anywhere}
+.profile-preview .profile-nickname{display:block!important;margin:14px 0 2px!important;padding:0 8px!important;font-size:22px!important;line-height:1.3!important;font-weight:800;overflow-wrap:anywhere}
 .profile-avatar{flex:0 0 132px}
 .profile-entry{width:76px!important;height:82px!important;min-width:76px!important;min-height:82px!important;flex:0 0 76px!important;padding:4px 2px!important;border-radius:14px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;overflow:visible!important;background:transparent!important}
 .profile-entry img{width:44px!important;height:44px!important;flex:0 0 44px!important;object-fit:contain!important;object-position:center!important;background:#101827!important;border-radius:50%!important;border:2px solid #35e7ff!important;display:block!important}
-.profile-entry .header-nickname{display:block!important;max-width:72px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:#f5f8ff!important;font:800 9px/1.15 Manrope,system-ui,sans-serif!important;text-align:center!important;text-shadow:0 0 8px #35e7ff66!important}
+.profile-entry .header-nickname{display:block!important;max-width:72px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:9px!important;line-height:1.15!important;font-weight:800;text-align:center!important}
 @media(max-width:520px){.profile-entry{width:68px!important;min-width:68px!important;flex-basis:68px!important;height:76px!important;min-height:76px!important}.profile-entry img{width:40px!important;height:40px!important;flex-basis:40px!important}.profile-entry .header-nickname{max-width:64px!important;font-size:8px!important}}
 </style>
 <link rel="preconnect" href="https://graphql.anilist.co" crossorigin><link rel="preconnect" href="https://s4.anilist.co" crossorigin>
@@ -3986,16 +3986,19 @@ const profileNicknameColors=[
  ...Array.from({length:15},(_,i)=>{const h=(i*23+17)%360;return ['Спектр '+(36+i),'linear-gradient(90deg,hsl('+h+' 92% 65%),hsl('+((h+70)%360)+' 92% 66%),hsl('+((h+145)%360)+' 90% 68%))'];})
 ];
 const profileStylePresets=Array.from({length:50},(_,i)=>{
- const families=['Manrope,system-ui,sans-serif','Arial,sans-serif','Georgia,serif','Trebuchet MS,sans-serif','system-ui,sans-serif','Impact,sans-serif','Courier New,monospace','Palatino Linotype,serif','Verdana,sans-serif','Times New Roman,serif'];
- const weights=[300,400,500,600,700];
- const decorations=['none','underline','none','overline','none'];
- const shadows=['none','0 0 8px currentColor','0 2px 12px #0009','0 0 4px currentColor,0 0 12px currentColor','0 1px 0 #000'];
- return {label:'Стиль '+String(i+1).padStart(2,'0'),fontFamily:families[i%10],fontWeight:weights[Math.floor(i/10)],letterSpacing:['-.055em','-.015em','0','0.045em','0.105em'][Math.floor(i/10)],textTransform:i%10===5?'uppercase':i%10===8?'lowercase':'none',fontStyle:i%10===2||i%10===7?'italic':'normal',textDecoration:decorations[i%5],textShadow:shadows[(i*3)%5],webkitTextStroke:i%5===3?'0.45px currentColor':'0px transparent',fontVariant:i%10===9?'small-caps':'normal'};
+ const families=['Manrope,system-ui,sans-serif','Unbounded,system-ui,sans-serif','"Permanent Marker",cursive','Georgia,serif','"Courier New",monospace','Impact,fantasy','"Trebuchet MS",sans-serif','Palatino,serif','Arial,sans-serif','system-ui,sans-serif'];
+ const weights=[300,400,500,600,800];
+ const decorations=['none','underline','overline','line-through','none'];
+ const shadows=['none','0 0 8px currentColor','0 2px 10px #000b','0 0 3px currentColor,0 0 12px currentColor','1px 2px 0 #0009'];
+ const variants=['normal','small-caps','normal','normal','all-small-caps'];
+ const transforms=['none','none','uppercase','none','none','none','lowercase','none','none','none'];
+ const k=i%10,group=Math.floor(i/10);
+ return {label:'Стиль '+String(i+1).padStart(2,'0'),fontFamily:families[k],fontWeight:weights[group],letterSpacing:['-.06em','-.025em','0','0.055em','0.12em'][group],textTransform:transforms[k],fontStyle:[2,3,7].includes(k)?'italic':'normal',textDecoration:decorations[(k+group)%5],textShadow:shadows[(k*2+group)%5],webkitTextStroke:(k===5||group===4)?'0.55px currentColor':'0px transparent',fontVariant:variants[(k+group)%5],fontStretch:['condensed','normal','expanded','normal','ultra-expanded'][group]};
 });
 function nicknameStylePreviewText(){return (document.getElementById('profileNickname')?.value||'NekoWave').trim().slice(0,24)||'NekoWave';}
 function paintNicknameStyle(el,style,color){
  if(!el)return;
- el.style.fontFamily=style.fontFamily;el.style.fontWeight=String(style.fontWeight);el.style.letterSpacing=style.letterSpacing;el.style.textTransform=style.textTransform;el.style.fontStyle=style.fontStyle;el.style.textShadow=style.textShadow;el.style.textDecoration=style.textDecoration;el.style.webkitTextStroke=style.webkitTextStroke;el.style.fontVariant=style.fontVariant;
+ el.style.display='inline-block';el.style.fontFamily=style.fontFamily;el.style.fontWeight=String(style.fontWeight);el.style.letterSpacing=style.letterSpacing;el.style.textTransform=style.textTransform;el.style.fontStyle=style.fontStyle;el.style.textShadow=style.textShadow;el.style.textDecoration=style.textDecoration;el.style.webkitTextStroke=style.webkitTextStroke;el.style.fontVariant=style.fontVariant;el.style.fontStretch=style.fontStretch;
  if(color.startsWith('linear-gradient')){el.style.backgroundImage=color;el.style.backgroundClip='text';el.style.webkitBackgroundClip='text';el.style.color='transparent';el.style.webkitTextFillColor='transparent';}
  else{el.style.backgroundImage='none';el.style.backgroundClip='';el.style.webkitBackgroundClip='';el.style.color=color;el.style.webkitTextFillColor=color;}
 }
