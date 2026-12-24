@@ -197,7 +197,7 @@ jobs:
               window.fetch=originalFetch;
               window.avatarImageIsUsable=originalUsability;
               img.remove();
-              avatarCatalog=avatarCatalog.filter(item=>item.id!==id);
+              const recoveryIndex=avatarCatalog.findIndex(item=>item.id===id);if(recoveryIndex>=0)avatarCatalog.splice(recoveryIndex,1);
               delete avatarImages[id];
             });
             // Verify the key layouts at desktop width as well as mobile.
