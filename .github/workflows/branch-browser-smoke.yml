@@ -78,7 +78,7 @@ jobs:
               if(document.getElementById('playerSettingsPanel').hidden)throw new Error('Player settings panel did not open');
               const speed=document.getElementById('speed');speed.value='1.5';speed.dispatchEvent(new Event('change',{bubbles:true}));
               const video=document.getElementById('video');video.load=()=>{};video.play=()=>Promise.resolve();
-              document.getElementById('streamUrl').value='https://example.com/episode-1.mp4\\nhttps://example.com/episode-2.mp4';
+              document.getElementById('streamUrl').value='https://example.com/episode-1.mp4\nhttps://example.com/episode-2.mp4';
               document.getElementById('loadStream').click();
               const autoNext=document.getElementById('autonext');autoNext.value='on';autoNext.dispatchEvent(new Event('change',{bubbles:true}));
               video.dispatchEvent(new Event('ended'));
